@@ -93,3 +93,85 @@ export function lyreLament(volume = 0.2) {
     setTimeout(() => pluck(DORIAN[n], volume), i * 300),
   )
 }
+
+function noiseBurst({
+  dur,
+  type = 'lowpass',
+  freq = 800,
+  q = 1,
+  volume = 0.3,
+  attack = 0.01,
+  shape = 3,
+}) {
+  if (!ctx || ctx.state !== 'running') return
+  const len = Math.floor(ctx.sampleRate * dur)
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate)
+  const d = buf.getChannelData(0)
+  for (let i = 0; i < len; i++) {
+    const t = i / len
+    const env =
+      Math.min(1, i / ctx.sampleRate / attack) * Math.pow(1 - t, shape)
+    d[i] = (Math.random() * 2 - 1) * env
+  }
+  const src = ctx.createBufferSource()
+  src.buffer = buf
+  const f = ctx.createBiquadFilter()
+  f.type = type
+  f.frequency.value = freq
+  f.Q.value = q
+  const g = ctx.createGain()
+  g.gain.value = volume
+  src.connect(f).connect(g).connect(ctx.destination)
+  src.start()
+}
+
+export function hiss() {
+  noiseBurst({
+    dur: 0.9,
+    type: 'highpass',
+    freq: 3500,
+    volume: 0.12,
+    attack: 0.15,
+    shape: 1.5,
+  })
+}
+
+export function stoneCrack() {
+  noiseBurst({
+    dur: 0.5,
+    type: 'lowpass',
+    freq: 500,
+    volume: 0.5,
+    attack: 0.005,
+    shape: 4,
+  })
+  setTimeout(
+    () =>
+      noiseBurst({
+        dur: 0.7,
+        type: 'bandpass',
+        freq: 1200,
+        q: 2,
+        volume: 0.25,
+        shape: 2,
+      }),
+    120,
+  )
+}
+
+export function waves(seconds = 3) {
+  for (let i = 0; i < seconds / 1.5; i++) {
+    setTimeout(
+      () =>
+        noiseBurst({
+          dur: 1.8,
+          type: 'lowpass',
+          freq: 650,
+          volume: 0.22,
+          attack: 0.6,
+          shape: 1.2,
+        }),
+      i * 1500,
+    )
+  }
+}

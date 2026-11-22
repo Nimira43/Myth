@@ -1,7 +1,8 @@
 # Myth — Story Bible
+
 ## by Nick Rabone
 
-14th November, 2026 · @Nick
+22nd November 2026
 
 ## Premise
 
@@ -23,7 +24,7 @@ Sally is the reason the house lets her in: she writes stories for a living. Her 
 | Home | Warwick |
 | Job | Music journalist |
 | Car | Red Mini Cooper, white roof, registration K732 LNT (K plates ran from August 1992) |
-| Look | Brunette, hair half up, red-and-black flannel shirt over a band T-shirt, ripped jeans, black Doc Martens, a patched rucksack |
+| Look | Brunette, hair half up, red-and-black flannel shirt over a Nirvana T-shirt, ripped jeans, black Doc Martens, a patched rucksack |
 | Personality | Strong-minded, says what she thinks |
 | Loves | Grunge: Nirvana, Pearl Jam, Soundgarden, Alice in Chains, Stone Temple Pilots |
 
@@ -81,7 +82,7 @@ The Keeper is **Mímir**, the Norse guardian of wisdom, living in 1992 as an eld
 | Mnemosyne | Greek | Goddess of memory. Orphic gold tablets tell the dead to avoid the spring of forgetting and drink from Memory's lake instead: the exact opposite of Lethe |
 | Thoth | Egyptian | Scribe of the gods, who records the verdict at the Weighing of the Heart |
 | Fintan mac Bóchra | Irish | Survived the Flood and lived for millennia as a salmon, an eagle and a hawk, remembering all of Ireland's history |
-| Taliesin | Welsh | The bard who claims to have been present through all the ages, and whose poem is our Battle of the Trees |
+| Taliesin | Welsh | The bard who claims to have been present through all the ages, and whose poem is the Battle of the Trees |
 | Väinämöinen | Finnish | At the end of the *Kalevala* he sails away, promising to return when he's needed |
 
 ## The Grey Water and the World-Gnawer
@@ -229,11 +230,11 @@ These replace the matching entries in the level outlines draft. Every other leve
 - **Level Goal:** Retrieve the gifts Perseus was given: the polished shield (Athena), the winged sandals (the nymphs) and the Helm of Darkness (Hades).
 - Mechanic and hazards as drafted.
 
-*Decided for the build:*
+*Decided and built (Greek 5):*
 
 - **Medusa:** drawn from the ancient descriptions, not any film version: serpent hair writhing even when she's still, a fixed and terrible stare, and in some tellings wings and bronze hands.
 - **Why the gifts matter:** the grey water of forgetting has scattered Perseus's gifts across the isle. Without them the myth can't happen. Sally isn't taking the hero's tools for herself; she gathers them so the story can still be told.
-- **The gaze:** if Sally faces Medusa when her gaze falls on her, she turns to stone. Once Sally has the shield, she can walk towards Medusa facing away and watch her in its reflection, as Perseus did.
+- **The gaze:** if Sally faces Medusa when her gaze falls on her, she turns to stone. Once Sally has the shield, she can raise it (Shift) and walk towards Medusa facing away, watching her in its reflection, as Perseus did. Rock and the statues of the petrified also hide her from the gaze. The winged sandals lift every jump, which is how Sally reaches the shield on top of a pillar.
 - **The ending, the game's first cutscene:**
   1. Sally lays the shield, sandals and helm on a stone at the water's edge and slips away through the exit.
   2. Black for a second or two, with only the sound of waves.
@@ -347,4 +348,4 @@ About ten reusable systems cover nearly every mechanic in the 40 levels. Build t
 
 **The Greek zone needs, in order:** moving platforms (Charon), carry and place (the seeds), the lunge guardian (Cerberus), drifting shades, then emitters. Greek's one-off twists are Sisyphus's rolling boulder, Ariadne's thread, Medusa's sweeping gaze, the Sirens' inverted controls and Arachne's springy threads.
 
-**Fonts.** Almendra is an excellent title font: it reads as old and carved without being a cliché. VT323 is a crisp pixel terminal font, which suits the HUD, numbers and Sally's 1992 voice. Decided: Almendra for the title, the Keeper's notes and the level intro cards; VT323 for the HUD, menus and Sally's lines.
+**Fonts.** Almendra is the title font: it reads as old and carved without being a cliché. VT323 is a crisp pixel terminal font, which suits the HUD, numbers and Sally's 1992 voice. Decided: Almendra for the title, the Keeper's notes and the level intro cards; VT323 for the HUD, menus and Sally's lines.

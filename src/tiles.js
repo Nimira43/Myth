@@ -118,6 +118,13 @@ export const TILES = [
     draw: drawLabyrinthWall,
   },
   {
+    code: 'P',
+    name: 'Greek Column',
+    category: 'Structure',
+    behaviour: 'decor',
+    draw: drawGreekColumn,
+  },
+  {
     code: 'C',
     name: 'Minoan Column',
     category: 'Structure',
@@ -140,6 +147,7 @@ export const TILE_HINTS = {
 }
 
 const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r'])
+
 const cache = new Map()
 
 function hash(x, y) {
@@ -195,6 +203,8 @@ function variantKey(code, n) {
       return `${n.up === 'Y'}${n.down === 'Y'}`
     case 'C':
       return `${n.up === 'C'}${n.down === 'C'}`
+    case 'P':
+      return `${n.up === 'P'}${n.down === 'P'}`
     case 'H':
       return `${n.up === 'H'}`
     case '~':
@@ -265,9 +275,9 @@ function drawMud(g, n, rand) {
   speckle(g, rand, 0, 0, TILE, h, ['#1a110b', '#3a2a1d', '#22170f'], 18)
   if (!(GROUNDISH.has(n.up) || n.up === 'm')) {
     px(g, 0, 0, TILE, 2, '#3e2e20')
-    px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#5a6070') // wet sheen
+    px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#5a6070') 
     for (let x = 1; x < TILE; x += 4 + Math.floor(rand() * 3))
-      px(g, x, 2, 2, 1, '#120c08') // cracks
+      px(g, x, 2, 2, 1, '#120c08') 
   }
   raggedUnderside(g, rand, h, '#1a110b')
 }
@@ -288,8 +298,8 @@ function drawSwamp(g, n, rand) {
     px(g, 0, 0, TILE, 3, '#2e3a22')
     for (let x = 0; x < TILE; x += 3)
       if (rand() < 0.6) px(g, x, 1, 2, 1, '#3e4c2c')
-    if (rand() < 0.7) px(g, 3 + Math.floor(rand() * 9), -4, 1, 4, '#3a3420') // dead reed
-    if (rand() < 0.5) px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#6a7a52') // bubble
+    if (rand() < 0.7) px(g, 3 + Math.floor(rand() * 9), -4, 1, 4, '#3a3420') 
+    if (rand() < 0.5) px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#6a7a52') 
   }
   raggedUnderside(g, rand, h, '#141a0e')
 }
@@ -370,7 +380,7 @@ function drawTree(g, n, rand) {
   px(g, 5, 0, 5, TILE, '#2a2118')
   px(g, 5, 0, 1, TILE, '#3c3024')
   px(g, 9, 0, 1, TILE, '#17110c')
-  px(g, 7, 3 + Math.floor(rand() * 8), 1, 2, '#120d09')
+  px(g, 7, 3 + Math.floor(rand() * 8), 1, 2, '#120d09') 
   if (n.down !== 'T') {
     px(g, 3, 13, 9, 3, '#2a2118')
     px(g, 2, 15, 12, 1, '#17110c')
@@ -433,7 +443,7 @@ function drawMarble(g, n, rand) {
   speckle(g, rand, 0, 0, TILE, h, ['#7a746a', '#9a948a'], 10)
   const vx = Math.floor(rand() * 10)
   for (let y = 0; y < h; y++)
-    px(g, vx + Math.round(Math.sin(y / 2) * 2), y, 1, 1, '#5e5a52')
+    px(g, vx + Math.round(Math.sin(y / 2) * 2), y, 1, 1, '#5e5a52') 
   if (!(GROUNDISH.has(n.up) || n.up === 'M')) {
     px(g, 0, 0, TILE, 1, '#b4aea2')
     px(g, 0, 1, TILE, 1, '#6e5a3a')
@@ -539,6 +549,25 @@ function drawLabyrinthWall(g, n, rand) {
   }
 }
 
+function drawGreekColumn(g, n, rand) {
+  const top = n.up !== 'P',
+    bottom = n.down !== 'P'
+  px(g, 4, 0, 8, TILE, '#7e7a72')
+  for (let x = 5; x < 12; x += 2) px(g, x, 0, 1, TILE, '#5e5a54')
+  px(g, 4, 0, 1, TILE, '#4a4642')
+  px(g, 11, 0, 1, TILE, '#9a968e')
+  if (rand() < 0.4)
+    px(g, 6 + Math.floor(rand() * 4), Math.floor(rand() * 12), 1, 3, '#3a3632') 
+  if (top) {
+    px(g, 2, 0, 12, 2, '#8a867e')
+    px(g, 3, 2, 10, 1, '#6a665e')
+    px(g, 1, -2, 14, 2, '#7a766e')
+  }
+  if (bottom) {
+    px(g, 3, 14, 10, 2, '#6a665e')
+  }
+}
+
 function drawMinoanColumn(g, n) {
   const top = n.up !== 'C',
     bottom = n.down !== 'C'
@@ -549,9 +578,9 @@ function drawMinoanColumn(g, n) {
     px(g, 8 + half - 2, y, 1, 1, '#b04a34')
   }
   if (top) {
-    px(g, 2, 0, 12, 3, '#1a1414')
+    px(g, 2, 0, 12, 3, '#1a1414') 
     px(g, 3, 3, 10, 1, '#c8a050')
-    px(g, 1, -2, 14, 2, '#2a2220')
+    px(g, 1, -2, 14, 2, '#2a2220') 
   }
   if (bottom) {
     px(g, 4, 13, 8, 3, '#1a1414')

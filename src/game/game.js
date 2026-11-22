@@ -28,6 +28,11 @@ import {
   drawWheel,
   drawTantalus,
   WHEEL_R,
+  drawGift,
+  drawStatue,
+  drawMedusa,
+  drawGaze,
+  drawShip,
   drawDarkness,
   drawThread,
   createWeather,
@@ -35,7 +40,15 @@ import {
   drawWeatherBack,
   drawWeatherFront,
 } from '../render.js'
-import { unlockAudio, thunder, lyrePhrase, lyreLament } from '../audio.js'
+import {
+  unlockAudio,
+  thunder,
+  lyrePhrase,
+  lyreLament,
+  hiss,
+  stoneCrack,
+  waves,
+} from '../audio.js'
 import { drawSprite, frameAt } from '../sprites.js'
 import { cloneLevel, ferryRoute } from '../level.js'
 
@@ -45,11 +58,12 @@ const KEYS = {
   up: ['ArrowUp', 'KeyQ'],
   down: ['ArrowDown', 'KeyA'],
   jump: ['Space'],
+  shield: ['ShiftLeft', 'ShiftRight', 'KeyZ'],
 }
 
 const FERRY_W = 48
 const FERRY_SPEED = 0.9
-const FERRY_BOARD_DELAY = 30
+const FERRY_BOARD_DELAY = 30 
 const SHADE_SPEED = 0.5
 const SHADE_BOX = { w: 10, h: 26 }
 const CERBERUS = {
@@ -72,7 +86,7 @@ const MINOTAUR = {
   w: 16,
   h: 32,
 }
-const THREAD_STEP = 6
+const THREAD_STEP = 6 
 const LIGHT = {
   sally: 62,
   torch: 46,
@@ -84,7 +98,32 @@ const LIGHT = {
 const FRUIT = { sense: 44, flee: 1.3, home: 0.3 }
 const BOULDER = { r: 7, speed: 1.5, push: 150, life: 2400 }
 const WHEEL_SPIN = 0.025
-const EURYDICE_GAP = 34
+const EURYDICE_GAP = 34 
+const MEDUSA = {
+  rest: 170,
+  wake: 45,
+  gaze: 140,
+  range: 15 * TILE,
+  w: 16,
+  h: 32,
+}
+const SANDALS_JUMP = 1.22
+const GIFTS = ['sandals', 'shield', 'helm']
+const SCENE = {
+  gone: 50,
+  dark: 80,
+  light: 200,
+  lit: 230,
+  shipIn: 350,
+  walked: 430,
+  sandals: 450,
+  helm: 470,
+  shield: 490,
+  turn: 515,
+  away: 700,
+  end: 760,
+  text: 1000,
+}
 
 const overlap = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t
 
@@ -105,7 +144,7 @@ export class Game {
         : 'storm',
     )
     this.lyreT = 60
-    this.intro = { t: 0 }
+    this.intro = { t: 0 } 
     unlockAudio()
     this.reset()
   }
@@ -134,7 +173,18 @@ export class Game {
       ...of('seed'),
       ...of('obol'),
       ...of('labrys'),
+      ...GIFTS.flatMap((t) => of(t)),
     ].map((e) => ({ ...e, got: false }))
+    this.statues = of('statue')
+    this.medusas = of('medusa').map((e) => ({
+      x: e.c * TILE + TILE,
+      y: (e.r + 1) * TILE,
+      dir: (e.dir ?? -1) < 0 ? -1 : 1,
+      state: 'rest',
+      timer: MEDUSA.rest,
+      t: 0,
+    }))
+    this.scene = null
     this.torches = of('torch')
     this.obols = 0
     this.seedsTotal = of('seed').length
@@ -166,7 +216,7 @@ export class Game {
         minX,
         maxX,
         vx: 0,
-        dir: x - minX <= maxX - x ? 1 : -1,
+        dir: x - minX <= maxX - x ? 1 : -1, 
         boardT: 0,
         waitForLeave: false,
         warned: false,
@@ -214,7 +264,6 @@ export class Game {
       angle: 0,
       fires: [],
     }))
-
     const eu = ents.find((e) => e.type === 'eurydice')
     this.eury = eu
       ? {
@@ -271,7 +320,13 @@ export class Game {
       axesTotal: all('labrys'),
       fruit: this.fruits.filter((f) => f.got).length,
       fruitTotal: this.fruits.length,
+      gifts: this.items.filter((i) => GIFTS.includes(i.type) && i.got).length,
+      giftsTotal: this.items.filter((i) => GIFTS.includes(i.type)).length,
     }
+  }
+
+  has(type) {
+    return this.items.some((i) => i.type === type && i.got)
   }
 
   get exitOpen() {
@@ -279,6 +334,7 @@ export class Game {
     if (c.relics < c.relicsTotal) return false
     if (c.axes < c.axesTotal) return false
     if (c.fruit < c.fruitTotal) return false
+    if (c.gifts < c.giftsTotal) return false
     if (this.eury && this.eury.lost) return false
     if (this.thread && this.thread.broken) return false
     if (this.thrones) return this.offered
@@ -298,9 +354,18 @@ export class Game {
     if (this.intro && this.intro.t > 20) {
       this.intro = null
       return
-    }
+    } 
     if (e.code === 'KeyR') {
       this.reset()
+      return
+    }
+    if (
+      this.status === 'cutscene' &&
+      (e.code === 'Enter' || e.code === 'Space') &&
+      this.scene.t > 30
+    ) {
+      this.status = 'won'
+      this.scene.t = SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -322,7 +387,7 @@ export class Game {
 
   code(c, r) {
     if (r < 0 || r >= ROWS) return EMPTY
-    if (c < 0 || c >= COLS) return '#'
+    if (c < 0 || c >= COLS) return '#' 
     const ch = this.tiles[r][c]
     if (
       TILE_BY_CODE[ch]?.behaviour === 'crumble' &&
@@ -344,8 +409,8 @@ export class Game {
     const b = this.behaviour(c, r)
     if (b === 'solid' || b === 'platform' || b === 'crumble' || b === 'slow')
       return true
-    if (b === 'ladder') return this.code(c, r - 1) !== 'H'
-    if (b === 'tree') return this.code(c, r - 1) !== 'T'
+    if (b === 'ladder') return this.code(c, r - 1) !== 'H' 
+    if (b === 'tree') return this.code(c, r - 1) !== 'T' 
     return false
   }
 
@@ -421,6 +486,14 @@ export class Game {
       if (++this.timer > 220) this.status = 'won'
       return
     }
+    if (this.status === 'stone') {
+      if (++this.timer > 100) this.reset()
+      return
+    }
+    if (this.status === 'cutscene') {
+      this.updateScene()
+      return
+    }
     if (this.status === 'won') return
     if (this.setting === 'ascent' && --this.lyreT <= 0) {
       lyrePhrase()
@@ -438,6 +511,7 @@ export class Game {
     this.updateSisyphi()
     for (const w of this.wheels) w.angle += WHEEL_SPIN * w.dir
     this.updateEurydice()
+    this.updateMedusas()
     this.checkPickupsAndDanger()
   }
 
@@ -487,6 +561,7 @@ export class Game {
     h.t++
     h.moving = false
     h.input = input
+    h.raised = this.has('shield') && this.pressed('shield')
 
     const ladderInBody = () => {
       const r0 = Math.floor((h.y - hh) / TILE),
@@ -514,14 +589,14 @@ export class Game {
         return
       }
       if (input && h.y % TILE === 0 && this.supported(h.x, h.y, w)) {
-        h.state = 'ground'
+        h.state = 'ground' 
       } else if (dy) {
         h.moving = true
         h.y += dy * P.climbSpeed
         const feetRow = Math.floor((h.y - 1) / TILE)
         if (this.code(cc, feetRow) !== 'H') {
           if (dy < 0) {
-            h.y = (feetRow + 1) * TILE
+            h.y = (feetRow + 1) * TILE 
             h.state = 'ground'
           } else {
             h.y = feetRow * TILE
@@ -540,7 +615,7 @@ export class Game {
         this.startJump(input)
       } else {
         if (input) {
-          h.dir = input
+          if (!h.raised) h.dir = input
           h.moving = true
           const onSwamp = this.code(cc, h.y / TILE) === 'w'
           this.moveX(h, w, hh, input * (onSwamp ? P.swampSpeed : P.walkSpeed))
@@ -553,8 +628,11 @@ export class Game {
 
     h.vy = Math.min(h.vy + P.gravity, P.maxFall)
     h.airT++
-    if (h.state === 'jump' && h.airT <= (2 * -P.jumpVelocity) / P.gravity) {
-      if (this.moveX(h, w, hh, h.jumpDir * P.walkSpeed)) h.jumpDir = 0
+    if (
+      h.state === 'jump' &&
+      h.airT <= (2 * -(h.jumpV ?? P.jumpVelocity)) / P.gravity
+    ) {
+      this.moveX(h, w, hh, h.jumpDir * P.walkSpeed)
     }
     const ny = h.y + h.vy
     if (h.vy < 0) {
@@ -585,9 +663,10 @@ export class Game {
   startJump(dir) {
     const h = this.hero
     h.state = 'jump'
-    h.vy = PHYSICS.jumpVelocity
+    h.jumpV = PHYSICS.jumpVelocity * (this.has('sandals') ? SANDALS_JUMP : 1)
+    h.vy = h.jumpV
     h.jumpDir = dir
-    if (dir) h.dir = dir
+    if (dir && !h.raised) h.dir = dir
     h.peakY = h.y
     h.airT = 0
   }
@@ -863,7 +942,7 @@ export class Game {
       const grounded = feet % TILE === 0 && this.supported(b.x, feet, 12)
       if (grounded) {
         const ac = Math.floor((b.x + Math.sign(b.vx) * (BOULDER.r + 1)) / TILE)
-        if (this.isSolid(ac, Math.floor(b.y / TILE))) b.vx = -b.vx
+        if (this.isSolid(ac, Math.floor(b.y / TILE))) b.vx = -b.vx 
         b.x += b.vx
         b.angle += b.vx / BOULDER.r
       } else {
@@ -904,6 +983,7 @@ export class Game {
     const t = Math.max(0, Math.min(1, (want - a.d) / span))
     e.x = a.x + (b.x - a.x) * t
     e.y = a.y + (b.y - a.y) * t
+    // the one rule
     const dx = e.x - h.x
     if (
       h.input &&
@@ -919,6 +999,96 @@ export class Game {
       lyreLament()
       this.say('You turned back. Eurydice slips away into the dark.', 160)
     }
+  }
+
+  updateMedusas() {
+    for (const m of this.medusas) {
+      m.t++
+      if (m.state === 'rest') {
+        if (--m.timer <= 0) {
+          m.state = 'wake'
+          m.timer = MEDUSA.wake
+          hiss()
+        }
+      } else if (m.state === 'wake') {
+        if (--m.timer <= 0) {
+          m.state = 'gaze'
+          m.timer = MEDUSA.gaze
+        }
+      } else {
+        if (this.status === 'playing' && this.inGaze(m)) {
+          this.petrify()
+          return
+        }
+        if (--m.timer <= 0) {
+          m.state = 'rest'
+          m.timer = MEDUSA.rest
+          m.dir = -m.dir
+        }
+      }
+    }
+  }
+
+  medusaEye(m) {
+    return { x: m.x + m.dir * 2, y: m.y - 25 }
+  }
+
+  inGaze(m) {
+    const h = this.hero
+    if (h.state === 'climb' || h.raised) return false
+    const eye = this.medusaEye(m)
+    const head = { x: h.x, y: h.y - 24 }
+    const dx = head.x - eye.x,
+      dy = head.y - eye.y
+    if (
+      Math.sign(dx) !== m.dir ||
+      Math.abs(dx) > MEDUSA.range ||
+      Math.abs(dy) > Math.abs(dx) + 8
+    )
+      return false
+    if (Math.sign(eye.x - h.x) !== h.dir) return false 
+    return this.lineOfSight(eye, head)
+  }
+
+  lineOfSight(a, b) {
+    const dist = Math.hypot(b.x - a.x, b.y - a.y)
+    const steps = Math.ceil(dist / 4)
+    for (let i = 1; i < steps; i++) {
+      const x = a.x + ((b.x - a.x) * i) / steps,
+        y = a.y + ((b.y - a.y) * i) / steps
+      if (this.isSolid(Math.floor(x / TILE), Math.floor(y / TILE)))
+        return false
+      for (const st of this.statues) {
+        if (
+          x >= st.c * TILE + 2 &&
+          x <= st.c * TILE + 14 &&
+          y >= (st.r - 1) * TILE + 2 &&
+          y <= (st.r + 1) * TILE
+        )
+          return false
+      }
+    }
+    return true
+  }
+
+  petrify() {
+    if (this.status !== 'playing') return
+    this.status = 'stone'
+    this.timer = 0
+    this.deaths++
+    stoneCrack()
+    this.say('You looked upon Medusa.', 140)
+  }
+
+  updateScene() {
+    const sc = this.scene
+    sc.t++
+    if (sc.t === SCENE.dark + 20) waves(4)
+    for (const m of this.medusas) {
+      m.state = 'rest'
+      m.t++
+    }
+    if (sc.t >= SCENE.text + 240) this.status = 'won'
   }
 
   checkPickupsAndDanger() {
@@ -1065,6 +1235,19 @@ export class Game {
         }
       }
     }
+    for (const m of this.medusas) {
+      if (
+        overlap(inner, {
+          l: m.x - MEDUSA.w / 2,
+          r: m.x + MEDUSA.w / 2,
+          t: m.y - MEDUSA.h,
+          b: m.y,
+        })
+      ) {
+        this.die()
+        return
+      }
+    }
     for (const m of this.minotaurs) {
       const mb = {
         l: m.x - MINOTAUR.w / 2,
@@ -1105,6 +1288,13 @@ export class Game {
           this.say(
             'At the threshold Eurydice stops. \u201cFarewell,\u201d she whispers, and the dark takes her back.',
             240,
+          )
+        } else if (this.exitOpen && this.source.cutscene === 'perseus') {
+          this.status = 'cutscene'
+          this.scene = { t: 0 }
+          this.say(
+            'Sally lays the three gifts on the stone, and slips away.',
+            120,
           )
         } else if (this.exitOpen) this.status = 'won'
         else if (!this.exitWarned && this.thread) {
@@ -1151,7 +1341,32 @@ export class Game {
       if (it.type === 'relic') drawRelic(ctx, it.c, it.r, f)
       else if (it.type === 'seed') drawSeed(ctx, it.c, it.r, f)
       else if (it.type === 'labrys') drawLabrys(ctx, it.c, it.r, f)
+      else if (GIFTS.includes(it.type))
+        drawGift(
+          ctx,
+          it.type,
+          it.c * TILE + 8,
+          it.r * TILE + 9 + Math.sin(f / 12 + it.c) * 1.2,
+          f,
+        )
       else drawObol(ctx, it.c, it.r, f)
+    }
+    for (const st of this.statues)
+      drawStatue(ctx, this.sprites, st.c, st.r, st.variant ?? 0)
+    for (const m of this.medusas) {
+      drawMedusa(ctx, this.sprites, m.x, m.y, m.dir, m.state, m.t)
+      if (m.state !== 'rest' && this.status !== 'cutscene') {
+        const e = this.medusaEye(m)
+        drawGaze(
+          ctx,
+          e.x,
+          e.y,
+          m.dir,
+          MEDUSA.range,
+          m.state === 'gaze' ? 1 : 0.35 * (1 - m.timer / MEDUSA.wake),
+          f,
+        )
+      }
     }
     for (const t of this.tantali) drawTantalus(ctx, this.sprites, t.c, t.r, f)
     for (const fr of this.fruits) if (!fr.got) drawFruit(ctx, fr.x, fr.y, f)
@@ -1267,6 +1482,8 @@ export class Game {
     drawWeatherFront(ctx, this.weather)
     this.drawHud(ctx)
 
+    if (this.status === 'cutscene' || (this.status === 'won' && this.scene))
+      this.drawScene(ctx)
     if (this.intro) {
       this.drawIntro(ctx)
       return
@@ -1278,6 +1495,8 @@ export class Game {
     }
     if (this.status === 'lost' && this.timer > 30)
       banner(ctx, 'Eurydice is lost', '#a8b4c4')
+    if (this.status === 'stone' && this.timer > 30)
+      banner(ctx, 'Turned to stone', '#a8a49c')
     if (this.status === 'won') {
       ctx.fillStyle = 'rgba(0,0,0,0.45)'
       ctx.fillRect(0, 0, VIEW_W, VIEW_H)
@@ -1327,10 +1546,159 @@ export class Game {
     }
   }
 
+  drawScene(ctx) {
+    const t = this.scene.t,
+      f = this.frame,
+      S = SCENE
+    const ex = this.exit.c * TILE,
+      ground = (this.exit.r + 1) * TILE
+    const stoneX = ex + 16
+    const waterY = ground + 16
+    const onStone = GIFTS.filter(
+      (g, i) => t < [S.sandals, S.helm, S.shield][i],
+    )
+    if (t >= S.light) {
+      const shipX = Math.min(
+        ex - 6,
+        -100 + (Math.max(0, t - S.lit) / (S.shipIn - S.lit)) * (ex + 94),
+      )
+      drawShip(ctx, shipX, waterY)
+      if (t >= S.shipIn) {
+        let px,
+          dir = 1,
+          walking = false
+        if (t < S.walked) {
+          px =
+            shipX +
+            (stoneX - 6 - shipX) * ((t - S.shipIn) / (S.walked - S.shipIn))
+          walking = true
+        } else if (t < S.turn) {
+          px = stoneX - 6
+        } else {
+          px = stoneX - 6 + (t - S.turn) * 0.6
+          dir = -1
+          walking = true
+        } 
+        this.drawPerseus(ctx, px, ground, dir, walking, f, {
+          sandals: t >= S.sandals,
+          helm: t >= S.helm,
+          shield: t >= S.shield,
+          raised: t >= S.turn,
+        })
+      }
+    }
+    onStone.forEach((g, i) => {
+      if (t >= S.gone - 20) drawGift(ctx, g, ex + 7 + i * 9, ground - 10, f)
+    })
+    let dark = 0
+    if (t >= S.gone && t < S.dark) dark = (t - S.gone) / (S.dark - S.gone)
+    else if (t >= S.dark && t < S.light) dark = 1
+    else if (t >= S.light && t < S.lit)
+      dark = 1 - (t - S.light) / (S.lit - S.light)
+    else if (t >= S.away && t < S.end) dark = (t - S.away) / (S.end - S.away)
+    else if (t >= S.end) dark = 1
+    if (dark > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${dark})`
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H)
+    }
+    if (t >= S.end + 20 && this.status === 'cutscene') {
+      const a = Math.min(1, (t - S.end - 20) / 60)
+      ctx.globalAlpha = a
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'top'
+      ctx.font = 'italic 17px Almendra, serif'
+      ctx.fillStyle = '#d8ccb0'
+      ctx.fillText(
+        'And so it was that Perseus came to the isle of the Gorgons\u2026',
+        VIEW_W / 2,
+        VIEW_H / 2 - 10,
+      )
+      ctx.globalAlpha = 1
+    }
+  }
+
+  drawPerseus(ctx, x, y, dir, walking, f, gear) {
+    const sheet = this.sprites.perseus
+    const fr = walking ? Math.floor(f / 8) % 4 : 0
+    drawSprite(ctx, sheet, walking ? 'walk' : 'idle', fr, x, y, dir < 0)
+    if (gear.sandals) {
+      const flap = Math.floor(f / 5) % 2
+      ctx.fillStyle = '#f0f0f0'
+      ctx.fillRect(Math.round(x - dir * 4) - 1, y - 4 - flap, 3, 2)
+      ctx.fillRect(Math.round(x - dir * 5) - 1, y - 6 - flap, 2, 2)
+    }
+    if (gear.helm) {
+      ctx.fillStyle = '#1a1820'
+      ctx.fillRect(Math.round(x) - 4, y - 32, 8, 4)
+      ctx.fillStyle = '#4a2a6a'
+      ctx.fillRect(Math.round(x) - 1, y - 35, 2, 3)
+    }
+    if (gear.shield) this.drawShieldOn(ctx, x, y, dir, gear.raised, f)
+  }
+
+  drawShieldOn(ctx, x, y, dir, raised, f) {
+    const sx = raised ? x + dir * 6 : x + dir * 1,
+      sy = raised ? y - 23 : y - 14
+    ctx.fillStyle = '#6a4a1c'
+    ctx.beginPath()
+    ctx.arc(sx, sy, 5, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#c8963c'
+    ctx.beginPath()
+    ctx.arc(sx, sy, 4, 0, Math.PI * 2)
+    ctx.fill()
+    if (raised) {
+      ctx.fillStyle = `rgba(160,220,110,${0.5 + 0.3 * Math.sin(f / 6)})`
+      ctx.fillRect(Math.round(sx) - 1, Math.round(sy) - 1, 2, 2)
+    } else {
+      ctx.fillStyle = '#f0d890'
+      ctx.fillRect(Math.round(sx) - 2, Math.round(sy) - 2, 2, 1)
+    }
+  }
+
   drawHero(ctx) {
     const h = this.hero
     const sheet = this.sprites.sally
-    if (this.status === 'dead' && Math.floor(this.timer / 4) % 2) return
+    if (this.status === 'cutscene' && this.scene.t >= SCENE.gone - 30) {
+      ctx.globalAlpha = Math.max(
+        0,
+        1 - (this.scene.t - (SCENE.gone - 30)) / 30,
+      )
+    }
+    if (this.status === 'cutscene' && this.scene.t >= SCENE.gone) {
+      ctx.globalAlpha = 1
+      return
+    }
+    if (this.status === 'stone') {
+      ctx.save()
+      ctx.filter = 'grayscale(1) brightness(0.8) contrast(1.3)'
+      if (this.timer > 55)
+        ctx.globalAlpha = Math.max(0, 1 - (this.timer - 55) / 30)
+      drawSprite(
+        ctx,
+        sheet,
+        h.state === 'climb' ? 'climb' : 'idle',
+        0,
+        h.x,
+        h.y,
+        h.dir < 0,
+      )
+      ctx.restore()
+      if (this.timer > 50) {
+        ctx.fillStyle = '#8a8680'
+        for (let i = 0; i < 14; i++) {
+          const k = this.timer - 50
+          ctx.fillRect(
+            Math.round(h.x - 6 + ((i * 7) % 12)),
+            Math.round(h.y - 28 + ((i * 11) % 26) + k * (0.6 + (i % 3) * 0.3)),
+            1,
+            1,
+          )
+        }
+      }
+      return
+    }
+    if (this.status === 'dead' && Math.floor(this.timer / 4) % 2) return // flicker
     let anim = 'idle',
       fr = frameAt(sheet, 'idle', h.t)
     if (h.state === 'climb') {
@@ -1345,8 +1713,11 @@ export class Game {
     } else if (h.moving) {
       anim = 'walk'
       fr = Math.floor(h.x / 4) % 4
-    }
+    } 
     drawSprite(ctx, sheet, anim, fr, h.x, h.y, h.dir < 0)
+    ctx.globalAlpha = 1
+    if (this.has('shield') && h.state !== 'climb')
+      this.drawShieldOn(ctx, h.x, h.y, h.dir, h.raised, this.frame)
   }
 
   drawIntro(ctx) {
@@ -1372,7 +1743,7 @@ export class Game {
     ctx.font = '16px VT323, monospace'
     ctx.fillStyle = '#7d7486'
     ctx.fillText(
-      'QAOP / ARROWS MOVE  ·  SPACE JUMP  ·  R RESTART  ·  ESC EDITOR',
+      'QAOP / ARROWS MOVE  ·  SPACE JUMP  ·  SHIFT SHIELD  ·  R RESTART  ·  ESC EDITOR',
       VIEW_W / 2,
       VIEW_H - 46,
     )
@@ -1404,6 +1775,7 @@ export class Game {
     if (this.seedsTotal) counters.push(`SEEDS ${c.seeds}/${this.seedsTotal}`)
     if (c.axesTotal) counters.push(`AXES ${c.axes}/${c.axesTotal}`)
     if (c.fruitTotal) counters.push(`FRUIT ${c.fruit}/${c.fruitTotal}`)
+    if (c.giftsTotal) counters.push(`GIFTS ${c.gifts}/${c.giftsTotal}`)
     if (this.eury)
       counters.push(this.eury.lost ? 'EURYDICE IS LOST' : 'EURYDICE FOLLOWS')
     if (this.thread)

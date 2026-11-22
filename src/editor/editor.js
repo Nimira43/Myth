@@ -4,6 +4,7 @@ import { ZONES, zoneById } from '../zones.js'
 import {
   ENTITY_TYPES,
   SETTINGS,
+  CUTSCENES,
   entityDef,
   footprint,
   ferryRoute,
@@ -50,8 +51,8 @@ export class Editor {
     this.showGrid = true
     this.storm = true
     this.weather = createWeather(3)
-    this.hover = null
-    this.drag = null
+    this.hover = null 
+    this.drag = null 
     this.undoStack = []
     this.redoStack = []
     this.saveTimer = null
@@ -117,7 +118,7 @@ export class Editor {
     for (const et of ENTITY_TYPES) {
       groupsE[et.group] ??= section(et.group)
       const [w, h] = et.size
-      const scale = Math.max(1, w / 2, h / 2.25)
+      const scale = Math.max(1, w / 2, h / 2.25) 
       const cv = this.swatchCanvas(32, 36, (g) => {
         g.save()
         g.translate(16, 34)
@@ -216,6 +217,14 @@ export class Editor {
     $('levelSetting').addEventListener('change', (e) => {
       this.pushUndo()
       this.level.setting = e.target.value
+      this.changed()
+    })
+    $('levelCutscene').innerHTML = CUTSCENES.map(
+      (c) => `<option value='${c.id}'>${c.name}</option>`,
+    ).join('')
+    $('levelCutscene').addEventListener('change', (e) => {
+      this.pushUndo()
+      this.level.cutscene = e.target.value
       this.changed()
     })
     $('levelIntro').addEventListener('input', (e) => {
@@ -385,6 +394,7 @@ export class Editor {
     if (document.activeElement !== $('levelIntro'))
       $('levelIntro').value = this.level.intro ?? ''
     $('levelSetting').value = this.level.setting ?? 'storm'
+    $('levelCutscene').value = this.level.cutscene ?? ''
     const problems = validateLevel(this.level)
     const counts = {}
     for (const e of this.level.entities)
@@ -395,11 +405,16 @@ export class Editor {
       'obol',
       'labrys',
       'fruit',
+      'sandals',
+      'shield',
+      'helm',
+      'statue',
       'torch',
       'skeleton',
       'shade',
       'cerberus',
       'minotaur',
+      'medusa',
       'sisyphus',
       'wheel',
       'ferry',
@@ -570,8 +585,10 @@ export class Editor {
     if (existing) {
       if (def.toggle === 'dir')
         existing.dir = -(existing.dir ?? this.defaultDir(type))
+      if (def.toggle === 'variant')
+        existing.variant = ((existing.variant ?? 0) + 1) % 4
       if (def.toggle === 'style') {
-        const styles = ['temple', 'gates', 'minoan', 'cave']
+        const styles = ['temple', 'gates', 'minoan', 'cave', 'stone']
         existing.style =
           styles[
             (styles.indexOf(existing.style ?? 'temple') + 1) % styles.length
@@ -594,7 +611,9 @@ export class Editor {
   }
 
   defaultDir(type) {
-    return type === 'cerberus' || type === 'sisyphus' ? -1 : 1
+    return type === 'cerberus' || type === 'sisyphus' || type === 'medusa'
+      ? -1
+      : 1
   }
 
   keyDown(e) {
@@ -688,12 +707,17 @@ export class Editor {
           (en.dir ?? 1) < 0
             ? ' (turning anticlockwise)'
             : ' (turning clockwise)'
+      if (en.type === 'medusa')
+        note =
+          (en.dir ?? -1) < 0 ? ' (gazes left first)' : ' (gazes right first)'
+      if (en.type === 'statue') note = ` (pose ${(en.variant ?? 0) + 1} of 4)`
       if (en.type === 'exit')
         note =
           {
             gates: ' (bronze gates)',
             minoan: ' (Minoan doorway)',
             cave: ' (cave mouth)',
+            stone: ' (shore stone)',
           }[en.style] ?? ' (temple)'
       parts.push(def.name + note)
     }
@@ -813,6 +837,6 @@ export class Editor {
 function escapeHtml(s) {
   return s.replace(
     /[&<>"]/g,
-    (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])
+    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch],
   )
 }

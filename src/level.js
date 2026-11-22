@@ -8,6 +8,11 @@ export const SETTINGS = [
   { id: 'ascent', name: 'The ascent – dark, steep and foggy, with a lyre' },
 ]
 
+export const CUTSCENES = [
+  { id: '', name: 'None' },
+  { id: 'perseus', name: 'Perseus arrives on the shore' },
+]
+
 export const ENTITY_TYPES = [
   {
     type: 'spawn',
@@ -24,7 +29,7 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [2, 2],
     toggle: 'style',
-    hint: 'Opens when the level is solved. Click again to cycle: temple / bronze gates / Minoan doorway / cave mouth',
+    hint: 'Opens when the level is solved. Click again to cycle: temple / bronze gates / Minoan doorway / cave mouth / shore stone',
   },
   {
     type: 'thrones',
@@ -49,6 +54,15 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [1, 2],
     hint: 'Her shade follows Sally. If Sally turns back towards her, she is lost. She fades at the exit, as the myth says she must',
+  },
+  {
+    type: 'statue',
+    group: 'Set pieces',
+    name: 'Statue',
+    unique: false,
+    size: [1, 2],
+    toggle: 'variant',
+    hint: 'One who looked at Medusa. Hides Sally from her gaze. Click again to change the pose',
   },
   {
     type: 'tantalus',
@@ -97,6 +111,30 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 1],
     hint: 'Drifts away when Sally comes near. Corner it against a wall. Collect them all to open the exit',
+  },
+  {
+    type: 'sandals',
+    group: 'Collectables',
+    name: 'Winged sandals',
+    unique: true,
+    size: [1, 1],
+    hint: 'Gift of the nymphs: Sally jumps higher once she has them',
+  },
+  {
+    type: 'shield',
+    group: 'Collectables',
+    name: 'Polished shield',
+    unique: true,
+    size: [1, 1],
+    hint: 'Gift of Athena: hold SHIFT to raise it and walk backwards, safe from the gaze',
+  },
+  {
+    type: 'helm',
+    group: 'Collectables',
+    name: 'Helm of Darkness',
+    unique: true,
+    size: [1, 1],
+    hint: 'Gift of Hades. Perseus will need it',
   },
   {
     type: 'labrys',
@@ -152,6 +190,15 @@ export const ENTITY_TYPES = [
     hint: 'A burning wheel turning in the dark: its three fires kill. Click again to reverse its spin',
   },
   {
+    type: 'medusa',
+    group: 'Guardians',
+    name: 'Medusa',
+    unique: false,
+    size: [2, 2],
+    toggle: 'dir',
+    hint: 'Rests, wakes, then gazes the way she faces. Anyone in her sight who faces her turns to stone. She turns about after each gaze',
+  },
+  {
     type: 'minotaur',
     group: 'Guardians',
     name: 'Minotaur',
@@ -193,6 +240,7 @@ export function normaliseLevel(raw) {
       ? raw.setting
       : 'storm',
     intro: typeof raw?.intro === 'string' ? raw.intro : '',
+    cutscene: CUTSCENES.some((c) => c.id === raw?.cutscene) ? raw.cutscene : '',
     tiles: [],
     entities: [],
   }
@@ -253,11 +301,16 @@ export function validateLevel(level) {
   if (count('ferry') && !count('obol'))
     problems.push('A ferry but no obols to pay Charon')
   if (
-    !count('relic') &&
-    !count('seed') &&
-    !count('labrys') &&
-    !count('fruit') &&
-    !count('eurydice')
+    ![
+      'relic',
+      'seed',
+      'labrys',
+      'fruit',
+      'eurydice',
+      'sandals',
+      'shield',
+      'helm',
+    ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')
   if (level.setting === 'labyrinth' && !count('torch'))

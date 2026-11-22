@@ -1,0 +1,26 @@
+{
+  "image": "medusa.png",
+  "frameWidth": 32,
+  "frameHeight": 36,
+  "facing": "right",
+  "animations": {
+    "rest": {
+      "row": 0,
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "wake": {
+      "row": 1,
+      "frames": 2,
+      "fps": 6,
+      "loop": true
+    },
+    "gaze": {
+      "row": 2,
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    }
+  }
+}

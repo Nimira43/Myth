@@ -376,6 +376,86 @@
         ]
       },
       {
+        "name": "The Isle of the Gorgons",
+        "setting": "storm",
+        "cutscene": "perseus",
+        "intro": "Beyond the stream of Ocean, at the edge of Night, the Gorgons dwell. Of the three sisters only Medusa is mortal, and whoever meets her gaze is turned to stone. The gifts the gods gave Perseus lie scattered here. Find them, and leave them for him on the shore.",
+        "tiles": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "######H#........................",
+          "......H.........................",
+          "......H..............###########",
+          "......H.................P...P...",
+          "MMMMHMMMM...............P...P...",
+          "....H.................HMMMMMMMH.",
+          "....H.................H.P...P.H.",
+          "....H.................H.P...P.H.",
+          "ggggggg........###....MMMMMMMMMM",
+          "...............###..............",
+          "...............###..MM..........",
+          "...............###..............",
+          "sssssssss...gggggggggggggggggggg",
+          "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+          "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 1,
+            "r": 4
+          },
+          {
+            "type": "exit",
+            "c": 5,
+            "r": 16,
+            "style": "stone"
+          },
+          {
+            "type": "sandals",
+            "c": 2,
+            "r": 8
+          },
+          {
+            "type": "shield",
+            "c": 16,
+            "r": 12
+          },
+          {
+            "type": "helm",
+            "c": 31,
+            "r": 12
+          },
+          {
+            "type": "medusa",
+            "c": 25,
+            "r": 12,
+            "dir": -1
+          },
+          {
+            "type": "statue",
+            "c": 13,
+            "r": 16,
+            "variant": 1
+          },
+          {
+            "type": "statue",
+            "c": 19,
+            "r": 16,
+            "variant": 0
+          },
+          {
+            "type": "statue",
+            "c": 1,
+            "r": 16,
+            "variant": 3
+          }
+        ]
+      },
+      {
         "name": "The Field of Ares",
         "tiles": [
           "................................",
@@ -459,5 +539,5 @@
       }
     ]
   },
-  "starterVersion": 4
+  "starterVersion": 5
 }

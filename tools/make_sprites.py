@@ -795,6 +795,189 @@ def make_eurydice():
     build_sheet("eurydice", [("drift", [eurydice(i) for i in range(4)], 5, True)], None)
 
 
+# ================================================================ MEDUSA
+# From the ancient descriptions: serpents for hair, a fixed and terrible
+# stare, bronze hands and golden wings (Pseudo-Apollodorus, Hesiod).
+GOWN = hexc("#1e2a22")
+GOWN_SH = hexc("#121a14")
+GOWN_HI = hexc("#2e4034")
+G_SKIN = hexc("#9ab08e")
+G_SKIN_SH = hexc("#6e8664")
+BRONZE_H = hexc("#a87a34")
+WING = hexc("#8a6a2a")
+WING_HI = hexc("#c8a050")
+SNAKE_G = hexc("#3e6a2e")
+SNAKE_HI2 = hexc("#7aa04a")
+SNAKE_EYE = hexc("#e8d040")
+EYE_GLOW = hexc("#e8ff80")
+MED_W, MED_H = 32, 36
+
+
+def medusa(phase, state):
+    """state: 'rest' (eyes shut), 'wake' (eyes opening), 'gaze' (eyes blazing, serpents rearing)."""
+    f = Frame(MED_W, MED_H)
+    cx, top = 15, 9
+    # folded golden wings behind her back
+    for y in range(12, 26):
+        w = 5 - abs(y - 17) // 3
+        f.line((cx - 3, y), (cx - 3 - w, y + 1), WING if y % 3 else WING_HI)
+    f.line((cx - 3, 12), (cx - 8, 9), WING_HI)
+    # gown: a long dark column to the ground
+    for y in range(top + 8, 36):
+        t = (y - top - 8) / (36 - top - 8)
+        half = 3 + t * 5
+        for x in range(int(cx - half), int(cx + half) + 1):
+            col = GOWN_SH if x < cx - half + 2 else GOWN_HI if x > cx + half - 1.5 else GOWN
+            f.put(x, y, col)
+    for x in range(cx - 7, cx + 9, 3):
+        f.put(x, 35, GOWN_SH)
+    # arms with bronze hands; flung out when she gazes
+    if state == 'gaze':
+        f.line((cx + 1, top + 10), (cx + 8, top + 7), G_SKIN_SH)
+        f.rect(cx + 8, top + 6, 2, 2, BRONZE_H)
+        f.line((cx + 1, top + 11), (cx + 7, top + 14), G_SKIN)
+        f.rect(cx + 7, top + 14, 2, 2, BRONZE_H)
+    else:
+        f.line((cx + 2, top + 10), (cx + 3, top + 17), G_SKIN)
+        f.rect(cx + 3, top + 17, 2, 2, BRONZE_H)
+    # head
+    hx, hy = cx - 2, top
+    f.bitmap(hx, hy, [
+        ".SSSS.",
+        "SSSSSS",
+        "SSSSEE",
+        "SSSSSS",
+        "SSSSSS",
+        ".SSTS.",
+        "..SS..",
+    ], {"S": G_SKIN, "E": EYE_GLOW if state != 'rest' else G_SKIN_SH, "T": hexc("#d8d0b0")})
+    if state == 'wake':
+        f.put(hx + 4, hy + 2, hexc("#c8e070"))
+    # the serpents: each a short wriggling line from the scalp, head at the tip
+    rear = 2 if state == 'gaze' else 0
+    roots = [(hx, hy + 1), (hx + 1, hy), (hx + 3, hy - 1), (hx + 5, hy), (hx + 6, hy + 2), (hx, hy + 3), (hx - 1, hy + 5)]
+    dirs = [(-1, -1), (-1, -2), (0, -2), (1, -2), (2, -1), (-2, 0), (-2, 1)]
+    for k, ((rx, ry), (dx, dy)) in enumerate(zip(roots, dirs)):
+        x, y = rx, ry
+        length = 5 + (k % 2) + rear
+        for i in range(length):
+            wob = math.sin(phase * 1.6 + k * 1.3 + i * 0.9) * 0.9
+            nx = x + dx * 0.55 + (wob if dy else 0)
+            ny = y + dy * 0.55 + (0 if dy else wob)
+            f.line((x, y), (nx, ny), SNAKE_G if i % 2 else SNAKE_HI2)
+            x, y = nx, ny
+        f.put(x, y, SNAKE_HI2)
+        f.put(x + (1 if dx >= 0 else -1), y, SNAKE_EYE if state == 'gaze' else SNAKE_G)
+    return f
+
+
+def make_medusa():
+    rest = [medusa(i, 'rest') for i in range(4)]
+    wake = [medusa(i, 'wake') for i in range(2)]
+    gaze = [medusa(i, 'gaze') for i in range(4)]
+    build_sheet("medusa", [("rest", rest, 4, True), ("wake", wake, 6, True), ("gaze", gaze, 8, True)], hexc("#000000"))
+
+
+# ================================================================ PERSEUS
+P_SKIN = hexc("#d4a07a")
+P_SKIN_SH = hexc("#a87656")
+P_TUNIC = hexc("#d8d4c8")
+P_TUNIC_SH = hexc("#9a968a")
+P_CLOAK = hexc("#3a5a8a")
+P_HAIR = hexc("#2a1c14")
+P_SANDAL = hexc("#6a4a2a")
+
+P_HEAD = [
+    ".HHHH.",
+    "HHHHHH",
+    "HHSSSS",
+    "HSSSES",
+    "HSSSSS",
+    ".SSSS.",
+]
+
+
+def perseus(pose):
+    f = Frame()
+    bob = pose.get("bob", 0)
+    hipx, hipy = 12, 20 + bob
+    sh = (hipx, hipy - 8)
+    # cloak behind
+    for y in range(int(sh[1]), hipy + 4):
+        f.line((sh[0] - 3, y), (sh[0] - 4 - (y - sh[1]) // 4, y), P_CLOAK)
+    _, ff = limb(f, (hipx - 1, hipy), 5, pose["ff"], 6, pose["fk"], P_SKIN_SH)
+    f.line(ff, (ff[0] + 2, ff[1]), P_SANDAL)
+    limb(f, sh, 4, pose["fa"], 4, pose["fe"], P_SKIN_SH)
+    tx, ty = int(sh[0]) - 2, int(sh[1])
+    f.rect(tx, ty, 5, 8, P_TUNIC)
+    f.rect(tx - 1, ty + 8, 7, 2, P_TUNIC)
+    f.rect(tx, ty + 6, 5, 1, hexc("#8a6a30"))
+    f.put(tx + 4, ty + 2, P_TUNIC_SH)
+    f.line((tx + 4, ty + 7), (tx + 8, ty + 10), hexc("#9aa0a8"))     # the sickle-sword at his belt
+    f.bitmap(tx - 1, ty - 7, P_HEAD, {"H": P_HAIR, "S": P_SKIN, "E": hexc("#1a1018")})
+    _, nf = limb(f, (hipx + 1, hipy), 5, pose["nf"], 6, pose["nk"], P_SKIN)
+    f.line(nf, (nf[0] + 2, nf[1]), P_SANDAL)
+    limb(f, sh, 4, pose["na"], 4, pose["ne"], P_SKIN)
+    return f
+
+
+def make_perseus():
+    idle = [perseus(dict(nf=4, nk=0, ff=-4, fk=0, na=8, ne=10, fa=-8, fe=-5))]
+    legs = [(28, 8, -25, -8, 0), (5, -25, 5, 30, -1), (-25, -8, 28, 8, 0), (5, 30, 5, -25, -1)]
+    walk = []
+    for i, (nf, nk, ff, fk, bob) in enumerate(legs):
+        sw = 25 if i in (0, 1) else -25
+        walk.append(perseus(dict(nf=nf, nk=nk, ff=ff, fk=fk, bob=bob, na=-sw, ne=-sw + 20, fa=sw, fe=sw + 20)))
+    build_sheet("perseus", [("idle", idle, 1, False), ("walk", walk, 8, True)], hexc("#000000"))
+
+
+# ================================================================ STATUES
+# Those who looked: grey stone figures in the attitudes they died in.
+STONE = hexc("#8a8680")
+STONE_SH = hexc("#5e5a56")
+STONE_HI = hexc("#aaa6a0")
+
+
+def statue(kind):
+    f = Frame()
+    poses = {
+        0: dict(nf=20, nk=10, ff=-25, fk=-5, na=150, ne=170, fa=40, fe=60, lean=-1),     # warrior, sword raised
+        1: dict(nf=60, nk=-80, ff=40, fk=-90, na=120, ne=150, fa=100, fe=140, lean=3, low=6),  # crouching, arms over head
+        2: dict(nf=40, nk=10, ff=-45, fk=-20, na=-40, ne=-20, fa=60, fe=90, lean=3),     # turning to run
+        3: dict(nf=90, nk=-90, ff=80, fk=-80, na=80, ne=60, fa=70, fe=50, lean=1, low=7), # kneeling, pleading
+    }[kind]
+    low = poses.get("low", 0)
+    hipx, hipy = 12, 20 + low
+    lean = poses["lean"]
+    sh = (hipx + lean, hipy - 8)
+    limb(f, (hipx - 1, hipy), 5, poses["ff"], 6, poses["fk"], STONE_SH, thick=2)
+    limb(f, sh, 4, poses["fa"], 4, poses["fe"], STONE_SH)
+    for i in range(9):
+        t = i / 8
+        x = sh[0] + (hipx - sh[0]) * t
+        f.rect(x - 2, sh[1] + (hipy - sh[1]) * t, 5, 1, STONE)
+    f.bitmap(int(sh[0]) - 3, int(sh[1]) - 7, [
+        ".SSSS.",
+        "SSSSSS",
+        "SSSSSS",
+        "SSSDSS",
+        "SSSSSS",
+        ".SSSS.",
+    ], {"S": STONE_HI, "D": STONE_SH})
+    limb(f, (hipx + 1, hipy), 5, poses["nf"], 6, poses["nk"], STONE, thick=2)
+    _, hand = limb(f, sh, 4, poses["na"], 4, poses["ne"], STONE_HI)
+    if kind == 0:
+        f.line(hand, (hand[0] + 2, hand[1] - 6), STONE_HI)   # the stone sword
+    # plinth
+    f.rect(5, 30, 14, 2, STONE_SH)
+    f.rect(5, 30, 14, 1, STONE)
+    return f
+
+
+def make_statues():
+    build_sheet("statues", [("poses", [statue(k) for k in range(4)], 1, False)], hexc("#1a1816"))
+
+
 if __name__ == "__main__":
     make_skeleton()
     make_sally()
@@ -805,3 +988,6 @@ if __name__ == "__main__":
     make_sisyphus()
     make_tantalus()
     make_eurydice()
+    make_medusa()
+    make_perseus()
+    make_statues()

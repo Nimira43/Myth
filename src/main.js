@@ -34,7 +34,7 @@ function startPlay(level, zone) {
   document.body.classList.add('playing')
   document.getElementById('btnPlay').textContent = '■ Stop (Esc)'
   sizeCanvas()
-  document.activeElement?.blur()
+  document.activeElement?.blur() 
 }
 
 function stopPlay() {
