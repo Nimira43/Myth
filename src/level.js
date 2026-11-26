@@ -6,6 +6,7 @@ export const SETTINGS = [
   { id: 'underworld', name: 'Underworld' },
   { id: 'labyrinth', name: 'Labyrinth – torchlit, with Ariadne\u2019s thread' },
   { id: 'ascent', name: 'The ascent – dark, steep and foggy, with a lyre' },
+  { id: 'forge', name: 'The forge – under the volcano, sparks and magma glow' },
 ]
 
 export const CUTSCENES = [
@@ -56,12 +57,49 @@ export const ENTITY_TYPES = [
     hint: 'Her shade follows Sally. If Sally turns back towards her, she is lost. She fades at the exit, as the myth says she must',
   },
   {
+    type: 'forge',
+    group: 'Set pieces',
+    name: 'Forge of Hephaestus',
+    unique: true,
+    size: [3, 2],
+    hint: 'Hephaestus at his anvil. Bring the ingots here, one at a time when all are in, the exit opens',
+  },
+  {
+    type: 'lift',
+    group: 'Set pieces',
+    name: 'Chain lift',
+    unique: false,
+    size: [2, 1],
+    toggle: 'variant',
+    variants: 13,
+    hint: 'Place at the bottom of its travel. Rises and falls on its chains. Click again to change how high it goes',
+  },
+  {
+    type: 'gear',
+    group: 'Set pieces',
+    name: 'Great gear',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 5,
+    hint: 'Place at its centre. Four platforms ride its rim gongs reverse it. Click again to change its size',
+  },
+  {
+    type: 'gong',
+    group: 'Set pieces',
+    name: 'Bronze gong',
+    unique: false,
+    size: [1, 2],
+    hint: 'Walk into it to strike it: every gear on the screen turns the other way',
+  },
+  {
     type: 'statue',
     group: 'Set pieces',
     name: 'Statue',
     unique: false,
     size: [1, 2],
     toggle: 'variant',
+    variants: 4,
     hint: 'One who looked at Medusa. Hides Sally from her gaze. Click again to change the pose',
   },
   {
@@ -137,6 +175,16 @@ export const ENTITY_TYPES = [
     hint: 'Gift of Hades. Perseus will need it',
   },
   {
+    type: 'ingot',
+    group: 'Collectables',
+    name: 'Ingot',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 4,
+    hint: 'Bronze, tin, gold or silver (click again to change). Heavy: Sally carries one at a time to the forge',
+  },
+  {
     type: 'labrys',
     group: 'Collectables',
     name: 'Labrys',
@@ -181,6 +229,16 @@ export const ENTITY_TYPES = [
     hint: 'Pushes his boulder it breaks loose and rolls, bouncing off walls and dropping off ledges. Click again to flip which way it rolls',
   },
   {
+    type: 'geyser',
+    group: 'Hazards',
+    name: 'Lava geyser',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 4,
+    hint: 'A floor grate that erupts on a strict beat. Click again to shift its timing by a quarter beat',
+  },
+  {
     type: 'wheel',
     group: 'Hazards',
     name: "Ixion's wheel",
@@ -197,6 +255,15 @@ export const ENTITY_TYPES = [
     size: [2, 2],
     toggle: 'dir',
     hint: 'Rests, wakes, then gazes the way she faces. Anyone in her sight who faces her turns to stone. She turns about after each gaze',
+  },
+  {
+    type: 'maiden',
+    group: 'Guardians',
+    name: 'Golden maiden',
+    unique: false,
+    size: [2, 2],
+    toggle: 'dir',
+    hint: 'Hephaestus\u2019s automaton. Patrols, and thrusts her spear on a steady rhythm. Click again to flip',
   },
   {
     type: 'minotaur',
@@ -310,9 +377,16 @@ export function validateLevel(level) {
       'sandals',
       'shield',
       'helm',
+      'ingot',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')
+  if (count('forge') && !count('ingot'))
+    problems.push('A forge but no ingots to bring to it')
+  if (count('ingot') && !count('forge'))
+    problems.push('Ingots but no forge to take them to')
+  if (count('gear') && !count('gong'))
+    problems.push('Gears but no gong: they can never change direction')
   if (level.setting === 'labyrinth' && !count('torch'))
     problems.push(
       'Torchlit level with no torches: only Sally\u2019s own light',

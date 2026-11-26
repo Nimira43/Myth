@@ -175,3 +175,57 @@ export function waves(seconds = 3) {
     )
   }
 }
+
+function tone(freqs, { dur = 2, volume = 0.2, type = 'sine' } = {}) {
+  if (!ctx || ctx.state !== 'running') return
+  const now = ctx.currentTime
+  const out = ctx.createGain()
+  out.gain.setValueAtTime(volume, now)
+  out.gain.exponentialRampToValueAtTime(0.0001, now + dur)
+  out.connect(ctx.destination)
+  freqs.forEach(([f, v]) => {
+    const o = ctx.createOscillator()
+    o.type = type
+    o.frequency.value = f
+    const g = ctx.createGain()
+    g.gain.value = v
+    o.connect(g).connect(out)
+    o.start(now)
+    o.stop(now + dur)
+  })
+}
+
+export function gong() {
+  tone(
+    [
+      [110, 1],
+      [174, 0.6],
+      [231, 0.45],
+      [308, 0.3],
+      [415, 0.2],
+    ],
+    { dur: 3.5, volume: 0.22 },
+  )
+}
+
+export function clang(volume = 0.05) {
+  tone(
+    [
+      [880, 1],
+      [1320, 0.5],
+      [2093, 0.3],
+    ],
+    { dur: 0.35, volume },
+  )
+}
+
+export function whoosh() {
+  noiseBurst({
+    dur: 0.8,
+    type: 'lowpass',
+    freq: 400,
+    volume: 0.25,
+    attack: 0.04,
+    shape: 2,
+  })
+}

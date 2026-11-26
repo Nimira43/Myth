@@ -1,6 +1,6 @@
-import { TILE, COLS, ROWS, VIEW_W, VIEW_H } from './config.js'
-import { drawTile, neighbours, EMPTY, TILE_BY_CODE } from './tiles.js'
-import { drawSprite } from './sprites.js'
+import { TILE, COLS, ROWS, VIEW_W, VIEW_H } from "./config.js"
+import { drawTile, neighbours, EMPTY, TILE_BY_CODE } from "./tiles.js"
+import { drawSprite } from "./sprites.js"
 
 const backdrops = new Map()
 
@@ -45,25 +45,29 @@ function deadTree(g, x, baseY, height, rand) {
   )
 }
 
-export function drawBackdrop(ctx, zone, setting = 'storm') {
-  if (setting === 'underworld') {
+export function drawBackdrop(ctx, zone, setting = "storm") {
+  if (setting === "underworld") {
     drawUnderworldBackdrop(ctx, zone)
     return
   }
-  if (setting === 'labyrinth') {
+  if (setting === "labyrinth") {
     drawLabyrinthBackdrop(ctx, zone)
     return
   }
-  if (setting === 'ascent') {
+  if (setting === "ascent") {
     drawAscentBackdrop(ctx, zone)
+    return
+  }
+  if (setting === "forge") {
+    drawForgeBackdrop(ctx, zone)
     return
   }
   let cv = backdrops.get(zone.id)
   if (!cv) {
-    cv = document.createElement('canvas')
+    cv = document.createElement("canvas")
     cv.width = VIEW_W
     cv.height = VIEW_H
-    const g = cv.getContext('2d')
+    const g = cv.getContext("2d")
     const rand = seeded(hashString(zone.id))
 
     const grad = g.createLinearGradient(0, 0, 0, VIEW_H)
@@ -97,19 +101,19 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
     const mx = 90 + rand() * (VIEW_W - 180),
       my = 38 + rand() * 20
     const halo = g.createRadialGradient(mx, my, 6, mx, my, 70)
-    halo.addColorStop(0, zone.moon + '55')
-    halo.addColorStop(1, zone.moon + '00')
+    halo.addColorStop(0, zone.moon + "55")
+    halo.addColorStop(1, zone.moon + "00")
     g.fillStyle = halo
     g.fillRect(mx - 70, my - 70, 140, 140)
     g.fillStyle = zone.moon
     g.beginPath()
     g.arc(mx, my, 11, 0, Math.PI * 2)
     g.fill()
-    g.fillStyle = zone.sky[0] + 'aa'
+    g.fillStyle = zone.sky[0] + "aa"
     g.beginPath()
     g.arc(mx + 4, my - 2, 9, 0, Math.PI * 2)
-    g.fill() 
-    
+    g.fill()
+
     for (let i = 0; i < 9; i++) {
       const cy = 20 + rand() * 90,
         cx = rand() * VIEW_W,
@@ -141,21 +145,21 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
     }
     g.globalAlpha = 1
 
-    g.lineCap = 'round'
+    g.lineCap = "round"
     g.strokeStyle = zone.far
     g.globalAlpha = 0.9
     for (let x = -10; x < VIEW_W + 10; x += 22 + rand() * 30) {
       deadTree(g, x, VIEW_H - 40 - rand() * 10, 40 + rand() * 30, rand)
     }
-    g.strokeStyle = '#030305'
+    g.strokeStyle = "#030305"
     g.globalAlpha = 1
     for (let x = -20; x < VIEW_W + 20; x += 50 + rand() * 70) {
       deadTree(g, x, VIEW_H + 4, 70 + rand() * 50, rand)
     }
 
     const mist = g.createLinearGradient(0, VIEW_H - 90, 0, VIEW_H)
-    mist.addColorStop(0, zone.mist + '00')
-    mist.addColorStop(1, zone.mist + '55')
+    mist.addColorStop(0, zone.mist + "00")
+    mist.addColorStop(1, zone.mist + "55")
     g.fillStyle = mist
     g.fillRect(0, VIEW_H - 90, VIEW_W, 90)
 
@@ -165,18 +169,18 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
 }
 
 function drawUnderworldBackdrop(ctx, zone) {
-  const key = zone.id + '|underworld'
+  const key = zone.id + "|underworld"
   let cv = backdrops.get(key)
   if (!cv) {
-    cv = document.createElement('canvas')
+    cv = document.createElement("canvas")
     cv.width = VIEW_W
     cv.height = VIEW_H
-    const g = cv.getContext('2d')
+    const g = cv.getContext("2d")
     const rand = seeded(hashString(key))
     const grad = g.createLinearGradient(0, 0, 0, VIEW_H)
-    grad.addColorStop(0, '#020103')
-    grad.addColorStop(0.5, '#0a0708')
-    grad.addColorStop(1, '#1c0e0a')
+    grad.addColorStop(0, "#020103")
+    grad.addColorStop(0.5, "#0a0708")
+    grad.addColorStop(1, "#1c0e0a")
     g.fillStyle = grad
     g.fillRect(0, 0, VIEW_W, VIEW_H)
 
@@ -188,28 +192,28 @@ function drawUnderworldBackdrop(ctx, zone) {
       VIEW_H + 40,
       VIEW_W * 0.7,
     )
-    glow.addColorStop(0, 'rgba(160,60,24,0.35)')
-    glow.addColorStop(1, 'rgba(160,60,24,0)')
+    glow.addColorStop(0, "rgba(160,60,24,0.35)")
+    glow.addColorStop(1, "rgba(160,60,24,0)")
     g.fillStyle = glow
     g.fillRect(0, 0, VIEW_W, VIEW_H)
 
-    g.fillStyle = '#120c0e'
+    g.fillStyle = "#120c0e"
     const baseY = VIEW_H - 70
     for (let x = 6; x < VIEW_W; x += 34) {
       const h = 90 + (x % 3) * 8
       g.fillRect(x, baseY - h, 10, h + 70)
-      g.fillRect(x - 2, baseY - h, 14, 3) 
+      g.fillRect(x - 2, baseY - h, 14, 3)
     }
-    g.fillRect(0, baseY - 104, VIEW_W, 6) 
-    g.fillStyle = '#0d090b'
+    g.fillRect(0, baseY - 104, VIEW_W, 6)
+    g.fillStyle = "#0d090b"
     for (let x = 0; x < VIEW_W; x += 2) {
       const peak = 30 - Math.abs((x % 170) - 85) * 0.35
       if (peak > 0) g.fillRect(x, baseY - 104 - peak, 2, peak)
     }
 
     for (const [col, maxLen, step] of [
-      ['#08060a', 60, 9],
-      ['#030204', 38, 13],
+      ["#08060a", 60, 9],
+      ["#030204", 38, 13],
     ]) {
       g.fillStyle = col
       g.fillRect(0, 0, VIEW_W, 6)
@@ -226,8 +230,8 @@ function drawUnderworldBackdrop(ctx, zone) {
     }
 
     const mist = g.createLinearGradient(0, VIEW_H - 70, 0, VIEW_H)
-    mist.addColorStop(0, 'rgba(120,128,140,0)')
-    mist.addColorStop(1, 'rgba(120,128,140,0.25)')
+    mist.addColorStop(0, "rgba(120,128,140,0)")
+    mist.addColorStop(1, "rgba(120,128,140,0.25)")
     g.fillStyle = mist
     g.fillRect(0, VIEW_H - 70, VIEW_W, 70)
     backdrops.set(key, cv)
@@ -236,16 +240,17 @@ function drawUnderworldBackdrop(ctx, zone) {
 }
 
 function drawLabyrinthBackdrop(ctx, zone) {
-  const key = zone.id + '|labyrinth'
+  const key = zone.id + "|labyrinth"
   let cv = backdrops.get(key)
   if (!cv) {
-    cv = document.createElement('canvas')
+    cv = document.createElement("canvas")
     cv.width = VIEW_W
     cv.height = VIEW_H
-    const g = cv.getContext('2d')
+    const g = cv.getContext("2d")
     const rand = seeded(hashString(key))
-    g.fillStyle = '#1a130d'
+    g.fillStyle = "#1a130d"
     g.fillRect(0, 0, VIEW_W, VIEW_H)
+
     for (let y = 0; y < VIEW_H; y += 24) {
       const off = (y / 24) % 2 ? 20 : 0
       for (let x = -off; x < VIEW_W; x += 40) {
@@ -254,10 +259,11 @@ function drawLabyrinthBackdrop(ctx, zone) {
         g.fillRect(x + 1, y + 1, 38, 22)
       }
     }
+
     for (const by of [54, 134, 214]) {
-      g.fillStyle = 'rgba(40,56,70,0.55)'
+      g.fillStyle = "rgba(40,56,70,0.55)"
       g.fillRect(0, by, VIEW_W, 10)
-      g.strokeStyle = 'rgba(120,140,150,0.35)'
+      g.strokeStyle = "rgba(120,140,150,0.35)"
       g.lineWidth = 1
       for (let x = 6; x < VIEW_W; x += 16) {
         g.beginPath()
@@ -265,7 +271,7 @@ function drawLabyrinthBackdrop(ctx, zone) {
         g.stroke()
       }
     }
-    g.fillStyle = 'rgba(120,40,30,0.22)'
+    g.fillStyle = "rgba(120,40,30,0.22)"
     for (const [bx, by] of [
       [70, 100],
       [330, 180],
@@ -280,8 +286,8 @@ function drawLabyrinthBackdrop(ctx, zone) {
       g.fillRect(bx - 4, by + 1, 4, 1)
     }
     const soot = g.createLinearGradient(0, 0, 0, VIEW_H)
-    soot.addColorStop(0, 'rgba(0,0,0,0.55)')
-    soot.addColorStop(1, 'rgba(0,0,0,0.15)')
+    soot.addColorStop(0, "rgba(0,0,0,0.55)")
+    soot.addColorStop(1, "rgba(0,0,0,0.15)")
     g.fillStyle = soot
     g.fillRect(0, 0, VIEW_W, VIEW_H)
     backdrops.set(key, cv)
@@ -290,20 +296,21 @@ function drawLabyrinthBackdrop(ctx, zone) {
 }
 
 function drawAscentBackdrop(ctx, zone) {
-  const key = zone.id + '|ascent'
+  const key = zone.id + "|ascent"
   let cv = backdrops.get(key)
   if (!cv) {
-    cv = document.createElement('canvas')
+    cv = document.createElement("canvas")
     cv.width = VIEW_W
     cv.height = VIEW_H
-    const g = cv.getContext('2d')
+    const g = cv.getContext("2d")
     const rand = seeded(hashString(key))
     const grad = g.createLinearGradient(0, 0, 0, VIEW_H)
-    grad.addColorStop(0, '#20242a')
-    grad.addColorStop(0.35, '#0e1014')
-    grad.addColorStop(1, '#050506')
+    grad.addColorStop(0, "#20242a")
+    grad.addColorStop(0.35, "#0e1014")
+    grad.addColorStop(1, "#050506")
     g.fillStyle = grad
     g.fillRect(0, 0, VIEW_W, VIEW_H)
+
     const light = g.createRadialGradient(
       VIEW_W * 0.85,
       -20,
@@ -312,12 +319,13 @@ function drawAscentBackdrop(ctx, zone) {
       -20,
       220,
     )
-    light.addColorStop(0, 'rgba(190,200,210,0.35)')
-    light.addColorStop(1, 'rgba(190,200,210,0)')
+    light.addColorStop(0, "rgba(190,200,210,0.35)")
+    light.addColorStop(1, "rgba(190,200,210,0)")
     g.fillStyle = light
     g.fillRect(0, 0, VIEW_W, VIEW_H)
+
     for (const side of [0, 1]) {
-      g.fillStyle = side ? '#08090b' : '#0b0c0f'
+      g.fillStyle = side ? "#08090b" : "#0b0c0f"
       g.beginPath()
       const edge = side ? VIEW_W : 0
       g.moveTo(edge, 0)
@@ -334,46 +342,116 @@ function drawAscentBackdrop(ctx, zone) {
   ctx.drawImage(cv, 0, 0)
 }
 
+function drawForgeBackdrop(ctx, zone) {
+  const key = zone.id + "|forge"
+  let cv = backdrops.get(key)
+  if (!cv) {
+    cv = document.createElement("canvas")
+    cv.width = VIEW_W
+    cv.height = VIEW_H
+    const g = cv.getContext("2d")
+    const rand = seeded(hashString(key))
+    const grad = g.createLinearGradient(0, 0, 0, VIEW_H)
+    grad.addColorStop(0, "#0a0606")
+    grad.addColorStop(0.55, "#1e0c08")
+    grad.addColorStop(1, "#4a1608")
+    g.fillStyle = grad
+    g.fillRect(0, 0, VIEW_W, VIEW_H)
+    g.fillStyle = "#140a08"
+
+    for (const [x, y, r] of [
+      [60, 120, 46],
+      [250, 70, 34],
+      [440, 150, 58],
+      [150, 230, 30],
+    ]) {
+      g.beginPath()
+      for (let k = 0; k < 24; k++) {
+        const a = (k / 24) * Math.PI * 2
+        const rr = k % 2 ? r : r + 6
+        g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr)
+      }
+      g.closePath()
+      g.fill()
+      g.fillStyle = "#1e0e0a"
+      g.beginPath()
+      g.arc(x, y, r * 0.35, 0, Math.PI * 2)
+      g.fill()
+      g.fillStyle = "#140a08"
+    }
+    g.fillStyle = "#100806"
+
+    for (let k = 0; k < 7; k++) {
+      const x = 20 + rand() * (VIEW_W - 40),
+        len = 40 + rand() * 120
+      for (let y = 0; y < len; y += 4) g.fillRect(x + (y % 8 ? 0 : 1), y, 2, 3)
+    }
+
+    for (const side of [0, 1]) {
+      g.fillStyle = "#0c0606"
+      g.beginPath()
+      const edge = side ? VIEW_W : 0
+      g.moveTo(edge, 0)
+      for (let y = 0; y <= VIEW_H; y += 12) {
+        const d = 14 + rand() * 22
+        g.lineTo(side ? VIEW_W - d : d, y)
+      }
+      g.lineTo(edge, VIEW_H)
+      g.closePath()
+      g.fill()
+    }
+
+    const glow = g.createLinearGradient(0, VIEW_H - 120, 0, VIEW_H)
+    glow.addColorStop(0, "rgba(255,90,20,0)")
+    glow.addColorStop(1, "rgba(255,90,20,0.35)")
+    g.fillStyle = glow
+    g.fillRect(0, VIEW_H - 120, VIEW_W, 120)
+    backdrops.set(key, cv)
+  }
+  ctx.drawImage(cv, 0, 0)
+}
+
 let darkCv = null
 
 export function drawDarkness(ctx, lights, alpha = 0.965) {
   if (!darkCv) {
-    darkCv = document.createElement('canvas')
+    darkCv = document.createElement("canvas")
     darkCv.width = VIEW_W
     darkCv.height = VIEW_H
   }
-  const g = darkCv.getContext('2d')
-  g.globalCompositeOperation = 'source-over'
+  const g = darkCv.getContext("2d")
+  g.globalCompositeOperation = "source-over"
   g.clearRect(0, 0, VIEW_W, VIEW_H)
   g.fillStyle = `rgba(4,2,2,${alpha})`
   g.fillRect(0, 0, VIEW_W, VIEW_H)
-  g.globalCompositeOperation = 'destination-out'
+  g.globalCompositeOperation = "destination-out"
   for (const l of lights) {
     const grad = g.createRadialGradient(l.x, l.y, l.r * 0.15, l.x, l.y, l.r)
-    grad.addColorStop(0, 'rgba(0,0,0,1)')
-    grad.addColorStop(0.6, 'rgba(0,0,0,0.75)')
-    grad.addColorStop(1, 'rgba(0,0,0,0)')
+    grad.addColorStop(0, "rgba(0,0,0,1)")
+    grad.addColorStop(0.6, "rgba(0,0,0,0.75)")
+    grad.addColorStop(1, "rgba(0,0,0,0)")
     g.fillStyle = grad
     g.fillRect(l.x - l.r, l.y - l.r, l.r * 2, l.r * 2)
   }
   ctx.drawImage(darkCv, 0, 0)
-  ctx.globalCompositeOperation = 'lighter'
+  ctx.globalCompositeOperation = "lighter"
+
   for (const l of lights) {
     if (!l.warm) continue
     const grad = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.r * 0.8)
-    grad.addColorStop(0, 'rgba(90,40,10,0.35)')
-    grad.addColorStop(1, 'rgba(90,40,10,0)')
+    grad.addColorStop(0, "rgba(90,40,10,0.35)")
+    grad.addColorStop(1, "rgba(90,40,10,0)")
     ctx.fillStyle = grad
     ctx.fillRect(l.x - l.r, l.y - l.r, l.r * 2, l.r * 2)
   }
-  ctx.globalCompositeOperation = 'source-over'
+  ctx.globalCompositeOperation = "source-over"
 }
 
 export function drawThread(ctx, points, tail, broken, frame) {
   if (!points.length) return
   for (const [col, w] of [
-    ['rgba(200,40,50,0.25)', 3],
-    ['rgba(230,70,80,0.9)', 1],
+    ["rgba(200,40,50,0.25)", 3],
+    ["rgba(230,70,80,0.9)", 1],
   ]) {
     ctx.strokeStyle = col
     ctx.lineWidth = w
@@ -389,13 +467,13 @@ export function drawThread(ctx, points, tail, broken, frame) {
     const pulse = 0.5 + 0.5 * Math.sin(frame / 6)
     const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, 10)
     glow.addColorStop(0, `rgba(255,90,100,${0.6 * pulse + 0.2})`)
-    glow.addColorStop(1, 'rgba(255,90,100,0)')
+    glow.addColorStop(1, "rgba(255,90,100,0)")
     ctx.fillStyle = glow
     ctx.fillRect(p.x - 10, p.y - 10, 20, 20)
   }
 }
 
-export function createWeather(seed = 1, mode = 'storm') {
+export function createWeather(seed = 1, mode = "storm") {
   const rand = seeded(seed * 7919 + 13)
   const drops = []
   for (let i = 0; i < 140; i++) {
@@ -431,7 +509,18 @@ export function createWeather(seed = 1, mode = 'storm') {
 
 export function updateWeather(w, onThunder) {
   w.t++
-  if (w.mode === 'ascent') {
+  if (w.mode === "forge") {
+    for (const m of w.motes) {
+      m.y -= m.vy * 2.2
+      m.x += Math.sin(w.t / 20 + m.ph) * 0.5
+      if (m.y < -2) {
+        m.y = VIEW_H + 2
+        m.x = w.rand() * VIEW_W
+      }
+    }
+    return
+  }
+  if (w.mode === "ascent") {
     for (const m of w.motes) {
       m.y -= m.vy * 0.3
       m.x += Math.sin(w.t / 60 + m.ph) * 0.25
@@ -442,7 +531,7 @@ export function updateWeather(w, onThunder) {
     }
     return
   }
-  if (w.mode === 'labyrinth') {
+  if (w.mode === "labyrinth") {
     for (const m of w.motes) {
       m.y += m.vy * 0.4
       m.x += Math.sin(w.t / 50 + m.ph) * 0.15
@@ -453,7 +542,7 @@ export function updateWeather(w, onThunder) {
     }
     return
   }
-  if (w.mode === 'underworld') {
+  if (w.mode === "underworld") {
     for (const m of w.motes) {
       m.y -= m.vy
       m.x += Math.sin(w.t / 40 + m.ph) * 0.2
@@ -505,8 +594,8 @@ export function drawWeatherBack(ctx, w) {
   }
   if (w.bolt) {
     for (const [col, width] of [
-      ['rgba(170,190,255,0.35)', 4],
-      ['#eef2ff', 1.5],
+      ["rgba(170,190,255,0.35)", 4],
+      ["#eef2ff", 1.5],
     ]) {
       ctx.strokeStyle = col
       ctx.lineWidth = width
@@ -522,7 +611,17 @@ export function drawWeatherBack(ctx, w) {
 let vignette = null
 
 export function drawWeatherFront(ctx, w, { rain = true } = {}) {
-  if (w.mode === 'ascent') {
+  if (w.mode === "forge") {
+    for (const m of w.motes) {
+      const fl = 0.5 + 0.5 * Math.sin(w.t / 4 + m.ph)
+      ctx.fillStyle = m.ember
+        ? `rgba(255,200,90,${0.5 + fl * 0.5})`
+        : `rgba(255,120,40,${0.3 + fl * 0.4})`
+      ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, m.ember ? 2 : 1)
+    }
+    rain = false
+  }
+  if (w.mode === "ascent") {
     for (let i = 0; i < 7; i++) {
       const y = 20 + i * 44 + Math.sin(w.t / 140 + i) * 8
       const x = ((w.t * (0.15 + i * 0.03) + i * 97) % (VIEW_W + 300)) - 150
@@ -530,37 +629,37 @@ export function drawWeatherFront(ctx, w, { rain = true } = {}) {
       ctx.translate(x, y)
       ctx.scale(1, 0.35)
       const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, 150)
-      grad.addColorStop(0, 'rgba(150,158,168,0.18)')
-      grad.addColorStop(1, 'rgba(150,158,168,0)')
+      grad.addColorStop(0, "rgba(150,158,168,0.18)")
+      grad.addColorStop(1, "rgba(150,158,168,0)")
       ctx.fillStyle = grad
       ctx.beginPath()
       ctx.arc(0, 0, 150, 0, Math.PI * 2)
       ctx.fill()
       ctx.restore()
     }
-    ctx.fillStyle = 'rgba(190,196,204,0.3)'
+    ctx.fillStyle = "rgba(190,196,204,0.3)"
     for (const m of w.motes)
       ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, 1)
     rain = false
   }
-  if (w.mode === 'labyrinth') {
-    ctx.fillStyle = 'rgba(200,170,120,0.25)'
+  if (w.mode === "labyrinth") {
+    ctx.fillStyle = "rgba(200,170,120,0.25)"
     for (const m of w.motes)
       ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, 1)
     rain = false
   }
-  if (w.mode === 'underworld') {
+  if (w.mode === "underworld") {
     for (const m of w.motes) {
       const flicker = m.ember ? 0.5 + 0.5 * Math.sin(w.t / 6 + m.ph) : 0.5
       ctx.fillStyle = m.ember
         ? `rgba(230,120,50,${0.3 + flicker * 0.5})`
-        : 'rgba(160,150,140,0.35)'
+        : "rgba(160,150,140,0.35)"
       ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, 1)
     }
     rain = false
   }
   if (rain) {
-    ctx.strokeStyle = 'rgba(170,185,210,0.28)'
+    ctx.strokeStyle = "rgba(170,185,210,0.28)"
     ctx.lineWidth = 1
     ctx.beginPath()
     for (const d of w.drops) {
@@ -574,10 +673,10 @@ export function drawWeatherFront(ctx, w, { rain = true } = {}) {
     ctx.fillRect(0, 0, VIEW_W, VIEW_H)
   }
   if (!vignette) {
-    vignette = document.createElement('canvas')
+    vignette = document.createElement("canvas")
     vignette.width = VIEW_W
     vignette.height = VIEW_H
-    const g = vignette.getContext('2d')
+    const g = vignette.getContext("2d")
     const r = g.createRadialGradient(
       VIEW_W / 2,
       VIEW_H / 2,
@@ -586,20 +685,22 @@ export function drawWeatherFront(ctx, w, { rain = true } = {}) {
       VIEW_H / 2,
       VIEW_W * 0.65,
     )
-    r.addColorStop(0, 'rgba(0,0,0,0)')
-    r.addColorStop(1, 'rgba(0,0,0,0.6)')
+    r.addColorStop(0, "rgba(0,0,0,0)")
+    r.addColorStop(1, "rgba(0,0,0,0.6)")
     g.fillStyle = r
     g.fillRect(0, 0, VIEW_W, VIEW_H)
   }
   ctx.globalAlpha =
-    w.mode === 'labyrinth' || w.mode === 'ascent' ? 0.5 : 1 - w.flash * 0.6 
+    w.mode === "labyrinth" || w.mode === "ascent" || w.mode === "forge"
+      ? 0.5
+      : 1 - w.flash * 0.6
   ctx.drawImage(vignette, 0, 0)
   ctx.globalAlpha = 1
 }
 
 export function drawTiles(ctx, level, frame = 0, crumble = null) {
   const grid = level.tiles
-  
+
   for (let pass = 0; pass < 2; pass++) {
     for (let r = 0; r < ROWS; r++) {
       const row = grid[r]
@@ -607,12 +708,12 @@ export function drawTiles(ctx, level, frame = 0, crumble = null) {
         const code = row[c]
         if (code === EMPTY) continue
         if (
-          (code === 'T' || code === 'Y' || code === 'C' || code === 'P') !==
+          (code === "T" || code === "Y" || code === "C" || code === "P") !==
           (pass === 0)
         )
           continue
         let amount = 0
-        if (crumble && TILE_BY_CODE[code]?.behaviour === 'crumble') {
+        if (crumble && TILE_BY_CODE[code]?.behaviour === "crumble") {
           amount = crumble.get(`${c},${r}`) ?? 0
           if (amount >= 1) continue
         }
@@ -634,28 +735,28 @@ export function drawTiles(ctx, level, frame = 0, crumble = null) {
   }
 }
 
-export function drawExit(ctx, c, r, zone, open, frame, style = 'temple') {
-  if (style === 'gates') {
+export function drawExit(ctx, c, r, zone, open, frame, style = "temple") {
+  if (style === "gates") {
     drawGates(ctx, c, r, open, frame)
     return
   }
-  if (style === 'minoan') {
+  if (style === "minoan") {
     drawMinoanDoor(ctx, c, r, open, frame)
     return
   }
-  if (style === 'cave') {
+  if (style === "cave") {
     drawCaveMouth(ctx, c, r, open, frame)
     return
   }
-  if (style === 'stone') {
+  if (style === "stone") {
     drawShoreStone(ctx, c, r, open, frame)
     return
   }
   const x = c * TILE,
     y = (r - 1) * TILE
-  const stone = '#8c867a',
-    shade = '#4e4a42'
-  
+  const stone = "#8c867a",
+    shade = "#4e4a42"
+
   for (const cx of [x + 1, x + 26]) {
     ctx.fillStyle = stone
     ctx.fillRect(cx, y + 5, 5, 27)
@@ -669,16 +770,17 @@ export function drawExit(ctx, c, r, zone, open, frame, style = 'temple') {
   ctx.fillStyle = shade
   ctx.fillRect(x, y + 5, 32, 1)
   ctx.fillStyle = stone
-  ctx.fillRect(x + 2, y + 1, 28, 1) 
+  ctx.fillRect(x + 2, y + 1, 28, 1)
   ctx.fillRect(x + 6, y, 20, 1)
   ctx.fillRect(x + 10, y - 1, 12, 1)
   ctx.fillRect(x + 14, y - 2, 4, 1)
-  ctx.fillStyle = '#120a18'
+  ctx.fillStyle = "#120a18"
   ctx.fillRect(x + 6, y + 6, 20, 26)
+
   if (open) {
     for (let i = 0; i < 5; i++) {
       const a = frame / 10 + i * 1.3
-      ctx.fillStyle = i % 2 ? zone.accent : '#ffffff'
+      ctx.fillStyle = i % 2 ? zone.accent : "#ffffff"
       ctx.globalAlpha = 0.5 + 0.5 * Math.sin(frame / 6 + i)
       ctx.fillRect(
         x + 15 + Math.cos(a) * (3 + i * 1.4),
@@ -692,7 +794,7 @@ export function drawExit(ctx, c, r, zone, open, frame, style = 'temple') {
     ctx.fillRect(x + 6, y + 6, 20, 26)
     ctx.globalAlpha = 1
   } else {
-    ctx.fillStyle = '#3a2e44'
+    ctx.fillStyle = "#3a2e44"
     for (let yy = 8; yy < 32; yy += 4) ctx.fillRect(x + 8, y + yy, 16, 1)
   }
 }
@@ -700,9 +802,10 @@ export function drawExit(ctx, c, r, zone, open, frame, style = 'temple') {
 function drawGates(ctx, c, r, open, frame) {
   const x = c * TILE,
     y = (r - 1) * TILE
-  const bronze = '#8a6430',
-    hi = '#c09048',
-    dk = '#4a3418'
+  const bronze = "#8a6430",
+    hi = "#c09048",
+    dk = "#4a3418"
+
   ctx.fillStyle = bronze
   ctx.fillRect(x, y, 4, 32)
   ctx.fillRect(x + 28, y, 4, 32)
@@ -712,12 +815,12 @@ function drawGates(ctx, c, r, open, frame) {
   ctx.fillRect(x + 28, y, 1, 32)
   ctx.fillRect(x, y, 32, 1)
   ctx.fillStyle = dk
-  for (let k = 0; k < 7; k++) ctx.fillRect(x + 3 + k * 4, y + 2, 2, 1) 
+  for (let k = 0; k < 7; k++) ctx.fillRect(x + 3 + k * 4, y + 2, 2, 1)
   if (open) {
     const pulse = 0.55 + 0.15 * Math.sin(frame / 10)
     ctx.fillStyle = `rgba(200,206,214,${pulse})`
     ctx.fillRect(x + 4, y + 4, 24, 28)
-    ctx.fillStyle = 'rgba(255,255,255,0.5)'
+    ctx.fillStyle = "rgba(255,255,255,0.5)"
     for (let i = 0; i < 4; i++) {
       const py = y + 30 - ((frame * 0.6 + i * 9) % 26)
       ctx.fillRect(x + 8 + i * 5, py, 1, 2)
@@ -729,16 +832,16 @@ function drawGates(ctx, c, r, open, frame) {
     ctx.fillRect(x + 6, y + 4, 1, 28)
     ctx.fillRect(x + 25, y + 4, 1, 28)
   } else {
-    ctx.fillStyle = '#0a0806'
+    ctx.fillStyle = "#0a0806"
     ctx.fillRect(x + 4, y + 4, 24, 28)
     ctx.fillStyle = bronze
-    for (let bx = x + 6; bx < x + 27; bx += 4) ctx.fillRect(bx, y + 4, 2, 28) 
+    for (let bx = x + 6; bx < x + 27; bx += 4) ctx.fillRect(bx, y + 4, 2, 28)
     ctx.fillRect(x + 4, y + 12, 24, 2)
     ctx.fillRect(x + 4, y + 24, 24, 2)
     ctx.fillStyle = dk
-    ctx.fillRect(x + 15, y + 4, 2, 28) 
+    ctx.fillRect(x + 15, y + 4, 2, 28)
     const glow = 0.45 + 0.35 * Math.sin(frame / 12)
-    ctx.fillStyle = `rgba(200,40,24,${glow})` 
+    ctx.fillStyle = `rgba(200,40,24,${glow})`
     ctx.beginPath()
     ctx.arc(x + 16, y + 18, 4, 0, Math.PI * 2)
     ctx.fill()
@@ -750,23 +853,25 @@ function drawGates(ctx, c, r, open, frame) {
 function drawMinoanDoor(ctx, c, r, open, frame) {
   const x = c * TILE,
     y = (r - 1) * TILE
-  ctx.fillStyle = '#d8ccb0'
+  ctx.fillStyle = "#d8ccb0"
   ctx.fillRect(x + 6, y - 3, 20, 3)
   ctx.fillRect(x + 6, y - 9, 3, 6)
   ctx.fillRect(x + 23, y - 9, 3, 6)
   ctx.fillRect(x + 5, y - 10, 2, 2)
   ctx.fillRect(x + 25, y - 10, 2, 2)
-  ctx.fillStyle = '#1a1414'
+  ctx.fillStyle = "#1a1414"
   ctx.fillRect(x, y, 32, 4)
-  ctx.fillStyle = '#c8a050'
+  ctx.fillStyle = "#c8a050"
   ctx.fillRect(x, y + 4, 32, 1)
+
   for (const px of [x + 1, x + 26]) {
     for (let yy = 5; yy < 32; yy++) {
       const half = 2 + Math.round((32 - yy) / 14)
-      ctx.fillStyle = '#8a2a20'
+      ctx.fillStyle = "#8a2a20"
       ctx.fillRect(px + 3 - half, y + yy, half * 2, 1)
     }
   }
+
   if (open) {
     const pulse = 0.6 + 0.15 * Math.sin(frame / 10)
     const grad = ctx.createLinearGradient(0, y + 5, 0, y + 32)
@@ -775,10 +880,10 @@ function drawMinoanDoor(ctx, c, r, open, frame) {
     ctx.fillStyle = grad
     ctx.fillRect(x + 7, y + 5, 18, 27)
   } else {
-    ctx.fillStyle = '#0c0806'
+    ctx.fillStyle = "#0c0806"
     ctx.fillRect(x + 7, y + 5, 18, 27)
   }
-  ctx.fillStyle = open ? '#f0d080' : '#8a6a30'
+  ctx.fillStyle = open ? "#f0d080" : "#8a6a30"
   ctx.fillRect(x + 15, y + 8, 2, 7)
   ctx.fillRect(x + 11, y + 8, 4, 3)
   ctx.fillRect(x + 17, y + 8, 4, 3)
@@ -788,16 +893,16 @@ export function drawLabrys(ctx, c, r, frame) {
   const cx = c * TILE + 8,
     cy = r * TILE + 7 + Math.sin(frame / 13 + c) * 1.2
   const w = Math.max(1, Math.round(Math.abs(Math.cos(frame / 20 + c)) * 4))
-  ctx.fillStyle = '#5a3a14'
-  ctx.fillRect(cx, cy - 4, 1, 11) 
-  ctx.fillStyle = '#b8863a'
-  ctx.fillRect(cx - w - 1, cy - 4, w + 1, 6) 
-  ctx.fillRect(cx + 1, cy - 4, w + 1, 6) 
-  ctx.fillStyle = '#e8c070'
+  ctx.fillStyle = "#5a3a14"
+  ctx.fillRect(cx, cy - 4, 1, 11)
+  ctx.fillStyle = "#b8863a"
+  ctx.fillRect(cx - w - 1, cy - 4, w + 1, 6)
+  ctx.fillRect(cx + 1, cy - 4, w + 1, 6)
+  ctx.fillStyle = "#e8c070"
   ctx.fillRect(cx - w - 1, cy - 4, 1, 6)
   ctx.fillRect(cx + w + 1, cy - 4, 1, 6)
   if (Math.floor(frame / 16 + c) % 6 === 0) {
-    ctx.fillStyle = '#fff4c0'
+    ctx.fillStyle = "#fff4c0"
     ctx.fillRect(cx + 1, cy - 3, 1, 1)
   }
 }
@@ -805,25 +910,25 @@ export function drawLabrys(ctx, c, r, frame) {
 export function drawTorch(ctx, c, r, frame) {
   const x = c * TILE + 8,
     y = r * TILE + 8
-  ctx.fillStyle = '#2a2420'
+  ctx.fillStyle = "#2a2420"
   ctx.fillRect(x - 1, y, 3, 7)
   ctx.fillRect(x - 3, y + 6, 7, 1)
-  ctx.fillStyle = '#4a3a2a'
+  ctx.fillStyle = "#4a3a2a"
   ctx.fillRect(x - 2, y - 1, 5, 2)
   const f = frame + c * 13 + r * 7
   const h = 5 + Math.round(Math.sin(f / 3) * 1 + Math.sin(f / 5.3))
-  ctx.fillStyle = '#c84a1a'
+  ctx.fillStyle = "#c84a1a"
   ctx.fillRect(x - 2, y - h, 5, h)
-  ctx.fillStyle = '#f0a030'
+  ctx.fillStyle = "#f0a030"
   ctx.fillRect(x - 1, y - h + 1, 3, h - 1)
-  ctx.fillStyle = '#fff0b0'
+  ctx.fillStyle = "#fff0b0"
   ctx.fillRect(x, y - h + 2, 1, Math.max(1, h - 3))
 }
 
 function drawCaveMouth(ctx, c, r, open, frame) {
   const x = c * TILE,
     y = (r - 1) * TILE
-  ctx.fillStyle = '#16171a'
+  ctx.fillStyle = "#16171a"
   ctx.beginPath()
   ctx.moveTo(x - 2, y + 32)
   ctx.lineTo(x + 2, y + 8)
@@ -833,7 +938,7 @@ function drawCaveMouth(ctx, c, r, open, frame) {
   ctx.lineTo(x + 34, y + 32)
   ctx.closePath()
   ctx.fill()
-  ctx.fillStyle = '#2a2c30'
+  ctx.fillStyle = "#2a2c30"
   ctx.fillRect(x + 4, y + 6, 2, 3)
   ctx.fillRect(x + 25, y + 2, 3, 2)
   const inner = () => {
@@ -855,7 +960,7 @@ function drawCaveMouth(ctx, c, r, open, frame) {
     inner()
     ctx.fill()
   } else {
-    ctx.fillStyle = '#030304'
+    ctx.fillStyle = "#030304"
     inner()
     ctx.fill()
   }
@@ -864,31 +969,32 @@ function drawCaveMouth(ctx, c, r, open, frame) {
 export function drawFruit(ctx, x, y, frame) {
   const cx = Math.round(x),
     cy = Math.round(y + Math.sin(frame / 15 + x) * 1)
-  ctx.fillStyle = '#4a6a2a'
+  ctx.fillStyle = "#4a6a2a"
   ctx.fillRect(cx, cy - 7, 1, 2)
-  ctx.fillRect(cx + 1, cy - 7, 3, 1) 
-  ctx.fillStyle = '#7a8a2a'
+  ctx.fillRect(cx + 1, cy - 7, 3, 1)
+  ctx.fillStyle = "#7a8a2a"
   ctx.fillRect(cx - 1, cy - 5, 3, 3)
   ctx.fillRect(cx - 3, cy - 2, 7, 5)
   ctx.fillRect(cx - 2, cy + 3, 5, 1)
-  ctx.fillStyle = '#c8b84a'
+  ctx.fillStyle = "#c8b84a"
   ctx.fillRect(cx - 2, cy - 1, 2, 2)
-  ctx.fillStyle = '#4e5a1c'
+  ctx.fillStyle = "#4e5a1c"
   ctx.fillRect(cx + 2, cy, 2, 3)
 }
 
 export function drawBoulder(ctx, x, y, angle) {
   const r = 7
-  ctx.fillStyle = '#4a4440'
+  ctx.fillStyle = "#4a4440"
   ctx.beginPath()
   ctx.arc(x, y, r, 0, Math.PI * 2)
   ctx.fill()
-  ctx.fillStyle = '#6a625a'
+  ctx.fillStyle = "#6a625a"
   ctx.beginPath()
   ctx.arc(x - 2, y - 2, r - 3, 0, Math.PI * 2)
   ctx.fill()
-  ctx.strokeStyle = '#2a2622'
+  ctx.strokeStyle = "#2a2622"
   ctx.lineWidth = 1
+
   for (let k = 0; k < 3; k++) {
     const a = angle + k * 2.1
     ctx.beginPath()
@@ -902,26 +1008,26 @@ export const WHEEL_R = 26
 
 export function drawWheel(ctx, cx, cy, angle, frame) {
   const fires = []
-  ctx.strokeStyle = '#6a4a24'
+  ctx.strokeStyle = "#6a4a24"
   ctx.lineWidth = 3
   ctx.beginPath()
   ctx.arc(cx, cy, WHEEL_R, 0, Math.PI * 2)
   ctx.stroke()
-  ctx.strokeStyle = '#a8783a'
+  ctx.strokeStyle = "#a8783a"
   ctx.lineWidth = 1
   ctx.beginPath()
   ctx.arc(cx, cy, WHEEL_R - 1, 0, Math.PI * 2)
   ctx.stroke()
   for (let k = 0; k < 6; k++) {
     const a = angle + (k * Math.PI) / 3
-    ctx.strokeStyle = '#5a3e1e'
+    ctx.strokeStyle = "#5a3e1e"
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.moveTo(cx, cy)
     ctx.lineTo(cx + Math.cos(a) * WHEEL_R, cy + Math.sin(a) * WHEEL_R)
     ctx.stroke()
   }
-  ctx.strokeStyle = '#9c9084'
+  ctx.strokeStyle = "#9c9084"
   ctx.lineWidth = 2
   for (const off of [0.7, 2.4, 3.9, 5.5]) {
     const a = angle + off
@@ -930,9 +1036,9 @@ export function drawWheel(ctx, cx, cy, angle, frame) {
     ctx.lineTo(cx + Math.cos(a) * 9, cy + Math.sin(a) * 9)
     ctx.stroke()
   }
-  ctx.fillStyle = '#9c9084'
+  ctx.fillStyle = "#9c9084"
   ctx.fillRect(cx - 2, cy - 2, 4, 4)
-  ctx.fillStyle = '#3a3430'
+  ctx.fillStyle = "#3a3430"
   ctx.fillRect(
     cx + Math.cos(angle) * 4 - 1,
     cy + Math.sin(angle) * 4 - 1,
@@ -948,14 +1054,14 @@ export function drawWheel(ctx, cx, cy, angle, frame) {
     const fl = 0.7 + 0.3 * Math.sin(frame / 3 + k)
     const glow = ctx.createRadialGradient(fx, fy, 1, fx, fy, 12)
     glow.addColorStop(0, `rgba(255,170,60,${0.6 * fl})`)
-    glow.addColorStop(1, 'rgba(255,90,20,0)')
+    glow.addColorStop(1, "rgba(255,90,20,0)")
     ctx.fillStyle = glow
     ctx.fillRect(fx - 12, fy - 12, 24, 24)
-    ctx.fillStyle = '#e8501a'
+    ctx.fillStyle = "#e8501a"
     ctx.fillRect(fx - 3, fy - 5, 6, 7)
-    ctx.fillStyle = '#ffc040'
+    ctx.fillStyle = "#ffc040"
     ctx.fillRect(fx - 2, fy - 3, 4, 4)
-    ctx.fillStyle = '#fff4c0'
+    ctx.fillStyle = "#fff4c0"
     ctx.fillRect(fx - 1, fy - 1, 2, 2)
   }
   return fires
@@ -964,13 +1070,13 @@ export function drawWheel(ctx, cx, cy, angle, frame) {
 export function drawTantalus(ctx, sprites, c, r, frame) {
   const x = c * TILE + TILE / 2,
     y = (r + 1) * TILE
-  const anim = Math.floor(frame / 200) % 3 === 2 ? 'stoop' : 'reach'
+  const anim = Math.floor(frame / 200) % 3 === 2 ? "stoop" : "reach"
   const fr =
     Math.floor(frame / 40) % sprites.tantalus.meta.animations[anim].frames
   drawSprite(ctx, sprites.tantalus, anim, fr, x, y, false)
-  ctx.fillStyle = 'rgba(28,56,80,0.75)'
+  ctx.fillStyle = "rgba(28,56,80,0.75)"
   ctx.fillRect(x - 8, y - 8, 16, 8)
-  ctx.fillStyle = 'rgba(120,150,180,0.6)'
+  ctx.fillStyle = "rgba(120,150,180,0.6)"
   ctx.fillRect(x - 8, y - 8, 16, 1)
 }
 
@@ -981,61 +1087,61 @@ function drawShoreStone(ctx, c, r, open, frame) {
     const pulse = 0.35 + 0.15 * Math.sin(frame / 12)
     const glow = ctx.createRadialGradient(x + 16, y - 6, 2, x + 16, y - 6, 26)
     glow.addColorStop(0, `rgba(220,210,170,${pulse})`)
-    glow.addColorStop(1, 'rgba(220,210,170,0)')
+    glow.addColorStop(1, "rgba(220,210,170,0)")
     ctx.fillStyle = glow
     ctx.fillRect(x - 10, y - 32, 52, 36)
   }
-  ctx.fillStyle = '#4a4844'
+  ctx.fillStyle = "#4a4844"
   ctx.fillRect(x + 1, y - 7, 30, 7)
-  ctx.fillStyle = '#6a6862'
+  ctx.fillStyle = "#6a6862"
   ctx.fillRect(x + 1, y - 7, 30, 2)
-  ctx.fillStyle = '#2e2c2a'
+  ctx.fillStyle = "#2e2c2a"
   ctx.fillRect(x + 3, y - 1, 26, 1)
-  ctx.fillStyle = open ? '#8a8270' : '#2a2826'
+  ctx.fillStyle = open ? "#8a8270" : "#2a2826"
   for (const hx of [x + 5, x + 14, x + 23]) ctx.fillRect(hx, y - 6, 4, 1)
 }
 
 export function drawGift(ctx, type, x, y, frame = 0) {
   const cx = Math.round(x),
     cy = Math.round(y)
-  if (type === 'shield') {
-    ctx.fillStyle = '#6a4a1c'
+  if (type === "shield") {
+    ctx.fillStyle = "#6a4a1c"
     ctx.beginPath()
     ctx.arc(cx, cy, 6, 0, Math.PI * 2)
     ctx.fill()
-    ctx.fillStyle = '#c8963c'
+    ctx.fillStyle = "#c8963c"
     ctx.beginPath()
     ctx.arc(cx, cy, 5, 0, Math.PI * 2)
     ctx.fill()
-    ctx.fillStyle = '#f0d890'
+    ctx.fillStyle = "#f0d890"
     ctx.beginPath()
     ctx.arc(cx - 1, cy - 1, 2, 0, Math.PI * 2)
     ctx.fill()
     if (Math.floor(frame / 14) % 6 === 0) {
-      ctx.fillStyle = '#ffffff'
+      ctx.fillStyle = "#ffffff"
       ctx.fillRect(cx - 3, cy - 3, 1, 1)
     }
-  } else if (type === 'helm') {
-    ctx.fillStyle = '#1a1820'
+  } else if (type === "helm") {
+    ctx.fillStyle = "#1a1820"
     ctx.fillRect(cx - 4, cy - 4, 8, 6)
     ctx.fillRect(cx - 5, cy - 2, 2, 6)
     ctx.fillRect(cx + 3, cy - 2, 2, 6)
-    ctx.fillStyle = '#3a3646'
+    ctx.fillStyle = "#3a3646"
     ctx.fillRect(cx - 3, cy - 4, 6, 1)
-    ctx.fillStyle = '#4a2a6a'
-    ctx.fillRect(cx - 1, cy - 7, 2, 3) // a dark crest
+    ctx.fillStyle = "#4a2a6a"
+    ctx.fillRect(cx - 1, cy - 7, 2, 3)
     ctx.fillStyle = `rgba(120,90,180,${0.3 + 0.2 * Math.sin(frame / 10)})`
     ctx.fillRect(cx - 5, cy - 5, 10, 11)
-  } else if (type === 'sandals') {
-    ctx.fillStyle = '#6a4a2a'
+  } else if (type === "sandals") {
+    ctx.fillStyle = "#6a4a2a"
     ctx.fillRect(cx - 5, cy + 2, 7, 2)
     ctx.fillRect(cx - 4, cy - 1, 2, 3)
     ctx.fillRect(cx - 2, cy, 3, 1)
     const flap = Math.floor(frame / 6) % 2
-    ctx.fillStyle = '#f0f0f0'
+    ctx.fillStyle = "#f0f0f0"
     ctx.fillRect(cx - 6, cy - 2 - flap, 3, 2)
     ctx.fillRect(cx - 7, cy - 4 - flap, 2, 2)
-    ctx.fillStyle = '#c8c8d0'
+    ctx.fillStyle = "#c8c8d0"
     ctx.fillRect(cx - 5, cy - 1, 2, 1)
   }
 }
@@ -1044,7 +1150,7 @@ export function drawStatue(ctx, sprites, c, r, variant = 0) {
   drawSprite(
     ctx,
     sprites.statues,
-    'poses',
+    "poses",
     variant % 4,
     c * TILE + TILE / 2,
     (r + 1) * TILE,
@@ -1054,7 +1160,7 @@ export function drawStatue(ctx, sprites, c, r, variant = 0) {
 
 export function drawMedusa(ctx, sprites, x, y, dir, state, frame) {
   const fr =
-    Math.floor(frame / (state === 'gaze' ? 8 : 14)) %
+    Math.floor(frame / (state === "gaze" ? 8 : 14)) %
     sprites.medusa.meta.animations[state].frames
   drawSprite(ctx, sprites.medusa, state, fr, x, y, dir < 0)
 }
@@ -1063,7 +1169,7 @@ export function drawGaze(ctx, ex, ey, dir, range, strength, frame) {
   ctx.save()
   const grad = ctx.createRadialGradient(ex, ey, 2, ex, ey, range)
   grad.addColorStop(0, `rgba(210,255,120,${0.28 * strength})`)
-  grad.addColorStop(1, 'rgba(210,255,120,0)')
+  grad.addColorStop(1, "rgba(210,255,120,0)")
   ctx.fillStyle = grad
   ctx.beginPath()
   ctx.moveTo(ex, ey)
@@ -1077,8 +1183,8 @@ export function drawGaze(ctx, ex, ey, dir, range, strength, frame) {
 }
 
 export function drawShip(ctx, x, waterY) {
-  const hull = '#2a1e14',
-    hi = '#4a3624'
+  const hull = "#2a1e14",
+    hi = "#4a3624"
   ctx.fillStyle = hull
   ctx.beginPath()
   ctx.moveTo(x - 90, waterY - 10)
@@ -1091,13 +1197,13 @@ export function drawShip(ctx, x, waterY) {
   ctx.fill()
   ctx.fillStyle = hi
   ctx.fillRect(x - 90, waterY - 10, 92, 2)
-  ctx.fillStyle = '#e8e0cc'
-  ctx.fillRect(x - 6, waterY - 6, 5, 3) 
-  ctx.fillStyle = '#1a1014'
+  ctx.fillStyle = "#e8e0cc"
+  ctx.fillRect(x - 6, waterY - 6, 5, 3)
+  ctx.fillStyle = "#1a1014"
   ctx.fillRect(x - 4, waterY - 6, 2, 3)
-  ctx.fillStyle = '#5a2a20'
-  ctx.fillRect(x - 60, waterY - 70, 2, 60) 
-  ctx.fillStyle = 'rgba(190,170,140,0.85)'
+  ctx.fillStyle = "#5a2a20"
+  ctx.fillRect(x - 60, waterY - 70, 2, 60)
+  ctx.fillStyle = "rgba(190,170,140,0.85)"
   ctx.beginPath()
   ctx.moveTo(x - 82, waterY - 66)
   ctx.lineTo(x - 36, waterY - 66)
@@ -1107,25 +1213,294 @@ export function drawShip(ctx, x, waterY) {
   ctx.fill()
 }
 
+export const METALS = [
+  { name: "bronze", body: "#c87a3a", hi: "#f0a868", dk: "#7a4418" },
+  { name: "tin", body: "#a8aeb8", hi: "#dce0e8", dk: "#6a707a" },
+  { name: "gold", body: "#e8b830", hi: "#fff0a0", dk: "#9a7414" },
+  { name: "silver", body: "#d8dce4", hi: "#ffffff", dk: "#8a8e98" },
+]
+
+export function drawIngotBar(ctx, metal, x, y) {
+  const m = METALS[metal % 4]
+  const cx = Math.round(x),
+    cy = Math.round(y)
+  ctx.fillStyle = m.dk
+  ctx.fillRect(cx - 5, cy - 1, 10, 4)
+  ctx.fillStyle = m.body
+  ctx.fillRect(cx - 4, cy - 2, 8, 4)
+  ctx.fillStyle = m.hi
+  ctx.fillRect(cx - 3, cy - 2, 6, 1)
+}
+
+export function drawIngot(ctx, c, r, metal, frame) {
+  const x = c * TILE + 8,
+    y = (r + 1) * TILE
+  for (let i = 0; i < 3; i++) {
+    const t = (frame / 2 + i * 20 + c * 7) % 60
+    ctx.fillStyle = `rgba(200,200,210,${0.25 * (1 - t / 60)})`
+    ctx.fillRect(
+      x - 3 + i * 3 + Math.sin((frame + i * 9) / 10),
+      y - 9 - t / 4,
+      2,
+      2,
+    )
+  }
+  drawIngotBar(ctx, metal, x, y - 7)
+  ctx.fillStyle = "#3a3634"
+  ctx.fillRect(x - 7, y - 5, 14, 5)
+  ctx.fillStyle = "#56524e"
+  ctx.fillRect(x - 7, y - 5, 14, 1)
+  ctx.fillStyle = "#1e2a3a"
+  ctx.fillRect(x - 6, y - 4, 12, 2)
+}
+
+export function drawLift(ctx, x, y, w, topY) {
+  const anchor = topY - 20
+  ctx.fillStyle = "#3a363c"
+  for (const cx of [x + 3, x + w - 4]) {
+    for (let yy = anchor; yy < y; yy += 4) ctx.fillRect(cx, yy, 2, 3)
+  }
+  ctx.fillStyle = "#2a2830"
+  ctx.beginPath()
+  ctx.arc(x + w / 2, anchor, 6, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = "#5a5662"
+  ctx.fillRect(x + w / 2 - 1, anchor - 1, 2, 2)
+  ctx.fillStyle = "#4a464e"
+  ctx.fillRect(x, y, w, 5)
+  ctx.fillStyle = "#6e6a74"
+  ctx.fillRect(x, y, w, 1)
+  ctx.fillStyle = "#24222a"
+  ctx.fillRect(x, y + 4, w, 1)
+}
+
+export function drawGear(ctx, cx, cy, R, angle, gondolas) {
+  const teeth = Math.round(R / 4)
+  ctx.fillStyle = "#2a2420"
+  ctx.beginPath()
+  for (let k = 0; k < teeth * 2; k++) {
+    const a = angle + (k / (teeth * 2)) * Math.PI * 2
+    const rr = k % 2 ? R - 10 : R - 4
+    ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr)
+  }
+  ctx.closePath()
+  ctx.fill()
+  ctx.strokeStyle = "#4a3e34"
+  ctx.lineWidth = 1
+  ctx.stroke()
+  ctx.fillStyle = "#120e0c"
+  ctx.beginPath()
+  ctx.arc(cx, cy, R - 16, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.strokeStyle = "#3a302a"
+  ctx.lineWidth = 3
+  for (let k = 0; k < 4; k++) {
+    const a = angle + (k * Math.PI) / 2 + Math.PI / 4
+    ctx.beginPath()
+    ctx.moveTo(cx, cy)
+    ctx.lineTo(cx + Math.cos(a) * (R - 12), cy + Math.sin(a) * (R - 12))
+    ctx.stroke()
+  }
+  ctx.fillStyle = "#5a4a3a"
+  ctx.beginPath()
+  ctx.arc(cx, cy, 5, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = "#8a7a60"
+  ctx.fillRect(cx - 1, cy - 1, 2, 2)
+  for (const g of gondolas) {
+    ctx.strokeStyle = "#4a3e34"
+    ctx.lineWidth = 2
+    ctx.beginPath()
+    ctx.moveTo(g.pinX, g.pinY)
+    ctx.lineTo(g.x + g.w / 2, g.y)
+    ctx.stroke()
+    ctx.fillStyle = "#5a4a3a"
+    ctx.fillRect(g.x, g.y, g.w, 4)
+    ctx.fillStyle = "#8a7258"
+    ctx.fillRect(g.x, g.y, g.w, 1)
+    ctx.fillStyle = "#c89a50"
+    ctx.fillRect(g.pinX - 1, g.pinY - 1, 3, 3)
+  }
+}
+
+export function drawGong(ctx, c, r, frame, swing = 0) {
+  const x = c * TILE + 8,
+    top = (r - 1) * TILE
+  ctx.fillStyle = "#3a2a1a"
+  ctx.fillRect(x - 8, top - 2, 2, 32)
+  ctx.fillRect(x + 6, top - 2, 2, 32)
+  ctx.fillRect(x - 8, top - 2, 16, 2)
+  const dx = Math.sin(frame / 2) * 2 * swing
+  ctx.fillStyle = "#5a3a12"
+  ctx.beginPath()
+  ctx.arc(x + dx, top + 11, 6, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = "#c8902e"
+  ctx.beginPath()
+  ctx.arc(x + dx, top + 11, 5, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = "#f0c868"
+  ctx.beginPath()
+  ctx.arc(x + dx - 1, top + 10, 2, 0, Math.PI * 2)
+  ctx.fill()
+  if (swing > 0) {
+    ctx.strokeStyle = `rgba(255,210,120,${swing * 0.6})`
+    ctx.lineWidth = 1
+    ctx.beginPath()
+    ctx.arc(x, top + 11, 8 + (1 - swing) * 10, 0, Math.PI * 2)
+    ctx.stroke()
+  }
+  ctx.fillStyle = "#3a2a1a"
+  ctx.fillRect(x - 1, top, 2, 4)
+}
+
+export const GEYSER = { cycle: 260, idle: 150, bubble: 40, height: 4 * TILE }
+
+export function drawGeyser(ctx, c, r, phaseT) {
+  const x = c * TILE,
+    floor = (r + 1) * TILE
+  let top = null
+  const t = phaseT
+  if (t >= GEYSER.idle + GEYSER.bubble) {
+    const e = t - GEYSER.idle - GEYSER.bubble,
+      len = GEYSER.cycle - GEYSER.idle - GEYSER.bubble
+    const h = GEYSER.height * Math.min(1, e / 8, (len - e) / 10)
+    top = floor - h
+    const grad = ctx.createLinearGradient(0, top, 0, floor)
+    grad.addColorStop(0, "#ffd060")
+    grad.addColorStop(0.3, "#f07a18")
+    grad.addColorStop(1, "#b8340c")
+    ctx.fillStyle = grad
+    ctx.fillRect(x + 3, top, 10, h)
+    ctx.fillStyle = "rgba(255,200,90,0.8)"
+    for (let k = 0; k < 4; k++)
+      ctx.fillRect(
+        x + 2 + ((e * 3 + k * 5) % 12),
+        top - 2 - ((e + k * 3) % 5),
+        2,
+        2,
+      )
+    const glow = ctx.createRadialGradient(
+      x + 8,
+      top + h / 2,
+      2,
+      x + 8,
+      top + h / 2,
+      30,
+    )
+    glow.addColorStop(0, "rgba(255,120,30,0.35)")
+    glow.addColorStop(1, "rgba(255,120,30,0)")
+    ctx.fillStyle = glow
+    ctx.fillRect(x - 22, top - 10, 60, h + 20)
+  } else if (t >= GEYSER.idle) {
+    const b = (t - GEYSER.idle) / GEYSER.bubble
+    ctx.fillStyle = `rgba(255,140,40,${0.3 + b * 0.5})`
+    ctx.fillRect(x + 3, floor - 3, 10, 2)
+    ctx.fillStyle = "#ffb040"
+    if (Math.floor(t / 4) % 2)
+      ctx.fillRect(x + 4 + ((t * 7) % 8), floor - 4 - (t % 6), 2, 2)
+  }
+  ctx.fillStyle = "#1a1416"
+  ctx.fillRect(x + 2, floor - 2, 12, 2)
+  ctx.fillStyle = "#4a3e3a"
+  for (let k = 3; k < 14; k += 3) ctx.fillRect(x + k, floor - 2, 1, 2)
+  return top
+}
+
+export function drawForge(
+  ctx,
+  sprites,
+  c,
+  r,
+  frame,
+  delivered = [],
+  forged = false,
+) {
+  const x = c * TILE,
+    floor = (r + 1) * TILE
+  const glow = ctx.createRadialGradient(
+    x + 34,
+    floor - 10,
+    2,
+    x + 34,
+    floor - 10,
+    34,
+  )
+  glow.addColorStop(0, `rgba(255,120,30,${0.35 + 0.1 * Math.sin(frame / 7)})`)
+  glow.addColorStop(1, "rgba(255,120,30,0)")
+  ctx.fillStyle = glow
+  ctx.fillRect(x - 10, floor - 50, 70, 54)
+  ctx.fillStyle = "#2a282e"
+  ctx.fillRect(x + 26, floor - 12, 18, 4)
+  ctx.fillRect(x + 31, floor - 8, 8, 8)
+  ctx.fillRect(x + 22, floor - 12, 4, 2)
+  ctx.fillStyle = "#5a5662"
+  ctx.fillRect(x + 26, floor - 12, 18, 1)
+  const fr = Math.floor(frame / 10) % 3
+  drawSprite(ctx, sprites.hephaestus, "hammer", fr, x + 14, floor, false)
+  if (fr === 2) {
+    ctx.fillStyle = "#ffd060"
+    for (let k = 0; k < 5; k++)
+      ctx.fillRect(
+        x + 28 + ((frame + k * 7) % 10),
+        floor - 14 - ((k * 5 + frame) % 7),
+        1,
+        1,
+      )
+  }
+  delivered.forEach((m, i) =>
+    drawIngotBar(
+      ctx,
+      m,
+      x + 6 + (i % 2) * 6,
+      floor - 2 - Math.floor(i / 2) * 4,
+    ),
+  )
+  if (forged) {
+    const sx = x + 36,
+      sy = floor - 22
+    const halo = ctx.createRadialGradient(sx, sy, 2, sx, sy, 20)
+    halo.addColorStop(
+      0,
+      `rgba(255,230,140,${0.45 + 0.15 * Math.sin(frame / 8)})`,
+    )
+    halo.addColorStop(1, "rgba(255,230,140,0)")
+    ctx.fillStyle = halo
+    ctx.fillRect(sx - 20, sy - 20, 40, 40)
+    for (const [rad, col] of [
+      [9, "#8a6418"],
+      [8, "#e8b830"],
+      [6, "#c87a3a"],
+      [4, "#d8dce4"],
+      [2, "#3a6aa8"],
+    ]) {
+      ctx.fillStyle = col
+      ctx.beginPath()
+      ctx.arc(sx, sy, rad, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
+}
+
 export function drawRelic(ctx, c, r, frame) {
   const bob = Math.round(Math.sin(frame / 10 + c) * 1.5)
   const x = c * TILE + 4,
     y = r * TILE + 3 + bob
-  const gold = '#f0c040',
-    dark = '#a8781c',
-    light = '#fff0a0'
+  const gold = "#f0c040",
+    dark = "#a8781c",
+    light = "#fff0a0"
   ctx.fillStyle = dark
-  ctx.fillRect(x + 3, y, 3, 1) 
-  ctx.fillRect(x + 1, y + 2, 1, 2) 
+  ctx.fillRect(x + 3, y, 3, 1)
+  ctx.fillRect(x + 1, y + 2, 1, 2)
   ctx.fillRect(x + 7, y + 2, 1, 2)
   ctx.fillStyle = gold
-  ctx.fillRect(x + 3, y + 1, 3, 2) 
+  ctx.fillRect(x + 3, y + 1, 3, 2)
   ctx.fillRect(x + 2, y + 3, 5, 1)
-  ctx.fillRect(x + 1, y + 4, 7, 4) 
+  ctx.fillRect(x + 1, y + 4, 7, 4)
   ctx.fillRect(x + 2, y + 8, 5, 1)
-  ctx.fillRect(x + 3, y + 9, 3, 1) 
+  ctx.fillRect(x + 3, y + 9, 3, 1)
   ctx.fillStyle = dark
-  ctx.fillRect(x + 1, y + 6, 7, 1) 
+  ctx.fillRect(x + 1, y + 6, 7, 1)
   ctx.fillStyle = light
   if (Math.floor(frame / 20 + c) % 6 === 0) ctx.fillRect(x + 2, y + 4, 1, 2)
   else ctx.fillRect(x + 2, y + 4, 1, 1)
@@ -1140,15 +1515,15 @@ export function drawSeed(ctx, c, r, frame) {
     0,
     `rgba(220,30,50,${0.35 + 0.15 * Math.sin(frame / 8 + c)})`,
   )
-  halo.addColorStop(1, 'rgba(220,30,50,0)')
+  halo.addColorStop(1, "rgba(220,30,50,0)")
   ctx.fillStyle = halo
   ctx.fillRect(cx - 8, cy - 8, 16, 16)
-  ctx.fillStyle = '#7a0c1c'
+  ctx.fillStyle = "#7a0c1c"
   ctx.fillRect(cx - 2, cy - 3, 4, 6)
   ctx.fillRect(cx - 3, cy - 2, 6, 4)
-  ctx.fillStyle = '#c8203a'
+  ctx.fillStyle = "#c8203a"
   ctx.fillRect(cx - 2, cy - 2, 4, 4)
-  ctx.fillStyle = '#ff8a9a'
+  ctx.fillStyle = "#ff8a9a"
   ctx.fillRect(cx - 1, cy - 2, 1, 1)
 }
 
@@ -1156,17 +1531,17 @@ export function drawObol(ctx, c, r, frame) {
   const cx = c * TILE + 8,
     cy = r * TILE + 9 + Math.sin(frame / 14 + c) * 1
   const w = Math.max(1, Math.round(Math.abs(Math.cos(frame / 14 + c)) * 4))
-  ctx.fillStyle = '#5e646e'
+  ctx.fillStyle = "#5e646e"
   ctx.fillRect(cx - w - 1, cy - 4, w * 2 + 2, 8)
-  ctx.fillStyle = '#c8ccd4'
+  ctx.fillStyle = "#c8ccd4"
   ctx.fillRect(cx - w, cy - 4, w * 2, 8)
   ctx.fillRect(cx - w - 1, cy - 3, w * 2 + 2, 6)
   if (w > 2) {
-    ctx.fillStyle = '#8a909a'
+    ctx.fillStyle = "#8a909a"
     ctx.fillRect(cx - 1, cy - 2, 2, 3)
-  } 
+  }
   if (Math.floor(frame / 18 + c) % 5 === 0) {
-    ctx.fillStyle = '#ffffff'
+    ctx.fillStyle = "#ffffff"
     ctx.fillRect(cx - w, cy - 3, 1, 1)
   }
 }
@@ -1174,18 +1549,18 @@ export function drawObol(ctx, c, r, frame) {
 export function drawThrones(ctx, c, r, frame, offered = false) {
   const x = c * TILE,
     y = (r - 1) * TILE
-  const ob = '#0e0c12',
-    obHi = '#2a2636',
-    bronze = '#8a6430',
-    bronzeHi = '#c09048'
+  const ob = "#0e0c12",
+    obHi = "#2a2636",
+    bronze = "#8a6430",
+    bronzeHi = "#c09048"
   ctx.fillStyle = ob
-  ctx.fillRect(x, y + 27, 48, 5) 
+  ctx.fillRect(x, y + 27, 48, 5)
   ctx.fillStyle = obHi
   ctx.fillRect(x, y + 27, 48, 1)
   ctx.fillStyle = ob
   ctx.fillRect(x + 2, y + 2, 14, 25)
   ctx.fillRect(x + 1, y - 2, 3, 6)
-  ctx.fillRect(x + 14, y - 2, 3, 6) 
+  ctx.fillRect(x + 14, y - 2, 3, 6)
   ctx.fillStyle = bronze
   ctx.fillRect(x + 2, y + 16, 14, 2)
   ctx.fillRect(x + 2, y + 2, 1, 25)
@@ -1196,9 +1571,9 @@ export function drawThrones(ctx, c, r, frame, offered = false) {
   ctx.fillStyle = bronze
   ctx.fillRect(x + 32, y + 16, 14, 2)
   ctx.fillRect(x + 45, y + 6, 1, 21)
-  ctx.fillStyle = '#9a1428'
+  ctx.fillStyle = "#9a1428"
   ctx.fillRect(x + 37, y + 9, 4, 4)
-  ctx.fillStyle = '#e04a5a'
+  ctx.fillStyle = "#e04a5a"
   ctx.fillRect(x + 37, y + 9, 1, 1)
   ctx.fillStyle = bronze
   ctx.fillRect(x + 23, y + 18, 2, 9)
@@ -1218,18 +1593,18 @@ export function drawThrones(ctx, c, r, frame, offered = false) {
       0,
       `rgba(230,60,70,${0.45 + 0.15 * Math.sin(frame / 9)})`,
     )
-    glow.addColorStop(1, 'rgba(230,60,70,0)')
+    glow.addColorStop(1, "rgba(230,60,70,0)")
     ctx.fillStyle = glow
     ctx.fillRect(x + 2, y - 8, 44, 44)
-    ctx.fillStyle = '#c8203a'
+    ctx.fillStyle = "#c8203a"
     for (const dx of [-3, 0, 3]) ctx.fillRect(x + 23 + dx, y + 14, 2, 2)
   }
 }
 
 export function drawFerry(ctx, x, deckY, dir, sprites, frame, moving = false) {
-  const wood = '#2a1e14',
-    woodHi = '#4a3624',
-    woodDk = '#120c08'
+  const wood = "#2a1e14",
+    woodHi = "#4a3624",
+    woodDk = "#120c08"
   ctx.fillStyle = wood
   ctx.fillRect(x, deckY, 48, 4)
   ctx.fillRect(x + 2, deckY + 4, 44, 3)
@@ -1256,14 +1631,14 @@ export function drawFerry(ctx, x, deckY, dir, sprites, frame, moving = false) {
     deckY - 12,
     18,
   )
-  glow.addColorStop(0, `rgba(160,220,170,${0.35 * flick})`) 
-  glow.addColorStop(1, 'rgba(160,220,170,0)')
+  glow.addColorStop(0, `rgba(160,220,170,${0.35 * flick})`)
+  glow.addColorStop(1, "rgba(160,220,170,0)")
   ctx.fillStyle = glow
   ctx.fillRect(lan - 18, deckY - 30, 36, 36)
   ctx.fillStyle = `rgba(200,255,210,${flick})`
   ctx.fillRect(lan - 1, deckY - 14, 2, 3)
   const sx = dir > 0 ? x + 10 : x + 38
-  const anim = moving ? 'pole' : 'idle'
+  const anim = moving ? "pole" : "idle"
   const fr =
     Math.floor(frame / (moving ? 12 : 30)) %
     sprites.charon.meta.animations[anim].frames
@@ -1273,9 +1648,9 @@ export function drawFerry(ctx, x, deckY, dir, sprites, frame, moving = false) {
 export function drawCerberus(ctx, sprites, x, y, dir, anim, frame, postX) {
   const collarX = x + dir * 12,
     collarY = y - 14
-  ctx.fillStyle = '#3a3a40'
+  ctx.fillStyle = "#3a3a40"
   ctx.fillRect(postX - 1, y - 6, 3, 6)
-  ctx.fillStyle = '#5a5a62'
+  ctx.fillStyle = "#5a5a62"
   const links = 10
   for (let i = 0; i <= links; i++) {
     const t = i / links
@@ -1284,7 +1659,7 @@ export function drawCerberus(ctx, sprites, x, y, dir, anim, frame, postX) {
     ctx.fillRect(Math.round(lx), Math.round(ly), 2, 1)
   }
   const fr =
-    Math.floor(frame / (anim === 'run' ? 5 : 20)) %
+    Math.floor(frame / (anim === "run" ? 5 : 20)) %
     sprites.cerberus.meta.animations[anim].frames
   drawSprite(ctx, sprites.cerberus, anim, fr, x, y, dir < 0)
 }
@@ -1293,39 +1668,39 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
   const footX = e.c * TILE + TILE / 2
   const footY = (e.r + 1) * TILE
   switch (e.type) {
-    case 'spawn':
-      drawSprite(ctx, sprites.sally, 'idle', 0, footX, footY, false)
+    case "spawn":
+      drawSprite(ctx, sprites.sally, "idle", 0, footX, footY, false)
       break
-    case 'exit':
+    case "exit":
       drawExit(ctx, e.c, e.r, zone, true, frame, e.style)
       break
-    case 'relic':
+    case "relic":
       drawRelic(ctx, e.c, e.r, frame)
       break
-    case 'seed':
+    case "seed":
       drawSeed(ctx, e.c, e.r, frame)
       break
-    case 'obol':
+    case "obol":
       drawObol(ctx, e.c, e.r, frame)
       break
-    case 'labrys':
+    case "labrys":
       drawLabrys(ctx, e.c, e.r, frame)
       break
-    case 'torch':
+    case "torch":
       drawTorch(ctx, e.c, e.r, frame)
       break
-    case 'fruit':
+    case "fruit":
       drawFruit(ctx, e.c * TILE + 8, e.r * TILE + 9, frame)
       break
-    case 'tantalus':
+    case "tantalus":
       drawTantalus(ctx, sprites, e.c, e.r, frame)
       break
-    case 'eurydice':
+    case "eurydice":
       ctx.globalAlpha = 0.85
       drawSprite(
         ctx,
         sprites.eurydice,
-        'drift',
+        "drift",
         Math.floor(frame / 12) % 4,
         footX,
         footY,
@@ -1333,13 +1708,13 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       )
       ctx.globalAlpha = 1
       break
-    case 'sisyphus': {
+    case "sisyphus": {
       const d = (e.dir ?? -1) < 0 ? -1 : 1
       const sx = e.c * TILE + TILE
       drawSprite(
         ctx,
         sprites.sisyphus,
-        'push',
+        "push",
         Math.floor(frame / 15) % 4,
         sx - d * 4,
         footY,
@@ -1348,7 +1723,7 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       drawBoulder(ctx, sx + d * 9, footY - 7, 0)
       break
     }
-    case 'wheel':
+    case "wheel":
       drawWheel(
         ctx,
         e.c * TILE + 2 * TILE,
@@ -1357,12 +1732,12 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
         frame,
       )
       break
-    case 'statue':
+    case "statue":
       drawStatue(ctx, sprites, e.c, e.r, e.variant ?? 0)
       break
-    case 'sandals':
-    case 'shield':
-    case 'helm':
+    case "sandals":
+    case "shield":
+    case "helm":
       drawGift(
         ctx,
         e.type,
@@ -1371,57 +1746,99 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
         frame,
       )
       break
-    case 'medusa':
+    case "medusa":
       drawMedusa(
         ctx,
         sprites,
         e.c * TILE + TILE,
         footY,
         (e.dir ?? -1) < 0 ? -1 : 1,
-        'rest',
+        "rest",
         frame,
       )
       break
-    case 'minotaur':
+    case "ingot":
+      drawIngot(ctx, e.c, e.r, e.variant ?? 0, frame)
+      break
+    case "forge":
+      drawForge(ctx, sprites, e.c, e.r, frame, [], false)
+      break
+    case "gong":
+      drawGong(ctx, e.c, e.r, frame, 0)
+      break
+    case "geyser":
+      drawGeyser(ctx, e.c, e.r, (frame + (e.variant ?? 0) * 65) % GEYSER.cycle)
+      break
+    case "lift": {
+      const top = (e.r + 1) * TILE - (3 + (e.variant ?? 0)) * TILE
+      drawLift(ctx, e.c * TILE, (e.r + 1) * TILE, 32, top)
+      break
+    }
+    case "gear": {
+      const R = 32 + 8 * (e.variant ?? 0),
+        cx = e.c * TILE + 8,
+        cy = (e.r + 1) * TILE
+      const a = frame * 0.012
+      const gs = [0, 1, 2, 3].map((k) => {
+        const aa = a + (k * Math.PI) / 2
+        const px = cx + Math.cos(aa) * R,
+          py = cy + Math.sin(aa) * R
+        return { pinX: px, pinY: py, x: px - 11, y: py, w: 22 }
+      })
+      drawGear(ctx, cx, cy, R, a, gs)
+      break
+    }
+    case "maiden":
       drawSprite(
         ctx,
-        sprites.minotaur,
-        'walk',
+        sprites.maiden,
+        "walk",
         Math.floor(frame / 10) % 4,
         e.c * TILE + TILE,
         footY,
         (e.dir ?? 1) < 0,
       )
       break
-    case 'thrones':
+    case "minotaur":
+      drawSprite(
+        ctx,
+        sprites.minotaur,
+        "walk",
+        Math.floor(frame / 10) % 4,
+        e.c * TILE + TILE,
+        footY,
+        (e.dir ?? 1) < 0,
+      )
+      break
+    case "thrones":
       drawThrones(ctx, e.c, e.r, frame, false)
       break
-    case 'ferry':
+    case "ferry":
       drawFerry(ctx, e.c * TILE, footY, 1, sprites, frame, false)
       break
-    case 'skeleton':
+    case "skeleton":
       drawSprite(
         ctx,
         sprites.skeleton,
-        'walk',
+        "walk",
         Math.floor(frame / 8) % 4,
         footX,
         footY,
         e.dir < 0,
       )
       break
-    case 'shade':
+    case "shade":
       drawSprite(
         ctx,
         sprites.shade,
-        'drift',
+        "drift",
         Math.floor(frame / 10) % 4,
         footX,
         footY,
         false,
       )
       break
-    case 'cerberus': {
+    case "cerberus": {
       const cx = e.c * TILE + TILE
       drawCerberus(
         ctx,
@@ -1429,7 +1846,7 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
         cx,
         footY,
         (e.dir ?? -1) < 0 ? -1 : 1,
-        'idle',
+        "idle",
         frame,
         cx,
       )
@@ -1439,7 +1856,7 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
 }
 
 export function drawGrid(ctx) {
-  ctx.fillStyle = 'rgba(201,164,90,0.10)'
+  ctx.fillStyle = "rgba(201,164,90,0.10)"
   for (let c = 1; c < COLS; c++) ctx.fillRect(c * TILE, 0, 1, VIEW_H)
   for (let r = 1; r < ROWS; r++) ctx.fillRect(0, r * TILE, VIEW_W, 1)
 }

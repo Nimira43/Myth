@@ -978,6 +978,123 @@ def make_statues():
     build_sheet("statues", [("poses", [statue(k) for k in range(4)], 1, False)], hexc("#1a1816"))
 
 
+# ================================================================ HEPHAESTUS
+# The smith of the gods: broad-shouldered, bearded, in a leather apron,
+# one leg lame (Iliad XVIII), forever at the anvil.
+H_SKIN = hexc("#b07a52")
+H_SKIN_SH = hexc("#86583a")
+H_BEARD = hexc("#3a2418")
+H_APRON = hexc("#5a3a22")
+H_APRON_SH = hexc("#3e2816")
+H_HAMMER = hexc("#5a5a62")
+H_HAFT = hexc("#6a4a2a")
+
+
+def hephaestus(raise_):
+    """raise_: hammer angle, 0 = struck down on the anvil, 1 = high overhead."""
+    f = Frame(28, 32)
+    hipx, hipy = 11, 21
+    sh = (hipx + 2, hipy - 9)
+    # the lame leg bent, the good leg braced
+    limb(f, (hipx - 1, hipy), 5, -15, 6, 25, H_SKIN_SH, thick=2)
+    limb(f, (hipx + 2, hipy), 5, 10, 6, -5, H_SKIN, thick=2)
+    # broad torso
+    for y in range(int(sh[1]), hipy + 1):
+        t = (y - sh[1]) / (hipy - sh[1])
+        half = 5 - t * 1.5
+        cx = sh[0] + (hipx - sh[0]) * t
+        for x in range(int(cx - half), int(cx + half) + 1):
+            f.put(x, y, H_SKIN_SH if x < cx - half + 2 else H_SKIN)
+    # leather apron
+    f.rect(hipx - 3, sh[1] + 4, 8, 11, H_APRON)
+    f.rect(hipx - 3, sh[1] + 4, 2, 11, H_APRON_SH)
+    # head with a great beard
+    hx, hy = int(sh[0]) - 3, int(sh[1]) - 8
+    f.bitmap(hx, hy, [
+        ".BBBB.",
+        "BSSSSB",
+        "SSSSES",
+        "SSSSSS",
+        "BBSSBB",
+        "BBBBBB",
+        ".BBBB.",
+        "..BB..",
+    ], {"B": H_BEARD, "S": H_SKIN, "E": hexc("#1a1010")})
+    # hammer arm
+    ang = 40 + raise_ * 105
+    elbow = polar((sh[0] + 1, sh[1] + 1), 5, ang)
+    hand = polar(elbow, 5, ang + 10)
+    f.line((sh[0] + 1, sh[1] + 1), elbow, H_SKIN, 2)
+    f.line(elbow, hand, H_SKIN, 2)
+    head = polar(hand, 5, ang + 10)
+    f.line(hand, head, H_HAFT)
+    f.rect(head[0] - 2, head[1] - 2, 5, 4, H_HAMMER)
+    f.put(head[0] - 2, head[1] - 2, hexc("#8a8a94"))
+    return f
+
+
+def make_hephaestus():
+    build_sheet("hephaestus", [("hammer", [hephaestus(1.0), hephaestus(0.55), hephaestus(0.0)], 6, True)], hexc("#000000"))
+
+
+# ================================================================ GOLDEN MAIDENS
+# "Handmaids of gold, like living young women, with minds and voices and
+# strength" (Iliad XVIII): Hephaestus's automatons, here armed with spears.
+GOLD_A = hexc("#d8a838")
+GOLD_HI = hexc("#f8e080")
+GOLD_SH = hexc("#8a6418")
+GOLD_EYE = hexc("#40e8ff")
+
+
+def maiden(pose, spear_reach=0):
+    f = Frame(32, 32)
+    hipx, hipy = 14, 20 + pose.get("bob", 0)
+    sh = (hipx, hipy - 8)
+    limb(f, sh, 4, pose["fa"], 4, pose["fe"], GOLD_SH, thick=2)
+    # long gilded gown
+    for y in range(int(sh[1]), 31):
+        t = (y - sh[1]) / (31 - sh[1])
+        half = 2 + t * 4
+        for x in range(int(sh[0] - half), int(sh[0] + half) + 1):
+            col = GOLD_SH if x < sh[0] - half + 1.5 else GOLD_HI if x > sh[0] + half - 1 else GOLD_A
+            if y == int(sh[1]) + 7:
+                col = GOLD_SH                      # a girdle at the waist
+            f.put(x, y, col)
+    # head: smooth gold, glowing eyes, braided hair
+    hx, hy = int(sh[0]) - 3, int(sh[1]) - 7
+    f.bitmap(hx, hy, [
+        ".HHHH.",
+        "HGGGGH",
+        "HGGGEG",
+        "HGGGGG",
+        "HHGGG.",
+        "HH....",
+        "H.....",
+    ], {"H": GOLD_SH, "G": GOLD_A, "E": GOLD_EYE})
+    # spear arm and spear, levelled forward
+    elbow = polar((sh[0] + 1, sh[1] + 2), 4, pose["na"])
+    hand = polar(elbow, 4, pose["ne"])
+    f.line((sh[0] + 1, sh[1] + 2), elbow, GOLD_HI, 2)
+    f.line(elbow, hand, GOLD_HI, 2)
+    butt = (hand[0] - 7 + spear_reach, hand[1])
+    tip = (hand[0] + 3 + spear_reach, hand[1])
+    f.line(butt, tip, hexc("#6a4a2a"))
+    f.line(tip, (tip[0] + 3, tip[1]), hexc("#d8dce4"))
+    f.put(tip[0] + 3, tip[1], hexc("#ffffff"))
+    return f
+
+
+def make_maiden():
+    legs_bob = [0, -1, 0, -1]
+    walk = [maiden(dict(fa=-10 + i * 6, fe=0, na=70, ne=90, bob=legs_bob[i])) for i in range(4)]
+    thrust = [
+        maiden(dict(fa=-10, fe=0, na=60, ne=80), spear_reach=-4),   # draw back
+        maiden(dict(fa=-10, fe=0, na=85, ne=90), spear_reach=5),    # thrust
+        maiden(dict(fa=-10, fe=0, na=75, ne=88), spear_reach=2),    # recover
+    ]
+    build_sheet("maiden", [("walk", walk, 6, True), ("thrust", thrust, 8, False)], hexc("#1a1206"))
+
+
 if __name__ == "__main__":
     make_skeleton()
     make_sally()
@@ -991,3 +1108,5 @@ if __name__ == "__main__":
     make_medusa()
     make_perseus()
     make_statues()
+    make_hephaestus()
+    make_maiden()

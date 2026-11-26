@@ -456,6 +456,150 @@
         ]
       },
       {
+        "name": "The Forge of Etna",
+        "setting": "forge",
+        "intro": "When Thetis came to him in tears for her son, the lame god of the forge cast into his fire unwearying bronze and tin, precious gold and silver, and made Achilles a shield with the whole world upon it. Bring Hephaestus his four metals, one at a time, for they are heavy. Mind the wheels. A gong turns every one of them back.",
+        "cutscene": "",
+        "tiles": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "..IIIIIII..........IIIIII..III..",
+          "................................",
+          "................................",
+          "................................",
+          "..........IIIIII................",
+          "................................",
+          "...................IIIIII..III..",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "########.....######.....########",
+          "########LLLLL######LLLLL########",
+          "########LLLLL######LLLLL########"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 3,
+            "r": 16
+          },
+          {
+            "type": "lift",
+            "c": 0,
+            "r": 16,
+            "variant": 8
+          },
+          {
+            "type": "lift",
+            "c": 30,
+            "r": 16,
+            "variant": 2
+          },
+          {
+            "type": "gong",
+            "c": 5,
+            "r": 16
+          },
+          {
+            "type": "geyser",
+            "c": 6,
+            "r": 16,
+            "variant": 0
+          },
+          {
+            "type": "gear",
+            "c": 10,
+            "r": 16,
+            "variant": 1
+          },
+          {
+            "type": "gear",
+            "c": 21,
+            "r": 16,
+            "variant": 1
+          },
+          {
+            "type": "gear",
+            "c": 26,
+            "r": 8,
+            "variant": 2
+          },
+          {
+            "type": "forge",
+            "c": 14,
+            "r": 16
+          },
+          {
+            "type": "gong",
+            "c": 17,
+            "r": 16
+          },
+          {
+            "type": "gong",
+            "c": 25,
+            "r": 16
+          },
+          {
+            "type": "geyser",
+            "c": 26,
+            "r": 16,
+            "variant": 2
+          },
+          {
+            "type": "exit",
+            "c": 27,
+            "r": 16,
+            "style": "cave"
+          },
+          {
+            "type": "gong",
+            "c": 19,
+            "r": 11
+          },
+          {
+            "type": "maiden",
+            "c": 4,
+            "r": 5,
+            "dir": 1
+          },
+          {
+            "type": "maiden",
+            "c": 21,
+            "r": 11,
+            "dir": -1
+          },
+          {
+            "type": "ingot",
+            "c": 7,
+            "r": 5,
+            "variant": 0
+          },
+          {
+            "type": "ingot",
+            "c": 20,
+            "r": 11,
+            "variant": 1
+          },
+          {
+            "type": "ingot",
+            "c": 29,
+            "r": 5,
+            "variant": 2
+          },
+          {
+            "type": "ingot",
+            "c": 11,
+            "r": 9,
+            "variant": 3
+          }
+        ]
+      },
+      {
         "name": "The Field of Ares",
         "tiles": [
           "................................",
@@ -535,9 +679,9 @@
           }
         ],
         "setting": "storm",
-        "intro": "In the Field of Ares, Jason sowed the dragon\u2019s teeth, and armed men sprang from the furrows."
+        "intro": "In the Field of Ares, Jason sowed the dragon’s teeth, and armed men sprang from the furrows."
       }
     ]
   },
-  "starterVersion": 5
+  "starterVersion": 6
 }

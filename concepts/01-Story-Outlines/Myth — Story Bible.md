@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-22nd November 2026
+26th November 2026
 
 ## Premise
 
@@ -242,6 +242,13 @@ These replace the matching entries in the level outlines draft. Every other leve
   4. He turns his back to Medusa's temple and walks backwards towards it, watching her in the polished shield.
   5. Fade to black before the deed. The Keeper: "And so it was that Perseus came to the isle of the Gorgons…" Then "The tale is remembered."
 - **For later:** the same cutscene system can give Theseus, Jason and Beowulf their moments.
+
+**6. The Forge of Etna (Hephaestus and the Shield of Achilles)** *(built)*
+
+- **The myth:** in *Iliad* XVIII Thetis comes weeping to Hephaestus for armour for her son. He throws bronze, tin, gold and silver into his fire and makes Achilles a shield with the whole world on it. Homer puts the forge on Olympus; the forge under Etna comes from later tradition. Homer also gives him golden maidens who move and help him, and here they patrol his catwalks with spears.
+- **Level goal (changed):** the four metals are now the goal. Sally carries one ingot at a time to Hephaestus: bronze from the high west ledge, tin from the catwalk, gold from the high east ledge, silver from the middle ledge. When all four are in, he lifts the Shield of Achilles from the fire and the way out opens.
+- **The machine:** chain lifts at each side. Three great gears carry Sally on platforms around their rims, but the two by the chasms dip into the magma if she stays on too long. Bronze gongs (press UP) reverse every gear at once, so each journey back means striking a gong. Lava geysers erupt beside the gongs.
+- **Why it matters:** the grey water has put out the forge. Without the shield, Achilles' story cannot reach its end, which is his death at Troy, and the Keeper will not soften that.
 
 **7. The Strait of Anthemoessa (The Sirens)**
 

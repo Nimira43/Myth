@@ -1,7 +1,10 @@
 # Myth
+
 ## by Nick Rabone
 
-A single-screen puzzle platformer in the spirit of Manic Miner, Technician Ted and Jet Set Willy. Mythology is the theme, played straight and dark. In 1992, music journalist Sally Miller breaks down in a storm and takes shelter in the House of Lost Tales, whose doors open onto nine **Zones**: Greek, Egyptian, Celtic (Irish), Welsh, Anglo-Saxon, Germanic, Finnish, Slavic and Norse. Each zone holds a run of self-contained **Levels**. The full story lives in the Myth Story Bible.
+A single-screen puzzle platformer in the spirit of Manic Miner, Technician Ted and Jet Set Willy. Mythology is the theme, played straight and dark.
+
+In 1992, music journalist Sally Miller breaks down in a storm and takes shelter in the House of Lost Tales, whose doors open onto nine **Zones**: Greek, Egyptian, Celtic (Irish), Welsh, Anglo-Saxon, Germanic, Finnish, Slavic and Norse. Each zone holds a run of self-contained **Levels**. The full story lives in the Myth Story Bible.
 
 Stack: Vite + vanilla JS + Canvas2D. No framework.
 
@@ -22,6 +25,7 @@ npm run dev
 - **Greek 3: Where Orpheus Looked Back**. A dark, foggy climb with Eurydice's shade following a few steps behind and a faint lyre playing. Turn back towards her and she is lost. At the threshold she whispers farewell and fades, as the myth says she must.
 - **Greek 4: The Labyrinth of Knossos**. Torchlit darkness, four bronze double axes (labrys) hidden in dead ends, and the Minotaur patrolling the great hall. Ariadne's thread unspools behind Sally and winds back up as she retraces her steps. If the Minotaur tramples it, she must find the glowing loose end, because the way out only opens when the thread is whole.
 - **Greek 5: The Isle of the Gorgons**. A storm-lashed ruin at the edge of the world, full of statues of those who looked. Medusa rests, wakes with a hiss, then gazes the way she faces; anyone in her sight facing her turns to stone. Gather Perseus's three scattered gifts: the winged sandals (higher jumps), Athena's shield (hold SHIFT to raise it and walk safely with your back turned) and the Helm of Darkness. Then lay them on the shore stone, and Perseus arrives in the game's first cutscene.
+- **Greek 6: The Forge of Etna**. Inside the volcano, Hephaestus hammers at his anvil above rivers of magma. Carry him the four metals of Achilles' shield (bronze, tin, gold and silver, *Iliad* XVIII) one ingot at a time, riding chain lifts and the rims of great turning gears. Strike a bronze gong (UP) to reverse every gear at once. Dodge the lava geysers and the golden maidens with their spears. When all four are delivered he forges the Shield of Achilles and the way out opens.
 - **Greek 6: The Field of Ares**, the original test level.
 
 ## Editor
@@ -60,9 +64,11 @@ Everything autosaves to `localStorage`. When the starter set gains new levels, t
 | `w` | Swamp | Platform that slows you down |
 | `d` | Dirt | Solid on every side |
 | `~` | Water | Deadly |
+| `L` | Magma | Deadly, glowing and churning |
 | `l` | Grey Water | Deadly: the water of forgetting (Lethe) |
 | `=` | Wood | Plank platform |
 | `M` | Marble | Platform: palace balconies |
+| `I` | Iron Catwalk | Platform: riveted iron grating |
 | `H` | Ladder | Climbable. The top rung can be stood on |
 | `T` | Tree | A dead tree. Its top tile's branches are a platform |
 | `#` | Stone | Solid wall |
@@ -105,9 +111,16 @@ Ground tiles draw as thin 8px ledges unless more ground is stacked below them, w
 | Ixion's wheel | 4×4 | A burning wheel turning in place; its three rim fires kill. Click again to reverse the spin |
 | Medusa | 2×2 | Rests (2.8 s), wakes with a hiss (0.75 s), gazes (2.3 s), then turns about. Her gaze is a 90° cone, 15 tiles long. Sally turns to stone if she is in it, facing Medusa, with no solid tile or statue in between, and not climbing or behind a raised shield |
 | Minotaur | 2×2 | Patrols his floor. When Sally is ahead of him on the same level with no wall between (9 tiles), he paws the ground, then charges until he hits a wall (stunned for 1⅔ seconds) or runs out of floor. Tramples Ariadne's thread |
+| Forge of Hephaestus | 3×2 | Hephaestus at his anvil. Walk into it carrying an ingot to deliver it; when every ingot is in, the Shield of Achilles is forged and the exit opens |
+| Ingot | 1×1 | Bronze, tin, gold or silver (click again to change metal). Sally carries one at a time |
+| Chain lift | 2×1 | Rises 3–15 tiles (click again to change), pausing at each end. Step on, or let it scoop you up from below |
+| Great gear | 1×1 (centre) | A cog with four platforms on its rim, radius 2–6 tiles (click again to change). Ride it, but step off before it dips into the magma |
+| Bronze gong | 1×2 | Press UP beside it: every gear in the level reverses |
+| Lava geyser | 1×1 | Bubbles, then erupts four tiles high. Click again to change its timing (4 phases) |
+| Golden maiden | 2×2 | Hephaestus's living bronze attendant. Patrols her floor and thrusts her spear every few seconds |
 | Cerberus | 2×2 | Chained to his stake (3 tiles of chain). Lunges only when Sally moves towards the exit within his reach, then pads back and rests for 2½ seconds. Jump over him while he sleeps |
 
-The editor draws each ferry's route and Cerberus's chain reach on the level. Each level can have an **Ending** ("Perseus arrives on the shore" plays the cutscene when the exit is reached). Each level also has a **Setting**: outdoor storm; underworld, with no sky and rising embers; labyrinth, which is torchlit darkness with Ariadne's thread tied to the exit; or ascent, which is dark and foggy with a synthesised lyre, and a **Keeper's note** shown on its title card.
+The editor draws each ferry's route and Cerberus's chain reach on the level. Each level can have an **Ending** ("Perseus arrives on the shore" plays the cutscene when the exit is reached). Each level also has a **Setting**: outdoor storm; underworld, with no sky and rising embers; labyrinth, which is torchlit darkness with Ariadne's thread tied to the exit; ascent, which is dark and foggy with a synthesised lyre; or the forge, a cavern of rising sparks and magma glow, and a **Keeper's note** shown on its title card.
 
 ## Level format
 
@@ -145,6 +158,8 @@ This writes `public/sprites/<name>.png` plus `<name>.json`, which holds frame si
 - **medusa**: rest (4), wake (2), gaze (4). Frames are 32×36, with serpent hair that writhes in every frame
 - **perseus**: idle (1), walk (4); the gifts are drawn on top in code
 - **statues**: four poses
+- **hephaestus**: hammer (3). Frames are 28×32
+- **maiden**: walk (4), thrust (3). Frames are 32×32
 - **cerberus**: idle (2), run (4), rest (1). Frames are 44×28, with three heads and a serpent for a tail, after Apollodorus
 
 The skeleton is drawn as a bone rig: limbs are lines from joint angles, and the skull and crest are small bitmaps. A new pose is just a new set of angles.

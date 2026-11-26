@@ -39,6 +39,15 @@ import {
   updateWeather,
   drawWeatherBack,
   drawWeatherFront,
+  drawLift,
+  drawGear,
+  drawGong,
+  drawGeyser,
+  GEYSER,
+  drawIngot,
+  drawIngotBar,
+  drawForge,
+  METALS,
 } from '../render.js'
 import {
   unlockAudio,
@@ -48,6 +57,9 @@ import {
   hiss,
   stoneCrack,
   waves,
+  gong,
+  clang,
+  whoosh,
 } from '../audio.js'
 import { drawSprite, frameAt } from '../sprites.js'
 import { cloneLevel, ferryRoute } from '../level.js'
@@ -63,7 +75,7 @@ const KEYS = {
 
 const FERRY_W = 48
 const FERRY_SPEED = 0.9
-const FERRY_BOARD_DELAY = 30 
+const FERRY_BOARD_DELAY = 30
 const SHADE_SPEED = 0.5
 const SHADE_BOX = { w: 10, h: 26 }
 const CERBERUS = {
@@ -86,7 +98,7 @@ const MINOTAUR = {
   w: 16,
   h: 32,
 }
-const THREAD_STEP = 6 
+const THREAD_STEP = 6
 const LIGHT = {
   sally: 62,
   torch: 46,
@@ -98,7 +110,7 @@ const LIGHT = {
 const FRUIT = { sense: 44, flee: 1.3, home: 0.3 }
 const BOULDER = { r: 7, speed: 1.5, push: 150, life: 2400 }
 const WHEEL_SPIN = 0.025
-const EURYDICE_GAP = 34 
+const EURYDICE_GAP = 34
 const MEDUSA = {
   rest: 170,
   wake: 45,
@@ -125,6 +137,11 @@ const SCENE = {
   text: 1000,
 }
 
+const LIFT = { speed: 0.8, wait: 50, w: 32 }
+const GEAR = { spin: 0.012, gondolaW: 22 }
+const MAIDEN = { walk: 0.5, every: 160, thrust: 30, w: 12, h: 28, reach: 18 }
+const GONG_COOLDOWN = 60
+
 const overlap = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t
 
 export class Game {
@@ -139,12 +156,12 @@ export class Game {
     this.setting = this.source.setting ?? 'storm'
     this.weather = createWeather(
       7,
-      ['underworld', 'labyrinth', 'ascent'].includes(this.setting)
+      ['underworld', 'labyrinth', 'ascent', 'forge'].includes(this.setting)
         ? this.setting
         : 'storm',
     )
     this.lyreT = 60
-    this.intro = { t: 0 } 
+    this.intro = { t: 0 }
     unlockAudio()
     this.reset()
   }
@@ -216,7 +233,7 @@ export class Game {
         minX,
         maxX,
         vx: 0,
-        dir: x - minX <= maxX - x ? 1 : -1, 
+        dir: x - minX <= maxX - x ? 1 : -1,
         boardT: 0,
         waitForLeave: false,
         warned: false,
@@ -264,6 +281,7 @@ export class Game {
       angle: 0,
       fires: [],
     }))
+    // the ascent: Eurydice's shade follows Sally's exact path
     const eu = ents.find((e) => e.type === 'eurydice')
     this.eury = eu
       ? {
@@ -301,6 +319,80 @@ export class Game {
       this.thread = { points: [anchor], broken: false }
     }
 
+    this.lifts = of('lift').map((e) => {
+      const base = (e.r + 1) * TILE
+      return {
+        x: e.c * TILE,
+        y: base,
+        px: e.c * TILE,
+        py: base,
+        w: LIFT.w,
+        base,
+        top: base - (3 + (e.variant ?? 0)) * TILE,
+        dir: -1,
+        wait: LIFT.wait,
+      }
+    })
+    this.gears = of('gear').map((e) => ({
+      cx: e.c * TILE + 8,
+      cy: (e.r + 1) * TILE,
+      R: 32 + 8 * (e.variant ?? 0),
+      angle: 0,
+      gondolas: [0, 1, 2, 3].map(() => ({
+        x: 0,
+        y: 0,
+        px: 0,
+        py: 0,
+        w: GEAR.gondolaW,
+        pinX: 0,
+        pinY: 0,
+      })),
+    }))
+    this.gearDir = 1
+    this.placeGondolas(true)
+    this.movers = [...this.lifts, ...this.gears.flatMap((g) => g.gondolas)]
+    this.gongs = of('gong').map((e) => ({
+      c: e.c,
+      r: e.r,
+      cool: 0,
+      swing: 0,
+      near: false,
+    }))
+    this.geysers = of('geyser').map((e) => ({
+      c: e.c,
+      r: e.r,
+      phase: (e.variant ?? 0) * 65,
+      top: null,
+    }))
+    this.maidens = of('maiden').map((e) => {
+      const x = e.c * TILE + TILE,
+        y = (e.r + 1) * TILE
+      const [minX, maxX] = this.walkRange(e.c, e.r + 1)
+      return {
+        x,
+        y,
+        dir: (e.dir ?? 1) < 0 ? -1 : 1,
+        minX,
+        maxX,
+        state: 'walk',
+        timer: MAIDEN.every,
+        t: 0,
+      }
+    })
+    this.ingots = of('ingot').map((e) => ({
+      c: e.c,
+      r: e.r,
+      metal: (e.variant ?? 0) % 4,
+      got: false,
+      warned: false,
+    }))
+    this.forge = ents.find((e) => e.type === 'forge') ?? null
+    this.carrying = null
+    this.delivered = []
+    this.forged = false
+    this.gongHint = false
+    this.tick = 0
+
     this.msg = null
     this.thronesWarned = false
     this.exitWarned = false
@@ -337,6 +429,7 @@ export class Game {
     if (c.gifts < c.giftsTotal) return false
     if (this.eury && this.eury.lost) return false
     if (this.thread && this.thread.broken) return false
+    if (this.forge && !this.forged) return false
     if (this.thrones) return this.offered
     return c.seeds >= this.seedsTotal
   }
@@ -354,7 +447,7 @@ export class Game {
     if (this.intro && this.intro.t > 20) {
       this.intro = null
       return
-    } 
+    }
     if (e.code === 'KeyR') {
       this.reset()
       return
@@ -386,8 +479,9 @@ export class Game {
   }
 
   code(c, r) {
+    r = Math.floor(r)
     if (r < 0 || r >= ROWS) return EMPTY
-    if (c < 0 || c >= COLS) return '#' 
+    if (c < 0 || c >= COLS) return '#'
     const ch = this.tiles[r][c]
     if (
       TILE_BY_CODE[ch]?.behaviour === 'crumble' &&
@@ -409,8 +503,8 @@ export class Game {
     const b = this.behaviour(c, r)
     if (b === 'solid' || b === 'platform' || b === 'crumble' || b === 'slow')
       return true
-    if (b === 'ladder') return this.code(c, r - 1) !== 'H' 
-    if (b === 'tree') return this.code(c, r - 1) !== 'T' 
+    if (b === 'ladder') return this.code(c, r - 1) !== 'H'
+    if (b === 'tree') return this.code(c, r - 1) !== 'T'
     return false
   }
 
@@ -436,6 +530,31 @@ export class Game {
         return f
     }
     return null
+  }
+
+  walkRange(c, r) {
+    const ok = (cc) =>
+      cc >= 0 &&
+      cc < COLS &&
+      this.isStandable(cc, r) &&
+      !this.isSolid(cc, r - 1)
+    let a = c,
+      b = c
+    while (ok(a - 1)) a--
+    while (ok(b + 1)) b++
+    return [a * TILE + 8, (b + 1) * TILE - 8]
+  }
+
+  overMover(x, m) {
+    return x + HERO_BOX.w / 2 > m.x + 1 && x - HERO_BOX.w / 2 < m.x + m.w - 1
+  }
+
+  moverAt(x, y, tol = 1.5) {
+    return (
+      this.movers.find(
+        (m) => Math.abs(m.y - y) <= tol && this.overMover(x, m),
+      ) ?? null
+    )
   }
 
   supported(x, y, w) {
@@ -500,7 +619,9 @@ export class Game {
       this.lyreT = 170 + Math.floor(Math.random() * 120)
     }
 
+    this.tick++
     this.updateFerries()
+    this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
     this.updateShades()
@@ -512,7 +633,140 @@ export class Game {
     for (const w of this.wheels) w.angle += WHEEL_SPIN * w.dir
     this.updateEurydice()
     this.updateMedusas()
+    this.updateForge()
     this.checkPickupsAndDanger()
+  }
+
+  placeGondolas(first = false) {
+    for (const g of this.gears) {
+      g.gondolas.forEach((m, k) => {
+        const a = g.angle + (k * Math.PI) / 2
+        m.pinX = g.cx + Math.cos(a) * g.R
+        m.pinY = g.cy + Math.sin(a) * g.R
+        m.px = first ? m.pinX - m.w / 2 : m.x
+        m.py = first ? m.pinY : m.y
+        m.x = m.pinX - m.w / 2
+        m.y = m.pinY
+      })
+    }
+  }
+
+  updateMovers() {
+    for (const L of this.lifts) {
+      L.px = L.x
+      L.py = L.y
+      if (L.wait > 0) {
+        L.wait--
+        continue
+      }
+      L.y += L.dir * LIFT.speed
+      if (L.dir < 0 && L.y <= L.top) {
+        L.y = L.top
+        L.dir = 1
+        L.wait = LIFT.wait
+      } else if (L.dir > 0 && L.y >= L.base) {
+        L.y = L.base
+        L.dir = -1
+        L.wait = LIFT.wait
+      }
+    }
+    for (const g of this.gears) g.angle += GEAR.spin * this.gearDir
+    this.placeGondolas()
+
+    const h = this.hero
+    if (h.state !== 'ground' || this.status !== 'playing') return
+    if (h.mover) {
+      this.moveX(h, HERO_BOX.w, HERO_BOX.h, h.mover.x - h.mover.px)
+      h.y = h.mover.y
+      return
+    }
+    for (const m of this.movers) {
+      if (
+        m.y < m.py &&
+        m.y < h.y &&
+        m.py >= h.y - 0.5 &&
+        this.overMover(h.x, m)
+      ) {
+        h.mover = m
+        h.y = m.y
+        return
+      }
+    }
+  }
+
+  updateForge() {
+    const h = this.hero
+    const box = {
+      l: h.x - HERO_BOX.w / 2,
+      r: h.x + HERO_BOX.w / 2,
+      t: h.y - HERO_BOX.h,
+      b: h.y,
+    }
+    for (const g of this.gongs) {
+      if (g.cool > 0) g.cool--
+      g.swing = Math.max(0, g.swing - 0.008)
+      const near = overlap(box, {
+        l: g.c * TILE,
+        r: g.c * TILE + TILE,
+        t: (g.r - 1) * TILE,
+        b: (g.r + 1) * TILE,
+      })
+      if (near && !g.near && !this.gongHint) {
+        this.gongHint = true
+        this.say('A great bronze gong. Press UP to strike it.', 150)
+      }
+      g.near = near
+      if (near && this.pressed('up') && g.cool === 0 && h.state === 'ground') {
+        g.cool = GONG_COOLDOWN
+        g.swing = 1
+        this.gearDir = -this.gearDir
+        gong()
+        this.say(
+          'The gong booms through the mountain, and every wheel turns back.',
+          150,
+        )
+      }
+    }
+    for (const gy of this.geysers) {
+      const t = (this.tick + gy.phase) % GEYSER.cycle
+      if (t === GEYSER.idle + GEYSER.bubble) whoosh()
+    }
+    for (const m of this.maidens) {
+      m.t++
+      if (m.state === 'walk') {
+        m.x += m.dir * MAIDEN.walk
+        if (m.x <= m.minX) {
+          m.x = m.minX
+          m.dir = 1
+        }
+        if (m.x >= m.maxX) {
+          m.x = m.maxX
+          m.dir = -1
+        }
+        if (--m.timer <= 0) {
+          m.state = 'thrust'
+          m.timer = MAIDEN.thrust
+        }
+      } else if (--m.timer <= 0) {
+        m.state = 'walk'
+        m.timer = MAIDEN.every
+      }
+    }
+    if (this.forge && !this.forged && this.tick % 30 === 20) clang(0.025)
+  }
+
+  spearBox(m) {
+    if (m.state !== 'thrust') return null
+    const k = MAIDEN.thrust - m.timer
+    if (k < 8 || k > 24) return null
+    const near = m.x + m.dir * 6,
+      far = m.x + m.dir * (6 + MAIDEN.reach)
+    return {
+      l: Math.min(near, far),
+      r: Math.max(near, far),
+      t: m.y - 21,
+      b: m.y - 15,
+    }
   }
 
   updateFerries() {
@@ -521,6 +775,7 @@ export class Game {
       const aboard =
         h.state === 'ground' && this.ferryAt(h.x, h.y, HERO_BOX.w) === f
       if (f.vx) {
+        // sailing: carry Sally with the boat
         const nx = Math.max(f.minX, Math.min(f.maxX, f.x + f.vx))
         const moved = nx - f.x
         f.x = nx
@@ -589,14 +844,14 @@ export class Game {
         return
       }
       if (input && h.y % TILE === 0 && this.supported(h.x, h.y, w)) {
-        h.state = 'ground' 
+        h.state = 'ground'
       } else if (dy) {
         h.moving = true
         h.y += dy * P.climbSpeed
         const feetRow = Math.floor((h.y - 1) / TILE)
         if (this.code(cc, feetRow) !== 'H') {
           if (dy < 0) {
-            h.y = (feetRow + 1) * TILE 
+            h.y = (feetRow + 1) * TILE
             h.state = 'ground'
           } else {
             h.y = feetRow * TILE
@@ -620,8 +875,24 @@ export class Game {
           const onSwamp = this.code(cc, h.y / TILE) === 'w'
           this.moveX(h, w, hh, input * (onSwamp ? P.swampSpeed : P.walkSpeed))
         }
-        if (!this.supported(h.x, h.y, w)) this.startFall()
-        else this.crumbleUnder(h)
+        if (h.mover) {
+          if (this.overMover(h.x, h.mover)) return
+          h.mover = null
+          const rowTop = Math.round(h.y / TILE) * TILE
+          if (Math.abs(h.y - rowTop) <= 4 && this.supported(h.x, rowTop, w)) {
+            h.y = rowTop
+            return
+          }
+        }
+        if (!this.supported(h.x, h.y, w)) {
+          const m = this.moverAt(h.x, h.y)
+          if (m) {
+            h.mover = m
+            h.y = m.y
+            return
+          }
+          this.startFall()
+        } else this.crumbleUnder(h)
         return
       }
     }
@@ -646,7 +917,21 @@ export class Game {
       } else h.y = ny
     } else {
       const rowTop = Math.floor(ny / TILE) * TILE
-      if (h.y <= rowTop && ny >= rowTop && this.supported(h.x, rowTop, w)) {
+      const lander = this.movers.find(
+        (m) => h.y <= m.py + 1 && ny >= m.y && this.overMover(h.x, m),
+      )
+      if (lander) {
+        h.y = lander.y
+        h.mover = lander
+        const fell = h.y - h.peakY
+        h.state = 'ground'
+        h.vy = 0
+        if (P.fatalFallTiles && fell > P.fatalFallTiles * TILE) this.die()
+      } else if (
+        h.y <= rowTop &&
+        ny >= rowTop &&
+        this.supported(h.x, rowTop, w)
+      ) {
         h.y = rowTop
         const fell = h.y - h.peakY
         h.state = 'ground'
@@ -663,6 +948,7 @@ export class Game {
   startJump(dir) {
     const h = this.hero
     h.state = 'jump'
+    h.mover = null
     h.jumpV = PHYSICS.jumpVelocity * (this.has('sandals') ? SANDALS_JUMP : 1)
     h.vy = h.jumpV
     h.jumpDir = dir
@@ -674,6 +960,7 @@ export class Game {
   startFall() {
     const h = this.hero
     h.state = 'fall'
+    h.mover = null
     h.vy = 0
     h.jumpDir = 0
     h.peakY = h.y
@@ -942,7 +1229,7 @@ export class Game {
       const grounded = feet % TILE === 0 && this.supported(b.x, feet, 12)
       if (grounded) {
         const ac = Math.floor((b.x + Math.sign(b.vx) * (BOULDER.r + 1)) / TILE)
-        if (this.isSolid(ac, Math.floor(b.y / TILE))) b.vx = -b.vx 
+        if (this.isSolid(ac, Math.floor(b.y / TILE))) b.vx = -b.vx
         b.x += b.vx
         b.angle += b.vx / BOULDER.r
       } else {
@@ -983,7 +1270,6 @@ export class Game {
     const t = Math.max(0, Math.min(1, (want - a.d) / span))
     e.x = a.x + (b.x - a.x) * t
     e.y = a.y + (b.y - a.y) * t
-    // the one rule
     const dx = e.x - h.x
     if (
       h.input &&
@@ -1046,7 +1332,7 @@ export class Game {
       Math.abs(dy) > Math.abs(dx) + 8
     )
       return false
-    if (Math.sign(eye.x - h.x) !== h.dir) return false 
+    if (Math.sign(eye.x - h.x) !== h.dir) return false
     return this.lineOfSight(eye, head)
   }
 
@@ -1167,6 +1453,58 @@ export class Game {
       }
     }
 
+    for (const ig of this.ingots) {
+      if (ig.got) continue
+      const near = overlap(box, {
+        l: ig.c * TILE + 2,
+        r: ig.c * TILE + 14,
+        t: ig.r * TILE + 4,
+        b: (ig.r + 1) * TILE,
+      })
+      if (!near) {
+        ig.warned = false
+        continue
+      }
+      if (this.carrying === null) {
+        ig.got = true
+        this.carrying = ig.metal
+        this.say(
+          `An ingot of ${METALS[ig.metal].name}, still warm. Take it to the forge.`,
+          150,
+        )
+      } else if (!ig.warned) {
+        ig.warned = true
+        this.say('The ingots are too heavy to carry two at once.', 150)
+      }
+    }
+    if (this.forge && this.carrying !== null) {
+      const fb = {
+        l: this.forge.c * TILE,
+        r: (this.forge.c + 3) * TILE,
+        t: (this.forge.r - 1) * TILE,
+        b: (this.forge.r + 1) * TILE,
+      }
+      if (overlap(box, fb)) {
+        this.delivered.push(this.carrying)
+        this.carrying = null
+        clang(0.12)
+        const left = this.ingots.length - this.delivered.length
+        if (left === 0) {
+          this.forged = true
+          gong()
+          this.say(
+            'The lame god strikes, and strikes, and lifts the Shield of Achilles from the fire.',
+            260,
+          )
+        } else {
+          this.say(
+            `Hephaestus takes the ${METALS[this.delivered[this.delivered.length - 1]].name} without a word. ${left} more.`,
+            160,
+          )
+        }
+      }
+    }
+
     const inner = { l: box.l + 2, r: box.r - 2, t: box.t + 4, b: box.b - 2 }
     for (
       let r = Math.floor(inner.t / TILE);
@@ -1260,6 +1598,43 @@ export class Game {
         return
       }
     }
+    for (const gy of this.geysers) {
+      const t = (this.tick + gy.phase) % GEYSER.cycle
+      if (t < GEYSER.idle + GEYSER.bubble) continue
+      const e = t - GEYSER.idle - GEYSER.bubble,
+        len = GEYSER.cycle - GEYSER.idle - GEYSER.bubble
+      const top =
+        (gy.r + 1) * TILE - GEYSER.height * Math.min(1, e / 8, (len - e) / 10)
+      if (
+        overlap(inner, {
+          l: gy.c * TILE + 3,
+          r: gy.c * TILE + 13,
+          t: top,
+          b: (gy.r + 1) * TILE,
+        })
+      ) {
+        this.die()
+        return
+      }
+    }
+    for (const m of this.maidens) {
+      if (
+        overlap(inner, {
+          l: m.x - MAIDEN.w / 2,
+          r: m.x + MAIDEN.w / 2,
+          t: m.y - MAIDEN.h,
+          b: m.y,
+        })
+      ) {
+        this.die()
+        return
+      }
+      const sp = this.spearBox(m)
+      if (sp && overlap(inner, sp)) {
+        this.die()
+        return
+      }
+    }
     for (const cb of this.cerberi) {
       const half = CERBERUS.w / 2
       const cbx = {
@@ -1336,6 +1711,42 @@ export class Game {
         this.exit.style,
       )
     for (const t of this.torches) drawTorch(ctx, t.c, t.r, f)
+    for (const g of this.gears)
+      drawGear(ctx, g.cx, g.cy, g.R, g.angle, g.gondolas)
+    for (const L of this.lifts) drawLift(ctx, L.x, L.y, L.w, L.top)
+    for (const g of this.gongs) drawGong(ctx, g.c, g.r, f, g.swing)
+    for (const gy of this.geysers)
+      drawGeyser(ctx, gy.c, gy.r, (this.tick + gy.phase) % GEYSER.cycle)
+    for (const ig of this.ingots)
+      if (!ig.got) drawIngot(ctx, ig.c, ig.r, ig.metal, f)
+    if (this.forge)
+      drawForge(
+        ctx,
+        this.sprites,
+        this.forge.c,
+        this.forge.r,
+        f,
+        this.delivered,
+        this.forged,
+      )
+    for (const m of this.maidens) {
+      const thrust = m.state === 'thrust'
+      const fr = thrust
+        ? Math.min(
+            2,
+            Math.floor(((MAIDEN.thrust - m.timer) / MAIDEN.thrust) * 3),
+          )
+        : Math.floor(m.t / 12) % 4
+      drawSprite(
+        ctx,
+        this.sprites.maiden,
+        thrust ? 'thrust' : 'walk',
+        fr,
+        m.x,
+        m.y,
+        m.dir < 0,
+      )
+    }
     for (const it of this.items) {
       if (it.got) continue
       if (it.type === 'relic') drawRelic(ctx, it.c, it.r, f)
@@ -1578,7 +1989,7 @@ export class Game {
           px = stoneX - 6 + (t - S.turn) * 0.6
           dir = -1
           walking = true
-        } 
+        }
         this.drawPerseus(ctx, px, ground, dir, walking, f, {
           sandals: t >= S.sandals,
           helm: t >= S.helm,
@@ -1590,6 +2001,7 @@ export class Game {
     onStone.forEach((g, i) => {
       if (t >= S.gone - 20) drawGift(ctx, g, ex + 7 + i * 9, ground - 10, f)
     })
+
     let dark = 0
     if (t >= S.gone && t < S.dark) dark = (t - S.gone) / (S.dark - S.gone)
     else if (t >= S.dark && t < S.light) dark = 1
@@ -1698,7 +2110,7 @@ export class Game {
       }
       return
     }
-    if (this.status === 'dead' && Math.floor(this.timer / 4) % 2) return // flicker
+    if (this.status === 'dead' && Math.floor(this.timer / 4) % 2) return
     let anim = 'idle',
       fr = frameAt(sheet, 'idle', h.t)
     if (h.state === 'climb') {
@@ -1713,11 +2125,13 @@ export class Game {
     } else if (h.moving) {
       anim = 'walk'
       fr = Math.floor(h.x / 4) % 4
-    } 
+    }
     drawSprite(ctx, sheet, anim, fr, h.x, h.y, h.dir < 0)
     ctx.globalAlpha = 1
     if (this.has('shield') && h.state !== 'climb')
       this.drawShieldOn(ctx, h.x, h.y, h.dir, h.raised, this.frame)
+    if (this.carrying !== null && this.status === 'playing')
+      drawIngotBar(ctx, this.carrying, h.x + h.dir * 5, h.y - 14)
   }
 
   drawIntro(ctx) {
@@ -1780,6 +2194,15 @@ export class Game {
       counters.push(this.eury.lost ? 'EURYDICE IS LOST' : 'EURYDICE FOLLOWS')
     if (this.thread)
       counters.push(this.thread.broken ? 'THREAD CUT' : 'THREAD WHOLE')
+    if (this.ingots.length) {
+      counters.push(
+        this.forged
+          ? 'THE SHIELD IS FORGED'
+          : `METALS ${this.delivered.length}/${this.ingots.length}`,
+      )
+      if (this.carrying !== null)
+        counters.push(`CARRYING ${METALS[this.carrying].name.toUpperCase()}`)
+    }
     if (this.ferries.length || this.items.some((i) => i.type === 'obol'))
       counters.push(`OBOLS ${this.obols}`)
     ctx.textAlign = 'right'

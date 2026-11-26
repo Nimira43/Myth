@@ -51,8 +51,8 @@ export class Editor {
     this.showGrid = true
     this.storm = true
     this.weather = createWeather(3)
-    this.hover = null 
-    this.drag = null 
+    this.hover = null
+    this.drag = null
     this.undoStack = []
     this.redoStack = []
     this.saveTimer = null
@@ -118,7 +118,7 @@ export class Editor {
     for (const et of ENTITY_TYPES) {
       groupsE[et.group] ??= section(et.group)
       const [w, h] = et.size
-      const scale = Math.max(1, w / 2, h / 2.25) 
+      const scale = Math.max(1, w / 2, h / 2.25)
       const cv = this.swatchCanvas(32, 36, (g) => {
         g.save()
         g.translate(16, 34)
@@ -408,13 +408,19 @@ export class Editor {
       'sandals',
       'shield',
       'helm',
+      'ingot',
       'statue',
       'torch',
+      'gear',
+      'lift',
+      'gong',
+      'geyser',
       'skeleton',
       'shade',
       'cerberus',
       'minotaur',
       'medusa',
+      'maiden',
       'sisyphus',
       'wheel',
       'ferry',
@@ -478,7 +484,6 @@ export class Editor {
     e.preventDefault()
 
     if (e.altKey || e.button === 1) {
-      // eyedropper
       const code = getTile(this.level, cell.c, cell.r)
       if (code !== EMPTY) this.select({ kind: 'tile', code })
       return
@@ -586,7 +591,7 @@ export class Editor {
       if (def.toggle === 'dir')
         existing.dir = -(existing.dir ?? this.defaultDir(type))
       if (def.toggle === 'variant')
-        existing.variant = ((existing.variant ?? 0) + 1) % 4
+        existing.variant = ((existing.variant ?? 0) + 1) % (def.variants ?? 4)
       if (def.toggle === 'style') {
         const styles = ['temple', 'gates', 'minoan', 'cave', 'stone']
         existing.style =
@@ -711,6 +716,15 @@ export class Editor {
         note =
           (en.dir ?? -1) < 0 ? ' (gazes left first)' : ' (gazes right first)'
       if (en.type === 'statue') note = ` (pose ${(en.variant ?? 0) + 1} of 4)`
+      if (en.type === 'ingot')
+        note = ` (${['bronze', 'tin', 'gold', 'silver'][(en.variant ?? 0) % 4]})`
+      if (en.type === 'lift') note = ` (rises ${3 + (en.variant ?? 0)} tiles)`
+      if (en.type === 'gear')
+        note = ` (radius ${32 + 8 * (en.variant ?? 0)}px)`
+      if (en.type === 'geyser')
+        note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
+      if (en.type === 'maiden')
+        note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
       if (en.type === 'exit')
         note =
           {
@@ -728,7 +742,7 @@ export class Editor {
   }
 
   tick() {
-    const mode = ['underworld', 'labyrinth', 'ascent'].includes(
+    const mode = ['underworld', 'labyrinth', 'ascent', 'forge'].includes(
       this.level.setting,
     )
       ? this.level.setting
@@ -767,6 +781,20 @@ export class Editor {
             TILE - 1,
           )
         }
+      }
+      if (en.type === 'gear') {
+        const R = 32 + 8 * (en.variant ?? 0)
+        ctx.strokeStyle = 'rgba(240,140,60,0.4)'
+        ctx.beginPath()
+        ctx.arc(en.c * TILE + 8, (en.r + 1) * TILE, R, 0, Math.PI * 2)
+        ctx.stroke()
+      }
+      if (en.type === 'lift') {
+        const top = (en.r + 1) * TILE - (3 + (en.variant ?? 0)) * TILE
+        ctx.fillStyle = 'rgba(240,140,60,0.5)'
+        for (let y = top; y < (en.r + 1) * TILE; y += 4)
+          ctx.fillRect(en.c * TILE + 15, y, 2, 2)
+        ctx.fillRect(en.c * TILE, top, 32, 1)
       }
       if (en.type === 'cerberus') {
         const cx = en.c * TILE + TILE,
@@ -837,6 +865,6 @@ export class Editor {
 function escapeHtml(s) {
   return s.replace(
     /[&<>"]/g,
-    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch],
+    (ch) => ({ "&": "&amp", "<": "&lt", ">": "&gt", '"': "&quot" })[ch],
   )
 }
