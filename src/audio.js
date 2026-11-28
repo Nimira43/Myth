@@ -229,3 +229,81 @@ export function whoosh() {
     shape: 2,
   })
 }
+
+export function sirenPhrase(volume = 0.15) {
+  if (!ctx || ctx.state !== 'running') return
+  const now = ctx.currentTime
+  const scale = [587.33, 523.25, 466.16, 440, 392, 349.23]
+  const start = Math.floor(Math.random() * 2)
+  const notes = [
+    scale[start],
+    scale[start + 1],
+    scale[start + 3],
+    scale[start + 2],
+  ]
+  notes.forEach((f, i) => {
+    const t0 = now + i * 0.55,
+      dur = i === notes.length - 1 ? 1.6 : 0.7
+    for (const [mul, detune, vol] of [
+      [1, 0, 1],
+      [1.5, 4, 0.45],
+    ]) {
+      const o = ctx.createOscillator()
+      o.type = 'sine'
+      o.frequency.value = f * mul
+      o.detune.value = detune
+      const vib = ctx.createOscillator(),
+        vg = ctx.createGain()
+      vib.frequency.value = 5.2
+      vg.gain.value = f * mul * 0.012
+      vib.connect(vg).connect(o.frequency)
+      const g = ctx.createGain()
+      g.gain.setValueAtTime(0.0001, t0)
+      g.gain.linearRampToValueAtTime(volume * vol, t0 + 0.18)
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur)
+      o.connect(g).connect(ctx.destination)
+      o.start(t0)
+      vib.start(t0)
+      o.stop(t0 + dur + 0.05)
+      vib.stop(t0 + dur + 0.05)
+    }
+  })
+}
+
+export function yelp() {
+  if (!ctx || ctx.state !== 'running') return
+  const now = ctx.currentTime
+  const o = ctx.createOscillator(),
+    g = ctx.createGain()
+  o.type = 'triangle'
+  o.frequency.setValueAtTime(1400, now)
+  o.frequency.exponentialRampToValueAtTime(700, now + 0.18)
+  g.gain.setValueAtTime(0.0001, now)
+  g.gain.linearRampToValueAtTime(0.05, now + 0.02)
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22)
+  o.connect(g).connect(ctx.destination)
+  o.start(now)
+  o.stop(now + 0.25)
+}
+
+export function roar() {
+  noiseBurst({
+    dur: 2.2,
+    type: 'lowpass',
+    freq: 300,
+    volume: 0.35,
+    attack: 0.3,
+    shape: 1.5,
+  })
+}
+
+export function gurgle() {
+  noiseBurst({
+    dur: 2.5,
+    type: 'bandpass',
+    freq: 180,
+    volume: 0.25,
+    attack: 0.6,
+    shape: 1,
+  })
+}

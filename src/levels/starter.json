@@ -600,6 +600,196 @@
         ]
       },
       {
+        "name": "The Meadow of Anthemoessa",
+        "setting": "storm",
+        "cutscene": "odysseus",
+        "rev": 2,
+        "intro": "Circe warned him. First you will come to the Sirens, who charm every man who hears them; around them lie heaps of bones and shrivelled skin. Knead sweet wax and stop your companions' ears. If you yourself would hear them, let them bind you upright to the mast, with the rope made fast to it. Bring the rope to the ship, so that the story can be told.",
+        "tiles": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "gggggg..........................",
+          "######..........................",
+          "######......====H...............",
+          "######..===.....H...............",
+          "######..#.....#.H...............",
+          "######..#.....#.H...............",
+          "######..gggg..gggg..gggg........",
+          "######..####..####..####........",
+          "######..####..####..####~~~~~~~~",
+          "######~~####~~####~~####~~~~~~~~",
+          "######~~####~~####~~####~~~~~~~~"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 29,
+            "r": 14
+          },
+          {
+            "type": "ship",
+            "c": 24,
+            "r": 14
+          },
+          {
+            "type": "siren",
+            "c": 0,
+            "r": 8,
+            "dir": 1
+          },
+          {
+            "type": "siren",
+            "c": 2,
+            "r": 8,
+            "dir": 1
+          },
+          {
+            "type": "rope",
+            "c": 12,
+            "r": 10
+          },
+          {
+            "type": "rope",
+            "c": 8,
+            "r": 11
+          },
+          {
+            "type": "rope",
+            "c": 10,
+            "r": 14
+          },
+          {
+            "type": "rope",
+            "c": 4,
+            "r": 8
+          },
+          {
+            "type": "wax",
+            "c": 17,
+            "r": 14
+          },
+          {
+            "type": "wax",
+            "c": 11,
+            "r": 14
+          }
+        ]
+      },
+      {
+        "name": "The Strait of Scylla and Charybdis",
+        "setting": "storm",
+        "cutscene": "",
+        "intro": "Then the strait. On one side Scylla's cave, high in a cliff that reaches the sky; she has six heads on long necks, and from every ship that passes she snatches six men. On the other, under a great fig tree, Charybdis drinks down the black water three times a day and throws it up again. Keep close under Scylla's rock, Circe said: better to lose six than all. The grey water has scattered the ship's oars. Bring them aboard.",
+        "tiles": [
+          "........................########",
+          "........................#...####",
+          "........................#...####",
+          "........................#...####",
+          "............................####",
+          "###.........................####",
+          "###rrr...............#####H.####",
+          "###.......................H.####",
+          "###.......................H.####",
+          "###..===..................H.....",
+          "###......T................H.....",
+          "###......T...........H##..H.....",
+          "###.===..T...........H##..H.....",
+          "###.....##...........H##.H######",
+          "###.....##...........H##.H######",
+          "#######.##...........H##.H######",
+          "#######.##...........H##.H######",
+          "#######.##===........H##==######",
+          "#######.##............##..######",
+          "#######.##............##..######"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 29,
+            "r": 12
+          },
+          {
+            "type": "charybdis",
+            "c": 11,
+            "r": 16
+          },
+          {
+            "type": "ship",
+            "c": 13,
+            "r": 15
+          },
+          {
+            "type": "scylla",
+            "c": 25,
+            "r": 3
+          },
+          {
+            "type": "head",
+            "c": 16,
+            "r": 14,
+            "variant": 0
+          },
+          {
+            "type": "head",
+            "c": 17,
+            "r": 14,
+            "variant": 2
+          },
+          {
+            "type": "head",
+            "c": 13,
+            "r": 14,
+            "variant": 1
+          },
+          {
+            "type": "head",
+            "c": 26,
+            "r": 9,
+            "variant": 3
+          },
+          {
+            "type": "head",
+            "c": 22,
+            "r": 5,
+            "variant": 0
+          },
+          {
+            "type": "head",
+            "c": 24,
+            "r": 5,
+            "variant": 2
+          },
+          {
+            "type": "oar",
+            "c": 1,
+            "r": 4
+          },
+          {
+            "type": "oar",
+            "c": 9,
+            "r": 9
+          },
+          {
+            "type": "oar",
+            "c": 24,
+            "r": 16
+          },
+          {
+            "type": "oar",
+            "c": 23,
+            "r": 5
+          }
+        ],
+        "rev": 2
+      },
+      {
         "name": "The Field of Ares",
         "tiles": [
           "................................",
@@ -683,5 +873,10 @@
       }
     ]
   },
-  "starterVersion": 6
+  "starterVersion": 11,
+  "retired": {
+    "greek": [
+      "The Strait of Anthemoessa"
+    ]
+  }
 }

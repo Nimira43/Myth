@@ -48,6 +48,27 @@ import {
   drawIngotBar,
   drawForge,
   METALS,
+  SEA,
+  SEA_DRAIN,
+  SEA_SURGE,
+  seaLevel,
+  seaPhase,
+  SONG_RANGE,
+  SCYLLA,
+  scyllaAnchor,
+  headReach,
+  headPos,
+  drawSea,
+  drawShipDeck,
+  drawRope,
+  drawRopeCoil,
+  drawWax,
+  drawSiren,
+  drawScyllaCave,
+  drawScyllaHead,
+  drawOar,
+  drawOarOnDeck,
+  drawOarCarried,
 } from '../render.js'
 import {
   unlockAudio,
@@ -60,6 +81,10 @@ import {
   gong,
   clang,
   whoosh,
+  sirenPhrase,
+  yelp,
+  roar,
+  gurgle,
 } from '../audio.js'
 import { drawSprite, frameAt } from '../sprites.js'
 import { cloneLevel, ferryRoute } from '../level.js'
@@ -141,6 +166,18 @@ const LIFT = { speed: 0.8, wait: 50, w: 32 }
 const GEAR = { spin: 0.012, gondolaW: 22 }
 const MAIDEN = { walk: 0.5, every: 160, thrust: 30, w: 12, h: 28, reach: 18 }
 const GONG_COOLDOWN = 60
+const WAX_TIME = 480
+const PULL = { idle: 0.6, toward: 0.7, away: 0.85 }
+const DROWN = 6
+const ODY = {
+  gone: 50,
+  dark: 80,
+  light: 180,
+  lit: 210,
+  sail: 820,
+  end: 880,
+  text: 900,
+}
 
 const overlap = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t
 
@@ -281,7 +318,6 @@ export class Game {
       angle: 0,
       fires: [],
     }))
-    // the ascent: Eurydice's shade follows Sally's exact path
     const eu = ents.find((e) => e.type === 'eurydice')
     this.eury = eu
       ? {
@@ -393,6 +429,78 @@ export class Game {
     this.gongHint = false
     this.tick = 0
 
+    this.sirens = of('siren').map((e) => ({
+      c: e.c,
+      r: e.r,
+      dir: (e.dir ?? 1) < 0 ? -1 : 1,
+      x: e.c * TILE + TILE,
+      y: e.r * TILE - 6,
+    }))
+    this.cave = ents.find((e) => e.type === 'scylla') ?? null
+    this.heads = this.cave
+      ? of('head').map((e, i, all) => {
+          const a = scyllaAnchor(this.cave)
+          const anchor = {
+            x: a.x + (i - (all.length - 1) / 2) * 4,
+            y: a.y + 8 + (i % 2) * 4,
+          }
+          return {
+            target: { x: e.c * TILE + 8, y: e.r * TILE + 8 },
+            phase: (e.variant ?? 0) * 55,
+            pos: null,
+            bite: false,
+            gape: 0,
+            anchor,
+          }
+        })
+      : []
+    this.charybdis = ents.find((e) => e.type === 'charybdis') ?? null
+    this.seaCols = []
+    if (this.charybdis) {
+      let a = null
+      for (let c = 0; c <= COLS; c++) {
+        const open = c < COLS && this.tiles[ROWS - 1][c] === EMPTY
+        if (open && a === null) a = c
+        if (!open && a !== null) {
+          this.seaCols.push([a, c - 1])
+          a = null
+        }
+      }
+    }
+    this.seaY = this.charybdis ? seaLevel(0) : null
+    const shipE = ents.find((e) => e.type === 'ship')
+    this.ship = shipE
+      ? {
+          x: shipE.c * TILE,
+          w: 8 * TILE,
+          y: (shipE.r + 1) * TILE,
+          px: shipE.c * TILE,
+          py: (shipE.r + 1) * TILE,
+          home: (shipE.r + 1) * TILE,
+        }
+      : null
+    if (this.ship) {
+      this.ship.y = this.ship.py = this.shipDeck()
+      this.movers.push(this.ship)
+    }
+    this.ropes = [...of('rope'), ...of('oar')].map((e) => ({
+      c: e.c,
+      r: e.r,
+      kind: e.type,
+      got: false,
+    }))
+    this.cargo =
+      this.ropes.length && this.ropes.every((x) => x.kind === 'oar')
+        ? 'oar'
+        : 'rope'
+    this.ropeCarried = 0
+    this.ropeTied = 0
+    this.waxes = of('wax').map((e) => ({ c: e.c, r: e.r, got: false }))
+    this.waxT = 0
+    this.songOn = false
+    this.songHold = 0
+    this.songT = 30
+
     this.msg = null
     this.thronesWarned = false
     this.exitWarned = false
@@ -458,7 +566,8 @@ export class Game {
       this.scene.t > 30
     ) {
       this.status = 'won'
-      this.scene.t = SCENE.text
+      this.scene.t =
+        this.scene.kind === 'odysseus' ? ODY.text + 60 : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -621,6 +730,7 @@ export class Game {
 
     this.tick++
     this.updateFerries()
+    this.updateStrait()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -648,6 +758,100 @@ export class Game {
         m.x = m.pinX - m.w / 2
         m.y = m.pinY
       })
+    }
+  }
+
+  shipDeck() {
+    return this.seaY === null
+      ? this.ship.home
+      : Math.round((this.seaY - 8) * 4) / 4
+  }
+
+  overSea(x) {
+    const c = Math.floor(x / TILE)
+    return this.seaCols.some(([a, b]) => c >= a && c <= b)
+  }
+
+  hears(sn) {
+    const h = this.hero
+    const hx = h.x,
+      hy = h.y - 22
+    const dx = hx - sn.x,
+      dy = hy - sn.y,
+      d = Math.hypot(dx, dy)
+    if (d > SONG_RANGE) return false
+    const steps = Math.ceil(d / 4)
+    for (let i = 1; i < steps; i++) {
+      const x = sn.x + (dx * i) / steps,
+        y = sn.y + (dy * i) / steps
+      if (this.isSolid(Math.floor(x / TILE), Math.floor(y / TILE)))
+        return false
+    }
+    return true
+  }
+
+  songDir() {
+    const h = this.hero
+    let best = null
+    for (const sn of this.sirens)
+      if (!best || Math.abs(sn.x - h.x) < Math.abs(best.x - h.x)) best = sn
+    return best ? Math.sign(best.x - h.x) || 0 : 0
+  }
+
+  updateStrait() {
+    if (this.charybdis) {
+      this.seaY = seaLevel(this.tick)
+      const t = this.tick % SEA.cycle
+      if (t === SEA_DRAIN) {
+        gurgle()
+        if (!this.drainHinted) {
+          this.drainHinted = true
+          this.say(
+            'Charybdis drinks the sea down. The wreckage below is bare, for a while.',
+            170,
+          )
+        }
+      }
+      if (t === SEA_SURGE) {
+        roar()
+        if (!this.surgeHinted) {
+          this.surgeHinted = true
+          this.say('She throws the sea back up. The ship rises with it.', 150)
+        }
+      }
+    }
+    if (this.ship) {
+      this.ship.px = this.ship.x
+      this.ship.py = this.ship.y
+      this.ship.y = this.shipDeck()
+    }
+    if (this.waxT > 0) this.waxT--
+    const was = this.songOn
+    const heard = this.waxT === 0 && this.sirens.some((sn) => this.hears(sn))
+    if (heard) this.songHold = 10
+    else if (this.songHold > 0) this.songHold--
+    this.songOn = this.waxT === 0 && (heard || this.songHold > 0)
+    if (this.songOn && !was && !this.songHinted) {
+      this.songHinted = true
+      this.say(
+        'The Sirens\u2019 song pulls at Sally. Walk away from it, or it will carry her to them.',
+        180,
+      )
+    }
+    if (this.sirens.length && --this.songT <= 0) {
+      this.songT = 150
+      if (this.songOn) sirenPhrase(0.16)
+      else if (this.waxT === 0) sirenPhrase(0.03)
+    }
+    if (this.cave) {
+      for (const hd of this.heads) {
+        const t = this.tick + hd.phase
+        const r = headReach(t)
+        hd.pos = headPos(hd.anchor, hd.target, r.k)
+        hd.bite = r.bite
+        hd.gape = r.gape
+        if (t % SCYLLA.cycle === SCYLLA.rest) yelp()
+      }
     }
   }
 
@@ -775,7 +979,6 @@ export class Game {
       const aboard =
         h.state === 'ground' && this.ferryAt(h.x, h.y, HERO_BOX.w) === f
       if (f.vx) {
-        // sailing: carry Sally with the boat
         const nx = Math.max(f.minX, Math.min(f.maxX, f.x + f.vx))
         const moved = nx - f.x
         f.x = nx
@@ -832,6 +1035,7 @@ export class Game {
         this.pressed('down') && h.state === 'ground' && ladderBelow
       if (grabUp || grabDown) {
         h.state = 'climb'
+        h.mover = null
         h.x = cc * TILE + TILE / 2
         h.vy = 0
       }
@@ -848,6 +1052,15 @@ export class Game {
       } else if (dy) {
         h.moving = true
         h.y += dy * P.climbSpeed
+        if (dy > 0) {
+          const m = this.moverAt(h.x, h.y, 2)
+          if (m) {
+            h.state = 'ground'
+            h.mover = m
+            h.y = m.y
+            return
+          }
+        }
         const feetRow = Math.floor((h.y - 1) / TILE)
         if (this.code(cc, feetRow) !== 'H') {
           if (dy < 0) {
@@ -869,11 +1082,16 @@ export class Game {
       if (this.pressed('jump')) {
         this.startJump(input)
       } else {
+        const pull = this.songOn ? this.songDir() : 0
         if (input) {
           if (!h.raised) h.dir = input
           h.moving = true
           const onSwamp = this.code(cc, h.y / TILE) === 'w'
-          this.moveX(h, w, hh, input * (onSwamp ? P.swampSpeed : P.walkSpeed))
+          let speed = onSwamp ? P.swampSpeed : P.walkSpeed
+          if (pull) speed += input === pull ? PULL.toward : -PULL.away
+          this.moveX(h, w, hh, input * speed)
+        } else if (pull) {
+          this.moveX(h, w, hh, pull * PULL.idle)
         }
         if (h.mover) {
           if (this.overMover(h.x, h.mover)) return
@@ -1369,6 +1587,13 @@ export class Game {
   updateScene() {
     const sc = this.scene
     sc.t++
+    if (sc.kind === 'odysseus') {
+      if (sc.t === ODY.lit) waves(4)
+      if (sc.t > ODY.lit && sc.t < ODY.sail && sc.t % 150 === 0)
+        sirenPhrase(0.12)
+      if (sc.t >= ODY.text + 260) this.status = 'won'
+      return
+    }
     if (sc.t === SCENE.dark + 20) waves(4)
     for (const m of this.medusas) {
       m.state = 'rest'
@@ -1451,6 +1676,85 @@ export class Game {
       } else {
         this.thronesWarned = false
       }
+    }
+
+    for (const rp of this.ropes) {
+      if (
+        rp.got ||
+        !overlap(box, {
+          l: rp.c * TILE + 2,
+          r: rp.c * TILE + 14,
+          t: rp.r * TILE + 6,
+          b: (rp.r + 1) * TILE,
+        })
+      )
+        continue
+      rp.got = true
+      this.ropeCarried++
+      const left = this.ropes.filter((x) => !x.got).length
+      if (this.cargo === 'oar')
+        this.say(
+          left
+            ? `An oar from Odysseus\u2019s ship. ${left} more.`
+            : 'The last oar. Now, back to the ship.',
+          140,
+        )
+      else
+        this.say(
+          left
+            ? `A coil of rope. ${left} more.`
+            : 'The last coil of rope. Now, to the mast.',
+          140,
+        )
+    }
+    for (const wx of this.waxes) {
+      if (
+        wx.got ||
+        !overlap(box, {
+          l: wx.c * TILE + 2,
+          r: wx.c * TILE + 14,
+          t: wx.r * TILE + 6,
+          b: (wx.r + 1) * TILE,
+        })
+      )
+        continue
+      wx.got = true
+      this.waxT = WAX_TIME
+      this.say('Soft beeswax, warmed in the sun. Sally stops her ears.', 140)
+    }
+    const atMast =
+      this.cargo === 'oar' ||
+      Math.abs(h.x - (this.ship?.x + this.ship?.w / 2)) < 12
+    if (this.ship && this.ropeCarried > 0 && h.mover === this.ship && atMast) {
+      this.ropeTied += this.ropeCarried
+      this.ropeCarried = 0
+      const left = this.ropes.length - this.ropeTied
+      if (left <= 0) {
+        if (this.source.cutscene === 'odysseus') {
+          this.status = 'cutscene'
+          this.scene = { t: 0, kind: 'odysseus' }
+          this.songOn = false
+          this.say(
+            'The ropes are made fast to the mast. Sally slips away over the side.',
+            140,
+          )
+        } else {
+          this.status = 'won'
+          this.say(
+            this.cargo === 'oar'
+              ? 'The oars are aboard. Row hard, as Circe said, and keep close under Scylla\u2019s rock.'
+              : 'The ropes are made fast.',
+            240,
+          )
+        }
+        return
+      }
+      this.say(
+        this.cargo === 'oar'
+          ? `Sally lays the oar along the benches. ${left} more.`
+          : `Sally makes the rope fast to the mast. ${left} more.`,
+        140,
+      )
     }
 
     for (const ig of this.ingots) {
@@ -1598,6 +1902,46 @@ export class Game {
         return
       }
     }
+    for (const sn of this.sirens) {
+      if (
+        overlap(inner, { l: sn.x - 6, r: sn.x + 6, t: sn.y - 14, b: sn.y + 22 })
+      ) {
+        this.die()
+        this.say(
+          'Sally sits down among the bones to listen, and never rises.',
+          160,
+        )
+        return
+      }
+    }
+    if (
+      this.charybdis &&
+      this.overSea(h.x) &&
+      h.y > this.seaY + DROWN &&
+      h.mover !== this.ship
+    ) {
+      this.die()
+      this.say('Charybdis takes Sally down into the dark water.', 140)
+      return
+    }
+    for (const hd of this.heads) {
+      if (
+        hd.bite &&
+        overlap(inner, {
+          l: hd.pos.x - 7,
+          r: hd.pos.x + 7,
+          t: hd.pos.y - 6,
+          b: hd.pos.y + 6,
+        })
+      ) {
+        this.die()
+        this.say(
+          'Scylla takes her, as she took six of Odysseus\u2019s men.',
+          140,
+        )
+        return
+      }
+    }
     for (const gy of this.geysers) {
       const t = (this.tick + gy.phase) % GEYSER.cycle
       if (t < GEYSER.idle + GEYSER.bubble) continue
@@ -1711,6 +2055,31 @@ export class Game {
         this.exit.style,
       )
     for (const t of this.torches) drawTorch(ctx, t.c, t.r, f)
+    const odyScene = this.scene && this.scene.kind === 'odysseus'
+    if (this.cave) drawScyllaCave(ctx, this.cave.c, this.cave.r, f)
+    for (const sn of this.sirens) drawSiren(ctx, sn.c, sn.r, f, sn.dir, true)
+    if (this.ship && !(odyScene && this.scene.t >= ODY.dark)) {
+      drawShipDeck(
+        ctx,
+        this.ship.x,
+        this.ship.y,
+        this.ship.w,
+        f,
+        this.cargo === 'rope' ? this.ropeTied : 0,
+        this.cargo === 'rope' ? this.ropes.length : 0,
+      )
+      if (this.cargo === 'oar')
+        for (let k = 0; k < this.ropeTied; k++)
+          drawOarOnDeck(
+            ctx,
+            this.ship.x + 14 + k * 3,
+            this.ship.y - 2 - k,
+            this.ship.w - 34,
+          )
+    }
+    for (const rp of this.ropes)
+      if (!rp.got) (rp.kind === 'oar' ? drawOar : drawRope)(ctx, rp.c, rp.r, f)
+    for (const wx of this.waxes) if (!wx.got) drawWax(ctx, wx.c, wx.r, f)
     for (const g of this.gears)
       drawGear(ctx, g.cx, g.cy, g.R, g.angle, g.gondolas)
     for (const L of this.lifts) drawLift(ctx, L.x, L.y, L.w, L.top)
@@ -1840,6 +2209,53 @@ export class Game {
       )
     }
     this.drawHero(ctx)
+    if (this.ropeCarried && this.status === 'playing') {
+      if (this.cargo === 'oar')
+        drawOarCarried(
+          ctx,
+          this.hero.x,
+          this.hero.y - 20,
+          this.hero.dir,
+          this.ropeCarried,
+        )
+      else drawRopeCoil(ctx, this.hero.x - this.hero.dir * 4, this.hero.y - 16)
+    }
+    if (this.charybdis) {
+      const calm = odyScene && this.scene.t >= ODY.dark
+      const cx = this.charybdis.c * TILE + 8
+      drawSea(
+        ctx,
+        calm ? SEA.mid : this.seaY,
+        f,
+        this.seaCols,
+        calm ? null : { x: cx },
+        calm ? null : seaPhase(this.tick),
+      )
+    }
+    if (this.cave && !(odyScene && this.scene.t >= ODY.dark)) {
+      this.heads.forEach((hd, i) =>
+        drawScyllaHead(ctx, hd.anchor, hd.pos ?? hd.anchor, hd.gape, f, i),
+      )
+    }
+    if (this.songOn && this.status === 'playing') {
+      const h = this.hero
+      let sn = null
+      for (const s2 of this.sirens)
+        if (!sn || Math.abs(s2.x - h.x) < Math.abs(sn.x - h.x)) sn = s2
+      const sx = sn.x,
+        sy = sn.y,
+        hx = h.x,
+        hy = h.y - 18
+      for (let strand = 0; strand < 2; strand++) {
+        for (let k = 0; k < 40; k++) {
+          const u = (k / 40 + f / 160 + strand * 0.5) % 1
+          const x = hx + (sx - hx) * u,
+            y = hy + (sy - hy) * u + Math.sin(u * 12 + f / 8 + strand * 3) * 4
+          ctx.fillStyle = `rgba(220,180,255,${0.55 * Math.sin(u * Math.PI)})`
+          ctx.fillRect(Math.round(x), Math.round(y), 2, 1)
+        }
+      }
+    }
     for (const s of this.shades) {
       drawSprite(
         ctx,
@@ -1958,6 +2374,10 @@ export class Game {
   }
 
   drawScene(ctx) {
+    if (this.scene.kind === 'odysseus') {
+      this.drawOdysseusScene(ctx)
+      return
+    }
     const t = this.scene.t,
       f = this.frame,
       S = SCENE
@@ -2001,7 +2421,6 @@ export class Game {
     onStone.forEach((g, i) => {
       if (t >= S.gone - 20) drawGift(ctx, g, ex + 7 + i * 9, ground - 10, f)
     })
-
     let dark = 0
     if (t >= S.gone && t < S.dark) dark = (t - S.gone) / (S.dark - S.gone)
     else if (t >= S.dark && t < S.light) dark = 1
@@ -2022,6 +2441,77 @@ export class Game {
       ctx.fillStyle = '#d8ccb0'
       ctx.fillText(
         'And so it was that Perseus came to the isle of the Gorgons\u2026',
+        VIEW_W / 2,
+        VIEW_H / 2 - 10,
+      )
+      ctx.globalAlpha = 1
+    }
+  }
+
+  drawOdysseusScene(ctx) {
+    const t = this.scene.t,
+      f = this.frame,
+      S = ODY
+    if (t >= S.light && t < S.sail + 40) {
+      const deck = this.ship ? this.ship.y : SEA.mid - 8,
+        w = this.ship ? this.ship.w : 128
+      const x0 = this.ship ? this.ship.x : -w - 20
+      const x =
+        x0 + Math.max(0, t - S.lit) * ((VIEW_W - x0 + 40) / (S.sail - S.lit))
+      drawShipDeck(ctx, x, deck, w, f, 4, 4)
+      const stroke = t > S.lit ? Math.sin(f / 9) : 0
+      for (let k = 0; k < 6; k++) {
+        const ox = x + 12 + k * 18
+        if (Math.abs(ox - (x + w / 2)) < 8) continue
+        ctx.fillStyle = '#1e1816'
+        ctx.fillRect(ox - 2, deck - 9 + Math.round(stroke), 5, 7)
+        ctx.fillStyle = '#c8a888'
+        ctx.fillRect(ox - 1, deck - 13 + Math.round(stroke), 3, 4)
+        ctx.fillStyle = '#e8c050'
+        ctx.fillRect(ox + 1, deck - 12 + Math.round(stroke), 1, 1)
+        ctx.strokeStyle = '#4a3624'
+        ctx.lineWidth = 1
+        ctx.beginPath()
+        ctx.moveTo(ox, deck + 5)
+        ctx.lineTo(ox - 8 - stroke * 5, deck + 18)
+        ctx.stroke()
+      }
+      const mx = x + w / 2,
+        strain = Math.sin(f / 7) * 1.5
+      ctx.fillStyle = '#5a2a20'
+      ctx.fillRect(mx - 3 - strain, deck - 22, 7, 14)
+      ctx.fillStyle = '#c8a888'
+      ctx.fillRect(mx - 2 - strain * 1.5, deck - 28, 5, 6)
+      ctx.fillStyle = '#2a1e18'
+      ctx.fillRect(mx - 2 - strain * 1.5, deck - 29, 5, 2)
+      ctx.fillRect(mx - 2 - strain * 1.5, deck - 24, 2, 3)
+      ctx.fillStyle = '#3a2a1a'
+      ctx.fillRect(mx - 3, deck - 8, 2, 8)
+      ctx.fillRect(mx + 1, deck - 8, 2, 8)
+      ctx.fillStyle = '#a07a44'
+      for (const yy of [deck - 20, deck - 15, deck - 6])
+        ctx.fillRect(mx - 4, yy, 9, 2)
+      if (this.charybdis) drawSea(ctx, SEA.mid, f, this.seaCols)
+    }
+    let dark = 0
+    if (t >= S.gone && t < S.dark) dark = (t - S.gone) / (S.dark - S.gone)
+    else if (t >= S.dark && t < S.light) dark = 1
+    else if (t >= S.light && t < S.lit)
+      dark = 1 - (t - S.light) / (S.lit - S.light)
+    else if (t >= S.sail && t < S.end) dark = (t - S.sail) / (S.end - S.sail)
+    else if (t >= S.end) dark = 1
+    if (dark > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${dark})`
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H)
+    }
+    if (t >= S.end + 20) {
+      ctx.globalAlpha = Math.min(1, (t - S.end - 20) / 60)
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'top'
+      ctx.font = 'italic 17px Almendra, serif'
+      ctx.fillStyle = '#d8ccb0'
+      ctx.fillText(
+        'Bound to the mast, Odysseus heard the Sirens sing, and lived.',
         VIEW_W / 2,
         VIEW_H / 2 - 10,
       )
@@ -2194,6 +2684,14 @@ export class Game {
       counters.push(this.eury.lost ? 'EURYDICE IS LOST' : 'EURYDICE FOLLOWS')
     if (this.thread)
       counters.push(this.thread.broken ? 'THREAD CUT' : 'THREAD WHOLE')
+    if (this.ropes.length) {
+      counters.push(
+        `${this.cargo === 'oar' ? 'OARS' : 'ROPE'} ${this.ropeTied}/${this.ropes.length}`,
+      )
+      if (this.ropeCarried) counters.push(`CARRYING ${this.ropeCarried}`)
+      if (this.waxT > 0) counters.push(`WAX ${Math.ceil(this.waxT / 60)}s`)
+      else if (this.songOn) counters.push('THE SONG!')
+    }
     if (this.ingots.length) {
       counters.push(
         this.forged

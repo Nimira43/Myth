@@ -1,149 +1,149 @@
-import { TILE } from "./config.js"
+import { TILE } from './config.js'
 
-export const EMPTY = "."
+export const EMPTY = '.'
 
 export const TILES = [
   {
-    code: "g",
-    name: "Grass",
-    category: "Ground",
-    behaviour: "platform",
+    code: 'g',
+    name: 'Grass',
+    category: 'Ground',
+    behaviour: 'platform',
     draw: drawGrass,
   },
   {
-    code: "m",
-    name: "Mud",
-    category: "Ground",
-    behaviour: "crumble",
+    code: 'm',
+    name: 'Mud',
+    category: 'Ground',
+    behaviour: 'crumble',
     draw: drawMud,
   },
   {
-    code: "s",
-    name: "Sand",
-    category: "Ground",
-    behaviour: "platform",
+    code: 's',
+    name: 'Sand',
+    category: 'Ground',
+    behaviour: 'platform',
     draw: drawSand,
   },
   {
-    code: "w",
-    name: "Swamp",
-    category: "Ground",
-    behaviour: "slow",
+    code: 'w',
+    name: 'Swamp',
+    category: 'Ground',
+    behaviour: 'slow',
     draw: drawSwamp,
   },
   {
-    code: "d",
-    name: "Dirt",
-    category: "Ground",
-    behaviour: "solid",
+    code: 'd',
+    name: 'Dirt',
+    category: 'Ground',
+    behaviour: 'solid',
     draw: drawDirt,
   },
   {
-    code: "~",
-    name: "Water",
-    category: "Ground",
-    behaviour: "hazard",
+    code: '~',
+    name: 'Water',
+    category: 'Ground',
+    behaviour: 'hazard',
     draw: drawWater,
     animated: true,
   },
   {
-    code: "L",
-    name: "Magma",
-    category: "Ground",
-    behaviour: "hazard",
+    code: 'L',
+    name: 'Magma',
+    category: 'Ground',
+    behaviour: 'hazard',
     draw: drawMagma,
     animated: true,
   },
   {
-    code: "l",
-    name: "Grey Water",
-    category: "Ground",
-    behaviour: "hazard",
+    code: 'l',
+    name: 'Grey Water',
+    category: 'Ground',
+    behaviour: 'hazard',
     draw: drawGreyWater,
     animated: true,
   },
   {
-    code: "=",
-    name: "Wood",
-    category: "Ground",
-    behaviour: "platform",
+    code: '=',
+    name: 'Wood',
+    category: 'Ground',
+    behaviour: 'platform',
     draw: drawWood,
   },
   {
-    code: "M",
-    name: "Marble",
-    category: "Ground",
-    behaviour: "platform",
+    code: 'M',
+    name: 'Marble',
+    category: 'Ground',
+    behaviour: 'platform',
     draw: drawMarble,
   },
   {
-    code: "I",
-    name: "Iron Catwalk",
-    category: "Ground",
-    behaviour: "platform",
+    code: 'I',
+    name: 'Iron Catwalk',
+    category: 'Ground',
+    behaviour: 'platform',
     draw: drawCatwalk,
   },
   {
-    code: "H",
-    name: "Ladder",
-    category: "Structure",
-    behaviour: "ladder",
+    code: 'H',
+    name: 'Ladder',
+    category: 'Structure',
+    behaviour: 'ladder',
     draw: drawLadder,
   },
   {
-    code: "T",
-    name: "Tree",
-    category: "Structure",
-    behaviour: "tree",
+    code: 'T',
+    name: 'Tree',
+    category: 'Structure',
+    behaviour: 'tree',
     draw: drawTree,
   },
   {
-    code: "#",
-    name: "Stone",
-    category: "Structure",
-    behaviour: "solid",
+    code: '#',
+    name: 'Stone',
+    category: 'Structure',
+    behaviour: 'solid',
     draw: drawStone,
   },
   {
-    code: "o",
-    name: "Obsidian",
-    category: "Structure",
-    behaviour: "solid",
+    code: 'o',
+    name: 'Obsidian',
+    category: 'Structure',
+    behaviour: 'solid',
     draw: drawObsidian,
   },
   {
-    code: "Y",
-    name: "White Cypress",
-    category: "Structure",
-    behaviour: "decor",
+    code: 'Y',
+    name: 'White Cypress',
+    category: 'Structure',
+    behaviour: 'decor',
     draw: drawCypress,
   },
   {
-    code: "r",
-    name: "Scree",
-    category: "Structure",
-    behaviour: "crumble",
+    code: 'r',
+    name: 'Scree',
+    category: 'Structure',
+    behaviour: 'crumble',
     draw: drawScree,
   },
   {
-    code: "K",
-    name: "Labyrinth Wall",
-    category: "Structure",
-    behaviour: "solid",
+    code: 'K',
+    name: 'Labyrinth Wall',
+    category: 'Structure',
+    behaviour: 'solid',
     draw: drawLabyrinthWall,
   },
   {
-    code: "P",
-    name: "Greek Column",
-    category: "Structure",
-    behaviour: "decor",
+    code: 'P',
+    name: 'Greek Column',
+    category: 'Structure',
+    behaviour: 'decor',
     draw: drawGreekColumn,
   },
   {
-    code: "C",
-    name: "Minoan Column",
-    category: "Structure",
-    behaviour: "decor",
+    code: 'C',
+    name: 'Minoan Column',
+    category: 'Structure',
+    behaviour: 'decor',
     draw: drawMinoanColumn,
   },
 ]
@@ -151,17 +151,18 @@ export const TILES = [
 export const TILE_BY_CODE = Object.fromEntries(TILES.map((t) => [t.code, t]))
 
 export const TILE_HINTS = {
-  platform: "Stand on top, jump up through it",
-  crumble: "Crumbles away when stood on",
-  slow: "Slows you down",
-  solid: "Solid wall – blocks every side",
-  hazard: "Deadly",
-  ladder: "Climb with ↑ / ↓",
-  tree: "Decoration – the canopy can be stood on",
-  decor: "Decoration only",
+  platform: 'Stand on top, jump up through it',
+  crumble: 'Crumbles away when stood on',
+  slow: 'Slows you down',
+  solid: 'Solid wall – blocks every side',
+  hazard: 'Deadly',
+  ladder: 'Climb with ↑ / ↓',
+  tree: 'Decoration – the canopy can be stood on',
+  decor: 'Decoration only',
 }
 
-const GROUNDISH = new Set(["g", "m", "s", "w", "d", "#", "o", "M", "K", "r"])
+const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r'])
+
 const cache = new Map()
 
 function hash(x, y) {
@@ -197,10 +198,10 @@ export function drawTile(ctx, code, x, y, n, c, r, frame = 0) {
   let entry = cache.get(key)
   if (!entry) {
     const pad = 12
-    const cv = document.createElement("canvas")
+    const cv = document.createElement('canvas')
     cv.width = TILE + pad * 2
     cv.height = TILE + pad * 2
-    const g = cv.getContext("2d")
+    const g = cv.getContext('2d')
     g.translate(pad, pad)
     def.draw(g, n, rng(variant * 977 + 13), anim)
     entry = { cv, pad }
@@ -211,22 +212,22 @@ export function drawTile(ctx, code, x, y, n, c, r, frame = 0) {
 
 function variantKey(code, n) {
   switch (code) {
-    case "T":
-      return `${n.up === "T"}${n.down === "T"}`
-    case "Y":
-      return `${n.up === "Y"}${n.down === "Y"}`
-    case "C":
-      return `${n.up === "C"}${n.down === "C"}`
-    case "P":
-      return `${n.up === "P"}${n.down === "P"}`
-    case "H":
-      return `${n.up === "H"}`
-    case "~":
-      return `${n.up === "~"}`
-    case "l":
-      return `${n.up === "l"}`
-    case "L":
-      return `${n.up === "L"}`
+    case 'T':
+      return `${n.up === 'T'}${n.down === 'T'}`
+    case 'Y':
+      return `${n.up === 'Y'}${n.down === 'Y'}`
+    case 'C':
+      return `${n.up === 'C'}${n.down === 'C'}`
+    case 'P':
+      return `${n.up === 'P'}${n.down === 'P'}`
+    case 'H':
+      return `${n.up === 'H'}`
+    case '~':
+      return `${n.up === '~'}`
+    case 'l':
+      return `${n.up === 'l'}`
+    case 'L':
+      return `${n.up === 'L'}`
     default:
       return `${GROUNDISH.has(n.up) || n.up === code}${GROUNDISH.has(n.down) || n.down === code}`
   }
@@ -262,13 +263,13 @@ function raggedUnderside(g, rand, h, col) {
 }
 
 function drawGrass(g, n, rand) {
-  const h = ledgeHeight(n, "g")
-  const covered = GROUNDISH.has(n.up) || n.up === "g"
-  px(g, 0, 0, TILE, h, "#2e2119")
-  speckle(g, rand, 0, 0, TILE, h, ["#1f160f", "#3d2c20", "#271b13"], 14)
+  const h = ledgeHeight(n, 'g')
+  const covered = GROUNDISH.has(n.up) || n.up === 'g'
+  px(g, 0, 0, TILE, h, '#2e2119')
+  speckle(g, rand, 0, 0, TILE, h, ['#1f160f', '#3d2c20', '#271b13'], 14)
   if (!covered) {
-    px(g, 0, 0, TILE, 3, "#2f3d27")
-    px(g, 0, 3, TILE, 1, "#1b2416")
+    px(g, 0, 0, TILE, 3, '#2f3d27')
+    px(g, 0, 3, TILE, 1, '#1b2416')
     for (let x = 0; x < TILE; x++) {
       if (rand() < 0.4)
         px(
@@ -277,133 +278,133 @@ function drawGrass(g, n, rand) {
           -1 - Math.floor(rand() * 3),
           1,
           2 + Math.floor(rand() * 2),
-          rand() < 0.5 ? "#4a5a3a" : "#5d6650",
+          rand() < 0.5 ? '#4a5a3a' : '#5d6650',
         )
-      if (rand() < 0.3) px(g, x, 3, 1, 1 + Math.floor(rand() * 2), "#26301f")
+      if (rand() < 0.3) px(g, x, 3, 1, 1 + Math.floor(rand() * 2), '#26301f')
     }
   }
-  raggedUnderside(g, rand, h, "#1f160f")
+  raggedUnderside(g, rand, h, '#1f160f')
 }
 
 function drawMud(g, n, rand) {
-  const h = ledgeHeight(n, "m")
-  px(g, 0, 0, TILE, h, "#2a1d14")
-  speckle(g, rand, 0, 0, TILE, h, ["#1a110b", "#3a2a1d", "#22170f"], 18)
-  if (!(GROUNDISH.has(n.up) || n.up === "m")) {
-    px(g, 0, 0, TILE, 2, "#3e2e20")
-    px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, "#5a6070")
+  const h = ledgeHeight(n, 'm')
+  px(g, 0, 0, TILE, h, '#2a1d14')
+  speckle(g, rand, 0, 0, TILE, h, ['#1a110b', '#3a2a1d', '#22170f'], 18)
+  if (!(GROUNDISH.has(n.up) || n.up === 'm')) {
+    px(g, 0, 0, TILE, 2, '#3e2e20')
+    px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#5a6070')
     for (let x = 1; x < TILE; x += 4 + Math.floor(rand() * 3))
-      px(g, x, 2, 2, 1, "#120c08")
+      px(g, x, 2, 2, 1, '#120c08')
   }
-  raggedUnderside(g, rand, h, "#1a110b")
+  raggedUnderside(g, rand, h, '#1a110b')
 }
 
 function drawSand(g, n, rand) {
-  const h = ledgeHeight(n, "s")
-  px(g, 0, 0, TILE, h, "#6e6450")
-  speckle(g, rand, 0, 0, TILE, h, ["#5a5040", "#827660", "#4c4436"], 22)
-  if (!(GROUNDISH.has(n.up) || n.up === "s")) px(g, 0, 0, TILE, 1, "#948a72")
-  raggedUnderside(g, rand, h, "#4c4436")
+  const h = ledgeHeight(n, 's')
+  px(g, 0, 0, TILE, h, '#6e6450')
+  speckle(g, rand, 0, 0, TILE, h, ['#5a5040', '#827660', '#4c4436'], 22)
+  if (!(GROUNDISH.has(n.up) || n.up === 's')) px(g, 0, 0, TILE, 1, '#948a72')
+  raggedUnderside(g, rand, h, '#4c4436')
 }
 
 function drawSwamp(g, n, rand) {
-  const h = ledgeHeight(n, "w")
-  px(g, 0, 0, TILE, h, "#1e2416")
-  speckle(g, rand, 0, 0, TILE, h, ["#141a0e", "#2a3220", "#232b18"], 18)
-  if (!(GROUNDISH.has(n.up) || n.up === "w")) {
-    px(g, 0, 0, TILE, 3, "#2e3a22")
+  const h = ledgeHeight(n, 'w')
+  px(g, 0, 0, TILE, h, '#1e2416')
+  speckle(g, rand, 0, 0, TILE, h, ['#141a0e', '#2a3220', '#232b18'], 18)
+  if (!(GROUNDISH.has(n.up) || n.up === 'w')) {
+    px(g, 0, 0, TILE, 3, '#2e3a22')
     for (let x = 0; x < TILE; x += 3)
-      if (rand() < 0.6) px(g, x, 1, 2, 1, "#3e4c2c")
-    if (rand() < 0.7) px(g, 3 + Math.floor(rand() * 9), -4, 1, 4, "#3a3420")
-    if (rand() < 0.5) px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, "#6a7a52")
+      if (rand() < 0.6) px(g, x, 1, 2, 1, '#3e4c2c')
+    if (rand() < 0.7) px(g, 3 + Math.floor(rand() * 9), -4, 1, 4, '#3a3420')
+    if (rand() < 0.5) px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#6a7a52')
   }
-  raggedUnderside(g, rand, h, "#141a0e")
+  raggedUnderside(g, rand, h, '#141a0e')
 }
 
 function drawDirt(g, n, rand) {
-  px(g, 0, 0, TILE, TILE, "#261b13")
-  speckle(g, rand, 0, 0, TILE, TILE, ["#1a120c", "#33251a", "#20160f"], 26)
+  px(g, 0, 0, TILE, TILE, '#261b13')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#1a120c', '#33251a', '#20160f'], 26)
   for (let i = 0; i < 2; i++) {
     const x = 2 + Math.floor(rand() * 11),
       y = 2 + Math.floor(rand() * 11)
     const bone = rand() < 0.15
-    px(g, x, y, bone ? 3 : 2, bone ? 1 : 2, bone ? "#a49a84" : "#4a4640")
-    if (!bone) px(g, x, y + 1, 2, 1, "#34312c")
+    px(g, x, y, bone ? 3 : 2, bone ? 1 : 2, bone ? '#a49a84' : '#4a4640')
+    if (!bone) px(g, x, y + 1, 2, 1, '#34312c')
   }
-  if (!GROUNDISH.has(n.up)) px(g, 0, 0, TILE, 1, "#3a2a1d")
+  if (!GROUNDISH.has(n.up)) px(g, 0, 0, TILE, 1, '#3a2a1d')
 }
 
 function drawWater(g, n, rand, anim) {
-  px(g, 0, 0, TILE, TILE, "#0c1620")
+  px(g, 0, 0, TILE, TILE, '#0c1620')
   for (let y = 4; y < TILE; y += 4) {
     const off = (anim * 2 + y) % 8
-    for (let x = -8; x < TILE; x += 8) px(g, x + off, y, 3, 1, "#16283a")
+    for (let x = -8; x < TILE; x += 8) px(g, x + off, y, 3, 1, '#16283a')
   }
-  if (n.up !== "~") {
-    px(g, 0, 0, TILE, 2, "#1c3246")
+  if (n.up !== '~') {
+    px(g, 0, 0, TILE, 2, '#1c3246')
     for (let x = 0; x < TILE; x++) {
       const y = Math.round(Math.sin((x + anim * 4) / 2.5))
-      px(g, x, y, 1, 1, "#5a7894")
+      px(g, x, y, 1, 1, '#5a7894')
     }
   }
 }
 
 function drawGreyWater(g, n, rand, anim) {
-  px(g, 0, 0, TILE, TILE, "#3a3c40")
+  px(g, 0, 0, TILE, TILE, '#3a3c40')
   for (let y = 3; y < TILE; y += 5) {
     const off = (anim + y) % 8
-    for (let x = -8; x < TILE; x += 8) px(g, x + off, y, 4, 1, "#46494e")
+    for (let x = -8; x < TILE; x += 8) px(g, x + off, y, 4, 1, '#46494e')
   }
-  if (n.up !== "l") {
-    px(g, 0, 0, TILE, 2, "#6a6e74")
+  if (n.up !== 'l') {
+    px(g, 0, 0, TILE, 2, '#6a6e74')
     for (let x = 0; x < TILE; x++)
-      if ((x + anim) % 5 === 0) px(g, x, 0, 1, 1, "#a8acb2")
+      if ((x + anim) % 5 === 0) px(g, x, 0, 1, 1, '#a8acb2')
     g.globalAlpha = 0.25
     for (let i = 0; i < 3; i++)
-      px(g, ((i * 6 + anim * 2) % 20) - 2, -3 - i, 5, 2, "#b8bcc4")
+      px(g, ((i * 6 + anim * 2) % 20) - 2, -3 - i, 5, 2, '#b8bcc4')
     g.globalAlpha = 1
   }
 }
 
 function drawWood(g, n, rand) {
-  px(g, 0, 0, TILE, 5, "#4a3a2a")
-  px(g, 0, 0, TILE, 1, "#625040")
-  px(g, 0, 4, TILE, 1, "#241a12")
+  px(g, 0, 0, TILE, 5, '#4a3a2a')
+  px(g, 0, 0, TILE, 1, '#625040')
+  px(g, 0, 4, TILE, 1, '#241a12')
   const seam = 4 + Math.floor(rand() * 8)
-  px(g, seam, 0, 1, 4, "#241a12")
-  speckle(g, rand, 0, 1, TILE, 3, ["#3a2c1f", "#564434"], 5)
-  px(g, seam - 2, 2, 1, 1, "#7a4a2a")
-  px(g, 2, 5, 2, 3, "#2e2218")
-  px(g, 12, 5, 2, 2, "#2e2218")
+  px(g, seam, 0, 1, 4, '#241a12')
+  speckle(g, rand, 0, 1, TILE, 3, ['#3a2c1f', '#564434'], 5)
+  px(g, seam - 2, 2, 1, 1, '#7a4a2a')
+  px(g, 2, 5, 2, 3, '#2e2218')
+  px(g, 12, 5, 2, 2, '#2e2218')
 }
 
 function drawLadder(g, n) {
-  px(g, 2, 0, 2, TILE, "#3e2e20")
-  px(g, 12, 0, 2, TILE, "#3e2e20")
-  px(g, 2, 0, 1, TILE, "#56422e")
-  px(g, 12, 0, 1, TILE, "#56422e")
+  px(g, 2, 0, 2, TILE, '#3e2e20')
+  px(g, 12, 0, 2, TILE, '#3e2e20')
+  px(g, 2, 0, 1, TILE, '#56422e')
+  px(g, 12, 0, 1, TILE, '#56422e')
   for (let y = 2; y < TILE; y += 5) {
-    px(g, 4, y, 8, 2, "#4a3828")
-    px(g, 4, y, 8, 1, "#5e4a36")
+    px(g, 4, y, 8, 2, '#4a3828')
+    px(g, 4, y, 8, 1, '#5e4a36')
   }
-  if (n.up !== "H") {
-    px(g, 2, -2, 2, 2, "#3e2e20")
-    px(g, 12, -2, 2, 2, "#3e2e20")
+  if (n.up !== 'H') {
+    px(g, 2, -2, 2, 2, '#3e2e20')
+    px(g, 12, -2, 2, 2, '#3e2e20')
   }
 }
 
 function drawTree(g, n, rand) {
-  px(g, 5, 0, 5, TILE, "#2a2118")
-  px(g, 5, 0, 1, TILE, "#3c3024")
-  px(g, 9, 0, 1, TILE, "#17110c")
-  px(g, 7, 3 + Math.floor(rand() * 8), 1, 2, "#120d09") // knot
-  if (n.down !== "T") {
-    px(g, 3, 13, 9, 3, "#2a2118")
-    px(g, 2, 15, 12, 1, "#17110c")
+  px(g, 5, 0, 5, TILE, '#2a2118')
+  px(g, 5, 0, 1, TILE, '#3c3024')
+  px(g, 9, 0, 1, TILE, '#17110c')
+  px(g, 7, 3 + Math.floor(rand() * 8), 1, 2, '#120d09')
+  if (n.down !== 'T') {
+    px(g, 3, 13, 9, 3, '#2a2118')
+    px(g, 2, 15, 12, 1, '#17110c')
   }
-  if (n.up !== "T") {
-    g.strokeStyle = "#2a2118"
-    g.lineCap = "round"
+  if (n.up !== 'T') {
+    g.strokeStyle = '#2a2118'
+    g.lineCap = 'round'
     const limbs = [
       [7, 3, -10, -9, 2],
       [8, 3, 11, -8, 2],
@@ -433,51 +434,50 @@ function drawTree(g, n, rand) {
       g.lineTo(x + dx + (dx > 0 ? 2 : -2), y + dy - 2)
       g.stroke()
     }
-
     for (let x = -4; x < 20; x++) {
       const t = 1 + (Math.abs(x - 7) < 4 ? 1 : 0) + (rand() < 0.25 ? 1 : 0)
-      px(g, x, 2 - (t > 2 ? 1 : 0), 1, t, "#2a2118")
+      px(g, x, 2 - (t > 2 ? 1 : 0), 1, t, '#2a2118')
     }
-    px(g, -4, 2, 24, 1, "#3c3024")
+    px(g, -4, 2, 24, 1, '#3c3024')
   }
 }
 
 function drawStone(g, n, rand) {
-  px(g, 0, 0, TILE, TILE, "#4a4844")
-  px(g, 0, 7, TILE, 1, "#22211f")
-  px(g, 0, 15, TILE, 1, "#22211f")
-  px(g, 5, 0, 1, 7, "#22211f")
-  px(g, 11, 8, 1, 7, "#22211f")
-  px(g, 0, 0, TILE, 1, "#5e5c56")
-  px(g, 0, 8, TILE, 1, "#58564f")
-  speckle(g, rand, 0, 0, TILE, TILE, ["#3e3c38", "#55524c"], 12)
-  if (rand() < 0.6) px(g, Math.floor(rand() * 12), 7, 3, 1, "#2e3a24")
+  px(g, 0, 0, TILE, TILE, '#4a4844')
+  px(g, 0, 7, TILE, 1, '#22211f')
+  px(g, 0, 15, TILE, 1, '#22211f')
+  px(g, 5, 0, 1, 7, '#22211f')
+  px(g, 11, 8, 1, 7, '#22211f')
+  px(g, 0, 0, TILE, 1, '#5e5c56')
+  px(g, 0, 8, TILE, 1, '#58564f')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#3e3c38', '#55524c'], 12)
+  if (rand() < 0.6) px(g, Math.floor(rand() * 12), 7, 3, 1, '#2e3a24')
 }
 
 function drawMarble(g, n, rand) {
-  const h = ledgeHeight(n, "M")
-  px(g, 0, 0, TILE, h, "#8a8478")
-  speckle(g, rand, 0, 0, TILE, h, ["#7a746a", "#9a948a"], 10)
+  const h = ledgeHeight(n, 'M')
+  px(g, 0, 0, TILE, h, '#8a8478')
+  speckle(g, rand, 0, 0, TILE, h, ['#7a746a', '#9a948a'], 10)
   const vx = Math.floor(rand() * 10)
   for (let y = 0; y < h; y++)
-    px(g, vx + Math.round(Math.sin(y / 2) * 2), y, 1, 1, "#5e5a52")
-  if (!(GROUNDISH.has(n.up) || n.up === "M")) {
-    px(g, 0, 0, TILE, 1, "#b4aea2")
-    px(g, 0, 1, TILE, 1, "#6e5a3a")
+    px(g, vx + Math.round(Math.sin(y / 2) * 2), y, 1, 1, '#5e5a52')
+  if (!(GROUNDISH.has(n.up) || n.up === 'M')) {
+    px(g, 0, 0, TILE, 1, '#b4aea2')
+    px(g, 0, 1, TILE, 1, '#6e5a3a')
   }
   if (h < TILE) {
-    px(g, 0, h - 1, TILE, 1, "#4a4640")
-    for (let x = 1; x < TILE; x += 5) px(g, x, h, 2, 1, "#4a4640")
+    px(g, 0, h - 1, TILE, 1, '#4a4640')
+    for (let x = 1; x < TILE; x += 5) px(g, x, h, 2, 1, '#4a4640')
   }
 }
 
 function drawObsidian(g, n, rand) {
-  px(g, 0, 0, TILE, TILE, "#0e0c12")
+  px(g, 0, 0, TILE, TILE, '#0e0c12')
   for (let i = 0; i < 4; i++) {
     const x = Math.floor(rand() * 14),
       y = Math.floor(rand() * 14),
       l = 2 + Math.floor(rand() * 4)
-    for (let k = 0; k < l; k++) px(g, x + k, y + k, 1, 1, "#1e1a26")
+    for (let k = 0; k < l; k++) px(g, x + k, y + k, 1, 1, '#1e1a26')
   }
   px(
     g,
@@ -485,21 +485,21 @@ function drawObsidian(g, n, rand) {
     1 + Math.floor(rand() * 12),
     1,
     1,
-    "#4a4660",
+    '#4a4660',
   )
-  px(g, 0, 15, TILE, 1, "#060508")
+  px(g, 0, 15, TILE, 1, '#060508')
   if (!GROUNDISH.has(n.up)) {
-    px(g, 0, 0, TILE, 1, "#2e2a3a")
-    px(g, 3, 0, 4, 1, "#5a5670")
+    px(g, 0, 0, TILE, 1, '#2e2a3a')
+    px(g, 3, 0, 4, 1, '#5a5670')
   }
 }
 
 function drawCypress(g, n, rand) {
-  const top = n.up !== "Y",
-    bottom = n.down !== "Y"
-  const pale = "#d8dcd8",
-    mid = "#a8b0aa",
-    dk = "#6e7672"
+  const top = n.up !== 'Y',
+    bottom = n.down !== 'Y'
+  const pale = '#d8dcd8',
+    mid = '#a8b0aa',
+    dk = '#6e7672'
   if (top) {
     for (let y = 0; y < TILE; y++) {
       const half = Math.min(5, Math.floor(y / 2) + 1)
@@ -522,13 +522,13 @@ function drawCypress(g, n, rand) {
     }
   }
   if (bottom) {
-    px(g, 7, 11, 2, 5, "#4a4640")
+    px(g, 7, 11, 2, 5, '#4a4640')
   }
 }
 
 function drawScree(g, n, rand) {
-  const h = ledgeHeight(n, "r")
-  px(g, 0, 0, TILE, h, "#3e3c3a")
+  const h = ledgeHeight(n, 'r')
+  px(g, 0, 0, TILE, h, '#3e3c3a')
   for (let i = 0; i < 9; i++) {
     const x = Math.floor(rand() * 14),
       y = Math.floor(rand() * (h - 2))
@@ -538,97 +538,97 @@ function drawScree(g, n, rand) {
       y,
       2 + Math.floor(rand() * 2),
       2,
-      rand() < 0.5 ? "#5a5652" : "#2c2a28",
+      rand() < 0.5 ? '#5a5652' : '#2c2a28',
     )
   }
   if (!GROUNDISH.has(n.up)) {
-    px(g, 0, 0, TILE, 1, "#6a6660")
-    for (let x = 2; x < TILE; x += 5) px(g, x, -1, 2, 1, "#4e4a46")
+    px(g, 0, 0, TILE, 1, '#6a6660')
+    for (let x = 2; x < TILE; x += 5) px(g, x, -1, 2, 1, '#4e4a46')
   }
-  raggedUnderside(g, rand, h, "#2c2a28")
+  raggedUnderside(g, rand, h, '#2c2a28')
 }
 
 function drawMagma(g, n, rand, anim) {
-  px(g, 0, 0, TILE, TILE, "#b8340c")
+  px(g, 0, 0, TILE, TILE, '#b8340c')
   for (let y = 2; y < TILE; y += 4) {
     const off = (anim * 3 + y * 2) % 16
     for (let x = -16; x < TILE; x += 16) {
-      px(g, x + off, y, 6, 2, "#f07a18")
-      px(g, x + off + 2, y, 2, 1, "#ffd060")
+      px(g, x + off, y, 6, 2, '#f07a18')
+      px(g, x + off + 2, y, 2, 1, '#ffd060')
     }
   }
-  if (n.up !== "L") {
-    px(g, 0, 0, TILE, 2, "#ffb030")
+  if (n.up !== 'L') {
+    px(g, 0, 0, TILE, 2, '#ffb030')
     for (let x = 0; x < TILE; x++)
-      if ((x + anim * 2) % 7 < 2) px(g, x, 2, 1, 1, "#4a1a0a") // crust
-    px(g, (anim * 4) % TILE, -1, 2, 1, "#ffe080")
+      if ((x + anim * 2) % 7 < 2) px(g, x, 2, 1, 1, '#4a1a0a')
+    px(g, (anim * 4) % TILE, -1, 2, 1, '#ffe080')
   }
 }
 
 function drawCatwalk(g, n, rand) {
-  px(g, 0, 0, TILE, 5, "#2e2c30")
-  px(g, 0, 0, TILE, 1, "#5a565e")
-  for (let x = 1; x < TILE; x += 3) px(g, x, 1, 1, 3, "#16141a")
-  px(g, 0, 4, TILE, 1, "#16141a")
-  px(g, 2, 2, 1, 1, "#8a8690")
-  px(g, 13, 2, 1, 1, "#8a8690")
-  px(g, 6, 5, 4, 3, "#24222a")
+  px(g, 0, 0, TILE, 5, '#2e2c30')
+  px(g, 0, 0, TILE, 1, '#5a565e')
+  for (let x = 1; x < TILE; x += 3) px(g, x, 1, 1, 3, '#16141a')
+  px(g, 0, 4, TILE, 1, '#16141a')
+  px(g, 2, 2, 1, 1, '#8a8690')
+  px(g, 13, 2, 1, 1, '#8a8690')
+  px(g, 6, 5, 4, 3, '#24222a')
 }
 
 function drawLabyrinthWall(g, n, rand) {
-  px(g, 0, 0, TILE, TILE, "#5a4630")
-  speckle(g, rand, 0, 0, TILE, TILE, ["#4c3a26", "#685238", "#52402a"], 16)
+  px(g, 0, 0, TILE, TILE, '#5a4630')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#4c3a26', '#685238', '#52402a'], 16)
   const off = rand() < 0.5 ? 0 : 8
-  px(g, 0, 7, TILE, 1, "#2a2016")
-  px(g, 0, 15, TILE, 1, "#2a2016")
-  px(g, (4 + off) % TILE, 0, 1, 7, "#2a2016")
-  px(g, (12 + off) % TILE, 8, 1, 7, "#2a2016")
-  px(g, 0, 0, TILE, 1, GROUNDISH.has(n.up) ? "#62503a" : "#8a7454")
+  px(g, 0, 7, TILE, 1, '#2a2016')
+  px(g, 0, 15, TILE, 1, '#2a2016')
+  px(g, (4 + off) % TILE, 0, 1, 7, '#2a2016')
+  px(g, (12 + off) % TILE, 8, 1, 7, '#2a2016')
+  px(g, 0, 0, TILE, 1, GROUNDISH.has(n.up) ? '#62503a' : '#8a7454')
   if (rand() < 0.22) {
     const x = 3 + Math.floor(rand() * 7),
       y = rand() < 0.5 ? 2 : 10
-    px(g, x, y, 1, 4, "#3a2c1c")
-    px(g, x - 2, y, 2, 2, "#3a2c1c")
-    px(g, x + 1, y, 2, 2, "#3a2c1c")
+    px(g, x, y, 1, 4, '#3a2c1c')
+    px(g, x - 2, y, 2, 2, '#3a2c1c')
+    px(g, x + 1, y, 2, 2, '#3a2c1c')
   }
 }
 
 function drawGreekColumn(g, n, rand) {
-  const top = n.up !== "P",
-    bottom = n.down !== "P"
-  px(g, 4, 0, 8, TILE, "#7e7a72")
-  for (let x = 5; x < 12; x += 2) px(g, x, 0, 1, TILE, "#5e5a54")
-  px(g, 4, 0, 1, TILE, "#4a4642")
-  px(g, 11, 0, 1, TILE, "#9a968e")
+  const top = n.up !== 'P',
+    bottom = n.down !== 'P'
+  px(g, 4, 0, 8, TILE, '#7e7a72')
+  for (let x = 5; x < 12; x += 2) px(g, x, 0, 1, TILE, '#5e5a54')
+  px(g, 4, 0, 1, TILE, '#4a4642')
+  px(g, 11, 0, 1, TILE, '#9a968e')
   if (rand() < 0.4)
-    px(g, 6 + Math.floor(rand() * 4), Math.floor(rand() * 12), 1, 3, "#3a3632")
+    px(g, 6 + Math.floor(rand() * 4), Math.floor(rand() * 12), 1, 3, '#3a3632')
   if (top) {
-    px(g, 2, 0, 12, 2, "#8a867e")
-    px(g, 3, 2, 10, 1, "#6a665e")
-    px(g, 1, -2, 14, 2, "#7a766e")
+    px(g, 2, 0, 12, 2, '#8a867e')
+    px(g, 3, 2, 10, 1, '#6a665e')
+    px(g, 1, -2, 14, 2, '#7a766e')
   }
   if (bottom) {
-    px(g, 3, 14, 10, 2, "#6a665e")
+    px(g, 3, 14, 10, 2, '#6a665e')
   }
 }
 
 function drawMinoanColumn(g, n) {
-  const top = n.up !== "C",
-    bottom = n.down !== "C"
+  const top = n.up !== 'C',
+    bottom = n.down !== 'C'
   for (let y = 0; y < TILE; y++) {
     const half = 3 + Math.round((TILE - y) / 16)
-    px(g, 8 - half, y, half * 2, 1, "#8a2a20")
-    px(g, 8 - half, y, 1, 1, "#5a1a14")
-    px(g, 8 + half - 2, y, 1, 1, "#b04a34")
+    px(g, 8 - half, y, half * 2, 1, '#8a2a20')
+    px(g, 8 - half, y, 1, 1, '#5a1a14')
+    px(g, 8 + half - 2, y, 1, 1, '#b04a34')
   }
   if (top) {
-    px(g, 2, 0, 12, 3, "#1a1414")
-    px(g, 3, 3, 10, 1, "#c8a050")
-    px(g, 1, -2, 14, 2, "#2a2220")
+    px(g, 2, 0, 12, 3, '#1a1414')
+    px(g, 3, 3, 10, 1, '#c8a050')
+    px(g, 1, -2, 14, 2, '#2a2220')
   }
   if (bottom) {
-    px(g, 4, 13, 8, 3, "#1a1414")
-    px(g, 4, 13, 8, 1, "#c8a050")
+    px(g, 4, 13, 8, 3, '#1a1414')
+    px(g, 4, 13, 8, 1, '#c8a050')
   }
 }
 

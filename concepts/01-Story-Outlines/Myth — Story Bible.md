@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-26th November 2026
+27 November 2026
 
 ## Premise
 
@@ -47,12 +47,12 @@ The house is the hub, in the spirit of Jet Set Willy's mansion. Each zone is a d
 
 | Floor | Doors | Levels | Why here |
 | --- | --- | --- | --- |
-| Ground floor | Greek, Egyptian | 8 + 4 | The oldest written myths, and the two great underworlds: the way in |
+| Ground floor | Greek, Egyptian | 10 + 4 | The oldest written myths, and the two great underworlds: the way in |
 | First floor | Irish (Celtic), Welsh | 6 + 3 | The Otherworld under the hills; Wales is just over the border from the house |
 | North wing (the library) | Anglo-Saxon, Germanic, Finnish, Slavic | 3 + 3 + 5 + 3 | The northern myths, and the ones Tolkien built from |
 | Cellar | Norse | 5 | The roots of Yggdrasil, where the forgetting comes from |
 
-That is 40 levels across 9 zones, matching the draft.
+That is 42 levels across 9 zones: the draft's 40, plus two new Greek levels, Where Orpheus Looked Back and the Strait of Scylla and Charybdis.
 
 Open questions:
 
@@ -133,7 +133,7 @@ The draft's levels mostly stay as written; what changes is their order, so each 
 
 | # | Zone | Suggested level order (draft numbers in brackets) | What "saving" the zone means |
 | --- | --- | --- | --- |
-| 1 | Greek | Gates of the Underworld (1) → Crag of Tartarus (3) → Where Orpheus Looked Back (new) → Labyrinth of Knossos (2) → Isle of the Gorgons (4) → Forge of Etna (5) → Strait of the Sirens (7) → Tapestry Hall of Arachne (8) → Garden of the Hesperides (6) | Start in Hades, end at the western edge of the world under Atlas. The golden apples, Hera's wedding gift, are the zone's restored memory |
+| 1 | Greek | Gates of the Underworld (1) → Crag of Tartarus (3) → Where Orpheus Looked Back (new) → Labyrinth of Knossos (2) → Isle of the Gorgons (4) → Forge of Etna (5) → Meadow of Anthemoessa (7) → Strait of Scylla and Charybdis (new) → Tapestry Hall of Arachne (8) → Garden of the Hesperides (6) | Start in Hades, end at the western edge of the world under Atlas. The golden apples, Hera's wedding gift, are the zone's restored memory |
 | 2 | Egyptian | Hall of Two Truths (1) → Night Barque of Ra (2) → Tomb of Osiris (3) → Pyramid of Unas (4) | Already a perfect arc: judged, through the night, reborn, up to the stars. Each level restores a name on a cartouche |
 | 3 | Irish | Hill of Tara (5) → Hall of the Dagda (6) → Sea of Moyle (2) → Forge of Culann (3) → Bridge of the Leaps (4) → Well of Segais (1) | Follows the Irish cycles in order: Mythological, then Ulster, then Fenian. It ends with the Salmon of Knowledge, which is all memory in one fish |
 | 4 | Welsh | Cantre'r Gwaelod (2) → Battle of the Trees (1) → Trial of Annwn (3) | The drowned kingdom first sets the theme; Annwn's Cauldron of Rebirth brings things back from death at the end |
@@ -145,9 +145,58 @@ The draft's levels mostly stay as written; what changes is their order, so each 
 
 A few beats worth adding:
 
-- **Greek, an Orpheus level.** Decided and built as "Where Orpheus Looked Back", Greek's third level, between Tartarus and the Labyrinth. Greek now has nine levels.
+- **Greek, an Orpheus level.** Decided and built as "Where Orpheus Looked Back", Greek's third level, between Tartarus and the Labyrinth. Greek now has ten levels, since the Sirens and the strait were split into two.
 - **A Keeper's note per zone.** One page in the zone's first room sets up the myth in a few lines, in the Keeper's voice, before Sally steps through.
 - **Sally's reaction card per level.** One line on exit. It's where her personality lives.
+
+## All levels at a glance
+
+Every level in play order, with where each stands as of 27 November 2026. Eight are built and playable, all in Greek; the other 34 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
+
+| # | Zone | Level | The myth | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Greek | The Gates of the Underworld | Hades, Charon and Cerberus | Built |
+| 2 | Greek | The Crag of Tartarus | Sisyphus, Tantalus and Ixion | Built |
+| 3 | Greek | Where Orpheus Looked Back | Orpheus and Eurydice | Built |
+| 4 | Greek | The Labyrinth of Knossos | Theseus, Ariadne and the Minotaur | Built |
+| 5 | Greek | The Isle of the Gorgons | Perseus and Medusa (first cutscene) | Built |
+| 6 | Greek | The Forge of Etna | Hephaestus and the Shield of Achilles | Built |
+| 7 | Greek | The Meadow of Anthemoessa | Odysseus and the Sirens (second cutscene) | Built |
+| 8 | Greek | The Strait of Scylla and Charybdis | Odysseus between the monsters | Built |
+| 9 | Greek | The Tapestry Hall of Arachne | Arachne and Athena | Next |
+| 10 | Greek | The Garden of the Hesperides | The golden apples, under Atlas | Planned |
+| 11 | Egyptian | The Hall of Two Truths | The Weighing of the Heart | Planned |
+| 12 | Egyptian | The Night Barque of Ra | Ra's night journey and Apophis | Planned |
+| 13 | Egyptian | The Tomb of Osiris | Isis gathers the fourteen pieces | Planned |
+| 14 | Egyptian | The Pyramid of Unas | The king's climb to the stars | Planned |
+| 15 | Irish | The Hill of Tara | The Lia Fáil and the Four Treasures | Planned |
+| 16 | Irish | The Great Hall of the Dagda | The Cauldron and the three strains | Planned |
+| 17 | Irish | The Sea of Moyle | The Children of Lir | Planned |
+| 18 | Irish | The Forge of Culann | Sétanta and the hound | Planned |
+| 19 | Irish | The Bridge of the Leaps | Cú Chulainn and Scáthach | Planned |
+| 20 | Irish | The Well of Segais | The Salmon of Knowledge | Planned |
+| 21 | Welsh | Cantre'r Gwaelod | The drowned kingdom | Planned |
+| 22 | Welsh | The Battle of the Trees | Cad Goddeu | Planned |
+| 23 | Welsh | The Trial of Annwn | The Spoils of Annwn | Planned |
+| 24 | Anglo-Saxon | The Haunted Mere | Beowulf and Grendel's mother | Planned |
+| 25 | Anglo-Saxon | The Dragon's Barrow | Beowulf's last fight | Planned |
+| 26 | Anglo-Saxon | The Smithy of Wayland | Wayland's escape | Planned |
+| 27 | Germanic | The Linden Leaf | Siegfried and Fafnir | Planned |
+| 28 | Germanic | The Hoard Beneath the Rhine | Hagen sinks the Nibelung hoard | Planned |
+| 29 | Germanic | The Burning Hall of Etzel | The fall of the Burgundians | Planned |
+| 30 | Finnish | The Singing Duel | Väinämöinen and Joukahainen | Planned |
+| 31 | Finnish | The Forging of the Sampo | Ilmarinen's smithy | Planned |
+| 32 | Finnish | The River of Tuonela | Lemminkäinen's mother | Planned |
+| 33 | Finnish | The Great Pike of Pohjola | The pike and Louhi's eagle | Planned |
+| 34 | Finnish | The Copper Mountain of Pohjola | The Sun and the Moon set free | Planned |
+| 35 | Slavic | Baba Yaga's Clearing | The hut on chicken legs | Planned |
+| 36 | Slavic | The Island of Buyan | Koschei's hidden death | Planned |
+| 37 | Slavic | The Roots of the World Oak | Perun and Veles | Planned |
+| 38 | Norse | The Binding of Fenrir | Gleipnir and Týr's hand | Planned |
+| 39 | Norse | The Well of Mímir | Odin's eye, and the Keeper revealed | Planned |
+| 40 | Norse | The Crossing of Bifröst | Heimdall sounds Gjallarhorn | Planned |
+| 41 | Norse | The Halls of Helheim | Hel's price for Baldr | Planned |
+| 42 | Norse | The Roots of Yggdrasil | Níðhöggr: the finale | Planned |
 
 ## Finale and epilogue
 
@@ -164,7 +213,11 @@ The level is the draft's Roots level, scaled up:
 
 **Epilogue.** Dawn. The storm has gone. Sally is sitting in the Mini on the verge of the back road. She turns the key, and it starts. The Walkman clicks on mid-song. In the mirror, the track behind her leads to a ruin that clearly hasn't had a roof for a hundred years. On the passenger seat is her notebook, every page full. And on the dashboard, catching the first sun, sits a golden apple from the Garden of the Hesperides. It was all real.
 
-The final card is her article in print, with the byline *by Sally Miller*. Under it, the last line of the notebook from the concept art: "Maybe this is just the beginning..."
+The final card is her article in print, with the byline *by Sally Miller*. Under it, the last line of the notebook from your concept art: "Maybe this is just the beginning..."
+
+Open question:
+
+- [ ] Was it real? Decided: yes, all of it. The golden apple on the dashboard settles it.
 
 ## Faithfulness notes
 
@@ -173,9 +226,9 @@ The draft is strong and mostly true to its sources. These are the places where i
 | Level | Where it drifts | Suggested fix |
 | --- | --- | --- |
 | Greek 1, Gates of the Underworld | Obols paid Charon for the crossing; they weren't put on scales. Weighing scales are Egyptian | Spend obols on Charon's ferry, a moving platform. Keep the pomegranate seeds: they're Persephone's |
-| Greek 2, Labyrinth | Ariadne's thread is the way back out, not a trap | Make the thread the guide: follow it to find the exit, and it frays if the Minotaur crosses it |
-| Greek 4, Medusa | Ovid puts Medusa's curse in Athena's temple, but Perseus finds her at the Gorgons' home at the edge of the world | Fine if the level is framed as the cursed temple; otherwise rename it for the Gorgons' isle |
-| Greek 7, Sirens | Harpies belong to the Argonauts' story (Phineus), not the *Odyssey* | Swap for Scylla's reaching heads, or keep harpies as a Greek 8 hazard if the Argonautica gets a level |
+| Greek 4, Labyrinth | Ariadne's thread is the way back out, not a trap | Make the thread the guide: follow it to find the exit, and it frays if the Minotaur crosses it |
+| Greek 5, Medusa | Ovid puts Medusa's curse in Athena's temple, but Perseus finds her at the Gorgons' home at the edge of the world | Done: renamed The Isle of the Gorgons, with a ruined temple on the isle as a nod to Ovid |
+| Greek 7 and 8, the Sirens and the strait | Harpies belong to the Argonauts' story (Phineus), not the *Odyssey* | Done: the harpies are gone, and Scylla and Charybdis have a level of their own, Greek 8 |
 | Norse 3 and 4 | Gjallarhorn is the goal of both levels | Chain them: fetch it at Mímir's well (it's kept there in the *Prose Edda*), then sound it on Bifröst |
 | Norse 5, Helheim | Hel's price is that everything weeps for Baldr; the tears aren't golden | Use "tears of the world", or Freyja's tears of red gold as the collectible, which are genuinely Norse |
 | Finnish 1, Sampo | The furnace's failed creations are a crossbow, a boat, a heifer and a plough (canto 10). The golden maiden is a different episode (canto 37) | Use the canto 10 four as the patrolling enemies |
@@ -197,40 +250,40 @@ These replace the matching entries in the level outlines draft. Every other leve
 
 ### Greek
 
-**1. The Gates of the Underworld (Hades and Cerberus)**
+**1. The Gates of the Underworld (Hades and Cerberus) (built)**
 
 - **Screen Layout:** As drafted: an obsidian palace hall over the Styx, bronze gates and tiered marble balconies. A white cypress marks the spring of Lethe, which runs as Grey Water.
 - **Core Mechanic:** Collect silver obols and pay Charon at the jetty. His ferry carries Sally across the Styx on a fixed route, a moving platform.
 - **Hazards and Enemies:** Shades drift up and down fixed shafts. Cerberus lets the dead in but stops them leaving, so he only lunges when Sally heads towards the gates.
 - **Level Goal:** Collect three pomegranate seeds, Persephone's fruit, and offer them at the thrones of Hades and Persephone to unseal the gates.
 
-**2. The Labyrinth of Knossos (The Minotaur)**
-
-- **Core Mechanic:** Ariadne's thread unspools behind Sally from the entrance. The only way out is to follow it back. If the Minotaur charges across it, the thread breaks and she must find the loose end.
-- **Level Goal:** Gather four bronze double axes (labrys) from the dead-end alcoves, then follow the thread back to the entrance.
-- Layout and hazards as drafted.
-
-**3. The Crag of Tartarus (Sisyphus, Tantalus and Ixion)** *(built)*
+**2. The Crag of Tartarus (Sisyphus, Tantalus and Ixion)** *(built)*
 
 - **Screen Layout:** A switchback crag of black obsidian falling away beneath Hades. Tantalus stands in his pool at the foot, and a cave mouth at the top leads to the path up.
 - **Core Mechanic:** The fruit that hangs over Tantalus drifts away from anyone who reaches for it, as in *Odyssey* XI. Sally has to corner each fruit against the rock.
 - **Hazards and Enemies:** Sisyphus pushes his stone at the top; it breaks loose and rolls down every switchback. Ixion burns on his turning wheel, and its three fires sweep the left-hand ledges.
 - **Level Goal:** Gather the four fruits Tantalus can never reach, then climb to the cave mouth.
 
-**New. Where Orpheus Looked Back (Orpheus and Eurydice)** *(built)*
+**3. Where Orpheus Looked Back (Orpheus and Eurydice)** *(built)*
 
 - **Screen Layout:** The steep, dark, fog-choked path up from the underworld, as Ovid describes it: four switchback ledges climbing to a grey light at the top.
 - **Core Mechanic:** Eurydice's shade follows a few steps behind Sally along her exact path. If Sally turns back towards her, Eurydice is lost and the climb starts again. A faint lyre plays as she climbs.
 - **Hazards and Enemies:** Shades of the dead drift across the path, loose scree slides away underfoot, and the gaps drop Sally back down a ledge.
 - **Level Goal:** Reach the threshold without turning back. There, faithful to the myth, Eurydice stops, whispers farewell and fades: the tale is remembered as it truly ended.
 
-**4. The Isle of the Gorgons (Medusa)** *(renamed from The Temple of Athena)*
+**4. The Labyrinth of Knossos (The Minotaur) (built)**
+
+- **Core Mechanic:** Ariadne's thread unspools behind Sally from the entrance. The only way out is to follow it back. If the Minotaur charges across it, the thread breaks and she must find the loose end.
+- **Level Goal:** Gather four bronze double axes (labrys) from the dead-end alcoves, then follow the thread back to the entrance.
+- Layout and hazards as drafted.
+
+**5. The Isle of the Gorgons (Medusa)** *(renamed from The Temple of Athena; built)*
 
 - **Screen Layout:** A ruined temple on the Gorgons' isle at the edge of the world, full of lifelike statues of those who looked. The ruin echoes Ovid's telling, in which Medusa was cursed in Athena's temple.
 - **Level Goal:** Retrieve the gifts Perseus was given: the polished shield (Athena), the winged sandals (the nymphs) and the Helm of Darkness (Hades).
 - Mechanic and hazards as drafted.
 
-*Decided and built (Greek 5):*
+*As built:*
 
 - **Medusa:** drawn from the ancient descriptions, not any film version: serpent hair writhing even when she's still, a fixed and terrible stare, and in some tellings wings and bronze hands.
 - **Why the gifts matter:** the grey water of forgetting has scattered Perseus's gifts across the isle. Without them the myth can't happen. Sally isn't taking the hero's tools for herself; she gathers them so the story can still be told.
@@ -250,10 +303,18 @@ These replace the matching entries in the level outlines draft. Every other leve
 - **The machine:** chain lifts at each side. Three great gears carry Sally on platforms around their rims, but the two by the chasms dip into the magma if she stays on too long. Bronze gongs (press UP) reverse every gear at once, so each journey back means striking a gong. Lava geysers erupt beside the gongs.
 - **Why it matters:** the grey water has put out the forge. Without the shield, Achilles' story cannot reach its end, which is his death at Troy, and the Keeper will not soften that.
 
-**7. The Strait of Anthemoessa (The Sirens)**
+**7. The Meadow of Anthemoessa (the Sirens)** *(built)*
 
-- **Hazards and Enemies:** Crashing waves sweep the lower wreckage. Scylla's six heads reach down from a cliff cave at fixed points, as in *Odyssey* XII. The harpies are gone; they belong to the Argonauts' story.
-- **Level Goal:** As drafted: four coils of rope bound to the mast, as Odysseus was bound. Optional: beeswax plugs, like his crew's, cancel the song's inverted controls for a few seconds.
+- **Why two levels:** the first version put the Sirens, Scylla and Charybdis on one screen. In play, three clocks running at once made it an ordeal rather than a challenge, so it was split, each level built around one idea. Arachne and the Hesperides move to 9 and 10; the Garden stays last, so the golden apple epilogue is unchanged.
+- **The Sirens:** two of them, on their flowering isle among the bones of men who stayed to listen, as in *Odyssey* XII. In Homer they promise knowledge of everything that happened at Troy, the most dangerous song there is for Sally. While she can hear them (near enough, with no rock in between), the song pulls her towards them: walking away is slow, walking towards them is quick, and if she stands still it carries her. Jumps are not pulled. To reach them is to sit down among the bones for ever. Beeswax, like the crew's, stops her ears for a few seconds. (The swapped controls first planned proved confusing in play.)
+- **Level goal:** four coils of rope carried to the mast of Odysseus's ship, moored at the meadow's edge, so that he can be bound to it as Circe told him. The last coil lies on the Sirens' own rock.
+- **Ending:** the game's second cutscene. The crew take their oars with wax in their ears, and the ship rows away past the isle with Odysseus bound upright to the mast, straining towards the song. *Bound to the mast, Odysseus heard the Sirens sing, and lived.*
+
+**8. The Strait of Scylla and Charybdis** *(built)*
+
+- **Scylla:** six heads, each with three rows of teeth and a voice like a newborn puppy's. Her grey-green bulk breathes in the cave, with her twelve feet dangling below it. Six thick, scaled serpent necks sway at the cave mouth; each head rears back with its jaws open before it lunges out to a fixed point, bites, and slowly withdraws.
+- **Charybdis:** under her fig tree, she drinks down the sea and throws it back up on a short, steady cycle. The sea drains away and uncovers the wreckage, then surges up over it. The ship rises and falls with it, and so does the way between the rocks.
+- **Level goal:** the grey water has scattered the ship's four oars: one in the fig tree's crown, one on top of the western crag, one on the wreckage only Charybdis uncovers, and one on the ledge below Scylla's cave. Bring them aboard. Circe's advice holds: keep close under Scylla's rock. The way up the crag is a climb over the timbers of ships that Charybdis has already swallowed and spat out, wedged in the rocks, then a crumbling shelf that won't hold Sally for long.
 
 ### Norse
 
@@ -338,21 +399,21 @@ After Siegfried's murder, Hagen sinks the Nibelung hoard in the Rhine so Kriemhi
 
 ## Build notes
 
-About ten reusable systems cover nearly every mechanic in the 40 levels. Build those once and most levels become a reskin plus one twist, the same approach that kept The ULA Contention manageable.
+About ten reusable systems cover nearly every mechanic in the 42 levels. Build those once and most levels become a reskin plus one twist, the same approach that kept The ULA Contention manageable.
 
 | System | What it is | Levels that use it |
 | --- | --- | --- |
-| Moving platforms | Platforms on a path or tied to a trigger | Charon's ferry, Etna's gears, Wayland's cages, the Egyptian scales, the Great Pike's breathing back, Scáthach's tilting bridge |
+| Moving platforms | Platforms on a path or tied to a trigger | Charon's ferry, Etna's gears and lifts, Odysseus's ship on Charybdis's tide, Wayland's cages, the Egyptian scales, the Great Pike's breathing back, Scáthach's tilting bridge |
 | Phasing blocks | Solid for a while, then not, on a timer or a switch | Bifröst, the Dagda's harps, Tara's moonlight, the Hesperides' starlight, Annwn's torch bridges, Unas's sand-clock stairs |
 | Crumbling and sinking | Already built as mud; extend with variants | Medusa's pillars, Moyle's ice, Segais's lily pads, the Singing Duel's hummocks, the Roots' decay, Arachne's threads |
-| Rising liquid | A level-wide line that climbs | Cantre'r Gwaelod's tide, the Sampo's magma, the Grey Water, Etzel's spreading fire |
-| Force zones | Wind, current, pull or inverted controls | Moyle's gale, the Rhine, Osiris's sandstorm, Segais's currents, the Sirens' song, the Sampo's hot air |
+| Rising liquid | A level-wide line that climbs | Cantre'r Gwaelod's tide, Charybdis's sea, the Sampo's magma, the Grey Water, Etzel's spreading fire |
+| Force zones | Wind, current or pull | Moyle's gale, the Rhine, Osiris's sandstorm, Segais's currents, the Sirens' song, the Sampo's hot air |
 | Switches | Levers, gongs, plates and harps that flip a state | Etna's gongs, Cantre'r Gwaelod's levers, Culann's bellows, Wayland's winches, Tara's plates, Osiris's obelisks |
-| Carry and place | Pick up an item and deliver it, an extension of relics | Pomegranate seeds, apples, ingots, treasures, the cauldron, the Well of Urðr's water, the Sampo's ingredients |
+| Carry and place | Pick up an item and deliver it, an extension of relics | Pomegranate seeds, apples, ingots, Odysseus's rope and oars, treasures, the cauldron, the Well of Urðr's water, the Sampo's ingredients |
 | Light and dark | A light radius, flashes, revealed layouts | The storm's lightning, the Sun and Moon, Mímir's reflections, Annwn, the Night Barque, Helheim's mist |
 | Emitters | Things fired, dropped or swept on a rhythm | Steam, slag, lava, stalactites, light beams, arrows, dragon fire |
 | Guardians | Four movement types: patrol (the skeleton), lunge along your row, swoop in arcs, drift up and down | Cerberus, the Minotaur, Fenrir and the Hound lunge; harpies, ravens and the Kokko swoop; shades and wraiths drift |
 
-**The Greek zone needs, in order:** moving platforms (Charon), carry and place (the seeds), the lunge guardian (Cerberus), drifting shades, then emitters. Greek's one-off twists are Sisyphus's rolling boulder, Ariadne's thread, Medusa's sweeping gaze, the Sirens' inverted controls and Arachne's springy threads.
+**The Greek zone needs, in order:** moving platforms (Charon), carry and place (the seeds), the lunge guardian (Cerberus), drifting shades, then emitters. Greek's one-off twists are Sisyphus's rolling boulder, Eurydice following in Sally's footsteps, Ariadne's thread, Medusa's sweeping gaze, Hephaestus's gears and gongs, the Sirens' pull, Charybdis's tide and Arachne's springy threads. All of them except Arachne's are now built.
 
 **Fonts.** Almendra is the title font: it reads as old and carved without being a cliché. VT323 is a crisp pixel terminal font, which suits the HUD, numbers and Sally's 1992 voice. Decided: Almendra for the title, the Keeper's notes and the level intro cards; VT323 for the HUD, menus and Sally's lines.

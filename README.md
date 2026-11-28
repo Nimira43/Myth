@@ -2,9 +2,7 @@
 
 ## by Nick Rabone
 
-A single-screen puzzle platformer in the spirit of Manic Miner, Technician Ted and Jet Set Willy. Mythology is the theme, played straight and dark.
-
-In 1992, music journalist Sally Miller breaks down in a storm and takes shelter in the House of Lost Tales, whose doors open onto nine **Zones**: Greek, Egyptian, Celtic (Irish), Welsh, Anglo-Saxon, Germanic, Finnish, Slavic and Norse. Each zone holds a run of self-contained **Levels**. The full story lives in the Myth Story Bible.
+A single-screen puzzle platformer in the spirit of Manic Miner, Technician Ted and Jet Set Willy. Mythology is the theme, played straight and dark. In 1992, music journalist Sally Miller breaks down in a storm and takes shelter in the House of Lost Tales, whose doors open onto nine **Zones**: Greek, Egyptian, Celtic (Irish), Welsh, Anglo-Saxon, Germanic, Finnish, Slavic and Norse. Each zone holds a run of self-contained **Levels**. The full story lives in the Myth Story Bible.
 
 Stack: Vite + vanilla JS + Canvas2D. No framework.
 
@@ -26,6 +24,8 @@ npm run dev
 - **Greek 4: The Labyrinth of Knossos**. Torchlit darkness, four bronze double axes (labrys) hidden in dead ends, and the Minotaur patrolling the great hall. Ariadne's thread unspools behind Sally and winds back up as she retraces her steps. If the Minotaur tramples it, she must find the glowing loose end, because the way out only opens when the thread is whole.
 - **Greek 5: The Isle of the Gorgons**. A storm-lashed ruin at the edge of the world, full of statues of those who looked. Medusa rests, wakes with a hiss, then gazes the way she faces; anyone in her sight facing her turns to stone. Gather Perseus's three scattered gifts: the winged sandals (higher jumps), Athena's shield (hold SHIFT to raise it and walk safely with your back turned) and the Helm of Darkness. Then lay them on the shore stone, and Perseus arrives in the game's first cutscene.
 - **Greek 6: The Forge of Etna**. Inside the volcano, Hephaestus hammers at his anvil above rivers of magma. Carry him the four metals of Achilles' shield (bronze, tin, gold and silver, *Iliad* XVIII) one ingot at a time, riding chain lifts and the rims of great turning gears. Strike a bronze gong (UP) to reverse every gear at once. Dodge the lava geysers and the golden maidens with their spears. When all four are delivered he forges the Shield of Achilles and the way out opens.
+- **Greek 7: The Meadow of Anthemoessa**. *Odyssey* XII. The two Sirens sing from their flowering isle among the bones. While Sally can hear them (18 tiles, no rock between), their song pulls her towards them on the ground: walking away is slow, walking towards them is quick, and standing still lets it carry her. Jumps are not pulled. Touching a Siren is fatal. Beeswax stops her ears for 8 seconds. Carry four coils of rope to the mast of Odysseus's ship, and he rows away past the Sirens bound to it (the game's second cutscene).
+- **Greek 8: The Strait of Scylla and Charybdis**. Scylla's six heads sway at her cave mouth, rear back with jaws open, then lunge and bite at fixed points. Charybdis drains the sea, uncovering the wreckage, then throws it back up, on a seven-second cycle; the ship rises and falls with it. Bring the ship's four oars aboard; the last lies on top of the western crag, reached by a climb up the timbers of wrecked ships and a crumbling shelf.
 - **Greek 6: The Field of Ares**, the original test level.
 
 ## Editor
@@ -118,6 +118,14 @@ Ground tiles draw as thin 8px ledges unless more ground is stacked below them, w
 | Bronze gong | 1×2 | Press UP beside it: every gear in the level reverses |
 | Lava geyser | 1×1 | Bubbles, then erupts four tiles high. Click again to change its timing (4 phases) |
 | Golden maiden | 2×2 | Hephaestus's living bronze attendant. Patrols her floor and thrusts her spear every few seconds |
+| Ship of Odysseus | 8×1 | Its deck rides Charybdis's sea, if there is one. Bring every coil of rope to the mast, or every oar aboard, to end the level (with the "Odysseus sails past the Sirens" ending) |
+| Charybdis | 1×1 | The whirlpool. Every open column of the bottom row becomes sea that drains, then surges (a 7-second cycle). The editor shows the low, middle and high water lines |
+| Coil of rope | 1×1 | Sally carries any number at once; take them to the ship's mast |
+| Oar | 1×1 | Sally carries any number at once; take them aboard the ship |
+| Beeswax | 1×1 | The song has no hold on Sally for 8 seconds |
+| Siren | 2×2 | Sings. Within 15 tiles, with no solid tile in the way, the song pulls Sally towards her. Touching her is fatal. Click again to face the other way |
+| Scylla's cave | 3×3 | Where the heads strike from |
+| Scylla's head | 1×1 | Sways at the cave mouth, rears back with jaws open, lunges to this point, bites, and slowly withdraws. Click again to change its timing (4) |
 | Cerberus | 2×2 | Chained to his stake (3 tiles of chain). Lunges only when Sally moves towards the exit within his reach, then pads back and rests for 2½ seconds. Jump over him while he sleeps |
 
 The editor draws each ferry's route and Cerberus's chain reach on the level. Each level can have an **Ending** ("Perseus arrives on the shore" plays the cutscene when the exit is reached). Each level also has a **Setting**: outdoor storm; underworld, with no sky and rising embers; labyrinth, which is torchlit darkness with Ariadne's thread tied to the exit; ascent, which is dark and foggy with a synthesised lyre; or the forge, a cavern of rising sparks and magma glow, and a **Keeper's note** shown on its title card.

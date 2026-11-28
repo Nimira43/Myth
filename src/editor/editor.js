@@ -33,6 +33,9 @@ import {
   updateWeather,
   drawWeatherBack,
   drawWeatherFront,
+  scyllaAnchor,
+  SONG_RANGE,
+  SEA,
 } from '../render.js'
 import { drawSprite } from '../sprites.js'
 
@@ -409,6 +412,9 @@ export class Editor {
       'shield',
       'helm',
       'ingot',
+      'rope',
+      'oar',
+      'wax',
       'statue',
       'torch',
       'gear',
@@ -421,6 +427,8 @@ export class Editor {
       'minotaur',
       'medusa',
       'maiden',
+      'siren',
+      'head',
       'sisyphus',
       'wheel',
       'ferry',
@@ -723,6 +731,9 @@ export class Editor {
         note = ` (radius ${32 + 8 * (en.variant ?? 0)}px)`
       if (en.type === 'geyser')
         note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
+      if (en.type === 'head') note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
+      if (en.type === 'siren')
+        note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
       if (en.type === 'maiden')
         note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
       if (en.type === 'exit')
@@ -796,6 +807,30 @@ export class Editor {
           ctx.fillRect(en.c * TILE + 15, y, 2, 2)
         ctx.fillRect(en.c * TILE, top, 32, 1)
       }
+      if (en.type === 'head') {
+        const cave = this.level.entities.find((e) => e.type === 'scylla')
+        if (cave) {
+          const a = scyllaAnchor(cave)
+          ctx.strokeStyle = 'rgba(160,220,170,0.35)'
+          ctx.setLineDash([3, 3])
+          ctx.beginPath()
+          ctx.moveTo(a.x, a.y)
+          ctx.lineTo(en.c * TILE + 8, en.r * TILE + 8)
+          ctx.stroke()
+          ctx.setLineDash([])
+        }
+      }
+      if (en.type === 'siren') {
+        ctx.strokeStyle = 'rgba(220,180,240,0.25)'
+        ctx.beginPath()
+        ctx.arc(en.c * TILE + TILE, en.r * TILE, SONG_RANGE, 0, Math.PI * 2)
+        ctx.stroke()
+      }
+      if (en.type === 'charybdis') {
+        ctx.fillStyle = 'rgba(120,180,220,0.5)'
+        for (const y of [SEA.low, SEA.mid, SEA.high])
+          for (let x = 0; x < COLS * TILE; x += 6) ctx.fillRect(x, y, 3, 1)
+      }
       if (en.type === 'cerberus') {
         const cx = en.c * TILE + TILE,
           y = (en.r + 1) * TILE - 1
@@ -865,6 +900,6 @@ export class Editor {
 function escapeHtml(s) {
   return s.replace(
     /[&<>"]/g,
-    (ch) => ({ "&": "&amp", "<": "&lt", ">": "&gt", '"': "&quot" })[ch],
+    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch],
   )
 }
