@@ -1,8 +1,6 @@
 # Myth — Story Bible
 
-## by Nick Rabone
-
-27 November 2026
+Nov 14, 2026 · @Nick
 
 ## Premise
 
@@ -151,7 +149,7 @@ A few beats worth adding:
 
 ## All levels at a glance
 
-Every level in play order, with where each stands as of 27 November 2026. Eight are built and playable, all in Greek; the other 34 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
+Every level in play order, with where each stands as of 29 November 2026. Nine are built and playable, all in Greek; the other 33 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -163,8 +161,8 @@ Every level in play order, with where each stands as of 27 November 2026. Eight 
 | 6 | Greek | The Forge of Etna | Hephaestus and the Shield of Achilles | Built |
 | 7 | Greek | The Meadow of Anthemoessa | Odysseus and the Sirens (second cutscene) | Built |
 | 8 | Greek | The Strait of Scylla and Charybdis | Odysseus between the monsters | Built |
-| 9 | Greek | The Tapestry Hall of Arachne | Arachne and Athena | Next |
-| 10 | Greek | The Garden of the Hesperides | The golden apples, under Atlas | Planned |
+| 9 | Greek | The Tapestry Hall of Arachne | Arachne and Athena | Built |
+| 10 | Greek | The Garden of the Hesperides | The golden apples, under Atlas | Next |
 | 11 | Egyptian | The Hall of Two Truths | The Weighing of the Heart | Planned |
 | 12 | Egyptian | The Night Barque of Ra | Ra's night journey and Apophis | Planned |
 | 13 | Egyptian | The Tomb of Osiris | Isis gathers the fourteen pieces | Planned |
@@ -213,7 +211,7 @@ The level is the draft's Roots level, scaled up:
 
 **Epilogue.** Dawn. The storm has gone. Sally is sitting in the Mini on the verge of the back road. She turns the key, and it starts. The Walkman clicks on mid-song. In the mirror, the track behind her leads to a ruin that clearly hasn't had a roof for a hundred years. On the passenger seat is her notebook, every page full. And on the dashboard, catching the first sun, sits a golden apple from the Garden of the Hesperides. It was all real.
 
-The final card is her article in print, with the byline *by Sally Miller*. Under it, the last line of the notebook from your concept art: "Maybe this is just the beginning..."
+The final card is her article in print, with the byline *by Sally Miller*. Under it, the last line of the notebook from the concept art: "Maybe this is just the beginning..."
 
 Open question:
 
@@ -316,6 +314,15 @@ These replace the matching entries in the level outlines draft. Every other leve
 - **Charybdis:** under her fig tree, she drinks down the sea and throws it back up on a short, steady cycle. The sea drains away and uncovers the wreckage, then surges up over it. The ship rises and falls with it, and so does the way between the rocks.
 - **Level goal:** the grey water has scattered the ship's four oars: one in the fig tree's crown, one on top of the western crag, one on the wreckage only Charybdis uncovers, and one on the ledge below Scylla's cave. Bring them aboard. Circe's advice holds: keep close under Scylla's rock. The way up the crag is a climb over the timbers of ships that Charybdis has already swallowed and spat out, wedged in the rocks, then a crumbling shelf that won't hold Sally for long.
 
+**9. The Tapestry Hall of Arachne** *(built; the draft's Tapestry Hall of Lydia)*
+
+- **The myth:** Ovid, *Metamorphoses* VI. Arachne of Lydia, daughter of Idmon, who dyed wool with Phocaean purple, weaves so well that the nymphs come to watch. She denies that her art comes from Athena and challenges the goddess. Athena weaves the gods in majesty; Arachne weaves the gods' deceits, beginning with Europa carried over the sea by the bull, and her work is flawless. Athena tears it and strikes her with her boxwood shuttle, then turns her into a spider: "Live, then, but hang."
+- **The hall:** a tall, dark weaving hall, lightning at its high arched windows, great looms in the gloom and old tapestries unravelling into grey.
+- **Mechanics, as drafted:** Sally climbs the silk warp threads like ladders, and springs off woven bands stretched between the looms. Each bounce stretches a band; the third snaps it, and it slowly re-weaves itself. Holding DOWN lands on a band without bouncing.
+- **Hazards, as drafted:** spiders wait in the roof beams, drop fast on single lines, hang, and climb back. Boxwood shuttles fly back and forth along the loom tracks at ankle height, to be jumped.
+- **Level goal:** five spools of thread dyed Tyrian purple, four on the upper rafters and one on the middle loom, carried to Arachne's loom. Her tapestry of Europa and the bull fills with colour as they come.
+- **Ending:** the game's third cutscene. Arachne finishes the tapestry. Athena appears, tears it, and strikes her three times with the shuttle. A flash of Hecate's herbs, and Arachne shrinks into a spider, climbs her own thread to the top of the loom, and begins to weave. *"Live, then, but hang," said Athena. And Arachne weaves still.*
+
 ### Norse
 
 **3. The Crossing of Bifröst (Heimdall's Watch)**
@@ -412,8 +419,8 @@ About ten reusable systems cover nearly every mechanic in the 42 levels. Build t
 | Carry and place | Pick up an item and deliver it, an extension of relics | Pomegranate seeds, apples, ingots, Odysseus's rope and oars, treasures, the cauldron, the Well of Urðr's water, the Sampo's ingredients |
 | Light and dark | A light radius, flashes, revealed layouts | The storm's lightning, the Sun and Moon, Mímir's reflections, Annwn, the Night Barque, Helheim's mist |
 | Emitters | Things fired, dropped or swept on a rhythm | Steam, slag, lava, stalactites, light beams, arrows, dragon fire |
-| Guardians | Four movement types: patrol (the skeleton), lunge along your row, swoop in arcs, drift up and down | Cerberus, the Minotaur, Fenrir and the Hound lunge; harpies, ravens and the Kokko swoop; shades and wraiths drift |
+| Guardians | Four movement types: patrol (the skeleton), lunge along the row, swoop in arcs, drift up and down | Cerberus, the Minotaur, Fenrir and the Hound lunge; harpies, ravens and the Kokko swoop; shades and wraiths drift |
 
-**The Greek zone needs, in order:** moving platforms (Charon), carry and place (the seeds), the lunge guardian (Cerberus), drifting shades, then emitters. Greek's one-off twists are Sisyphus's rolling boulder, Eurydice following in Sally's footsteps, Ariadne's thread, Medusa's sweeping gaze, Hephaestus's gears and gongs, the Sirens' pull, Charybdis's tide and Arachne's springy threads. All of them except Arachne's are now built.
+**The Greek zone needs, in order:** moving platforms (Charon), carry and place (the seeds), the lunge guardian (Cerberus), drifting shades, then emitters. Greek's one-off twists are Sisyphus's rolling boulder, Eurydice following in Sally's footsteps, Ariadne's thread, Medusa's sweeping gaze, Hephaestus's gears and gongs, the Sirens' pull, Charybdis's tide and Arachne's springy threads. All of them are now built.
 
 **Fonts.** Almendra is the title font: it reads as old and carved without being a cliché. VT323 is a crisp pixel terminal font, which suits the HUD, numbers and Sally's 1992 voice. Decided: Almendra for the title, the Keeper's notes and the level intro cards; VT323 for the HUD, menus and Sally's lines.

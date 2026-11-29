@@ -5,7 +5,6 @@ export const VIEW_W = COLS * TILE
 export const VIEW_H = ROWS * TILE   
 export const HUD_H = 32             
 
-
 export const PHYSICS = {
   walkSpeed: 1.5,
   swampSpeed: 0.6,       

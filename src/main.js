@@ -19,9 +19,11 @@ function sizeCanvas() {
   ctx.imageSmoothingEnabled = false
   const stage = canvas.parentElement
   const availW = stage.clientWidth - 32
-  const availH = window.innerHeight - document.querySelector('.topbar').offsetHeight - 70
+  const availH =
+    window.innerHeight - document.querySelector('.topbar').offsetHeight - 70
   let scale = Math.min(availW / VIEW_W, availH / h)
-  scale = scale >= 2 ? Math.floor(scale) : Math.max(1, Math.floor(scale * 4) / 4)
+  scale =
+    scale >= 2 ? Math.floor(scale) : Math.max(1, Math.floor(scale * 4) / 4)
   canvas.style.width = `${VIEW_W * scale}px`
   canvas.style.height = `${h * scale}px`
 }
@@ -32,7 +34,7 @@ function startPlay(level, zone) {
   document.body.classList.add('playing')
   document.getElementById('btnPlay').textContent = '■ Stop (Esc)'
   sizeCanvas()
-  document.activeElement?.blur()   
+  document.activeElement?.blur() 
 }
 
 function stopPlay() {
@@ -74,13 +76,32 @@ async function boot() {
   })
   editor.bindCanvas(canvas)
 
-  document.getElementById('btnPlay').addEventListener('click', (e) => {
-    if (mode === 'play') { stopPlay(); e.stopImmediatePropagation() }
-  }, true)
-  window.addEventListener('keydown', (e) => (mode === 'play' ? game.keyDown(e) : editor.keyDown(e)))
-  window.addEventListener('keyup', (e) => { if (mode === 'play') game.keyUp(e) })
+  document.getElementById('btnPlay').addEventListener(
+    'click',
+    (e) => {
+      if (mode === 'play') {
+        stopPlay()
+        e.stopImmediatePropagation()
+      }
+    },
+    true,
+  )
+  window.addEventListener('keydown', (e) =>
+    mode === 'play' ? game.keyDown(e) : editor.keyDown(e),
+  )
+  window.addEventListener('keyup', (e) => {
+    if (mode === 'play') game.keyUp(e)
+  })
   window.addEventListener('resize', sizeCanvas)
-  window.myth = { get editor() { return editor }, get game() { return game } }
+
+  window.myth = {
+    get editor() {
+      return editor
+    },
+    get game() {
+      return game
+    },
+  }
 
   sizeCanvas()
   requestAnimationFrame(loop)

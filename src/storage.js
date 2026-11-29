@@ -26,7 +26,6 @@ function mergeNewStarterLevels(project) {
   for (const [zoneId, levels] of Object.entries(starter.zones ?? {})) {
     const mine = project.zones[zoneId]
     if (!mine) continue
-
     for (const name of starter.retired?.[zoneId] ?? []) {
       const at = mine.findIndex((m) => m.name === name)
       if (at >= 0) mine.splice(at, 1)

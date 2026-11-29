@@ -26,6 +26,7 @@ npm run dev
 - **Greek 6: The Forge of Etna**. Inside the volcano, Hephaestus hammers at his anvil above rivers of magma. Carry him the four metals of Achilles' shield (bronze, tin, gold and silver, *Iliad* XVIII) one ingot at a time, riding chain lifts and the rims of great turning gears. Strike a bronze gong (UP) to reverse every gear at once. Dodge the lava geysers and the golden maidens with their spears. When all four are delivered he forges the Shield of Achilles and the way out opens.
 - **Greek 7: The Meadow of Anthemoessa**. *Odyssey* XII. The two Sirens sing from their flowering isle among the bones. While Sally can hear them (18 tiles, no rock between), their song pulls her towards them on the ground: walking away is slow, walking towards them is quick, and standing still lets it carry her. Jumps are not pulled. Touching a Siren is fatal. Beeswax stops her ears for 8 seconds. Carry four coils of rope to the mast of Odysseus's ship, and he rows away past the Sirens bound to it (the game's second cutscene).
 - **Greek 8: The Strait of Scylla and Charybdis**. Scylla's six heads sway at her cave mouth, rear back with jaws open, then lunge and bite at fixed points. Charybdis drains the sea, uncovering the wreckage, then throws it back up, on a seven-second cycle; the ship rises and falls with it. Bring the ship's four oars aboard; the last lies on top of the western crag, reached by a climb up the timbers of wrecked ships and a crumbling shelf.
+- **Greek 9: The Tapestry Hall of Arachne**. Ovid, *Metamorphoses* VI. A dark weaving hall with lightning at its high windows. Climb the silk threads, spring off the woven bands (each bounce stretches one; the third snaps it, and it re-weaves itself after about seven seconds; hold DOWN to land and stay), dodge the spiders dropping from the rafters and jump the boxwood shuttles flying along their tracks. Carry five spools of Tyrian purple thread to Arachne's loom; her tapestry of Europa and the bull fills with colour, and the game's third cutscene plays: Athena tears it, strikes her with the shuttle and turns her into a spider.
 - **Greek 6: The Field of Ares**, the original test level.
 
 ## Editor
@@ -69,7 +70,9 @@ Everything autosaves to `localStorage`. When the starter set gains new levels, t
 | `=` | Wood | Plank platform |
 | `M` | Marble | Platform: palace balconies |
 | `I` | Iron Catwalk | Platform: riveted iron grating |
+| `W` | Woven Band | Platform that throws Sally about five tiles up; snaps after three bounces and re-weaves (hold DOWN to land) |
 | `H` | Ladder | Climbable. The top rung can be stood on |
+| `S` | Silk Thread | Climbable like a ladder: a loom's warp threads |
 | `T` | Tree | A dead tree. Its top tile's branches are a platform |
 | `#` | Stone | Solid wall |
 | `o` | Obsidian | Solid wall: the halls of Hades |
@@ -126,6 +129,10 @@ Ground tiles draw as thin 8px ledges unless more ground is stacked below them, w
 | Siren | 2×2 | Sings. Within 15 tiles, with no solid tile in the way, the song pulls Sally towards her. Touching her is fatal. Click again to face the other way |
 | Scylla's cave | 3×3 | Where the heads strike from |
 | Scylla's head | 1×1 | Sways at the cave mouth, rears back with jaws open, lunges to this point, bites, and slowly withdraws. Click again to change its timing (4) |
+| Arachne's loom | 5×4 | Arachne weaving. Bring every spool here to end the level (with the "Athena and Arachne" ending) |
+| Spool of Tyrian thread | 1×1 | Sally carries any number at once |
+| Spider | 1×1 | Place at the lowest point of its drop. Waits in the roof (harmless), drops fast on its line, hangs, climbs back. Timing (4) |
+| Flying shuttle | 1×1 | Flies back and forth at ankle height along a 4, 6, 8 or 10 tile track from here: jump it |
 | Cerberus | 2×2 | Chained to his stake (3 tiles of chain). Lunges only when Sally moves towards the exit within his reach, then pads back and rests for 2½ seconds. Jump over him while he sleeps |
 
 The editor draws each ferry's route and Cerberus's chain reach on the level. Each level can have an **Ending** ("Perseus arrives on the shore" plays the cutscene when the exit is reached). Each level also has a **Setting**: outdoor storm; underworld, with no sky and rising embers; labyrinth, which is torchlit darkness with Ariadne's thread tied to the exit; ascent, which is dark and foggy with a synthesised lyre; or the forge, a cavern of rising sparks and magma glow, and a **Keeper's note** shown on its title card.

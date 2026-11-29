@@ -1,19 +1,24 @@
-import { COLS, ROWS } from './config.js';
-import { EMPTY, TILE_BY_CODE } from './tiles.js';
+import { COLS, ROWS } from './config.js'
+import { EMPTY, TILE_BY_CODE } from './tiles.js'
 
 export const SETTINGS = [
-  { id: 'storm', name: 'Outdoors – storm' },
+  { id: 'storm', name: 'Outdoors - storm' },
   { id: 'underworld', name: 'Underworld' },
-  { id: 'labyrinth', name: 'Labyrinth – torchlit, with Ariadne\u2019s thread' },
-  { id: 'ascent', name: 'The ascent – dark, steep and foggy, with a lyre' },
-  { id: 'forge', name: 'The forge – under the volcano, sparks and magma glow' },
-];
+  { id: 'labyrinth', name: 'Labyrinth - torchlit, with Ariadne\u2019s thread' },
+  { id: 'ascent', name: 'The ascent - dark, steep and foggy, with a lyre' },
+  { id: 'forge', name: 'The forge - under the volcano, sparks and magma glow' },
+  {
+    id: 'loom',
+    name: 'The Tapestry Hall: a dark weaving hall, the storm at its high windows',
+  },
+]
 
 export const CUTSCENES = [
   { id: '', name: 'None' },
   { id: 'perseus', name: 'Perseus arrives on the shore' },
   { id: 'odysseus', name: 'Odysseus sails past the Sirens' },
-];
+  { id: 'arachne', name: 'Athena and Arachne' },
+]
 
 export const ENTITY_TYPES = [
   {
@@ -63,7 +68,7 @@ export const ENTITY_TYPES = [
     name: 'Forge of Hephaestus',
     unique: true,
     size: [3, 2],
-    hint: 'Hephaestus at his anvil. Bring the ingots here, one at a time; when all are in, the exit opens',
+    hint: 'Hephaestus at his anvil. Bring the ingots here, one at a time when all are in, the exit opens',
   },
   {
     type: 'lift',
@@ -83,7 +88,7 @@ export const ENTITY_TYPES = [
     size: [1, 1],
     toggle: 'variant',
     variants: 5,
-    hint: 'Place at its centre. Four platforms ride its rim; gongs reverse it. Click again to change its size',
+    hint: 'Place at its centre. Four platforms ride its rim gongs reverse it. Click again to change its size',
   },
   {
     type: 'gong',
@@ -92,6 +97,14 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 2],
     hint: 'Press UP beside it to strike it: every gear on the screen turns the other way',
+  },
+  {
+    type: 'loom',
+    group: 'Set pieces',
+    name: 'Arachne\u2019s loom',
+    unique: true,
+    size: [5, 4],
+    hint: 'Arachne weaving. Bring every spool here to finish her tapestry and end the level',
   },
   {
     type: 'ship',
@@ -210,6 +223,14 @@ export const ENTITY_TYPES = [
     hint: 'Sally can carry every coil at once. Take them to the ship\u2019s mast',
   },
   {
+    type: 'spool',
+    group: 'Collectables',
+    name: 'Spool of Tyrian thread',
+    unique: false,
+    size: [1, 1],
+    hint: 'Sally can carry every spool at once. Take them to Arachne\u2019s loom',
+  },
+  {
     type: 'oar',
     group: 'Collectables',
     name: 'Oar',
@@ -267,7 +288,7 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [2, 2],
     toggle: 'dir',
-    hint: 'Pushes his boulder; it breaks loose and rolls, bouncing off walls and dropping off ledges. Click again to flip which way it rolls',
+    hint: 'Pushes his boulder it breaks loose and rolls, bouncing off walls and dropping off ledges. Click again to flip which way it rolls',
   },
   {
     type: 'geyser',
@@ -313,7 +334,7 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [2, 2],
     toggle: 'dir',
-    hint: 'Sings. Within 15 tiles, with no solid tile in the way, the song pulls Sally towards her; touching her is fatal. Click again to face the other way',
+    hint: 'Sings. Within 15 tiles, with no solid tile in the way, the song pulls Sally towards her touching her is fatal. Click again to face the other way',
   },
   {
     type: 'scylla',
@@ -322,6 +343,26 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [3, 3],
     hint: 'High in the cliff. Each of Scylla\u2019s heads strikes out from here',
+  },
+  {
+    type: 'spider',
+    group: 'Hazards',
+    name: 'Spider',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 4,
+    hint: 'Place it at the lowest point of its drop: it waits at the top of the screen, drops fast on its line, hangs, then climbs back. Click again to change its timing',
+  },
+  {
+    type: 'shuttle',
+    group: 'Hazards',
+    name: 'Flying shuttle',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 4,
+    hint: 'Flies back and forth along a loom track from here, at ankle height: jump it. Click again for a track of 4, 6, 8 or 10 tiles',
   },
   {
     type: 'head',
@@ -342,19 +383,19 @@ export const ENTITY_TYPES = [
     toggle: 'dir',
     hint: 'Patrols his floor. Spots Sally ahead, paws the ground, charges, and stuns himself on walls. Tramples Ariadne\u2019s thread',
   },
-];
+]
 
-export const entityDef = (type) => ENTITY_TYPES.find((t) => t.type === type);
+export const entityDef = (type) => ENTITY_TYPES.find((t) => t.type === type)
 
 export function footprint(en) {
-  const [w, h] = entityDef(en.type)?.size ?? [1, 1];
-  return { c0: en.c, c1: en.c + w - 1, r0: en.r - h + 1, r1: en.r };
+  const [w, h] = entityDef(en.type)?.size ?? [1, 1]
+  return { c0: en.c, c1: en.c + w - 1, r0: en.r - h + 1, r1: en.r }
 }
 
 export function blankLevel(name = 'Untitled') {
-  const tiles = [];
+  const tiles = []
   for (let r = 0; r < ROWS; r++) {
-    tiles.push(r === ROWS - 1 ? 'd'.repeat(COLS) : EMPTY.repeat(COLS));
+    tiles.push(r === ROWS - 1 ? 'd'.repeat(COLS) : EMPTY.repeat(COLS))
   }
   return {
     name,
@@ -365,7 +406,7 @@ export function blankLevel(name = 'Untitled') {
       { type: 'spawn', c: 2, r: ROWS - 2 },
       { type: 'exit', c: COLS - 4, r: ROWS - 2 },
     ],
-  };
+  }
 }
 
 export function normaliseLevel(raw) {
@@ -379,69 +420,75 @@ export function normaliseLevel(raw) {
     rev: Number.isInteger(raw?.rev) ? raw.rev : 1,
     tiles: [],
     entities: [],
-  };
+  }
   for (let r = 0; r < ROWS; r++) {
-    let row = (raw?.tiles?.[r] ?? '').slice(0, COLS).padEnd(COLS, EMPTY);
-    row = [...row].map((ch) => (TILE_BY_CODE[ch] ? ch : EMPTY)).join('');
-    lvl.tiles.push(row);
+    let row = (raw?.tiles?.[r] ?? '').slice(0, COLS).padEnd(COLS, EMPTY)
+    row = [...row].map((ch) => (TILE_BY_CODE[ch] ? ch : EMPTY)).join('')
+    lvl.tiles.push(row)
   }
   for (const e of raw?.entities ?? []) {
-    if (entityDef(e.type) && inBounds(e.c, e.r)) lvl.entities.push({ ...e });
+    if (entityDef(e.type) && inBounds(e.c, e.r)) lvl.entities.push({ ...e })
   }
-  return lvl;
+  return lvl
 }
 
-export const inBounds = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS;
+export const inBounds = (c, r) => c >= 0 && c < COLS && r >= 0 && r < ROWS
 
 export function getTile(level, c, r) {
-  return inBounds(c, r) ? level.tiles[r][c] : EMPTY;
+  return inBounds(c, r) ? level.tiles[r][c] : EMPTY
 }
 
 export function setTile(level, c, r, code) {
-  if (!inBounds(c, r)) return false;
-  const row = level.tiles[r];
-  if (row[c] === code) return false;
-  level.tiles[r] = row.slice(0, c) + code + row.slice(c + 1);
-  return true;
+  if (!inBounds(c, r)) return false
+  const row = level.tiles[r]
+  if (row[c] === code) return false
+  level.tiles[r] = row.slice(0, c) + code + row.slice(c + 1)
+  return true
 }
 
 export function cloneLevel(level) {
-  return JSON.parse(JSON.stringify(level));
+  return JSON.parse(JSON.stringify(level))
 }
 
 const isWater = (code) =>
-  TILE_BY_CODE[code]?.behaviour === 'hazard' && (code === '~' || code === 'l');
+  TILE_BY_CODE[code]?.behaviour === 'hazard' && (code === '~' || code === 'l')
 
 export function ferryRoute(level, en) {
-  const r = en.r + 1;
-  if (!isWater(getTile(level, en.c, r))) return null;
+  const r = en.r + 1
+  if (!isWater(getTile(level, en.c, r))) return null
   let a = en.c,
-    b = en.c;
-  while (isWater(getTile(level, a - 1, r))) a--;
-  while (isWater(getTile(level, b + 1, r))) b++;
-  if (b - a + 1 < 3) return null;
-  return [a, b - 2];
+    b = en.c
+  while (isWater(getTile(level, a - 1, r))) a--
+  while (isWater(getTile(level, b + 1, r))) b++
+  if (b - a + 1 < 3) return null
+  return [a, b - 2]
 }
 
+/** Basic checks shown in the editor before test-playing. */
 export function validateLevel(level) {
-  const problems = [];
-  const count = (type) => level.entities.filter((e) => e.type === type).length;
-  if (!count('spawn')) problems.push('No start placed for Sally');
-  if (!count('exit') && !count('ship')) problems.push('No exit placed');
+  const problems = []
+  const count = (type) => level.entities.filter((e) => e.type === type).length
+  if (!count('spawn')) problems.push('No start placed for Sally')
+  if (!count('exit') && !count('ship') && !count('loom'))
+    problems.push('No exit placed')
+  if (count('loom') && !count('spool'))
+    problems.push('A loom but no spools of thread')
+  if (count('spool') && !count('loom'))
+    problems.push('Spools but no loom to take them to')
   if (count('ship') && !count('rope') && !count('oar'))
-    problems.push('A ship but no rope or oars to bring to it');
+    problems.push('A ship but no rope or oars to bring to it')
   if ((count('rope') || count('oar')) && !count('ship'))
-    problems.push('Rope or oars but no ship to take them to');
+    problems.push('Rope or oars but no ship to take them to')
   if (count('head') && !count('scylla'))
-    problems.push('Scylla\u2019s heads but no cave for them');
+    problems.push('Scylla\u2019s heads but no cave for them')
   if (count('thrones') && !count('seed'))
-    problems.push('Thrones but no seeds to offer');
+    problems.push('Thrones but no seeds to offer')
   for (const f of level.entities.filter((e) => e.type === 'ferry')) {
     if (!ferryRoute(level, f))
-      problems.push(`Ferry at ${f.c},${f.r} isn't sitting just above water`);
+      problems.push(`Ferry at ${f.c},${f.r} isn't sitting just above water`)
   }
   if (count('ferry') && !count('obol'))
-    problems.push('A ferry but no obols to pay Charon');
+    problems.push('A ferry but no obols to pay Charon')
   if (
     ![
       'relic',
@@ -455,18 +502,19 @@ export function validateLevel(level) {
       'ingot',
       'rope',
       'oar',
+      'spool',
     ].some((t) => count(t))
   )
-    problems.push('Nothing to collect – the exit starts open');
+    problems.push('Nothing to collect - the exit starts open')
   if (count('forge') && !count('ingot'))
-    problems.push('A forge but no ingots to bring to it');
+    problems.push('A forge but no ingots to bring to it')
   if (count('ingot') && !count('forge'))
-    problems.push('Ingots but no forge to take them to');
+    problems.push('Ingots but no forge to take them to')
   if (count('gear') && !count('gong'))
-    problems.push('Gears but no gong: they can never change direction');
+    problems.push('Gears but no gong: they can never change direction')
   if (level.setting === 'labyrinth' && !count('torch'))
     problems.push(
       'Torchlit level with no torches: only Sally\u2019s own light',
-    );
-  return problems;
+    )
+  return problems
 }

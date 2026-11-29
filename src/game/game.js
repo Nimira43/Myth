@@ -69,6 +69,18 @@ import {
   drawOar,
   drawOarOnDeck,
   drawOarCarried,
+  BAND,
+  SPIDER,
+  spiderReach,
+  drawBandRun,
+  drawSpider,
+  drawShuttle,
+  drawSpool,
+  drawSpoolAt,
+  drawLoom,
+  drawArachneFigure,
+  drawAthena,
+  drawLoomWindowFlash,
 } from '../render.js'
 import {
   unlockAudio,
@@ -85,6 +97,11 @@ import {
   yelp,
   roar,
   gurgle,
+  twang,
+  snapThread,
+  skitter,
+  strike,
+  pluck,
 } from '../audio.js'
 import { drawSprite, frameAt } from '../sprites.js'
 import { cloneLevel, ferryRoute } from '../level.js'
@@ -166,9 +183,29 @@ const LIFT = { speed: 0.8, wait: 50, w: 32 }
 const GEAR = { spin: 0.012, gondolaW: 22 }
 const MAIDEN = { walk: 0.5, every: 160, thrust: 30, w: 12, h: 28, reach: 18 }
 const GONG_COOLDOWN = 60
+const BOUNCE_V = -6.0
+const SHUTTLE = { speed: 1.4, w: 14, h: 6 }
+
+const ARA = {
+  gone: 50,
+  dark: 80,
+  light: 170,
+  lit: 200,
+  athena: 260,
+  tear: 340,
+  strikes: [380, 410, 440],
+  change: 480,
+  spider: 520,
+  web: 600,
+  done: 800,
+  end: 860,
+  text: 880,
+}
+
 const WAX_TIME = 480
 const PULL = { idle: 0.6, toward: 0.7, away: 0.85 }
-const DROWN = 6
+const DROWN = 6 
+
 const ODY = {
   gone: 50,
   dark: 80,
@@ -193,7 +230,9 @@ export class Game {
     this.setting = this.source.setting ?? 'storm'
     this.weather = createWeather(
       7,
-      ['underworld', 'labyrinth', 'ascent', 'forge'].includes(this.setting)
+      ['underworld', 'labyrinth', 'ascent', 'forge', 'loom'].includes(
+        this.setting,
+      )
         ? this.setting
         : 'storm',
     )
@@ -270,7 +309,7 @@ export class Game {
         minX,
         maxX,
         vx: 0,
-        dir: x - minX <= maxX - x ? 1 : -1,
+        dir: x - minX <= maxX - x ? 1 : -1, 
         boardT: 0,
         waitForLeave: false,
         warned: false,
@@ -500,6 +539,50 @@ export class Game {
     this.songOn = false
     this.songHold = 0
     this.songT = 30
+    this.bands = []
+    this.bandAt = new Map()
+
+    for (let r = 0; r < ROWS; r++) {
+      let c = 0
+      while (c < COLS) {
+        if (this.tiles[r][c] !== 'W') {
+          c++
+          continue
+        }
+        const b = { r, c0: c, c1: c, hits: 0, snapT: 0 }
+        while (c < COLS && this.tiles[r][c] === 'W') {
+          b.c1 = c
+          this.bandAt.set(`${c},${r}`, b)
+          c++
+        }
+        this.bands.push(b)
+      }
+    }
+    this.tilesNoBands = this.bands.length
+      ? this.tiles.map((row) => row.replace(/W/g, EMPTY))
+      : this.tiles
+    this.spiders = of('spider').map((e) => ({
+      x: e.c * TILE + 8,
+      bottom: (e.r + 1) * TILE - 6,
+      phase: (e.variant ?? 0) * 60,
+      y: SPIDER.top,
+      phaseName: 'rest',
+    }))
+    this.shuttles = of('shuttle').map((e) => {
+      const len = (4 + 2 * (e.variant ?? 0)) * TILE
+      const minX = e.c * TILE + 8
+      return {
+        x: minX,
+        y: (e.r + 1) * TILE - 7,
+        minX,
+        maxX: minX + len - TILE,
+        dir: 1,
+      }
+    })
+    this.spools = of('spool').map((e) => ({ c: e.c, r: e.r, got: false }))
+    this.spoolCarried = 0
+    this.spoolLaid = 0
+    this.loom = ents.find((e) => e.type === 'loom') ?? null
 
     this.msg = null
     this.thronesWarned = false
@@ -567,7 +650,11 @@ export class Game {
     ) {
       this.status = 'won'
       this.scene.t =
-        this.scene.kind === 'odysseus' ? ODY.text + 60 : SCENE.text
+        this.scene.kind === 'odysseus'
+          ? ODY.text + 60
+          : this.scene.kind === 'arachne'
+            ? ARA.text + 60
+            : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -597,6 +684,7 @@ export class Game {
       (this.crumble.get(`${c},${r}`) ?? 0) >= 1
     )
       return EMPTY
+    if (ch === 'W' && this.bandAt?.get(`${c},${r}`)?.snapT > 0) return EMPTY
     return ch
   }
 
@@ -612,8 +700,8 @@ export class Game {
     const b = this.behaviour(c, r)
     if (b === 'solid' || b === 'platform' || b === 'crumble' || b === 'slow')
       return true
-    if (b === 'ladder') return this.code(c, r - 1) !== 'H'
-    if (b === 'tree') return this.code(c, r - 1) !== 'T'
+    if (b === 'ladder') return this.behaviour(c, r - 1) !== 'ladder' 
+    if (b === 'tree') return this.code(c, r - 1) !== 'T' 
     return false
   }
 
@@ -744,6 +832,7 @@ export class Game {
     this.updateEurydice()
     this.updateMedusas()
     this.updateForge()
+    this.updateHall()
     this.checkPickupsAndDanger()
   }
 
@@ -959,6 +1048,29 @@ export class Game {
     if (this.forge && !this.forged && this.tick % 30 === 20) clang(0.025)
   }
 
+  updateHall() {
+    for (const b of this.bands) {
+      if (b.snapT > 0 && --b.snapT === 0) b.hits = 0
+    }
+    for (const sp of this.spiders) {
+      const r = spiderReach(this.tick + sp.phase)
+      sp.y = SPIDER.top + (sp.bottom - SPIDER.top) * r.k + (r.bob ?? 0)
+      sp.phaseName = r.phase
+      if ((this.tick + sp.phase) % SPIDER.cycle === SPIDER.rest) skitter()
+    }
+    for (const sh of this.shuttles) {
+      sh.x += sh.dir * SHUTTLE.speed
+      if (sh.x >= sh.maxX) {
+        sh.x = sh.maxX
+        sh.dir = -1
+      }
+      if (sh.x <= sh.minX) {
+        sh.x = sh.minX
+        sh.dir = 1
+      }
+    }
+  }
+
   spearBox(m) {
     if (m.state !== 'thrust') return null
     const k = MAIDEN.thrust - m.timer
@@ -1024,10 +1136,12 @@ export class Game {
     const ladderInBody = () => {
       const r0 = Math.floor((h.y - hh) / TILE),
         r1 = Math.floor((h.y - 1) / TILE)
-      for (let r = r0; r <= r1; r++) if (this.code(cc, r) === 'H') return true
+      for (let r = r0; r <= r1; r++)
+        if (this.behaviour(cc, r) === 'ladder') return true
       return false
     }
-    const ladderBelow = h.y % TILE === 0 && this.code(cc, h.y / TILE) === 'H'
+    const ladderBelow =
+      h.y % TILE === 0 && this.behaviour(cc, h.y / TILE) === 'ladder'
 
     if (h.state !== 'climb') {
       const grabUp = this.pressed('up') && ladderInBody()
@@ -1062,12 +1176,12 @@ export class Game {
           }
         }
         const feetRow = Math.floor((h.y - 1) / TILE)
-        if (this.code(cc, feetRow) !== 'H') {
+        if (this.behaviour(cc, feetRow) !== 'ladder') {
           if (dy < 0) {
-            h.y = (feetRow + 1) * TILE
+            h.y = (feetRow + 1) * TILE 
             h.state = 'ground'
           } else {
-            h.y = feetRow * TILE
+            h.y = feetRow * TILE 
             if (this.supported(h.x, h.y, w)) h.state = 'ground'
             else this.startFall()
           }
@@ -1154,6 +1268,13 @@ export class Game {
         const fell = h.y - h.peakY
         h.state = 'ground'
         h.vy = 0
+        const band = this.bandUnder(h.x, h.y)
+        if (band && !this.pressed('down')) {
+          const input =
+            (this.pressed('right') ? 1 : 0) - (this.pressed('left') ? 1 : 0)
+          this.bounceOn(band, input)
+          return
+        }
         if (P.fatalFallTiles && fell > P.fatalFallTiles * TILE) this.die()
       } else {
         h.y = ny
@@ -1163,11 +1284,56 @@ export class Game {
     if (h.y - hh > VIEW_H) this.die()
   }
 
-  startJump(dir) {
+  bandUnder(x, y) {
+    if (!this.bands.length || y % TILE !== 0) return null
+    const r = y / TILE
+    const [c0, c1] = this.span(x, HERO_BOX.w)
+    for (let c = c0; c <= c1; c++) {
+      const b = this.bandAt.get(`${c},${r}`)
+      if (b && b.snapT === 0) return b
+    }
+    return null
+  }
+
+  bounceOn(band, dir) {
+    band.hits++
+    if (band.hits >= BAND.snapAfter) {
+      band.snapT = BAND.reweave
+      snapThread()
+      if (!this.snapHinted) {
+        this.snapHinted = true
+        this.say(
+          'The band snaps. Given time, the threads will weave themselves again.',
+          160,
+        )
+      }
+    } else {
+      twang(band.hits)
+      if (!this.bandHinted) {
+        this.bandHinted = true
+        this.say(
+          'The woven band throws Sally high. Each bounce stretches it. Hold DOWN to land and stay.',
+          200,
+        )
+      }
+    }
+    this.startJump(dir, BOUNCE_V)
+  }
+
+  startJump(dir, velocity = null) {
     const h = this.hero
+    if (velocity === null && h.state === 'ground') {
+      const band = this.bandUnder(h.x, h.y)
+      if (band) {
+        this.bounceOn(band, dir)
+        return
+      }
+    }
     h.state = 'jump'
     h.mover = null
-    h.jumpV = PHYSICS.jumpVelocity * (this.has('sandals') ? SANDALS_JUMP : 1)
+    h.jumpV =
+      velocity ??
+      PHYSICS.jumpVelocity * (this.has('sandals') ? SANDALS_JUMP : 1)
     h.vy = h.jumpV
     h.jumpDir = dir
     if (dir && !h.raised) h.dir = dir
@@ -1587,6 +1753,13 @@ export class Game {
   updateScene() {
     const sc = this.scene
     sc.t++
+    if (sc.kind === 'arachne') {
+      if (sc.t === ARA.lit) pluck(220, 0.1)
+      if (ARA.strikes.includes(sc.t)) strike()
+      if (sc.t === ARA.change) snapThread()
+      if (sc.t >= ARA.text + 260) this.status = 'won'
+      return
+    }
     if (sc.kind === 'odysseus') {
       if (sc.t === ODY.lit) waves(4)
       if (sc.t > ODY.lit && sc.t < ODY.sail && sc.t % 150 === 0)
@@ -1675,6 +1848,55 @@ export class Game {
         }
       } else {
         this.thronesWarned = false
+      }
+    }
+
+    for (const sp of this.spools) {
+      if (
+        sp.got ||
+        !overlap(box, {
+          l: sp.c * TILE + 2,
+          r: sp.c * TILE + 14,
+          t: sp.r * TILE + 2,
+          b: (sp.r + 1) * TILE,
+        })
+      )
+        continue
+      sp.got = true
+      this.spoolCarried++
+      pluck(330 + 55 * this.spoolCarried, 0.12)
+      const left = this.spools.filter((x) => !x.got).length
+      this.say(
+        left
+          ? `A spool of thread dyed Tyrian purple. ${left} more.`
+          : 'The last spool. Take them to Arachne\u2019s loom.',
+        140,
+      )
+    }
+    if (this.loom && this.spoolCarried > 0) {
+      const lb = {
+        l: this.loom.c * TILE,
+        r: (this.loom.c + 5) * TILE,
+        t: (this.loom.r - 3) * TILE,
+        b: (this.loom.r + 1) * TILE,
+      }
+      if (overlap(box, lb)) {
+        this.spoolLaid += this.spoolCarried
+        this.spoolCarried = 0
+        const left = this.spools.length - this.spoolLaid
+        if (left <= 0) {
+          this.status = 'cutscene'
+          this.scene = { t: 0, kind: 'arachne' }
+          this.say(
+            'Arachne takes the last of the thread without looking up. Her shuttle flies.',
+            160,
+          )
+          return
+        }
+        this.say(
+          `Arachne weaves the purple into her cloth. ${left} more.`,
+          140,
+        )
       }
     }
 
@@ -1902,6 +2124,30 @@ export class Game {
         return
       }
     }
+    for (const sp of this.spiders) {
+      if (sp.phaseName === 'rest') continue 
+      if (
+        overlap(inner, { l: sp.x - 5, r: sp.x + 5, t: sp.y - 4, b: sp.y + 7 })
+      ) {
+        this.die()
+        this.say('The spider drops onto her.', 120)
+        return
+      }
+    }
+    for (const sh of this.shuttles) {
+      if (
+        overlap(inner, {
+          l: sh.x - SHUTTLE.w / 2,
+          r: sh.x + SHUTTLE.w / 2,
+          t: sh.y - SHUTTLE.h / 2,
+          b: sh.y + SHUTTLE.h / 2,
+        })
+      ) {
+        this.die()
+        this.say('The boxwood shuttle strikes her down.', 120)
+        return
+      }
+    }
     for (const sn of this.sirens) {
       if (
         overlap(inner, { l: sn.x - 6, r: sn.x + 6, t: sn.y - 14, b: sn.y + 22 })
@@ -2041,7 +2287,10 @@ export class Game {
     const f = this.frame
     drawBackdrop(ctx, this.zone, this.setting)
     drawWeatherBack(ctx, this.weather)
-    drawTiles(ctx, { tiles: this.tiles }, f, this.crumble)
+    if (this.setting === 'loom') drawLoomWindowFlash(ctx, this.weather.flash)
+    drawTiles(ctx, { tiles: this.tilesNoBands }, f, this.crumble)
+    for (const b of this.bands)
+      drawBandRun(ctx, b.c0, b.c1, b.r, b.hits, b.snapT, f)
     if (this.thrones)
       drawThrones(ctx, this.thrones.c, this.thrones.r, f, this.offered)
     if (this.exit)
@@ -2056,6 +2305,24 @@ export class Game {
       )
     for (const t of this.torches) drawTorch(ctx, t.c, t.r, f)
     const odyScene = this.scene && this.scene.kind === 'odysseus'
+    const araScene = this.scene && this.scene.kind === 'arachne'
+    if (this.loom && !(araScene && this.scene.t >= ARA.dark))
+      drawLoom(
+        ctx,
+        this.loom.c,
+        this.loom.r,
+        f,
+        this.spoolLaid,
+        this.spools.length,
+        true,
+      )
+    for (const sp of this.spools) if (!sp.got) drawSpool(ctx, sp.c, sp.r, f)
+    if (!(araScene && this.scene.t >= ARA.dark)) {
+      for (const sh of this.shuttles)
+        drawShuttle(ctx, sh.x, sh.y, sh.dir, sh.minX, sh.maxX, f)
+      for (const sp of this.spiders)
+        drawSpider(ctx, sp.x, 0, sp.y, f, sp.phaseName)
+    }
     if (this.cave) drawScyllaCave(ctx, this.cave.c, this.cave.r, f)
     for (const sn of this.sirens) drawSiren(ctx, sn.c, sn.r, f, sn.dir, true)
     if (this.ship && !(odyScene && this.scene.t >= ODY.dark)) {
@@ -2209,6 +2476,15 @@ export class Game {
       )
     }
     this.drawHero(ctx)
+    if (this.spoolCarried && this.status === 'playing') {
+      for (let k = 0; k < Math.min(this.spoolCarried, 3); k++)
+        drawSpoolAt(
+          ctx,
+          this.hero.x - this.hero.dir * 6,
+          this.hero.y - 12 - k * 5,
+          f,
+        )
+    }
     if (this.ropeCarried && this.status === 'playing') {
       if (this.cargo === 'oar')
         drawOarCarried(
@@ -2378,6 +2654,10 @@ export class Game {
       this.drawOdysseusScene(ctx)
       return
     }
+    if (this.scene.kind === 'arachne') {
+      this.drawArachneScene(ctx)
+      return
+    }
     const t = this.scene.t,
       f = this.frame,
       S = SCENE
@@ -2409,7 +2689,7 @@ export class Game {
           px = stoneX - 6 + (t - S.turn) * 0.6
           dir = -1
           walking = true
-        }
+        } 
         this.drawPerseus(ctx, px, ground, dir, walking, f, {
           sandals: t >= S.sandals,
           helm: t >= S.helm,
@@ -2441,6 +2721,139 @@ export class Game {
       ctx.fillStyle = '#d8ccb0'
       ctx.fillText(
         'And so it was that Perseus came to the isle of the Gorgons\u2026',
+        VIEW_W / 2,
+        VIEW_H / 2 - 10,
+      )
+      ctx.globalAlpha = 1
+    }
+  }
+
+  drawArachneScene(ctx) {
+    const t = this.scene.t,
+      f = this.frame,
+      S = ARA
+    if (this.loom && t >= S.light && t < S.end) {
+      const lx = this.loom.c * TILE,
+        base = (this.loom.r + 1) * TILE,
+        w = 5 * TILE,
+        top = base - 4 * TILE
+      const torn = t >= S.tear
+      drawLoom(
+        ctx,
+        this.loom.c,
+        this.loom.r,
+        f,
+        torn ? 0 : this.spools.length,
+        this.spools.length,
+        false,
+      )
+      if (torn) {
+        ctx.save()
+        ctx.beginPath()
+        ctx.rect(lx + 8, top + 6, w - 16, 38)
+        ctx.clip()
+        drawLoom(
+          ctx,
+          this.loom.c,
+          this.loom.r,
+          f,
+          this.spools.length,
+          this.spools.length,
+          false,
+        )
+        ctx.restore()
+        const k = Math.min(1, (t - S.tear) / 30)
+        ctx.fillStyle = '#0a0608'
+        ctx.beginPath()
+        ctx.moveTo(lx + w / 2 - 1, top + 6)
+        for (let yy = 0; yy <= 38; yy += 4)
+          ctx.lineTo(lx + w / 2 + (yy % 8 ? 3 : -3) * k, top + 6 + yy)
+        for (let yy = 38; yy >= 0; yy -= 4)
+          ctx.lineTo(lx + w / 2 + (yy % 8 ? 3 : -3) * k + 4 * k, top + 6 + yy)
+        ctx.closePath()
+        ctx.fill()
+      }
+      const ax = lx + w + 4 
+      const shrink = t >= S.change ? Math.max(0, 1 - (t - S.change) / 40) : 1
+      if (shrink > 0)
+        drawArachneFigure(
+          ctx,
+          ax,
+          base,
+          t < S.athena ? f : 0,
+          t < S.athena,
+          shrink,
+        )
+      if (t >= S.athena) {
+        const appear = Math.min(1, (t - S.athena) / 50)
+        let arm = 0
+        for (const st of S.strikes)
+          if (t >= st - 14 && t < st + 10)
+            arm = t < st ? (t - st + 14) / 14 : 1 - (t - st) / 10
+        if (t >= S.tear && t < S.tear + 30) arm = 0.6
+        drawAthena(
+          ctx,
+          ax + 30,
+          base,
+          f,
+          t >= S.done - 40 ? appear * Math.max(0, (S.done - t) / 40) : appear,
+          arm,
+        )
+        for (const st of S.strikes)
+          if (t >= st && t < st + 6) {
+            ctx.fillStyle = 'rgba(255,255,255,0.35)'
+            ctx.fillRect(0, 0, VIEW_W, VIEW_H)
+          }
+      }
+      if (t >= S.change && t < S.change + 12) {
+        ctx.fillStyle = `rgba(160,220,140,${0.5 * (1 - (t - S.change) / 12)})`
+        ctx.fillRect(0, 0, VIEW_W, VIEW_H)
+      } 
+      if (t >= S.spider) {
+        const climb = Math.min(1, (t - S.spider) / 70)
+        const sx = ax + 3,
+          sy = base - 6 - climb * (base - 6 - (top + 10))
+        drawSpider(ctx, sx, top + 4, sy, f, climb < 1 ? 'climb' : 'hang')
+        if (t >= S.web) {
+          const k = Math.min(1, (t - S.web) / 150)
+          ctx.strokeStyle = 'rgba(220,215,235,0.6)'
+          ctx.lineWidth = 1
+          const cx = lx + w - 4,
+            cy = top + 12
+          for (let i = 0; i < 8; i++) {
+            const a = Math.PI / 2 + (i / 7) * Math.PI * 0.9
+            ctx.beginPath()
+            ctx.moveTo(cx, cy)
+            ctx.lineTo(cx + Math.cos(a) * 18 * k, cy + Math.sin(a) * 18 * k)
+            ctx.stroke()
+          }
+          for (let ring = 1; ring <= Math.floor(k * 5); ring++) {
+            ctx.beginPath()
+            ctx.arc(cx, cy, ring * 3.5, Math.PI / 2, Math.PI * 1.4)
+            ctx.stroke()
+          }
+        }
+      }
+    }
+    let dark = 0
+    if (t >= S.gone && t < S.dark) dark = (t - S.gone) / (S.dark - S.gone)
+    else if (t >= S.dark && t < S.light) dark = 1
+    else if (t >= S.light && t < S.lit)
+      dark = 1 - (t - S.light) / (S.lit - S.light)
+    else if (t >= S.done && t < S.end) dark = (t - S.done) / (S.end - S.done)
+    else if (t >= S.end) dark = 1
+    if (dark > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${dark})`
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H)
+    }
+    if (t >= S.end + 20) {
+      ctx.globalAlpha = Math.min(1, (t - S.end - 20) / 60)
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'top'
+      ctx.font = 'italic 17px Almendra, serif'
+      ctx.fillStyle = '#d8ccb0'
+      ctx.fillText(
+        '\u201cLive, then, but hang,\u201d said Athena. And Arachne weaves still.',
         VIEW_W / 2,
         VIEW_H / 2 - 10,
       )
@@ -2684,6 +3097,10 @@ export class Game {
       counters.push(this.eury.lost ? 'EURYDICE IS LOST' : 'EURYDICE FOLLOWS')
     if (this.thread)
       counters.push(this.thread.broken ? 'THREAD CUT' : 'THREAD WHOLE')
+    if (this.spools.length) {
+      counters.push(`THREAD ${this.spoolLaid}/${this.spools.length}`)
+      if (this.spoolCarried) counters.push(`CARRYING ${this.spoolCarried}`)
+    }
     if (this.ropes.length) {
       counters.push(
         `${this.cargo === 'oar' ? 'OARS' : 'ROPE'} ${this.ropeTied}/${this.ropes.length}`,

@@ -10,20 +10,20 @@ export async function loadSheet(name) {
 
 export async function loadAllSprites() {
   const names = [
-    'sally',
-    'skeleton',
-    'charon',
-    'shade',
-    'cerberus',
-    'minotaur',
-    'sisyphus',
-    'tantalus',
-    'eurydice',
-    'medusa',
-    'perseus',
-    'statues',
-    'hephaestus',
-    'maiden',
+    "sally",
+    "skeleton",
+    "charon",
+    "shade",
+    "cerberus",
+    "minotaur",
+    "sisyphus",
+    "tantalus",
+    "eurydice",
+    "medusa",
+    "perseus",
+    "statues",
+    "hephaestus",
+    "maiden",
   ]
   const sheets = await Promise.all(names.map(loadSheet))
   return Object.fromEntries(names.map((n, i) => [n, sheets[i]]))

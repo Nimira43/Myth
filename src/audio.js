@@ -233,7 +233,7 @@ export function whoosh() {
 export function sirenPhrase(volume = 0.15) {
   if (!ctx || ctx.state !== 'running') return
   const now = ctx.currentTime
-  const scale = [587.33, 523.25, 466.16, 440, 392, 349.23]
+  const scale = [587.33, 523.25, 466.16, 440, 392, 349.23] // D C B♭ A G F
   const start = Math.floor(Math.random() * 2)
   const notes = [
     scale[start],
@@ -306,4 +306,57 @@ export function gurgle() {
     attack: 0.6,
     shape: 1,
   })
+}
+
+export function twang(hits = 1) {
+  if (!ctx || ctx.state !== 'running') return
+  const now = ctx.currentTime
+  const f0 = 196 / (1 + hits * 0.18)
+  const o = ctx.createOscillator(),
+    g = ctx.createGain()
+  o.type = 'triangle'
+  o.frequency.setValueAtTime(f0 * 0.8, now)
+  o.frequency.exponentialRampToValueAtTime(f0 * 1.5, now + 0.12)
+  o.frequency.exponentialRampToValueAtTime(f0, now + 0.5)
+  g.gain.setValueAtTime(0.0001, now)
+  g.gain.linearRampToValueAtTime(0.16, now + 0.01)
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.6)
+  o.connect(g).connect(ctx.destination)
+  o.start(now)
+  o.stop(now + 0.65)
+}
+
+export function snapThread() {
+  noiseBurst({
+    dur: 0.12,
+    type: 'highpass',
+    freq: 2500,
+    volume: 0.3,
+    attack: 0.002,
+    shape: 3,
+  })
+  pluck(880, 0.08)
+}
+
+export function skitter() {
+  noiseBurst({
+    dur: 0.18,
+    type: 'bandpass',
+    freq: 3800,
+    volume: 0.06,
+    attack: 0.01,
+    shape: 2,
+  })
+}
+
+export function strike() {
+  noiseBurst({
+    dur: 0.25,
+    type: 'lowpass',
+    freq: 600,
+    volume: 0.35,
+    attack: 0.002,
+    shape: 3,
+  })
+  pluck(110, 0.12)
 }

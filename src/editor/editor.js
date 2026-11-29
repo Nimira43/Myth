@@ -54,8 +54,8 @@ export class Editor {
     this.showGrid = true
     this.storm = true
     this.weather = createWeather(3)
-    this.hover = null
-    this.drag = null
+    this.hover = null 
+    this.drag = null 
     this.undoStack = []
     this.redoStack = []
     this.saveTimer = null
@@ -121,7 +121,7 @@ export class Editor {
     for (const et of ENTITY_TYPES) {
       groupsE[et.group] ??= section(et.group)
       const [w, h] = et.size
-      const scale = Math.max(1, w / 2, h / 2.25)
+      const scale = Math.max(1, w / 2, h / 2.25) 
       const cv = this.swatchCanvas(32, 36, (g) => {
         g.save()
         g.translate(16, 34)
@@ -414,6 +414,7 @@ export class Editor {
       'ingot',
       'rope',
       'oar',
+      'spool',
       'wax',
       'statue',
       'torch',
@@ -429,6 +430,8 @@ export class Editor {
       'maiden',
       'siren',
       'head',
+      'spider',
+      'shuttle',
       'sisyphus',
       'wheel',
       'ferry',
@@ -618,8 +621,12 @@ export class Editor {
 
   exitStyleFor(setting) {
     return (
-      { underworld: 'gates', labyrinth: 'minoan', ascent: 'cave' }[setting] ??
-      'temple'
+      {
+        underworld: 'gates',
+        labyrinth: 'minoan',
+        ascent: 'cave',
+        loom: 'temple',
+      }[setting] ?? 'temple'
     )
   }
 
@@ -731,7 +738,10 @@ export class Editor {
         note = ` (radius ${32 + 8 * (en.variant ?? 0)}px)`
       if (en.type === 'geyser')
         note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
-      if (en.type === 'head') note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
+      if (en.type === 'head' || en.type === 'spider')
+        note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
+      if (en.type === 'shuttle')
+        note = ` (track ${4 + 2 * (en.variant ?? 0)} tiles)`
       if (en.type === 'siren')
         note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
       if (en.type === 'maiden')
@@ -753,9 +763,13 @@ export class Editor {
   }
 
   tick() {
-    const mode = ['underworld', 'labyrinth', 'ascent', 'forge'].includes(
-      this.level.setting,
-    )
+    const mode = [
+      'underworld',
+      'labyrinth',
+      'ascent',
+      'forge',
+      'loom',
+    ].includes(this.level.setting)
       ? this.level.setting
       : 'storm'
     if (this.weather.mode !== mode) this.weather = createWeather(3, mode)
