@@ -20,20 +20,14 @@
         ></label>
         <div class="btn-group">
           <button id="btnNew" title="New blank level in this zone">New</button>
-          <button id="btnDuplicate" title="Duplicate this level">
-            Duplicate
-          </button>
+          <button id="btnDuplicate" title="Duplicate this level">Duplicate</button>
           <button id="btnUp" title="Move level earlier">▲</button>
           <button id="btnDown" title="Move level later">▼</button>
-          <button id="btnDelete" class="danger" title="Delete this level">
-            Delete
-          </button>
+          <button id="btnDelete" class="danger" title="Delete this level">Delete</button>
         </div>
         <div class="spacer"></div>
         <span id="saveState" class="save-state">Saved</span>
-        <button id="btnPlay" class="primary" title="Test-play this level (P)">
-          ▶ Test Play
-        </button>
+        <button id="btnPlay" class="primary" title="Test-play this level (P)">▶ Test Play</button>
       </header>
 
       <div class="main">
@@ -46,9 +40,7 @@
 
         <aside class="panel props">
           <h2>Level</h2>
-          <label class="field"
-            >Name <input id="levelName" type="text" maxlength="40"
-          /></label>
+          <label class="field">Name <input id="levelName" type="text" maxlength="40" /></label>
           <label class="field"
             >Setting
             <select id="levelSetting"></select
@@ -58,8 +50,7 @@
             <select id="levelCutscene"></select
           ></label>
           <label class="field"
-            >Keeper's note (title card)
-            <textarea id="levelIntro" rows="4" maxlength="400"></textarea>
+            >Keeper's note (title card) <textarea id="levelIntro" rows="4" maxlength="400"></textarea>
           </label>
 
           <h2>Tool</h2>
@@ -68,44 +59,20 @@
             <button data-tool="rect" title="Rectangle (R)">Rect</button>
             <button data-tool="fill" title="Flood fill (F)">Fill</button>
           </div>
-          <label class="check"
-            ><input type="checkbox" id="gridToggle" checked /> Show grid
-            (G)</label
-          >
-          <label class="check"
-            ><input type="checkbox" id="stormToggle" checked /> Storm</label
-          >
+          <label class="check"><input type="checkbox" id="gridToggle" checked /> Show grid (G)</label>
+          <label class="check"><input type="checkbox" id="stormToggle" checked /> Storm</label>
 
           <h2>Checks</h2>
           <ul class="checks" id="checks"></ul>
 
           <h2>Files</h2>
           <div class="file-buttons">
-            <button
-              id="btnExportProject"
-              title="Download every zone and level as one JSON file"
-            >
-              Export all
-            </button>
-            <button
-              id="btnImportProject"
-              title="Load a project JSON file (replaces everything)"
-            >
-              Import all
-            </button>
+            <button id="btnExportProject" title="Download every zone and level as one JSON file">Export all</button>
+            <button id="btnImportProject" title="Load a project JSON file (replaces everything)">Import all</button>
             <button id="btnExportLevel">Export level</button>
-            <button
-              id="btnImportLevel"
-              title="Replace this level with a level JSON file"
-            >
-              Import level
-            </button>
+            <button id="btnImportLevel" title="Replace this level with a level JSON file">Import level</button>
             <button id="btnClear" class="danger">Clear level</button>
-            <button
-              id="btnReset"
-              class="danger"
-              title="Discard local changes and reload the starter levels"
-            >
+            <button id="btnReset" class="danger" title="Discard local changes and reload the starter levels">
               Reset all
             </button>
           </div>

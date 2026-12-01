@@ -21,11 +21,7 @@ export function thunder(volume = 0.6) {
     const t = i / ctx.sampleRate
     last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02
     let env = 0
-    for (const s of swells)
-      env +=
-        t > s
-          ? Math.exp(-(t - s) * 1.6) * (t - s < 0.05 ? (t - s) / 0.05 : 1)
-          : 0
+    for (const s of swells) env += t > s ? Math.exp(-(t - s) * 1.6) * (t - s < 0.05 ? (t - s) / 0.05 : 1) : 0
     data[i] = last * env * 3.5
   }
   const src = ctx.createBufferSource()
@@ -39,9 +35,7 @@ export function thunder(volume = 0.6) {
   src.start()
 }
 
-const DORIAN = [
-  146.83, 164.81, 174.61, 196.0, 220.0, 246.94, 261.63, 293.66, 329.63, 349.23,
-]
+const DORIAN = [146.83, 164.81, 174.61, 196.0, 220.0, 246.94, 261.63, 293.66, 329.63, 349.23]
 
 export function pluck(freq, volume = 0.18) {
   if (!ctx || ctx.state !== 'running') return
@@ -76,41 +70,23 @@ export function lyrePhrase(volume = 0.16) {
   const start = Math.floor(Math.random() * 4)
   const steps = [0, 2, 4, Math.random() < 0.5 ? 3 : 5]
   steps.forEach((s, i) =>
-    setTimeout(
-      () =>
-        pluck(
-          DORIAN[Math.min(DORIAN.length - 1, start + s)],
-          volume * (1 - i * 0.12),
-        ),
-      i * 420,
-    ),
+    setTimeout(() => pluck(DORIAN[Math.min(DORIAN.length - 1, start + s)], volume * (1 - i * 0.12)), i * 420),
   )
 }
 
 export function lyreLament(volume = 0.2) {
   if (!ctx || ctx.state !== 'running') return
-  [7, 5, 4, 2, 0].forEach((n, i) =>
-    setTimeout(() => pluck(DORIAN[n], volume), i * 300),
-  )
+  ;[7, 5, 4, 2, 0].forEach((n, i) => setTimeout(() => pluck(DORIAN[n], volume), i * 300))
 }
 
-function noiseBurst({
-  dur,
-  type = 'lowpass',
-  freq = 800,
-  q = 1,
-  volume = 0.3,
-  attack = 0.01,
-  shape = 3,
-}) {
+function noiseBurst({ dur, type = 'lowpass', freq = 800, q = 1, volume = 0.3, attack = 0.01, shape = 3 }) {
   if (!ctx || ctx.state !== 'running') return
   const len = Math.floor(ctx.sampleRate * dur)
   const buf = ctx.createBuffer(1, len, ctx.sampleRate)
   const d = buf.getChannelData(0)
   for (let i = 0; i < len; i++) {
     const t = i / len
-    const env =
-      Math.min(1, i / ctx.sampleRate / attack) * Math.pow(1 - t, shape)
+    const env = Math.min(1, i / ctx.sampleRate / attack) * Math.pow(1 - t, shape)
     d[i] = (Math.random() * 2 - 1) * env
   }
   const src = ctx.createBufferSource()
@@ -126,51 +102,18 @@ function noiseBurst({
 }
 
 export function hiss() {
-  noiseBurst({
-    dur: 0.9,
-    type: 'highpass',
-    freq: 3500,
-    volume: 0.12,
-    attack: 0.15,
-    shape: 1.5,
-  })
+  noiseBurst({ dur: 0.9, type: 'highpass', freq: 3500, volume: 0.12, attack: 0.15, shape: 1.5 })
 }
 
 export function stoneCrack() {
-  noiseBurst({
-    dur: 0.5,
-    type: 'lowpass',
-    freq: 500,
-    volume: 0.5,
-    attack: 0.005,
-    shape: 4,
-  })
-  setTimeout(
-    () =>
-      noiseBurst({
-        dur: 0.7,
-        type: 'bandpass',
-        freq: 1200,
-        q: 2,
-        volume: 0.25,
-        shape: 2,
-      }),
-    120,
-  )
+  noiseBurst({ dur: 0.5, type: 'lowpass', freq: 500, volume: 0.5, attack: 0.005, shape: 4 })
+  setTimeout(() => noiseBurst({ dur: 0.7, type: 'bandpass', freq: 1200, q: 2, volume: 0.25, shape: 2 }), 120)
 }
 
 export function waves(seconds = 3) {
   for (let i = 0; i < seconds / 1.5; i++) {
     setTimeout(
-      () =>
-        noiseBurst({
-          dur: 1.8,
-          type: 'lowpass',
-          freq: 650,
-          volume: 0.22,
-          attack: 0.6,
-          shape: 1.2,
-        }),
+      () => noiseBurst({ dur: 1.8, type: 'lowpass', freq: 650, volume: 0.22, attack: 0.6, shape: 1.2 }),
       i * 1500,
     )
   }
@@ -220,14 +163,7 @@ export function clang(volume = 0.05) {
 }
 
 export function whoosh() {
-  noiseBurst({
-    dur: 0.8,
-    type: 'lowpass',
-    freq: 400,
-    volume: 0.25,
-    attack: 0.04,
-    shape: 2,
-  })
+  noiseBurst({ dur: 0.8, type: 'lowpass', freq: 400, volume: 0.25, attack: 0.04, shape: 2 })
 }
 
 export function sirenPhrase(volume = 0.15) {
@@ -235,12 +171,7 @@ export function sirenPhrase(volume = 0.15) {
   const now = ctx.currentTime
   const scale = [587.33, 523.25, 466.16, 440, 392, 349.23] // D C B♭ A G F
   const start = Math.floor(Math.random() * 2)
-  const notes = [
-    scale[start],
-    scale[start + 1],
-    scale[start + 3],
-    scale[start + 2],
-  ]
+  const notes = [scale[start], scale[start + 1], scale[start + 3], scale[start + 2]]
   notes.forEach((f, i) => {
     const t0 = now + i * 0.55,
       dur = i === notes.length - 1 ? 1.6 : 0.7
@@ -287,25 +218,11 @@ export function yelp() {
 }
 
 export function roar() {
-  noiseBurst({
-    dur: 2.2,
-    type: 'lowpass',
-    freq: 300,
-    volume: 0.35,
-    attack: 0.3,
-    shape: 1.5,
-  })
+  noiseBurst({ dur: 2.2, type: 'lowpass', freq: 300, volume: 0.35, attack: 0.3, shape: 1.5 })
 }
 
 export function gurgle() {
-  noiseBurst({
-    dur: 2.5,
-    type: 'bandpass',
-    freq: 180,
-    volume: 0.25,
-    attack: 0.6,
-    shape: 1,
-  })
+  noiseBurst({ dur: 2.5, type: 'bandpass', freq: 180, volume: 0.25, attack: 0.6, shape: 1 })
 }
 
 export function twang(hits = 1) {
@@ -327,36 +244,28 @@ export function twang(hits = 1) {
 }
 
 export function snapThread() {
-  noiseBurst({
-    dur: 0.12,
-    type: 'highpass',
-    freq: 2500,
-    volume: 0.3,
-    attack: 0.002,
-    shape: 3,
-  })
+  noiseBurst({ dur: 0.12, type: 'highpass', freq: 2500, volume: 0.3, attack: 0.002, shape: 3 })
   pluck(880, 0.08)
 }
 
 export function skitter() {
-  noiseBurst({
-    dur: 0.18,
-    type: 'bandpass',
-    freq: 3800,
-    volume: 0.06,
-    attack: 0.01,
-    shape: 2,
-  })
+  noiseBurst({ dur: 0.18, type: 'bandpass', freq: 3800, volume: 0.06, attack: 0.01, shape: 2 })
 }
 
 export function strike() {
-  noiseBurst({
-    dur: 0.25,
-    type: 'lowpass',
-    freq: 600,
-    volume: 0.35,
-    attack: 0.002,
-    shape: 3,
-  })
+  noiseBurst({ dur: 0.25, type: 'lowpass', freq: 600, volume: 0.35, attack: 0.002, shape: 3 })
   pluck(110, 0.12)
+}
+
+export function chime(group = 0) {
+  const base = group ? 659.25 : 880
+  ;[1, 1.5, 2].forEach((m, i) => setTimeout(() => pluck(base * m, 0.07), i * 70))
+}
+
+export function hissBreath() {
+  noiseBurst({ dur: 1.4, type: 'bandpass', freq: 1800, volume: 0.12, attack: 0.08, shape: 1.2 })
+}
+
+export function rumble() {
+  noiseBurst({ dur: 1.8, type: 'lowpass', freq: 90, volume: 0.4, attack: 0.3, shape: 1.3 })
 }

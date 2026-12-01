@@ -2,15 +2,13 @@ import { COLS, ROWS } from './config.js'
 import { EMPTY, TILE_BY_CODE } from './tiles.js'
 
 export const SETTINGS = [
-  { id: 'storm', name: 'Outdoors - storm' },
+  { id: 'storm', name: 'Outdoors – storm' },
   { id: 'underworld', name: 'Underworld' },
-  { id: 'labyrinth', name: 'Labyrinth - torchlit, with Ariadne\u2019s thread' },
-  { id: 'ascent', name: 'The ascent - dark, steep and foggy, with a lyre' },
-  { id: 'forge', name: 'The forge - under the volcano, sparks and magma glow' },
-  {
-    id: 'loom',
-    name: 'The Tapestry Hall: a dark weaving hall, the storm at its high windows',
-  },
+  { id: 'labyrinth', name: 'Labyrinth – torchlit, with Ariadne\u2019s thread' },
+  { id: 'ascent', name: 'The ascent – dark, steep and foggy, with a lyre' },
+  { id: 'forge', name: 'The forge – under the volcano, sparks and magma glow' },
+  { id: 'loom', name: 'The Tapestry Hall: a dark weaving hall, the storm at its high windows' },
+  { id: 'garden', name: 'The Garden of the Hesperides: twilight at the edge of the world, Atlas on the horizon' },
 ]
 
 export const CUTSCENES = [
@@ -18,17 +16,11 @@ export const CUTSCENES = [
   { id: 'perseus', name: 'Perseus arrives on the shore' },
   { id: 'odysseus', name: 'Odysseus sails past the Sirens' },
   { id: 'arachne', name: 'Athena and Arachne' },
+  { id: 'hesperides', name: 'The apples return to the garden' },
 ]
 
 export const ENTITY_TYPES = [
-  {
-    type: 'spawn',
-    group: 'Set pieces',
-    name: 'Sally start',
-    unique: true,
-    size: [1, 2],
-    hint: 'Where Sally begins',
-  },
+  { type: 'spawn', group: 'Set pieces', name: 'Sally start', unique: true, size: [1, 2], hint: 'Where Sally begins' },
   {
     type: 'exit',
     group: 'Set pieces',
@@ -68,7 +60,7 @@ export const ENTITY_TYPES = [
     name: 'Forge of Hephaestus',
     unique: true,
     size: [3, 2],
-    hint: 'Hephaestus at his anvil. Bring the ingots here, one at a time when all are in, the exit opens',
+    hint: 'Hephaestus at his anvil. Bring the ingots here, one at a time; when all are in, the exit opens',
   },
   {
     type: 'lift',
@@ -88,7 +80,7 @@ export const ENTITY_TYPES = [
     size: [1, 1],
     toggle: 'variant',
     variants: 5,
-    hint: 'Place at its centre. Four platforms ride its rim gongs reverse it. Click again to change its size',
+    hint: 'Place at its centre. Four platforms ride its rim; gongs reverse it. Click again to change its size',
   },
   {
     type: 'gong',
@@ -97,6 +89,32 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 2],
     hint: 'Press UP beside it to strike it: every gear on the screen turns the other way',
+  },
+  {
+    type: 'pedestal',
+    group: 'Set pieces',
+    name: 'Pedestal at the garden gate',
+    unique: true,
+    size: [1, 2],
+    hint: 'Bring every golden apple here to end the level',
+  },
+  {
+    type: 'dial',
+    group: 'Set pieces',
+    name: 'Lunar sundial',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 2,
+    hint: 'Press UP beside it to turn its moon: every starlight bridge of its colour shines solid for 10 seconds. Click again to switch silver or gold',
+  },
+  {
+    type: 'ladon',
+    group: 'Guardians',
+    name: 'Ladon',
+    unique: true,
+    size: [4, 1],
+    hint: 'Place at the foot of the tree\u2019s trunk: the sleepless serpent coils up it. His heads breathe where you place Ladon\u2019s breath',
   },
   {
     type: 'loom',
@@ -223,6 +241,14 @@ export const ENTITY_TYPES = [
     hint: 'Sally can carry every coil at once. Take them to the ship\u2019s mast',
   },
   {
+    type: 'apple',
+    group: 'Collectables',
+    name: 'Golden apple',
+    unique: false,
+    size: [1, 1],
+    hint: 'Sally can carry every apple at once. Take them to the pedestal at the garden gate',
+  },
+  {
     type: 'spool',
     group: 'Collectables',
     name: 'Spool of Tyrian thread',
@@ -288,7 +314,7 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [2, 2],
     toggle: 'dir',
-    hint: 'Pushes his boulder it breaks loose and rolls, bouncing off walls and dropping off ledges. Click again to flip which way it rolls',
+    hint: 'Pushes his boulder; it breaks loose and rolls, bouncing off walls and dropping off ledges. Click again to flip which way it rolls',
   },
   {
     type: 'geyser',
@@ -334,7 +360,7 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [2, 2],
     toggle: 'dir',
-    hint: 'Sings. Within 15 tiles, with no solid tile in the way, the song pulls Sally towards her touching her is fatal. Click again to face the other way',
+    hint: 'Sings. Within 15 tiles, with no solid tile in the way, the song pulls Sally towards her; touching her is fatal. Click again to face the other way',
   },
   {
     type: 'scylla',
@@ -343,6 +369,24 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [3, 3],
     hint: 'High in the cliff. Each of Scylla\u2019s heads strikes out from here',
+  },
+  {
+    type: 'breath',
+    group: 'Hazards',
+    name: 'Ladon\u2019s breath',
+    unique: false,
+    size: [1, 1],
+    toggle: 'dir',
+    hint: 'Beside the trunk, on a bough: a head breathes burning venom four tiles along it. Boughs take turns, by side and height. Click again to face the other way',
+  },
+  {
+    type: 'bramble',
+    group: 'Hazards',
+    name: 'Brambles',
+    unique: false,
+    size: [1, 1],
+    toggle: 'dir',
+    hint: 'Thorns creep along this platform, up to five tiles, while Sally is away from it, and wither back while she stands on it. Click again to grow the other way',
   },
   {
     type: 'spider',
@@ -412,9 +456,7 @@ export function blankLevel(name = 'Untitled') {
 export function normaliseLevel(raw) {
   const lvl = {
     name: raw?.name || 'Untitled',
-    setting: SETTINGS.some((s) => s.id === raw?.setting)
-      ? raw.setting
-      : 'storm',
+    setting: SETTINGS.some((s) => s.id === raw?.setting) ? raw.setting : 'storm',
     intro: typeof raw?.intro === 'string' ? raw.intro : '',
     cutscene: CUTSCENES.some((c) => c.id === raw?.cutscene) ? raw.cutscene : '',
     rev: Number.isInteger(raw?.rev) ? raw.rev : 1,
@@ -450,8 +492,7 @@ export function cloneLevel(level) {
   return JSON.parse(JSON.stringify(level))
 }
 
-const isWater = (code) =>
-  TILE_BY_CODE[code]?.behaviour === 'hazard' && (code === '~' || code === 'l')
+const isWater = (code) => TILE_BY_CODE[code]?.behaviour === 'hazard' && (code === '~' || code === 'l')
 
 export function ferryRoute(level, en) {
   const r = en.r + 1
@@ -464,31 +505,24 @@ export function ferryRoute(level, en) {
   return [a, b - 2]
 }
 
-/** Basic checks shown in the editor before test-playing. */
 export function validateLevel(level) {
   const problems = []
   const count = (type) => level.entities.filter((e) => e.type === type).length
   if (!count('spawn')) problems.push('No start placed for Sally')
-  if (!count('exit') && !count('ship') && !count('loom'))
-    problems.push('No exit placed')
-  if (count('loom') && !count('spool'))
-    problems.push('A loom but no spools of thread')
-  if (count('spool') && !count('loom'))
-    problems.push('Spools but no loom to take them to')
-  if (count('ship') && !count('rope') && !count('oar'))
-    problems.push('A ship but no rope or oars to bring to it')
-  if ((count('rope') || count('oar')) && !count('ship'))
-    problems.push('Rope or oars but no ship to take them to')
-  if (count('head') && !count('scylla'))
-    problems.push('Scylla\u2019s heads but no cave for them')
-  if (count('thrones') && !count('seed'))
-    problems.push('Thrones but no seeds to offer')
+  if (!count('exit') && !count('ship') && !count('loom') && !count('pedestal')) problems.push('No exit placed')
+  if (count('pedestal') && !count('apple')) problems.push('A pedestal but no golden apples')
+  if (count('apple') && !count('pedestal')) problems.push('Golden apples but no pedestal to take them to')
+  if (count('breath') && !count('ladon')) problems.push('Ladon\u2019s breath but no Ladon')
+  if (count('loom') && !count('spool')) problems.push('A loom but no spools of thread')
+  if (count('spool') && !count('loom')) problems.push('Spools but no loom to take them to')
+  if (count('ship') && !count('rope') && !count('oar')) problems.push('A ship but no rope or oars to bring to it')
+  if ((count('rope') || count('oar')) && !count('ship')) problems.push('Rope or oars but no ship to take them to')
+  if (count('head') && !count('scylla')) problems.push('Scylla\u2019s heads but no cave for them')
+  if (count('thrones') && !count('seed')) problems.push('Thrones but no seeds to offer')
   for (const f of level.entities.filter((e) => e.type === 'ferry')) {
-    if (!ferryRoute(level, f))
-      problems.push(`Ferry at ${f.c},${f.r} isn't sitting just above water`)
+    if (!ferryRoute(level, f)) problems.push(`Ferry at ${f.c},${f.r} isn't sitting just above water`)
   }
-  if (count('ferry') && !count('obol'))
-    problems.push('A ferry but no obols to pay Charon')
+  if (count('ferry') && !count('obol')) problems.push('A ferry but no obols to pay Charon')
   if (
     ![
       'relic',
@@ -503,18 +537,14 @@ export function validateLevel(level) {
       'rope',
       'oar',
       'spool',
+      'apple',
     ].some((t) => count(t))
   )
-    problems.push('Nothing to collect - the exit starts open')
-  if (count('forge') && !count('ingot'))
-    problems.push('A forge but no ingots to bring to it')
-  if (count('ingot') && !count('forge'))
-    problems.push('Ingots but no forge to take them to')
-  if (count('gear') && !count('gong'))
-    problems.push('Gears but no gong: they can never change direction')
+    problems.push('Nothing to collect – the exit starts open')
+  if (count('forge') && !count('ingot')) problems.push('A forge but no ingots to bring to it')
+  if (count('ingot') && !count('forge')) problems.push('Ingots but no forge to take them to')
+  if (count('gear') && !count('gong')) problems.push('Gears but no gong: they can never change direction')
   if (level.setting === 'labyrinth' && !count('torch'))
-    problems.push(
-      'Torchlit level with no torches: only Sally\u2019s own light',
-    )
+    problems.push('Torchlit level with no torches: only Sally\u2019s own light')
   return problems
 }

@@ -16,14 +16,7 @@ import {
   inBounds,
   validateLevel,
 } from '../level.js'
-import {
-  loadProject,
-  saveProject,
-  resetProject,
-  normaliseProject,
-  downloadJSON,
-  pickJSONFile,
-} from '../storage.js'
+import { loadProject, saveProject, resetProject, normaliseProject, downloadJSON, pickJSONFile } from '../storage.js'
 import {
   drawBackdrop,
   drawTiles,
@@ -107,13 +100,7 @@ export class Editor {
         )
       })
       groups[t.category].append(
-        this.swatchButton(
-          cv,
-          t.name,
-          { kind: 'tile', code: t.code },
-          key,
-          TILE_HINTS[t.behaviour],
-        ),
+        this.swatchButton(cv, t.name, { kind: 'tile', code: t.code }, key, TILE_HINTS[t.behaviour]),
       )
     })
 
@@ -121,7 +108,7 @@ export class Editor {
     for (const et of ENTITY_TYPES) {
       groupsE[et.group] ??= section(et.group)
       const [w, h] = et.size
-      const scale = Math.max(1, w / 2, h / 2.25) 
+      const scale = Math.max(1, w / 2, h / 2.25)
       const cv = this.swatchCanvas(32, 36, (g) => {
         g.save()
         g.translate(16, 34)
@@ -129,29 +116,14 @@ export class Editor {
         g.translate(-(w * TILE) / 2, -TILE * 1 - (h - 1) * 0)
         drawEntity(
           g,
-          {
-            type: et.type,
-            c: 0,
-            r: 0,
-            dir: et.type === 'cerberus' ? -1 : 1,
-            style: 'temple',
-          },
+          { type: et.type, c: 0, r: 0, dir: et.type === 'cerberus' ? -1 : 1, style: 'temple' },
           this.zone,
           this.sprites,
           0,
         )
         g.restore()
       })
-      groupsE[et.group].append(
-        this.swatchButton(
-          cv,
-          et.name,
-          { kind: 'entity', type: et.type },
-          '',
-          et.hint,
-          true,
-        ),
-      )
+      groupsE[et.group].append(this.swatchButton(cv, et.name, { kind: 'entity', type: et.type }, '', et.hint, true))
     }
 
     const misc = section('Other')
@@ -164,15 +136,7 @@ export class Editor {
       g.lineTo(19, 19)
       g.stroke()
     })
-    misc.append(
-      this.swatchButton(
-        eraser,
-        'Eraser',
-        { kind: 'erase' },
-        'E',
-        'Or just right-click',
-      ),
-    )
+    misc.append(this.swatchButton(eraser, 'Eraser', { kind: 'erase' }, 'E', 'Or just right-click'))
     this.highlightSelection()
   }
 
@@ -211,20 +175,14 @@ export class Editor {
 
   highlightSelection() {
     const cur = JSON.stringify(this.selection)
-    document
-      .querySelectorAll('.swatch')
-      .forEach((b) => b.classList.toggle('active', b.dataset.sel === cur))
-    $('levelSetting').innerHTML = SETTINGS.map(
-      (st) => `<option value='${st.id}'>${st.name}</option>`,
-    ).join('')
+    document.querySelectorAll('.swatch').forEach((b) => b.classList.toggle('active', b.dataset.sel === cur))
+    $('levelSetting').innerHTML = SETTINGS.map((st) => `<option value="${st.id}">${st.name}</option>`).join('')
     $('levelSetting').addEventListener('change', (e) => {
       this.pushUndo()
       this.level.setting = e.target.value
       this.changed()
     })
-    $('levelCutscene').innerHTML = CUTSCENES.map(
-      (c) => `<option value='${c.id}'>${c.name}</option>`,
-    ).join('')
+    $('levelCutscene').innerHTML = CUTSCENES.map((c) => `<option value="${c.id}">${c.name}</option>`).join('')
     $('levelCutscene').addEventListener('change', (e) => {
       this.pushUndo()
       this.level.cutscene = e.target.value
@@ -236,9 +194,7 @@ export class Editor {
     })
     document
       .querySelectorAll('#tools button')
-      .forEach((b) =>
-        b.classList.toggle('active', b.dataset.tool === this.tool),
-      )
+      .forEach((b) => b.classList.toggle('active', b.dataset.tool === this.tool))
   }
 
   bindUI() {
@@ -253,9 +209,7 @@ export class Editor {
       this.afterLevelSwitch()
     })
     $('btnNew').addEventListener('click', () => {
-      this.levels.push(
-        blankLevel(`${this.zone.name} ${this.levels.length + 1}`),
-      )
+      this.levels.push(blankLevel(`${this.zone.name} ${this.levels.length + 1}`))
       this.levelIndex = this.levels.length - 1
       this.afterLevelSwitch(true)
     })
@@ -267,11 +221,9 @@ export class Editor {
       this.afterLevelSwitch(true)
     })
     $('btnDelete').addEventListener('click', () => {
-      if (!confirm(`Delete '${this.level.name}'? This can't be undone.`))
-        return
+      if (!confirm(`Delete "${this.level.name}"? This can't be undone.`)) return
       this.levels.splice(this.levelIndex, 1)
-      if (!this.levels.length)
-        this.levels.push(blankLevel(`${this.zone.name} 1`))
+      if (!this.levels.length) this.levels.push(blankLevel(`${this.zone.name} 1`))
       this.levelIndex = Math.min(this.levelIndex, this.levels.length - 1)
       this.afterLevelSwitch(true)
     })
@@ -297,14 +249,11 @@ export class Editor {
       this.storm = e.target.checked
     })
 
-    $('btnExportProject').addEventListener('click', () =>
-      downloadJSON(this.project, 'myth-levels.json'),
-    )
+    $('btnExportProject').addEventListener('click', () => downloadJSON(this.project, 'myth-levels.json'))
     $('btnImportProject').addEventListener('click', async () => {
       try {
         const data = await pickJSONFile()
-        if (!confirm('Replace ALL zones and levels with the imported file?'))
-          return
+        if (!confirm('Replace ALL zones and levels with the imported file?')) return
         this.project = normaliseProject(data)
         this.levelIndex = 0
         this.afterLevelSwitch(true)
@@ -334,8 +283,7 @@ export class Editor {
       this.changed()
     })
     $('btnReset').addEventListener('click', () => {
-      if (!confirm('Discard ALL local levels and reload the starter project?'))
-        return
+      if (!confirm('Discard ALL local levels and reload the starter project?')) return
       this.project = resetProject()
       this.levelIndex = 0
       this.afterLevelSwitch(true)
@@ -375,33 +323,25 @@ export class Editor {
   }
 
   refreshZoneList() {
-    $('zoneSelect').innerHTML = ZONES.map(
-      (z) => `<option value='${z.id}'>${z.name}</option>`,
-    ).join('')
+    $('zoneSelect').innerHTML = ZONES.map((z) => `<option value="${z.id}">${z.name}</option>`).join('')
     $('zoneSelect').value = this.zoneId
   }
 
   refreshLevelList() {
     $('levelSelect').innerHTML = this.levels
-      .map(
-        (l, i) =>
-          `<option value='${i}'>${i + 1}. ${escapeHtml(l.name)}</option>`,
-      )
+      .map((l, i) => `<option value="${i}">${i + 1}. ${escapeHtml(l.name)}</option>`)
       .join('')
     $('levelSelect').value = String(this.levelIndex)
   }
 
   refreshSidebar() {
-    if (document.activeElement !== $('levelName'))
-      $('levelName').value = this.level.name
-    if (document.activeElement !== $('levelIntro'))
-      $('levelIntro').value = this.level.intro ?? ''
+    if (document.activeElement !== $('levelName')) $('levelName').value = this.level.name
+    if (document.activeElement !== $('levelIntro')) $('levelIntro').value = this.level.intro ?? ''
     $('levelSetting').value = this.level.setting ?? 'storm'
     $('levelCutscene').value = this.level.cutscene ?? ''
     const problems = validateLevel(this.level)
     const counts = {}
-    for (const e of this.level.entities)
-      counts[e.type] = (counts[e.type] ?? 0) + 1
+    for (const e of this.level.entities) counts[e.type] = (counts[e.type] ?? 0) + 1
     const summary = [
       'relic',
       'seed',
@@ -415,6 +355,7 @@ export class Editor {
       'rope',
       'oar',
       'spool',
+      'apple',
       'wax',
       'statue',
       'torch',
@@ -432,6 +373,8 @@ export class Editor {
       'head',
       'spider',
       'shuttle',
+      'breath',
+      'bramble',
       'sisyphus',
       'wheel',
       'ferry',
@@ -439,8 +382,8 @@ export class Editor {
       .filter((t) => counts[t])
       .map((t) => `${entityDef(t).name}: ${counts[t]}`)
     $('checks').innerHTML = [
-      ...problems.map((p) => `<li class='warn'>⚠ ${p}</li>`),
-      `<li class='ok'>${summary.join(' · ') || 'No entities yet'}</li>`,
+      ...problems.map((p) => `<li class="warn">⚠ ${p}</li>`),
+      `<li class="ok">${summary.join(' · ') || 'No entities yet'}</li>`,
     ].join('')
   }
 
@@ -482,11 +425,7 @@ export class Editor {
     const rect = this.canvas.getBoundingClientRect()
     const x = ((e.clientX - rect.left) / rect.width) * VIEW_W
     const y = ((e.clientY - rect.top) / rect.height) * VIEW_H
-    return {
-      c: Math.floor(x / TILE),
-      r: Math.floor(y / TILE),
-      inside: x >= 0 && y >= 0 && x < VIEW_W && y < VIEW_H,
-    }
+    return { c: Math.floor(x / TILE), r: Math.floor(y / TILE), inside: x >= 0 && y >= 0 && x < VIEW_W && y < VIEW_H }
   }
 
   mouseDown(e) {
@@ -554,18 +493,11 @@ export class Editor {
       c1 = Math.min(COLS - 1, Math.max(a.c, b.c))
     const r0 = Math.max(0, Math.min(a.r, b.r)),
       r1 = Math.min(ROWS - 1, Math.max(a.r, b.r))
-    const code = erase
-      ? EMPTY
-      : this.selection.kind === 'tile'
-        ? this.selection.code
-        : null
+    const code = erase ? EMPTY : this.selection.kind === 'tile' ? this.selection.code : null
     if (code === null) return
-    for (let r = r0; r <= r1; r++)
-      for (let c = c0; c <= c1; c++) setTile(this.level, c, r, code)
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) setTile(this.level, c, r, code)
     if (erase) {
-      this.level.entities = this.level.entities.filter(
-        (en) => !(en.c >= c0 && en.c <= c1 && en.r >= r0 && en.r <= r1),
-      )
+      this.level.entities = this.level.entities.filter((en) => !(en.c >= c0 && en.c <= c1 && en.r >= r0 && en.r <= r1))
     }
   }
 
@@ -599,16 +531,11 @@ export class Editor {
     const idx = this.entityIndexAt(this.hover?.c ?? c, this.hover?.r ?? r)
     const existing = idx >= 0 && ents[idx].type === type ? ents[idx] : null
     if (existing) {
-      if (def.toggle === 'dir')
-        existing.dir = -(existing.dir ?? this.defaultDir(type))
-      if (def.toggle === 'variant')
-        existing.variant = ((existing.variant ?? 0) + 1) % (def.variants ?? 4)
+      if (def.toggle === 'dir') existing.dir = -(existing.dir ?? this.defaultDir(type))
+      if (def.toggle === 'variant') existing.variant = ((existing.variant ?? 0) + 1) % (def.variants ?? 4)
       if (def.toggle === 'style') {
         const styles = ['temple', 'gates', 'minoan', 'cave', 'stone']
-        existing.style =
-          styles[
-            (styles.indexOf(existing.style ?? 'temple') + 1) % styles.length
-          ]
+        existing.style = styles[(styles.indexOf(existing.style ?? 'temple') + 1) % styles.length]
       }
       return
     }
@@ -621,19 +548,13 @@ export class Editor {
 
   exitStyleFor(setting) {
     return (
-      {
-        underworld: 'gates',
-        labyrinth: 'minoan',
-        ascent: 'cave',
-        loom: 'temple',
-      }[setting] ?? 'temple'
+      { underworld: 'gates', labyrinth: 'minoan', ascent: 'cave', loom: 'temple', garden: 'temple' }[setting] ??
+      'temple'
     )
   }
 
   defaultDir(type) {
-    return type === 'cerberus' || type === 'sisyphus' || type === 'medusa'
-      ? -1
-      : 1
+    return type === 'cerberus' || type === 'sisyphus' || type === 'medusa' ? -1 : 1
   }
 
   keyDown(e) {
@@ -684,9 +605,7 @@ export class Editor {
   }
 
   play() {
-    const problems = validateLevel(this.level).filter(
-      (p) => !p.startsWith('No relics'),
-    )
+    const problems = validateLevel(this.level).filter((p) => !p.startsWith('No relics'))
     if (problems.length) {
       alert(problems.join('\n'))
       return
@@ -697,7 +616,7 @@ export class Editor {
   updateStatus() {
     const bar = $('statusbar')
     if (!this.hover) {
-      bar.innerHTML = '&nbsp'
+      bar.innerHTML = '&nbsp;'
       return
     }
     const { c, r } = this.hover
@@ -708,52 +627,28 @@ export class Editor {
       const def = entityDef(en.type)
       let note = ''
       if (en.type === 'skeleton' || en.type === 'cerberus')
-        note =
-          (en.dir ?? this.defaultDir(en.type)) < 0
-            ? ' (facing left)'
-            : ' (facing right)'
-      if (en.type === 'shade')
-        note =
-          (en.dir ?? 1) < 0 ? ' (drifting up first)' : ' (drifting down first)'
-      if (en.type === 'minotaur')
-        note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
-      if (en.type === 'sisyphus')
-        note =
-          (en.dir ?? -1) < 0
-            ? ' (boulder rolls left)'
-            : ' (boulder rolls right)'
-      if (en.type === 'wheel')
-        note =
-          (en.dir ?? 1) < 0
-            ? ' (turning anticlockwise)'
-            : ' (turning clockwise)'
-      if (en.type === 'medusa')
-        note =
-          (en.dir ?? -1) < 0 ? ' (gazes left first)' : ' (gazes right first)'
+        note = (en.dir ?? this.defaultDir(en.type)) < 0 ? ' (facing left)' : ' (facing right)'
+      if (en.type === 'shade') note = (en.dir ?? 1) < 0 ? ' (drifting up first)' : ' (drifting down first)'
+      if (en.type === 'minotaur') note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
+      if (en.type === 'sisyphus') note = (en.dir ?? -1) < 0 ? ' (boulder rolls left)' : ' (boulder rolls right)'
+      if (en.type === 'wheel') note = (en.dir ?? 1) < 0 ? ' (turning anticlockwise)' : ' (turning clockwise)'
+      if (en.type === 'medusa') note = (en.dir ?? -1) < 0 ? ' (gazes left first)' : ' (gazes right first)'
       if (en.type === 'statue') note = ` (pose ${(en.variant ?? 0) + 1} of 4)`
-      if (en.type === 'ingot')
-        note = ` (${['bronze', 'tin', 'gold', 'silver'][(en.variant ?? 0) % 4]})`
+      if (en.type === 'ingot') note = ` (${['bronze', 'tin', 'gold', 'silver'][(en.variant ?? 0) % 4]})`
       if (en.type === 'lift') note = ` (rises ${3 + (en.variant ?? 0)} tiles)`
-      if (en.type === 'gear')
-        note = ` (radius ${32 + 8 * (en.variant ?? 0)}px)`
-      if (en.type === 'geyser')
-        note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
-      if (en.type === 'head' || en.type === 'spider')
-        note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
-      if (en.type === 'shuttle')
-        note = ` (track ${4 + 2 * (en.variant ?? 0)} tiles)`
-      if (en.type === 'siren')
-        note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
-      if (en.type === 'maiden')
-        note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
+      if (en.type === 'gear') note = ` (radius ${32 + 8 * (en.variant ?? 0)}px)`
+      if (en.type === 'geyser') note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
+      if (en.type === 'head' || en.type === 'spider') note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
+      if (en.type === 'dial') note = (en.variant ?? 0) ? ' (gold starlight)' : ' (silver starlight)'
+      if (en.type === 'breath' || en.type === 'bramble') note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
+      if (en.type === 'shuttle') note = ` (track ${4 + 2 * (en.variant ?? 0)} tiles)`
+      if (en.type === 'siren') note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
+      if (en.type === 'maiden') note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
       if (en.type === 'exit')
         note =
-          {
-            gates: ' (bronze gates)',
-            minoan: ' (Minoan doorway)',
-            cave: ' (cave mouth)',
-            stone: ' (shore stone)',
-          }[en.style] ?? ' (temple)'
+          { gates: ' (bronze gates)', minoan: ' (Minoan doorway)', cave: ' (cave mouth)', stone: ' (shore stone)' }[
+            en.style
+          ] ?? ' (temple)'
       parts.push(def.name + note)
     }
     const code = getTile(this.level, c, r)
@@ -763,13 +658,7 @@ export class Editor {
   }
 
   tick() {
-    const mode = [
-      'underworld',
-      'labyrinth',
-      'ascent',
-      'forge',
-      'loom',
-    ].includes(this.level.setting)
+    const mode = ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden'].includes(this.level.setting)
       ? this.level.setting
       : 'storm'
     if (this.weather.mode !== mode) this.weather = createWeather(3, mode)
@@ -780,8 +669,7 @@ export class Editor {
     drawBackdrop(ctx, this.zone, this.level.setting)
     if (this.storm) drawWeatherBack(ctx, this.weather)
     drawTiles(ctx, this.level, frame)
-    for (const en of this.level.entities)
-      drawEntity(ctx, en, this.zone, this.sprites, frame)
+    for (const en of this.level.entities) drawEntity(ctx, en, this.zone, this.sprites, frame)
     this.drawGuides(ctx)
     if (this.storm) drawWeatherFront(ctx, this.weather)
     if (this.showGrid) drawGrid(ctx)
@@ -795,16 +683,10 @@ export class Editor {
         const y = (en.r + 1) * TILE + 2
         if (route) {
           ctx.fillStyle = 'rgba(160,220,170,0.5)'
-          for (let x = route[0] * TILE; x < (route[1] + 3) * TILE; x += 4)
-            ctx.fillRect(x, y, 2, 1)
+          for (let x = route[0] * TILE; x < (route[1] + 3) * TILE; x += 4) ctx.fillRect(x, y, 2, 1)
         } else {
           ctx.strokeStyle = '#e05a4a'
-          ctx.strokeRect(
-            en.c * TILE + 0.5,
-            en.r * TILE + 0.5,
-            3 * TILE - 1,
-            TILE - 1,
-          )
+          ctx.strokeRect(en.c * TILE + 0.5, en.r * TILE + 0.5, 3 * TILE - 1, TILE - 1)
         }
       }
       if (en.type === 'gear') {
@@ -817,8 +699,7 @@ export class Editor {
       if (en.type === 'lift') {
         const top = (en.r + 1) * TILE - (3 + (en.variant ?? 0)) * TILE
         ctx.fillStyle = 'rgba(240,140,60,0.5)'
-        for (let y = top; y < (en.r + 1) * TILE; y += 4)
-          ctx.fillRect(en.c * TILE + 15, y, 2, 2)
+        for (let y = top; y < (en.r + 1) * TILE; y += 4) ctx.fillRect(en.c * TILE + 15, y, 2, 2)
         ctx.fillRect(en.c * TILE, top, 32, 1)
       }
       if (en.type === 'head') {
@@ -842,15 +723,13 @@ export class Editor {
       }
       if (en.type === 'charybdis') {
         ctx.fillStyle = 'rgba(120,180,220,0.5)'
-        for (const y of [SEA.low, SEA.mid, SEA.high])
-          for (let x = 0; x < COLS * TILE; x += 6) ctx.fillRect(x, y, 3, 1)
+        for (const y of [SEA.low, SEA.mid, SEA.high]) for (let x = 0; x < COLS * TILE; x += 6) ctx.fillRect(x, y, 3, 1)
       }
       if (en.type === 'cerberus') {
         const cx = en.c * TILE + TILE,
           y = (en.r + 1) * TILE - 1
         ctx.fillStyle = 'rgba(200,60,40,0.45)'
-        for (let x = cx - 3 * TILE; x <= cx + 3 * TILE; x += 3)
-          ctx.fillRect(x, y, 1, 1)
+        for (let x = cx - 3 * TILE; x <= cx + 3 * TILE; x += 3) ctx.fillRect(x, y, 1, 1)
       }
     }
   }
@@ -858,8 +737,7 @@ export class Editor {
   drawCursor(ctx, frame) {
     if (!this.hover) return
     const { c, r } = this.hover
-    const erase =
-      (this.drag && this.drag.erase) || this.selection.kind === 'erase'
+    const erase = (this.drag && this.drag.erase) || this.selection.kind === 'erase'
 
     if (this.drag && this.tool === 'rect' && !this.drag.done) {
       const a = this.drag.start
@@ -912,8 +790,5 @@ export class Editor {
 }
 
 function escapeHtml(s) {
-  return s.replace(
-    /[&<>"]/g,
-    (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch],
-  )
+  return s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch])
 }

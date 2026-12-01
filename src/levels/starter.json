@@ -898,6 +898,139 @@
         ]
       },
       {
+        "name": "The Garden of the Hesperides",
+        "setting": "garden",
+        "cutscene": "hesperides",
+        "rev": 1,
+        "intro": "Far in the west, beyond the stream of Ocean, where Atlas holds up the broad sky, the daughters of Evening keep the golden apples that Earth gave to Hera on her wedding day. Around the tree coils Ladon, the serpent that never sleeps, with his hundred heads. Heracles carried the apples off for his eleventh labour; afterwards Athena brought them back, for it was not right that they be kept anywhere else. Gather the three from the highest boughs, and lay them on the stone at the garden gate.",
+        "tiles": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "..............QQQQ..............",
+          "..........JJJJQQQQJJJJ..........",
+          "..............QQQQ..............",
+          "......UUUUU...QQQQ...VVVVV......",
+          "..............QQQQ..............",
+          ".........JJJJJQQQQJJJJJ.........",
+          "..............QQQQ..............",
+          ".....VVVVV....QQQQ....UUUUU.....",
+          "..............QQQQ..............",
+          "........JJJJJJQQQQJJJJJJ........",
+          "..............QQQQ..............",
+          "....UUUUU.....QQQQ.....VVVVV....",
+          "................................",
+          "................................",
+          "gggggggggggggggggggggggggggggggg",
+          "################################"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 5,
+            "r": 17
+          },
+          {
+            "type": "pedestal",
+            "c": 2,
+            "r": 17
+          },
+          {
+            "type": "dial",
+            "c": 3,
+            "r": 17,
+            "variant": 0
+          },
+          {
+            "type": "dial",
+            "c": 9,
+            "r": 12,
+            "variant": 1
+          },
+          {
+            "type": "dial",
+            "c": 28,
+            "r": 17,
+            "variant": 1
+          },
+          {
+            "type": "dial",
+            "c": 22,
+            "r": 12,
+            "variant": 0
+          },
+          {
+            "type": "ladon",
+            "c": 14,
+            "r": 15
+          },
+          {
+            "type": "breath",
+            "c": 13,
+            "r": 12,
+            "dir": -1
+          },
+          {
+            "type": "breath",
+            "c": 13,
+            "r": 8,
+            "dir": -1
+          },
+          {
+            "type": "breath",
+            "c": 13,
+            "r": 4,
+            "dir": -1
+          },
+          {
+            "type": "breath",
+            "c": 18,
+            "r": 12,
+            "dir": 1
+          },
+          {
+            "type": "breath",
+            "c": 18,
+            "r": 8,
+            "dir": 1
+          },
+          {
+            "type": "breath",
+            "c": 18,
+            "r": 4,
+            "dir": 1
+          },
+          {
+            "type": "bramble",
+            "c": 11,
+            "r": 17,
+            "dir": 1
+          },
+          {
+            "type": "bramble",
+            "c": 20,
+            "r": 17,
+            "dir": -1
+          },
+          {
+            "type": "apple",
+            "c": 10,
+            "r": 4
+          },
+          {
+            "type": "apple",
+            "c": 21,
+            "r": 4
+          },
+          {
+            "type": "apple",
+            "c": 15,
+            "r": 3
+          }
+        ]
+      },
+      {
         "name": "The Field of Ares",
         "tiles": [
           "................................",
@@ -981,10 +1114,8 @@
       }
     ]
   },
-  "starterVersion": 12,
+  "starterVersion": 13,
   "retired": {
-    "greek": [
-      "The Strait of Anthemoessa"
-    ]
+    "greek": ["The Strait of Anthemoessa"]
   }
 }

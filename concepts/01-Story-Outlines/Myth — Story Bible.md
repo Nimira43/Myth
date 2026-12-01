@@ -1,6 +1,8 @@
 # Myth — Story Bible
 
-Nov 14, 2026 · @Nick
+## by Nick Rabone
+
+## 1st December 2026
 
 ## Premise
 
@@ -149,7 +151,7 @@ A few beats worth adding:
 
 ## All levels at a glance
 
-Every level in play order, with where each stands as of 29 November 2026. Nine are built and playable, all in Greek; the other 33 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
+Every level in play order, with where each stands as of 1 December 2026. The Greek zone is complete: all ten of its levels are built and playable. The other 32 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -162,7 +164,7 @@ Every level in play order, with where each stands as of 29 November 2026. Nine a
 | 7 | Greek | The Meadow of Anthemoessa | Odysseus and the Sirens (second cutscene) | Built |
 | 8 | Greek | The Strait of Scylla and Charybdis | Odysseus between the monsters | Built |
 | 9 | Greek | The Tapestry Hall of Arachne | Arachne and Athena | Built |
-| 10 | Greek | The Garden of the Hesperides | The golden apples, under Atlas | Next |
+| 10 | Greek | The Garden of the Hesperides | The golden apples, under Atlas | Built |
 | 11 | Egyptian | The Hall of Two Truths | The Weighing of the Heart | Planned |
 | 12 | Egyptian | The Night Barque of Ra | Ra's night journey and Apophis | Planned |
 | 13 | Egyptian | The Tomb of Osiris | Isis gathers the fourteen pieces | Planned |
@@ -219,7 +221,7 @@ Open question:
 
 ## Faithfulness notes
 
-The draft is strong and mostly true to its sources. These are the places where it drifts, given the aim of staying as close to the stories as possible. All of these fixes are now applied in Revised level entries, below. They're written from knowledge of the texts; the Finnish Sun and Moon entry was checked against Crawford's translation of canto 49.
+The draft is strong and mostly true to its sources. These are the places where it drifts, given the aim of staying as close to the stories as possible. All of these fixes are now applied in Revised level entries, below. They're written from knowledge of the text; the Finnish Sun and Moon entry was checked against Crawford's translation of canto 49.
 
 | Level | Where it drifts | Suggested fix |
 | --- | --- | --- |
@@ -323,6 +325,16 @@ These replace the matching entries in the level outlines draft. Every other leve
 - **Level goal:** five spools of thread dyed Tyrian purple, four on the upper rafters and one on the middle loom, carried to Arachne's loom. Her tapestry of Europa and the bull fills with colour as they come.
 - **Ending:** the game's third cutscene. Arachne finishes the tapestry. Athena appears, tears it, and strikes her three times with the shuttle. A flash of Hecate's herbs, and Arachne shrinks into a spider, climbs her own thread to the top of the loom, and begins to weave. *"Live, then, but hang," said Athena. And Arachne weaves still.*
 
+**10. The Garden of the Hesperides (the golden apples)** *(built; the end of the Greek zone)*
+
+- **The myth:** Hesiod and Apollodorus. Far in the west, beyond the stream of Ocean where Atlas holds up the sky, the nymphs of evening keep the golden apples Earth gave Hera on her wedding day, with the sleepless serpent Ladon coiled around the tree. Apollodorus gives Ladon a hundred heads. Heracles took the apples for his eleventh labour; afterwards Athena carried them back, "for it was not right that they should be kept anywhere else".
+- **The garden:** twilight on a cliff at the edge of the world. Hesperus, the evening star, is the brightest in the sky; the Ocean lies below, cypresses stand along the wall, and Atlas kneels on the horizon with the vault of the sky on his shoulders. Every so often he strains under it and the whole garden trembles.
+- **The tree:** a massive twisted apple tree with a dark crown, roots arching over a gap Sally walks through, and Ladon coiled up the trunk with small heads peering from his coils.
+- **Mechanics, as drafted:** lunar sundials. Press UP to turn one, and every starlight bridge of its colour (silver or gold) draws together and shines solid for ten seconds, then flickers out. Each side of the tree is a race up the bridges and boughs.
+- **Hazards, as drafted:** Ladon's great heads rear at the boughs and breathe along them, side and height taking turns, so no bough is safe for long. His breath is burning venom rather than fire, since no source gives him fire. Brambles creep across the ground beneath the tree while Sally is up in the branches, and wither when she comes back down.
+- **Level goal:** three golden apples, from the left and right high boughs and the top of the trunk, laid on the stone pedestal at the garden gate, where Athena brought them back.
+- **Ending:** the game's fourth cutscene. The three Hesperides come to the gate in dresses the colour of the sunset. The apples rise in slow arcs back to their boughs, and the tree shines gold from its roots to its crown. *Athena carried the apples back to the garden, for it was not right that they should be kept anywhere else.* One golden apple will still turn up on Sally's dashboard in the epilogue.
+
 ### Norse
 
 **3. The Crossing of Bifröst (Heimdall's Watch)**
@@ -419,7 +431,7 @@ About ten reusable systems cover nearly every mechanic in the 42 levels. Build t
 | Carry and place | Pick up an item and deliver it, an extension of relics | Pomegranate seeds, apples, ingots, Odysseus's rope and oars, treasures, the cauldron, the Well of Urðr's water, the Sampo's ingredients |
 | Light and dark | A light radius, flashes, revealed layouts | The storm's lightning, the Sun and Moon, Mímir's reflections, Annwn, the Night Barque, Helheim's mist |
 | Emitters | Things fired, dropped or swept on a rhythm | Steam, slag, lava, stalactites, light beams, arrows, dragon fire |
-| Guardians | Four movement types: patrol (the skeleton), lunge along the row, swoop in arcs, drift up and down | Cerberus, the Minotaur, Fenrir and the Hound lunge; harpies, ravens and the Kokko swoop; shades and wraiths drift |
+| Guardians | Four movement types: patrol (the skeleton), lunge along your row, swoop in arcs, drift up and down | Cerberus, the Minotaur, Fenrir and the Hound lunge; harpies, ravens and the Kokko swoop; shades and wraiths drift |
 
 **The Greek zone needs, in order:** moving platforms (Charon), carry and place (the seeds), the lunge guardian (Cerberus), drifting shades, then emitters. Greek's one-off twists are Sisyphus's rolling boulder, Eurydice following in Sally's footsteps, Ariadne's thread, Medusa's sweeping gaze, Hephaestus's gears and gongs, the Sirens' pull, Charybdis's tide and Arachne's springy threads. All of them are now built.
 

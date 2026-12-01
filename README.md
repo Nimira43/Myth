@@ -23,25 +23,26 @@ npm run dev
 - **Greek 3: Where Orpheus Looked Back**. A dark, foggy climb with Eurydice's shade following a few steps behind and a faint lyre playing. Turn back towards her and she is lost. At the threshold she whispers farewell and fades, as the myth says she must.
 - **Greek 4: The Labyrinth of Knossos**. Torchlit darkness, four bronze double axes (labrys) hidden in dead ends, and the Minotaur patrolling the great hall. Ariadne's thread unspools behind Sally and winds back up as she retraces her steps. If the Minotaur tramples it, she must find the glowing loose end, because the way out only opens when the thread is whole.
 - **Greek 5: The Isle of the Gorgons**. A storm-lashed ruin at the edge of the world, full of statues of those who looked. Medusa rests, wakes with a hiss, then gazes the way she faces; anyone in her sight facing her turns to stone. Gather Perseus's three scattered gifts: the winged sandals (higher jumps), Athena's shield (hold SHIFT to raise it and walk safely with your back turned) and the Helm of Darkness. Then lay them on the shore stone, and Perseus arrives in the game's first cutscene.
-- **Greek 6: The Forge of Etna**. Inside the volcano, Hephaestus hammers at his anvil above rivers of magma. Carry him the four metals of Achilles' shield (bronze, tin, gold and silver, *Iliad* XVIII) one ingot at a time, riding chain lifts and the rims of great turning gears. Strike a bronze gong (UP) to reverse every gear at once. Dodge the lava geysers and the golden maidens with their spears. When all four are delivered he forges the Shield of Achilles and the way out opens.
-- **Greek 7: The Meadow of Anthemoessa**. *Odyssey* XII. The two Sirens sing from their flowering isle among the bones. While Sally can hear them (18 tiles, no rock between), their song pulls her towards them on the ground: walking away is slow, walking towards them is quick, and standing still lets it carry her. Jumps are not pulled. Touching a Siren is fatal. Beeswax stops her ears for 8 seconds. Carry four coils of rope to the mast of Odysseus's ship, and he rows away past the Sirens bound to it (the game's second cutscene).
+- **Greek 6: The Forge of Etna**. Inside the volcano, Hephaestus hammers at his anvil above rivers of magma. Carry him the four metals of Achilles' shield (bronze, tin, gold and silver, _Iliad_ XVIII) one ingot at a time, riding chain lifts and the rims of great turning gears. Strike a bronze gong (UP) to reverse every gear at once. Dodge the lava geysers and the golden maidens with their spears. When all four are delivered he forges the Shield of Achilles and the way out opens.
+- **Greek 7: The Meadow of Anthemoessa**. _Odyssey_ XII. The two Sirens sing from their flowering isle among the bones. While Sally can hear them (18 tiles, no rock between), their song pulls her towards them on the ground: walking away is slow, walking towards them is quick, and standing still lets it carry her. Jumps are not pulled. Touching a Siren is fatal. Beeswax stops her ears for 8 seconds. Carry four coils of rope to the mast of Odysseus's ship, and he rows away past the Sirens bound to it (the game's second cutscene).
 - **Greek 8: The Strait of Scylla and Charybdis**. Scylla's six heads sway at her cave mouth, rear back with jaws open, then lunge and bite at fixed points. Charybdis drains the sea, uncovering the wreckage, then throws it back up, on a seven-second cycle; the ship rises and falls with it. Bring the ship's four oars aboard; the last lies on top of the western crag, reached by a climb up the timbers of wrecked ships and a crumbling shelf.
-- **Greek 9: The Tapestry Hall of Arachne**. Ovid, *Metamorphoses* VI. A dark weaving hall with lightning at its high windows. Climb the silk threads, spring off the woven bands (each bounce stretches one; the third snaps it, and it re-weaves itself after about seven seconds; hold DOWN to land and stay), dodge the spiders dropping from the rafters and jump the boxwood shuttles flying along their tracks. Carry five spools of Tyrian purple thread to Arachne's loom; her tapestry of Europa and the bull fills with colour, and the game's third cutscene plays: Athena tears it, strikes her with the shuttle and turns her into a spider.
+- **Greek 9: The Tapestry Hall of Arachne**. Ovid, _Metamorphoses_ VI. A dark weaving hall with lightning at its high windows. Climb the silk threads, spring off the woven bands (each bounce stretches one; the third snaps it, and it re-weaves itself after about seven seconds; hold DOWN to land and stay), dodge the spiders dropping from the rafters and jump the boxwood shuttles flying along their tracks. Carry five spools of Tyrian purple thread to Arachne's loom; her tapestry of Europa and the bull fills with colour, and the game's third cutscene plays: Athena tears it, strikes her with the shuttle and turns her into a spider.
+- **Greek 10: The Garden of the Hesperides**. Twilight at the western edge of the world, the Ocean below and Atlas on the horizon, straining under the sky (every so often the whole garden trembles). A great golden apple tree with Ladon, the sleepless many-headed serpent, coiled up its trunk. Turn a lunar sundial (UP) and every starlight bridge of its colour, silver or gold, shines solid for ten seconds, then flickers out. Ladon's heads breathe burning venom along the boughs, side and height taking turns; brambles creep across the ground while Sally is up in the tree and wither back when she returns. Pluck the three golden apples from the highest boughs and the top of the trunk and lay them on the pedestal at the garden gate: the game's fourth cutscene, in which the Hesperides come to the gate and the apples rise back to their boughs.
 - **Greek 6: The Field of Ares**, the original test level.
 
 ## Editor
 
-| Input | Action |
-|---|---|
-| Left click / drag | Paint the selected tile, or place the selected entity |
-| Right click / drag | Erase (removes the entity under the cursor first, otherwise the tile) |
-| Alt + click / middle click | Eyedropper: pick up the tile under the cursor |
-| 1–9, 0 | Select tiles in palette order |
-| B / R / F | Brush / Rectangle / Flood-fill tool |
-| E | Eraser |
-| G | Toggle grid |
-| Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) | Undo / redo |
-| P | Test play |
+| Input                             | Action                                                                |
+| --------------------------------- | --------------------------------------------------------------------- |
+| Left click / drag                 | Paint the selected tile, or place the selected entity                 |
+| Right click / drag                | Erase (removes the entity under the cursor first, otherwise the tile) |
+| Alt + click / middle click        | Eyedropper: pick up the tile under the cursor                         |
+| 1–9, 0                            | Select tiles in palette order                                         |
+| B / R / F                         | Brush / Rectangle / Flood-fill tool                                   |
+| E                                 | Eraser                                                                |
+| G                                 | Toggle grid                                                           |
+| Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) | Undo / redo                                                           |
+| P                                 | Test play                                                             |
 
 Clicking a Skeleton again with the Skeleton tool flips its starting direction.
 
@@ -57,30 +58,34 @@ Everything autosaves to `localStorage`. When the starter set gains new levels, t
 
 ## Tiles
 
-| Code | Tile | Behaviour |
-|---|---|---|
-| `g` | Grass | Platform: stand on it, jump up through it |
-| `m` | Mud | Crumbles after you've stood on it for half a second |
-| `s` | Sand | Platform |
-| `w` | Swamp | Platform that slows you down |
-| `d` | Dirt | Solid on every side |
-| `~` | Water | Deadly |
-| `L` | Magma | Deadly, glowing and churning |
-| `l` | Grey Water | Deadly: the water of forgetting (Lethe) |
-| `=` | Wood | Plank platform |
-| `M` | Marble | Platform: palace balconies |
-| `I` | Iron Catwalk | Platform: riveted iron grating |
-| `W` | Woven Band | Platform that throws Sally about five tiles up; snaps after three bounces and re-weaves (hold DOWN to land) |
-| `H` | Ladder | Climbable. The top rung can be stood on |
-| `S` | Silk Thread | Climbable like a ladder: a loom's warp threads |
-| `T` | Tree | A dead tree. Its top tile's branches are a platform |
-| `#` | Stone | Solid wall |
-| `o` | Obsidian | Solid wall: the halls of Hades |
-| `r` | Scree | Loose rock: crumbles away like mud once you stand on it |
-| `K` | Labyrinth Wall | Solid ochre ashlar; some blocks carry a double-axe mason's mark, as at Knossos |
-| `P` | Greek Column | Decoration: a fluted Doric column of weathered marble |
-| `C` | Minoan Column | Decoration: red, tapering downwards, with a black capital |
-| `Y` | White Cypress | Decoration: marks the spring of Lethe |
+| Code | Tile               | Behaviour                                                                                                   |
+| ---- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `g`  | Grass              | Platform: stand on it, jump up through it                                                                   |
+| `m`  | Mud                | Crumbles after you've stood on it for half a second                                                         |
+| `s`  | Sand               | Platform                                                                                                    |
+| `w`  | Swamp              | Platform that slows you down                                                                                |
+| `d`  | Dirt               | Solid on every side                                                                                         |
+| `~`  | Water              | Deadly                                                                                                      |
+| `L`  | Magma              | Deadly, glowing and churning                                                                                |
+| `l`  | Grey Water         | Deadly: the water of forgetting (Lethe)                                                                     |
+| `=`  | Wood               | Plank platform                                                                                              |
+| `M`  | Marble             | Platform: palace balconies                                                                                  |
+| `I`  | Iron Catwalk       | Platform: riveted iron grating                                                                              |
+| `Q`  | Golden Bark        | Solid: the apple tree's trunk                                                                               |
+| `J`  | Bough              | Platform: a leafy branch                                                                                    |
+| `U`  | Starlight (silver) | Platform only while a silver moon dial is turned (10 s)                                                     |
+| `V`  | Starlight (gold)   | Platform only while a gold moon dial is turned (10 s)                                                       |
+| `W`  | Woven Band         | Platform that throws Sally about five tiles up; snaps after three bounces and re-weaves (hold DOWN to land) |
+| `H`  | Ladder             | Climbable. The top rung can be stood on                                                                     |
+| `S`  | Silk Thread        | Climbable like a ladder: a loom's warp threads                                                              |
+| `T`  | Tree               | A dead tree. Its top tile's branches are a platform                                                         |
+| `#`  | Stone              | Solid wall                                                                                                  |
+| `o`  | Obsidian           | Solid wall: the halls of Hades                                                                              |
+| `r`  | Scree              | Loose rock: crumbles away like mud once you stand on it                                                     |
+| `K`  | Labyrinth Wall     | Solid ochre ashlar; some blocks carry a double-axe mason's mark, as at Knossos                              |
+| `P`  | Greek Column       | Decoration: a fluted Doric column of weathered marble                                                       |
+| `C`  | Minoan Column      | Decoration: red, tapering downwards, with a black capital                                                   |
+| `Y`  | White Cypress      | Decoration: marks the spring of Lethe                                                                       |
 
 Ground tiles draw as thin 8px ledges unless more ground is stacked below them, which gives the classic Manic Miner look. Grass only grows on exposed tops.
 
@@ -90,50 +95,56 @@ Ground tiles draw as thin 8px ledges unless more ground is stacked below them, w
 
 ## Entities
 
-| Entity | Size | What it does |
-|---|---|---|
-| Sally start | 1×2 | Where Sally begins |
-| Exit | 2×2 | Opens when the level is solved. Click again to switch between the temple doorway and the bronze gates |
-| Thrones | 3×2 | Hades and Persephone. Bring every seed here to unseal the exit |
-| Charon's ferry | 3×1 | Place it just above water; it sails the full width of that water. Stand on the deck with an obol and Charon takes you across |
-| Eurydice | 1×2 | Her shade follows Sally's exact path. Press towards her while she's behind and she is lost (level restarts). She fades at the exit |
-| Statue | 1×2 | One who looked at Medusa. Blocks her gaze. Click again to change pose (4) |
-| Tantalus | 1×2 | Scenery: stands in his pool, reaching up |
-| Torch | 1×1 | A wall torch: a pool of light in torchlit levels |
-| Relic | 1×1 | Collect them all |
-| Fruit of Tantalus | 1×1 | Drifts away (left or right) when Sally comes near, back home when she leaves. Corner it against a solid wall |
-| Winged sandals | 1×1 | Every jump is about a fifth higher once collected |
-| Polished shield | 1×1 | Hold SHIFT (or Z) to raise it: Sally keeps facing the same way while she moves, and Medusa's gaze can't harm her |
-| Helm of Darkness | 1×1 | The third gift |
-| Labrys | 1×1 | The bronze double axe. Collect them all |
-| Pomegranate seed | 1×1 | Offer them at the thrones (or, with no thrones, just collect them) |
-| Obol | 1×1 | Charon's fare: one per crossing |
-| Skeleton | 1×2 | Patrols left and right, turning at walls and ledge ends |
-| Shade | 1×2 | Drifts up and down through platforms, turning at solid tiles or the screen edge |
-| Sisyphus | 2×2 | Pushes his boulder, then lets it roll: it bounces off solid tiles, drops off ledges, and is gone when it falls into water or off the screen. Then he starts again |
-| Ixion's wheel | 4×4 | A burning wheel turning in place; its three rim fires kill. Click again to reverse the spin |
-| Medusa | 2×2 | Rests (2.8 s), wakes with a hiss (0.75 s), gazes (2.3 s), then turns about. Her gaze is a 90° cone, 15 tiles long. Sally turns to stone if she is in it, facing Medusa, with no solid tile or statue in between, and not climbing or behind a raised shield |
-| Minotaur | 2×2 | Patrols his floor. When Sally is ahead of him on the same level with no wall between (9 tiles), he paws the ground, then charges until he hits a wall (stunned for 1⅔ seconds) or runs out of floor. Tramples Ariadne's thread |
-| Forge of Hephaestus | 3×2 | Hephaestus at his anvil. Walk into it carrying an ingot to deliver it; when every ingot is in, the Shield of Achilles is forged and the exit opens |
-| Ingot | 1×1 | Bronze, tin, gold or silver (click again to change metal). Sally carries one at a time |
-| Chain lift | 2×1 | Rises 3–15 tiles (click again to change), pausing at each end. Step on, or let it scoop you up from below |
-| Great gear | 1×1 (centre) | A cog with four platforms on its rim, radius 2–6 tiles (click again to change). Ride it, but step off before it dips into the magma |
-| Bronze gong | 1×2 | Press UP beside it: every gear in the level reverses |
-| Lava geyser | 1×1 | Bubbles, then erupts four tiles high. Click again to change its timing (4 phases) |
-| Golden maiden | 2×2 | Hephaestus's living bronze attendant. Patrols her floor and thrusts her spear every few seconds |
-| Ship of Odysseus | 8×1 | Its deck rides Charybdis's sea, if there is one. Bring every coil of rope to the mast, or every oar aboard, to end the level (with the "Odysseus sails past the Sirens" ending) |
-| Charybdis | 1×1 | The whirlpool. Every open column of the bottom row becomes sea that drains, then surges (a 7-second cycle). The editor shows the low, middle and high water lines |
-| Coil of rope | 1×1 | Sally carries any number at once; take them to the ship's mast |
-| Oar | 1×1 | Sally carries any number at once; take them aboard the ship |
-| Beeswax | 1×1 | The song has no hold on Sally for 8 seconds |
-| Siren | 2×2 | Sings. Within 15 tiles, with no solid tile in the way, the song pulls Sally towards her. Touching her is fatal. Click again to face the other way |
-| Scylla's cave | 3×3 | Where the heads strike from |
-| Scylla's head | 1×1 | Sways at the cave mouth, rears back with jaws open, lunges to this point, bites, and slowly withdraws. Click again to change its timing (4) |
-| Arachne's loom | 5×4 | Arachne weaving. Bring every spool here to end the level (with the "Athena and Arachne" ending) |
-| Spool of Tyrian thread | 1×1 | Sally carries any number at once |
-| Spider | 1×1 | Place at the lowest point of its drop. Waits in the roof (harmless), drops fast on its line, hangs, climbs back. Timing (4) |
-| Flying shuttle | 1×1 | Flies back and forth at ankle height along a 4, 6, 8 or 10 tile track from here: jump it |
-| Cerberus | 2×2 | Chained to his stake (3 tiles of chain). Lunges only when Sally moves towards the exit within his reach, then pads back and rests for 2½ seconds. Jump over him while he sleeps |
+| Entity                      | Size         | What it does                                                                                                                                                                                                                                                |
+| --------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sally start                 | 1×2          | Where Sally begins                                                                                                                                                                                                                                          |
+| Exit                        | 2×2          | Opens when the level is solved. Click again to switch between the temple doorway and the bronze gates                                                                                                                                                       |
+| Thrones                     | 3×2          | Hades and Persephone. Bring every seed here to unseal the exit                                                                                                                                                                                              |
+| Charon's ferry              | 3×1          | Place it just above water; it sails the full width of that water. Stand on the deck with an obol and Charon takes you across                                                                                                                                |
+| Eurydice                    | 1×2          | Her shade follows Sally's exact path. Press towards her while she's behind and she is lost (level restarts). She fades at the exit                                                                                                                          |
+| Statue                      | 1×2          | One who looked at Medusa. Blocks her gaze. Click again to change pose (4)                                                                                                                                                                                   |
+| Tantalus                    | 1×2          | Scenery: stands in his pool, reaching up                                                                                                                                                                                                                    |
+| Torch                       | 1×1          | A wall torch: a pool of light in torchlit levels                                                                                                                                                                                                            |
+| Relic                       | 1×1          | Collect them all                                                                                                                                                                                                                                            |
+| Fruit of Tantalus           | 1×1          | Drifts away (left or right) when Sally comes near, back home when she leaves. Corner it against a solid wall                                                                                                                                                |
+| Winged sandals              | 1×1          | Every jump is about a fifth higher once collected                                                                                                                                                                                                           |
+| Polished shield             | 1×1          | Hold SHIFT (or Z) to raise it: Sally keeps facing the same way while she moves, and Medusa's gaze can't harm her                                                                                                                                            |
+| Helm of Darkness            | 1×1          | The third gift                                                                                                                                                                                                                                              |
+| Labrys                      | 1×1          | The bronze double axe. Collect them all                                                                                                                                                                                                                     |
+| Pomegranate seed            | 1×1          | Offer them at the thrones (or, with no thrones, just collect them)                                                                                                                                                                                          |
+| Obol                        | 1×1          | Charon's fare: one per crossing                                                                                                                                                                                                                             |
+| Skeleton                    | 1×2          | Patrols left and right, turning at walls and ledge ends                                                                                                                                                                                                     |
+| Shade                       | 1×2          | Drifts up and down through platforms, turning at solid tiles or the screen edge                                                                                                                                                                             |
+| Sisyphus                    | 2×2          | Pushes his boulder, then lets it roll: it bounces off solid tiles, drops off ledges, and is gone when it falls into water or off the screen. Then he starts again                                                                                           |
+| Ixion's wheel               | 4×4          | A burning wheel turning in place; its three rim fires kill. Click again to reverse the spin                                                                                                                                                                 |
+| Medusa                      | 2×2          | Rests (2.8 s), wakes with a hiss (0.75 s), gazes (2.3 s), then turns about. Her gaze is a 90° cone, 15 tiles long. Sally turns to stone if she is in it, facing Medusa, with no solid tile or statue in between, and not climbing or behind a raised shield |
+| Minotaur                    | 2×2          | Patrols his floor. When Sally is ahead of him on the same level with no wall between (9 tiles), he paws the ground, then charges until he hits a wall (stunned for 1⅔ seconds) or runs out of floor. Tramples Ariadne's thread                              |
+| Forge of Hephaestus         | 3×2          | Hephaestus at his anvil. Walk into it carrying an ingot to deliver it; when every ingot is in, the Shield of Achilles is forged and the exit opens                                                                                                          |
+| Ingot                       | 1×1          | Bronze, tin, gold or silver (click again to change metal). Sally carries one at a time                                                                                                                                                                      |
+| Chain lift                  | 2×1          | Rises 3–15 tiles (click again to change), pausing at each end. Step on, or let it scoop you up from below                                                                                                                                                   |
+| Great gear                  | 1×1 (centre) | A cog with four platforms on its rim, radius 2–6 tiles (click again to change). Ride it, but step off before it dips into the magma                                                                                                                         |
+| Bronze gong                 | 1×2          | Press UP beside it: every gear in the level reverses                                                                                                                                                                                                        |
+| Lava geyser                 | 1×1          | Bubbles, then erupts four tiles high. Click again to change its timing (4 phases)                                                                                                                                                                           |
+| Golden maiden               | 2×2          | Hephaestus's living bronze attendant. Patrols her floor and thrusts her spear every few seconds                                                                                                                                                             |
+| Ship of Odysseus            | 8×1          | Its deck rides Charybdis's sea, if there is one. Bring every coil of rope to the mast, or every oar aboard, to end the level (with the "Odysseus sails past the Sirens" ending)                                                                             |
+| Charybdis                   | 1×1          | The whirlpool. Every open column of the bottom row becomes sea that drains, then surges (a 7-second cycle). The editor shows the low, middle and high water lines                                                                                           |
+| Coil of rope                | 1×1          | Sally carries any number at once; take them to the ship's mast                                                                                                                                                                                              |
+| Oar                         | 1×1          | Sally carries any number at once; take them aboard the ship                                                                                                                                                                                                 |
+| Beeswax                     | 1×1          | The song has no hold on Sally for 8 seconds                                                                                                                                                                                                                 |
+| Siren                       | 2×2          | Sings. Within 15 tiles, with no solid tile in the way, the song pulls Sally towards her. Touching her is fatal. Click again to face the other way                                                                                                           |
+| Scylla's cave               | 3×3          | Where the heads strike from                                                                                                                                                                                                                                 |
+| Scylla's head               | 1×1          | Sways at the cave mouth, rears back with jaws open, lunges to this point, bites, and slowly withdraws. Click again to change its timing (4)                                                                                                                 |
+| Pedestal at the garden gate | 1×2          | Bring every golden apple here to end the level (with "The apples return to the garden" ending)                                                                                                                                                              |
+| Golden apple                | 1×1          | Sally carries any number at once                                                                                                                                                                                                                            |
+| Lunar sundial               | 1×1          | Press UP beside it: its colour's starlight bridges shine solid for 10 seconds. Silver or gold                                                                                                                                                               |
+| Ladon                       | 4×1          | Place at the foot of the trunk; he coils up it                                                                                                                                                                                                              |
+| Ladon's breath              | 1×1          | Beside the trunk on a bough: burning venom four tiles along it, boughs taking turns                                                                                                                                                                         |
+| Brambles                    | 1×1          | Grow along their platform (up to 5 tiles) while Sally is away from it; wither while she stands on it                                                                                                                                                        |
+| Arachne's loom              | 5×4          | Arachne weaving. Bring every spool here to end the level (with the "Athena and Arachne" ending)                                                                                                                                                             |
+| Spool of Tyrian thread      | 1×1          | Sally carries any number at once                                                                                                                                                                                                                            |
+| Spider                      | 1×1          | Place at the lowest point of its drop. Waits in the roof (harmless), drops fast on its line, hangs, climbs back. Timing (4)                                                                                                                                 |
+| Flying shuttle              | 1×1          | Flies back and forth at ankle height along a 4, 6, 8 or 10 tile track from here: jump it                                                                                                                                                                    |
+| Cerberus                    | 2×2          | Chained to his stake (3 tiles of chain). Lunges only when Sally moves towards the exit within his reach, then pads back and rests for 2½ seconds. Jump over him while he sleeps                                                                             |
 
 The editor draws each ferry's route and Cerberus's chain reach on the level. Each level can have an **Ending** ("Perseus arrives on the shore" plays the cutscene when the exit is reached). Each level also has a **Setting**: outdoor storm; underworld, with no sky and rising embers; labyrinth, which is torchlit darkness with Ariadne's thread tied to the exit; ascent, which is dark and foggy with a synthesised lyre; or the forge, a cavern of rising sparks and magma glow, and a **Keeper's note** shown on its title card.
 
@@ -178,6 +189,10 @@ This writes `public/sprites/<name>.png` plus `<name>.json`, which holds frame si
 - **cerberus**: idle (2), run (4), rest (1). Frames are 44×28, with three heads and a serpent for a tail, after Apollodorus
 
 The skeleton is drawn as a bone rig: limbs are lines from joint angles, and the skull and crest are small bitmaps. A new pose is just a new set of angles.
+
+## Code style
+
+The code is formatted with Prettier: no semicolons, single quotes (`.prettierrc.json`). Run `npm run format` to format everything, or `npm run format:check` to check. Prettier keeps a semicolon or double quotes only where the code needs them.
 
 ## Project layout
 

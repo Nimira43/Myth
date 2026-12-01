@@ -19,11 +19,9 @@ function sizeCanvas() {
   ctx.imageSmoothingEnabled = false
   const stage = canvas.parentElement
   const availW = stage.clientWidth - 32
-  const availH =
-    window.innerHeight - document.querySelector('.topbar').offsetHeight - 70
+  const availH = window.innerHeight - document.querySelector('.topbar').offsetHeight - 70
   let scale = Math.min(availW / VIEW_W, availH / h)
-  scale =
-    scale >= 2 ? Math.floor(scale) : Math.max(1, Math.floor(scale * 4) / 4)
+  scale = scale >= 2 ? Math.floor(scale) : Math.max(1, Math.floor(scale * 4) / 4)
   canvas.style.width = `${VIEW_W * scale}px`
   canvas.style.height = `${h * scale}px`
 }
@@ -86,9 +84,7 @@ async function boot() {
     },
     true,
   )
-  window.addEventListener('keydown', (e) =>
-    mode === 'play' ? game.keyDown(e) : editor.keyDown(e),
-  )
+  window.addEventListener('keydown', (e) => (mode === 'play' ? game.keyDown(e) : editor.keyDown(e)))
   window.addEventListener('keyup', (e) => {
     if (mode === 'play') game.keyUp(e)
   })

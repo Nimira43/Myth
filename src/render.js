@@ -27,22 +27,10 @@ function deadTree(g, x, baseY, height, rand) {
     g.stroke()
     const n = rand() < 0.35 ? 3 : 2
     for (let i = 0; i < n; i++) {
-      branch(
-        ex,
-        ey,
-        len * (0.55 + rand() * 0.25),
-        ang + (rand() - 0.5) * 1.6,
-        w * 0.65,
-      )
+      branch(ex, ey, len * (0.55 + rand() * 0.25), ang + (rand() - 0.5) * 1.6, w * 0.65)
     }
   }
-  branch(
-    x,
-    baseY,
-    height * 0.45,
-    (rand() - 0.5) * 0.25,
-    Math.max(2, height / 14),
-  )
+  branch(x, baseY, height * 0.45, (rand() - 0.5) * 0.25, Math.max(2, height / 14))
 }
 
 export function drawBackdrop(ctx, zone, setting = 'storm') {
@@ -64,6 +52,10 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
   }
   if (setting === 'loom') {
     drawLoomBackdrop(ctx, zone)
+    return
+  }
+  if (setting === 'garden') {
+    drawGardenBackdrop(ctx, zone)
     return
   }
   let cv = backdrops.get(zone.id)
@@ -89,11 +81,7 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
           g.lineWidth = w
           g.beginPath()
           for (let x = -10; x <= VIEW_W + 10; x += 8) {
-            const y =
-              50 +
-              i * 22 +
-              Math.sin(x / 70 + i * 2) * 16 +
-              Math.sin(x / 23) * 4
+            const y = 50 + i * 22 + Math.sin(x / 70 + i * 2) * 16 + Math.sin(x / 23) * 4
             x < 0 ? g.moveTo(x, y) : g.lineTo(x, y)
           }
           g.stroke()
@@ -116,7 +104,7 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
     g.fillStyle = zone.sky[0] + 'aa'
     g.beginPath()
     g.arc(mx + 4, my - 2, 9, 0, Math.PI * 2)
-    g.fill() 
+    g.fill() // crescent shadow
 
     for (let i = 0; i < 9; i++) {
       const cy = 20 + rand() * 90,
@@ -126,25 +114,16 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
       g.globalAlpha = 0.45 + rand() * 0.35
       for (let k = 0; k < 6; k++) {
         g.beginPath()
-        g.ellipse(
-          cx + ((k - 3) * w) / 6,
-          cy + Math.sin(k) * 3,
-          w / 5,
-          5 + rand() * 4,
-          0,
-          0,
-          Math.PI * 2,
-        )
+        g.ellipse(cx + ((k - 3) * w) / 6, cy + Math.sin(k) * 3, w / 5, 5 + rand() * 4, 0, 0, Math.PI * 2)
         g.fill()
       }
     }
     g.globalAlpha = 1
+
     g.fillStyle = zone.far
     g.globalAlpha = 0.85
-
     for (let x = 0; x < VIEW_W; x++) {
-      const h =
-        60 + Math.sin(x / 61 + zone.id.length) * 20 + Math.sin(x / 17) * 5
+      const h = 60 + Math.sin(x / 61 + zone.id.length) * 20 + Math.sin(x / 17) * 5
       g.fillRect(x, VIEW_H - h - 10, 1, h + 10)
     }
     g.globalAlpha = 1
@@ -188,14 +167,7 @@ function drawUnderworldBackdrop(ctx, zone) {
     g.fillStyle = grad
     g.fillRect(0, 0, VIEW_W, VIEW_H)
 
-    const glow = g.createRadialGradient(
-      VIEW_W / 2,
-      VIEW_H + 40,
-      20,
-      VIEW_W / 2,
-      VIEW_H + 40,
-      VIEW_W * 0.7,
-    )
+    const glow = g.createRadialGradient(VIEW_W / 2, VIEW_H + 40, 20, VIEW_W / 2, VIEW_H + 40, VIEW_W * 0.7)
     glow.addColorStop(0, 'rgba(160,60,24,0.35)')
     glow.addColorStop(1, 'rgba(160,60,24,0)')
     g.fillStyle = glow
@@ -203,15 +175,15 @@ function drawUnderworldBackdrop(ctx, zone) {
 
     g.fillStyle = '#120c0e'
     const baseY = VIEW_H - 70
-    
     for (let x = 6; x < VIEW_W; x += 34) {
       const h = 90 + (x % 3) * 8
       g.fillRect(x, baseY - h, 10, h + 70)
-      g.fillRect(x - 2, baseY - h, 14, 3)
+      g.fillRect(x - 2, baseY - h, 14, 3) 
     }
-    g.fillRect(0, baseY - 104, VIEW_W, 6)
+    g.fillRect(0, baseY - 104, VIEW_W, 6) 
     g.fillStyle = '#0d090b'
     for (let x = 0; x < VIEW_W; x += 2) {
+      // a broken pediment line
       const peak = 30 - Math.abs((x % 170) - 85) * 0.35
       if (peak > 0) g.fillRect(x, baseY - 104 - peak, 2, peak)
     }
@@ -255,7 +227,6 @@ function drawLabyrinthBackdrop(ctx, zone) {
     const rand = seeded(hashString(key))
     g.fillStyle = '#1a130d'
     g.fillRect(0, 0, VIEW_W, VIEW_H)
-    
     for (let y = 0; y < VIEW_H; y += 24) {
       const off = (y / 24) % 2 ? 20 : 0
       for (let x = -off; x < VIEW_W; x += 40) {
@@ -264,13 +235,11 @@ function drawLabyrinthBackdrop(ctx, zone) {
         g.fillRect(x + 1, y + 1, 38, 22)
       }
     }
-    
     for (const by of [54, 134, 214]) {
       g.fillStyle = 'rgba(40,56,70,0.55)'
       g.fillRect(0, by, VIEW_W, 10)
       g.strokeStyle = 'rgba(120,140,150,0.35)'
       g.lineWidth = 1
-      
       for (let x = 6; x < VIEW_W; x += 16) {
         g.beginPath()
         g.arc(x, by + 5, 3, 0, Math.PI * 1.6)
@@ -316,14 +285,7 @@ function drawAscentBackdrop(ctx, zone) {
     grad.addColorStop(1, '#050506')
     g.fillStyle = grad
     g.fillRect(0, 0, VIEW_W, VIEW_H)
-    const light = g.createRadialGradient(
-      VIEW_W * 0.85,
-      -20,
-      10,
-      VIEW_W * 0.85,
-      -20,
-      220,
-    )
+    const light = g.createRadialGradient(VIEW_W * 0.85, -20, 10, VIEW_W * 0.85, -20, 220)
     light.addColorStop(0, 'rgba(190,200,210,0.35)')
     light.addColorStop(1, 'rgba(190,200,210,0)')
     g.fillStyle = light
@@ -334,7 +296,6 @@ function drawAscentBackdrop(ctx, zone) {
       g.beginPath()
       const edge = side ? VIEW_W : 0
       g.moveTo(edge, 0)
-      
       for (let y = 0; y <= VIEW_H; y += 10) {
         const depth = 30 + rand() * 40 + Math.sin(y / 37) * 12
         g.lineTo(side ? VIEW_W - depth : depth, y)
@@ -364,7 +325,6 @@ function drawForgeBackdrop(ctx, zone) {
     g.fillStyle = grad
     g.fillRect(0, 0, VIEW_W, VIEW_H)
     g.fillStyle = '#140a08'
-    
     for (const [x, y, r] of [
       [60, 120, 46],
       [250, 70, 34],
@@ -386,19 +346,16 @@ function drawForgeBackdrop(ctx, zone) {
       g.fillStyle = '#140a08'
     }
     g.fillStyle = '#100806'
-    
     for (let k = 0; k < 7; k++) {
       const x = 20 + rand() * (VIEW_W - 40),
         len = 40 + rand() * 120
       for (let y = 0; y < len; y += 4) g.fillRect(x + (y % 8 ? 0 : 1), y, 2, 3)
     }
-    
     for (const side of [0, 1]) {
       g.fillStyle = '#0c0606'
       g.beginPath()
       const edge = side ? VIEW_W : 0
       g.moveTo(edge, 0)
-      
       for (let y = 0; y <= VIEW_H; y += 12) {
         const d = 14 + rand() * 22
         g.lineTo(side ? VIEW_W - d : d, y)
@@ -407,7 +364,6 @@ function drawForgeBackdrop(ctx, zone) {
       g.closePath()
       g.fill()
     }
-    
     const glow = g.createLinearGradient(0, VIEW_H - 120, 0, VIEW_H)
     glow.addColorStop(0, 'rgba(255,90,20,0)')
     glow.addColorStop(1, 'rgba(255,90,20,0.35)')
@@ -440,11 +396,8 @@ function drawLoomBackdrop(ctx, zone) {
     g.fillStyle = grad
     g.fillRect(0, 0, VIEW_W, VIEW_H)
     g.fillStyle = 'rgba(255,255,255,0.025)'
-    
     for (let y = 0; y < VIEW_H; y += 12)
-      for (let x = (y / 12) % 2 ? 0 : 14; x < VIEW_W; x += 28)
-        g.fillRect(x, y, 26, 1)
-    
+      for (let x = (y / 12) % 2 ? 0 : 14; x < VIEW_W; x += 28) g.fillRect(x, y, 26, 1)
     for (const [wx, wy] of LOOM_WINDOWS) {
       g.fillStyle = '#05060a'
       g.beginPath()
@@ -466,7 +419,6 @@ function drawLoomBackdrop(ctx, zone) {
       g.fillRect(wx - 1, wy + 3, 2, 66)
       g.fillRect(wx - 9, wy + 36, 18, 2)
     }
-    
     for (const [lx, lw] of [
       [24, 70],
       [150, 90],
@@ -479,13 +431,10 @@ function drawLoomBackdrop(ctx, zone) {
       g.fillRect(lx - 4, 106, lw + 12, 5)
       g.fillRect(lx - 2, 250, lw + 8, 4)
       g.fillStyle = 'rgba(180,170,190,0.07)'
-      
       for (let x = lx + 6; x < lx + lw; x += 3) g.fillRect(x, 111, 1, 139)
       g.fillStyle = '#211a1e'
-      for (let x = lx + 8; x < lx + lw - 2; x += 9)
-        g.fillRect(x, 254 + ((x * 7) % 5), 4, 5)
+      for (let x = lx + 8; x < lx + lw - 2; x += 9) g.fillRect(x, 254 + ((x * 7) % 5), 4, 5)
     }
-    
     for (const [tx, tw] of [
       [110, 30],
       [250, 26],
@@ -536,6 +485,80 @@ export function drawLoomWindowFlash(ctx, flash) {
   }
 }
 
+function drawGardenBackdrop(ctx, zone) {
+  const key = zone.id + '|garden'
+  let cv = backdrops.get(key)
+  if (!cv) {
+    cv = document.createElement('canvas')
+    cv.width = VIEW_W
+    cv.height = VIEW_H
+    const g = cv.getContext('2d')
+    const rand = seeded(hashString(key))
+    const grad = g.createLinearGradient(0, 0, 0, VIEW_H)
+    grad.addColorStop(0, '#0a0c22')
+    grad.addColorStop(0.45, '#2a1e44')
+    grad.addColorStop(0.7, '#6a3a4a')
+    grad.addColorStop(0.82, '#c87a48')
+    grad.addColorStop(0.9, '#3a2a30')
+    g.fillStyle = grad
+    g.fillRect(0, 0, VIEW_W, VIEW_H)
+    for (let k = 0; k < 160; k++) {
+      const y = rand() * 170
+      g.fillStyle = `rgba(230,230,255,${0.2 + rand() * 0.6 * (1 - y / 200)})`
+      g.fillRect(Math.floor(rand() * VIEW_W), Math.floor(y), 1, 1)
+    }
+    g.fillStyle = '#fff8e0'
+    g.fillRect(96, 70, 2, 2)
+    g.fillStyle = 'rgba(255,248,224,0.25)'
+    g.fillRect(94, 68, 6, 6)
+    g.fillStyle = '#1a1a2c'
+    g.fillRect(0, 252, VIEW_W, 68)
+    g.fillStyle = 'rgba(230,150,90,0.35)'
+    for (let k = 0; k < 40; k++)
+      g.fillRect(Math.floor(rand() * VIEW_W), 254 + Math.floor(rand() * 20), 6 + Math.floor(rand() * 10), 1)
+    g.fillStyle = '#120e1c'
+    const ax = 430,
+      ay = 252
+    g.beginPath()
+    g.moveTo(ax - 40, ay)
+    g.lineTo(ax - 30, ay - 30)
+    g.lineTo(ax - 14, ay - 34)
+    g.lineTo(ax - 18, ay - 70)
+    g.lineTo(ax - 34, ay - 96)
+    g.lineTo(ax - 22, ay - 104)
+    g.lineTo(ax - 8, ay - 92)
+    g.lineTo(ax - 4, ay - 108)
+    g.lineTo(ax + 10, ay - 108)
+    g.lineTo(ax + 14, ay - 92)
+    g.lineTo(ax + 28, ay - 104)
+    g.lineTo(ax + 40, ay - 96)
+    g.lineTo(ax + 22, ay - 70)
+    g.lineTo(ax + 20, ay - 40)
+    g.lineTo(ax + 36, ay - 20)
+    g.lineTo(ax + 30, ay)
+    g.closePath()
+    g.fill()
+    g.strokeStyle = 'rgba(120,110,170,0.35)'
+    g.lineWidth = 2
+    g.beginPath()
+    g.arc(ax + 3, ay - 40, 120, Math.PI * 1.15, Math.PI * 1.85)
+    g.stroke() 
+    g.fillStyle = '#0e1410'
+    
+    for (let k = 0; k < 9; k++) {
+      const x = 8 + k * 58 + rand() * 20,
+        h = 50 + rand() * 40
+      g.beginPath()
+      g.moveTo(x, 272)
+      g.quadraticCurveTo(x - 7, 272 - h * 0.5, x, 272 - h)
+      g.quadraticCurveTo(x + 7, 272 - h * 0.5, x, 272)
+      g.fill()
+    }
+    backdrops.set(key, cv)
+  }
+  ctx.drawImage(cv, 0, 0)
+}
+
 let darkCv = null
 
 export function drawDarkness(ctx, lights, alpha = 0.965) {
@@ -581,8 +604,7 @@ export function drawThread(ctx, points, tail, broken, frame) {
     ctx.lineWidth = w
     ctx.beginPath()
     ctx.moveTo(points[0].x, points[0].y)
-    for (let i = 1; i < points.length; i++)
-      ctx.lineTo(points[i].x, points[i].y)
+    for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y)
     if (tail) ctx.lineTo(tail.x, tail.y)
     ctx.stroke()
   }
@@ -597,17 +619,11 @@ export function drawThread(ctx, points, tail, broken, frame) {
   }
 }
 
-
 export function createWeather(seed = 1, mode = 'storm') {
   const rand = seeded(seed * 7919 + 13)
   const drops = []
   for (let i = 0; i < 140; i++) {
-    drops.push({
-      x: rand() * VIEW_W,
-      y: rand() * VIEW_H,
-      len: 5 + rand() * 7,
-      speed: 5 + rand() * 3,
-    })
+    drops.push({ x: rand() * VIEW_W, y: rand() * VIEW_H, len: 5 + rand() * 7, speed: 5 + rand() * 3 })
   }
   const motes = []
   for (let i = 0; i < 60; i++) {
@@ -619,17 +635,7 @@ export function createWeather(seed = 1, mode = 'storm') {
       ember: rand() < 0.35,
     })
   }
-  return {
-    mode,
-    rand,
-    drops,
-    motes,
-    flash: 0,
-    bolt: null,
-    next: 180 + rand() * 300,
-    thunder: [],
-    t: 0,
-  }
+  return { mode, rand, drops, motes, flash: 0, bolt: null, next: 180 + rand() * 300, thunder: [], t: 0 }
 }
 
 export function updateWeather(w, onThunder) {
@@ -654,6 +660,18 @@ export function updateWeather(w, onThunder) {
         m.x = w.rand() * VIEW_W
       }
     }
+    return
+  }
+  if (w.mode === 'garden') {
+    for (const m of w.motes) {
+      m.x += Math.sin(w.t / 50 + m.ph) * 0.4
+      m.y += Math.cos(w.t / 63 + m.ph * 1.7) * 0.3
+      if (m.x < 0) m.x += VIEW_W
+      if (m.x > VIEW_W) m.x -= VIEW_W
+      if (m.y < 60) m.y += 200
+      if (m.y > VIEW_H) m.y -= 200
+    }
+    w.flash = 0
     return
   }
   if (w.mode === 'loom') {
@@ -748,9 +766,7 @@ export function drawWeatherBack(ctx, w) {
       ctx.strokeStyle = col
       ctx.lineWidth = width
       ctx.beginPath()
-      w.bolt.pts.forEach(([x, y], i) =>
-        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y),
-      )
+      w.bolt.pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
       ctx.stroke()
     }
   }
@@ -762,9 +778,7 @@ export function drawWeatherFront(ctx, w, { rain = true } = {}) {
   if (w.mode === 'forge') {
     for (const m of w.motes) {
       const fl = 0.5 + 0.5 * Math.sin(w.t / 4 + m.ph)
-      ctx.fillStyle = m.ember
-        ? `rgba(255,200,90,${0.5 + fl * 0.5})`
-        : `rgba(255,120,40,${0.3 + fl * 0.4})`
+      ctx.fillStyle = m.ember ? `rgba(255,200,90,${0.5 + fl * 0.5})` : `rgba(255,120,40,${0.3 + fl * 0.4})`
       ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, m.ember ? 2 : 1)
     }
     rain = false
@@ -786,31 +800,36 @@ export function drawWeatherFront(ctx, w, { rain = true } = {}) {
       ctx.restore()
     }
     ctx.fillStyle = 'rgba(190,196,204,0.3)'
-    for (const m of w.motes)
+    for (const m of w.motes) ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, 1)
+    rain = false
+  }
+  if (w.mode === 'garden') {
+    for (const m of w.motes) {
+      const on = 0.5 + 0.5 * Math.sin(w.t / 13 + m.ph * 5)
+      if (on < 0.35) continue
+      ctx.fillStyle = `rgba(240,220,120,${0.5 * on})`
       ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, 1)
+      ctx.fillStyle = `rgba(240,220,120,${0.12 * on})`
+      ctx.fillRect(Math.round(m.x) - 1, Math.round(m.y) - 1, 3, 3)
+    }
     rain = false
   }
   if (w.mode === 'loom') {
     for (const m of w.motes) {
-      ctx.fillStyle = m.ember
-        ? 'rgba(190,140,200,0.35)'
-        : 'rgba(200,190,170,0.22)'
+      ctx.fillStyle = m.ember ? 'rgba(190,140,200,0.35)' : 'rgba(200,190,170,0.22)'
       ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, m.ember ? 2 : 1)
     }
     rain = false
   }
   if (w.mode === 'labyrinth') {
     ctx.fillStyle = 'rgba(200,170,120,0.25)'
-    for (const m of w.motes)
-      ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, 1)
+    for (const m of w.motes) ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, 1)
     rain = false
   }
   if (w.mode === 'underworld') {
     for (const m of w.motes) {
       const flicker = m.ember ? 0.5 + 0.5 * Math.sin(w.t / 6 + m.ph) : 0.5
-      ctx.fillStyle = m.ember
-        ? `rgba(230,120,50,${0.3 + flicker * 0.5})`
-        : 'rgba(160,150,140,0.35)'
+      ctx.fillStyle = m.ember ? `rgba(230,120,50,${0.3 + flicker * 0.5})` : 'rgba(160,150,140,0.35)'
       ctx.fillRect(Math.round(m.x), Math.round(m.y), 1, 1)
     }
     rain = false
@@ -834,24 +853,15 @@ export function drawWeatherFront(ctx, w, { rain = true } = {}) {
     vignette.width = VIEW_W
     vignette.height = VIEW_H
     const g = vignette.getContext('2d')
-    const r = g.createRadialGradient(
-      VIEW_W / 2,
-      VIEW_H / 2,
-      VIEW_H * 0.35,
-      VIEW_W / 2,
-      VIEW_H / 2,
-      VIEW_W * 0.65,
-    )
+    const r = g.createRadialGradient(VIEW_W / 2, VIEW_H / 2, VIEW_H * 0.35, VIEW_W / 2, VIEW_H / 2, VIEW_W * 0.65)
     r.addColorStop(0, 'rgba(0,0,0,0)')
     r.addColorStop(1, 'rgba(0,0,0,0.6)')
     g.fillStyle = r
     g.fillRect(0, 0, VIEW_W, VIEW_H)
   }
-  ctx.globalAlpha =
-    w.mode === 'labyrinth' || w.mode === 'ascent' || w.mode === 'forge'
-      ? 0.5
-      : 1 - w.flash * 0.6
-  if (w.mode === 'loom') ctx.globalAlpha = 0.75 - w.flash * 0.4 
+  ctx.globalAlpha = w.mode === 'labyrinth' || w.mode === 'ascent' || w.mode === 'forge' ? 0.5 : 1 - w.flash * 0.6
+  if (w.mode === 'loom') ctx.globalAlpha = 0.75 - w.flash * 0.4
+  if (w.mode === 'garden') ctx.globalAlpha = 0.9
   ctx.drawImage(vignette, 0, 0)
   ctx.globalAlpha = 1
 }
@@ -864,11 +874,7 @@ export function drawTiles(ctx, level, frame = 0, crumble = null) {
       for (let c = 0; c < COLS; c++) {
         const code = row[c]
         if (code === EMPTY) continue
-        if (
-          (code === 'T' || code === 'Y' || code === 'C' || code === 'P') !==
-          (pass === 0)
-        )
-          continue
+        if ((code === 'T' || code === 'Y' || code === 'C' || code === 'P') !== (pass === 0)) continue
         let amount = 0
         if (crumble && TILE_BY_CODE[code]?.behaviour === 'crumble') {
           amount = crumble.get(`${c},${r}`) ?? 0
@@ -932,18 +938,12 @@ export function drawExit(ctx, c, r, zone, open, frame, style = 'temple') {
   ctx.fillRect(x + 14, y - 2, 4, 1)
   ctx.fillStyle = '#120a18'
   ctx.fillRect(x + 6, y + 6, 20, 26)
-  
   if (open) {
     for (let i = 0; i < 5; i++) {
       const a = frame / 10 + i * 1.3
       ctx.fillStyle = i % 2 ? zone.accent : '#ffffff'
       ctx.globalAlpha = 0.5 + 0.5 * Math.sin(frame / 6 + i)
-      ctx.fillRect(
-        x + 15 + Math.cos(a) * (3 + i * 1.4),
-        y + 19 + Math.sin(a) * (4 + i * 2),
-        2,
-        2,
-      )
+      ctx.fillRect(x + 15 + Math.cos(a) * (3 + i * 1.4), y + 19 + Math.sin(a) * (4 + i * 2), 2, 2)
     }
     ctx.globalAlpha = 0.25 + 0.15 * Math.sin(frame / 8)
     ctx.fillStyle = zone.accent
@@ -970,14 +970,12 @@ function drawGates(ctx, c, r, open, frame) {
   ctx.fillRect(x + 28, y, 1, 32)
   ctx.fillRect(x, y, 32, 1)
   ctx.fillStyle = dk
-  
-  for (let k = 0; k < 7; k++) ctx.fillRect(x + 3 + k * 4, y + 2, 2, 1) 
+  for (let k = 0; k < 7; k++) ctx.fillRect(x + 3 + k * 4, y + 2, 2, 1)
   if (open) {
     const pulse = 0.55 + 0.15 * Math.sin(frame / 10)
     ctx.fillStyle = `rgba(200,206,214,${pulse})`
     ctx.fillRect(x + 4, y + 4, 24, 28)
     ctx.fillStyle = 'rgba(255,255,255,0.5)'
-    
     for (let i = 0; i < 4; i++) {
       const py = y + 30 - ((frame * 0.6 + i * 9) % 26)
       ctx.fillRect(x + 8 + i * 5, py, 1, 2)
@@ -992,8 +990,7 @@ function drawGates(ctx, c, r, open, frame) {
     ctx.fillStyle = '#0a0806'
     ctx.fillRect(x + 4, y + 4, 24, 28)
     ctx.fillStyle = bronze
-    
-    for (let bx = x + 6; bx < x + 27; bx += 4) ctx.fillRect(bx, y + 4, 2, 28) // bars
+    for (let bx = x + 6; bx < x + 27; bx += 4) ctx.fillRect(bx, y + 4, 2, 28)
     ctx.fillRect(x + 4, y + 12, 24, 2)
     ctx.fillRect(x + 4, y + 24, 24, 2)
     ctx.fillStyle = dk
@@ -1021,7 +1018,6 @@ function drawMinoanDoor(ctx, c, r, open, frame) {
   ctx.fillRect(x, y, 32, 4)
   ctx.fillStyle = '#c8a050'
   ctx.fillRect(x, y + 4, 32, 1)
-  
   for (const px of [x + 1, x + 26]) {
     for (let yy = 5; yy < 32; yy++) {
       const half = 2 + Math.round((32 - yy) / 14)
@@ -1051,10 +1047,10 @@ export function drawLabrys(ctx, c, r, frame) {
     cy = r * TILE + 7 + Math.sin(frame / 13 + c) * 1.2
   const w = Math.max(1, Math.round(Math.abs(Math.cos(frame / 20 + c)) * 4))
   ctx.fillStyle = '#5a3a14'
-  ctx.fillRect(cx, cy - 4, 1, 11)
+  ctx.fillRect(cx, cy - 4, 1, 11) 
   ctx.fillStyle = '#b8863a'
   ctx.fillRect(cx - w - 1, cy - 4, w + 1, 6)
-  ctx.fillRect(cx + 1, cy - 4, w + 1, 6)
+  ctx.fillRect(cx + 1, cy - 4, w + 1, 6) 
   ctx.fillStyle = '#e8c070'
   ctx.fillRect(cx - w - 1, cy - 4, 1, 6)
   ctx.fillRect(cx + w + 1, cy - 4, 1, 6)
@@ -1128,7 +1124,7 @@ export function drawFruit(ctx, x, y, frame) {
     cy = Math.round(y + Math.sin(frame / 15 + x) * 1)
   ctx.fillStyle = '#4a6a2a'
   ctx.fillRect(cx, cy - 7, 1, 2)
-  ctx.fillRect(cx + 1, cy - 7, 3, 1)
+  ctx.fillRect(cx + 1, cy - 7, 3, 1) 
   ctx.fillStyle = '#7a8a2a'
   ctx.fillRect(cx - 1, cy - 5, 3, 3)
   ctx.fillRect(cx - 3, cy - 2, 7, 5)
@@ -1195,12 +1191,7 @@ export function drawWheel(ctx, cx, cy, angle, frame) {
   ctx.fillStyle = '#9c9084'
   ctx.fillRect(cx - 2, cy - 2, 4, 4)
   ctx.fillStyle = '#3a3430'
-  ctx.fillRect(
-    cx + Math.cos(angle) * 4 - 1,
-    cy + Math.sin(angle) * 4 - 1,
-    3,
-    3,
-  )
+  ctx.fillRect(cx + Math.cos(angle) * 4 - 1, cy + Math.sin(angle) * 4 - 1, 3, 3)
   
   for (let k = 0; k < 3; k++) {
     const a = angle + (k * Math.PI * 2) / 3
@@ -1227,8 +1218,7 @@ export function drawTantalus(ctx, sprites, c, r, frame) {
   const x = c * TILE + TILE / 2,
     y = (r + 1) * TILE
   const anim = Math.floor(frame / 200) % 3 === 2 ? 'stoop' : 'reach'
-  const fr =
-    Math.floor(frame / 40) % sprites.tantalus.meta.animations[anim].frames
+  const fr = Math.floor(frame / 40) % sprites.tantalus.meta.animations[anim].frames
   drawSprite(ctx, sprites.tantalus, anim, fr, x, y, false)
   ctx.fillStyle = 'rgba(28,56,80,0.75)'
   ctx.fillRect(x - 8, y - 8, 16, 8)
@@ -1303,21 +1293,11 @@ export function drawGift(ctx, type, x, y, frame = 0) {
 }
 
 export function drawStatue(ctx, sprites, c, r, variant = 0) {
-  drawSprite(
-    ctx,
-    sprites.statues,
-    'poses',
-    variant % 4,
-    c * TILE + TILE / 2,
-    (r + 1) * TILE,
-    false,
-  )
+  drawSprite(ctx, sprites.statues, 'poses', variant % 4, c * TILE + TILE / 2, (r + 1) * TILE, false)
 }
 
 export function drawMedusa(ctx, sprites, x, y, dir, state, frame) {
-  const fr =
-    Math.floor(frame / (state === 'gaze' ? 8 : 14)) %
-    sprites.medusa.meta.animations[state].frames
+  const fr = Math.floor(frame / (state === 'gaze' ? 8 : 14)) % sprites.medusa.meta.animations[state].frames
   drawSprite(ctx, sprites.medusa, state, fr, x, y, dir < 0)
 }
 
@@ -1354,11 +1334,11 @@ export function drawShip(ctx, x, waterY) {
   ctx.fillStyle = hi
   ctx.fillRect(x - 90, waterY - 10, 92, 2)
   ctx.fillStyle = '#e8e0cc'
-  ctx.fillRect(x - 6, waterY - 6, 5, 3)
+  ctx.fillRect(x - 6, waterY - 6, 5, 3) 
   ctx.fillStyle = '#1a1014'
   ctx.fillRect(x - 4, waterY - 6, 2, 3)
   ctx.fillStyle = '#5a2a20'
-  ctx.fillRect(x - 60, waterY - 70, 2, 60)
+  ctx.fillRect(x - 60, waterY - 70, 2, 60) 
   ctx.fillStyle = 'rgba(190,170,140,0.85)'
   ctx.beginPath()
   ctx.moveTo(x - 82, waterY - 66)
@@ -1395,7 +1375,6 @@ export function seaLevel(t) {
   }
   return SEA.mid
 }
-
 export function seaPhase(t) {
   t = ((t % SEA.cycle) + SEA.cycle) % SEA.cycle
   if (t >= 60 && t < 220) return 'drain'
@@ -1405,17 +1384,10 @@ export function seaPhase(t) {
 
 export const SONG_RANGE = 18 * TILE
 
-export const SCYLLA = {
-  cycle: 220,
-  rest: 90,
-  windup: 22,
-  strike: 12,
-  hold: 30,
-}
+export const SCYLLA = { cycle: 220, rest: 90, windup: 22, strike: 12, hold: 30 }
 export function scyllaAnchor(cave) {
   return { x: cave.c * TILE + 24, y: (cave.r - 1) * TILE + 10 }
 }
-
 export function headReach(t) {
   const S = SCYLLA
   t = ((t % S.cycle) + S.cycle) % S.cycle
@@ -1423,13 +1395,7 @@ export function headReach(t) {
     b = a + S.windup,
     c = b + S.strike,
     d = c + S.hold
-  if (t < a)
-    return {
-      k: 0.12 + 0.03 * Math.sin(t / 11),
-      bite: false,
-      gape: 0.1,
-      phase: 'rest',
-    }
+  if (t < a) return { k: 0.12 + 0.03 * Math.sin(t / 11), bite: false, gape: 0.1, phase: 'rest' }
   if (t < b) {
     const u = (t - a) / S.windup
     return { k: 0.12 - 0.1 * u, bite: false, gape: u, phase: 'windup' }
@@ -1439,26 +1405,12 @@ export function headReach(t) {
       k = 0.02 + 0.98 * u * u
     return { k, bite: k > 0.75, gape: 1, phase: 'strike' }
   }
-  if (t < d)
-    return {
-      k: 1,
-      bite: true,
-      gape: 0.6 + 0.4 * Math.sin((t - c) / 2),
-      phase: 'hold',
-    }
+  if (t < d) return { k: 1, bite: true, gape: 0.6 + 0.4 * Math.sin((t - c) / 2), phase: 'hold' }
   const u = (t - d) / (S.cycle - d)
-  return {
-    k: 1 - 0.88 * u,
-    bite: false,
-    gape: 0.3 * (1 - u),
-    phase: 'withdraw',
-  }
+  return { k: 1 - 0.88 * u, bite: false, gape: 0.3 * (1 - u), phase: 'withdraw' }
 }
 export function headPos(anchor, target, k) {
-  return {
-    x: anchor.x + (target.x - anchor.x) * k,
-    y: anchor.y + (target.y - anchor.y) * k,
-  }
+  return { x: anchor.x + (target.x - anchor.x) * k, y: anchor.y + (target.y - anchor.y) * k }
 }
 
 export function drawSea(ctx, seaY, frame, cols, whirl = null, phase = null) {
@@ -1473,23 +1425,14 @@ export function drawSea(ctx, seaY, frame, cols, whirl = null, phase = null) {
     ctx.beginPath()
     ctx.moveTo(x0, VIEW_H)
     for (let x = x0; x <= x1; x += 4)
-      ctx.lineTo(
-        x,
-        y0 +
-          Math.sin((x + frame * 1.6) / 11) * 2 +
-          Math.sin((x - frame) / 5) * 0.8,
-      )
+      ctx.lineTo(x, y0 + Math.sin((x + frame * 1.6) / 11) * 2 + Math.sin((x - frame) / 5) * 0.8)
     ctx.lineTo(x1, VIEW_H)
     ctx.closePath()
     ctx.fill()
     ctx.fillStyle = 'rgba(210,225,220,0.55)'
     for (let x = x0; x < x1; x += 3) {
-      const wy =
-        y0 +
-        Math.sin((x + frame * 1.6) / 11) * 2 +
-        Math.sin((x - frame) / 5) * 0.8
-      if ((x * 7 + Math.floor(frame / 6)) % 5 < 2)
-        ctx.fillRect(x, Math.round(wy) - 1, 2, 1)
+      const wy = y0 + Math.sin((x + frame * 1.6) / 11) * 2 + Math.sin((x - frame) / 5) * 0.8
+      if ((x * 7 + Math.floor(frame / 6)) % 5 < 2) ctx.fillRect(x, Math.round(wy) - 1, 2, 1)
     }
     if (phase === 'surge') {
       ctx.fillStyle = 'rgba(230,240,235,0.6)'
@@ -1529,8 +1472,7 @@ export function drawShipDeck(ctx, x, deckY, w, frame, ropes = 0, total = 0) {
   ctx.fillStyle = '#2e1c12'
   ctx.fillRect(mastX - 30, y - 72, 60, 3)
   ctx.fillStyle = '#a89878'
-  for (let k = -28; k < 28; k += 4)
-    ctx.fillRect(mastX + k, y - 69 + (k % 8 === 0 ? 1 : 0), 4, 4)
+  for (let k = -28; k < 28; k += 4) ctx.fillRect(mastX + k, y - 69 + (k % 8 === 0 ? 1 : 0), 4, 4)
   ctx.strokeStyle = 'rgba(120,100,80,0.8)'
   ctx.lineWidth = 1
   ctx.beginPath()
@@ -1563,9 +1505,7 @@ export function drawShipDeck(ctx, x, deckY, w, frame, ropes = 0, total = 0) {
   ctx.fillRect(x + w - 12, y + 4, 6, 3)
   ctx.fillStyle = '#1a1014'
   ctx.fillRect(x + w - 10, y + 4, 2, 3)
-  
-  for (let k = 0; k < ropes; k++)
-    drawRopeCoil(ctx, mastX + (k % 2 ? 7 : -6), y - 3 - Math.floor(k / 2) * 4)
+  for (let k = 0; k < ropes; k++) drawRopeCoil(ctx, mastX + (k % 2 ? 7 : -6), y - 3 - Math.floor(k / 2) * 4)
   if (total && ropes < total && Math.floor(frame / 30) % 2) {
     ctx.fillStyle = 'rgba(240,220,160,0.5)'
     ctx.fillRect(mastX - 4, y - 40, 9, 1)
@@ -1685,10 +1625,7 @@ export function drawSiren(ctx, c, r, frame, dir = 1, singing = true) {
   ctx.closePath()
   ctx.fill()
   ctx.fillStyle = '#6a4c38'
-  
-  for (let k = 0; k < 3; k++)
-    ctx.fillRect(-12 + k * 3, y - 20 - lift + k * 2, 2, 5)
-  
+  for (let k = 0; k < 3; k++) ctx.fillRect(-12 + k * 3, y - 20 - lift + k * 2, 2, 5)
   ctx.fillStyle = '#1e1614'
   ctx.fillRect(-1, y - 27, 7, 9)
   ctx.fillRect(-2, y - 22, 3, 7)
@@ -1736,26 +1673,19 @@ export function drawScyllaCave(ctx, c, r, frame) {
   ctx.beginPath()
   ctx.ellipse(x + 23, top + 22, 9, 6, -0.3, 0, Math.PI * 2)
   ctx.fill()
-
   for (let k = 0; k < 5; k++) {
     ctx.fillStyle = '#2c3a33'
     ctx.fillRect(x + 16 + k * 4, top + 17 + (k % 2) * 3, 2, 2)
   }
   ctx.strokeStyle = '#2a3430'
   ctx.lineWidth = 1
-  
   for (let k = 0; k < 12; k++) {
     const fx = x + 6 + k * 3.2,
       sway = Math.sin(frame / 17 + k * 1.3) * 2
     const len = 9 + ((k * 7) % 5)
     ctx.beginPath()
     ctx.moveTo(fx, top + 44)
-    ctx.quadraticCurveTo(
-      fx + sway,
-      top + 44 + len / 2,
-      fx + sway * 1.5,
-      top + 44 + len,
-    )
+    ctx.quadraticCurveTo(fx + sway, top + 44 + len / 2, fx + sway * 1.5, top + 44 + len)
     ctx.stroke()
     ctx.fillStyle = '#3a4640'
     ctx.fillRect(Math.round(fx + sway * 1.5) - 1, top + 44 + len, 2, 1)
@@ -1771,10 +1701,7 @@ export function drawScyllaCave(ctx, c, r, frame) {
 
 function neckPoint(a, ctrl, p, u) {
   const v = 1 - u
-  return {
-    x: v * v * a.x + 2 * v * u * ctrl.x + u * u * p.x,
-    y: v * v * a.y + 2 * v * u * ctrl.y + u * u * p.y,
-  }
+  return { x: v * v * a.x + 2 * v * u * ctrl.x + u * u * p.x, y: v * v * a.y + 2 * v * u * ctrl.y + u * u * p.y }
 }
 
 export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
@@ -1782,11 +1709,7 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
   const sway = Math.sin(frame / 23 + idx * 1.7) * Math.min(14, 4 + len * 0.08)
   const ctrl = {
     x: (anchor.x + pos.x) / 2 + sway,
-    y:
-      Math.max(anchor.y, pos.y) +
-      10 +
-      len * 0.15 +
-      Math.cos(frame / 29 + idx) * 4,
+    y: Math.max(anchor.y, pos.y) + 10 + len * 0.15 + Math.cos(frame / 29 + idx) * 4,
   }
   const n = Math.max(6, Math.ceil(len / 3))
   const pts = []
@@ -1806,19 +1729,9 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
   }
   for (let i = 1; i < pts.length; i += 2) {
     ctx.fillStyle = '#7a8a6e'
-    ctx.fillRect(
-      Math.round(pts[i].x) - 1,
-      Math.round(pts[i].y + rad(i) * 0.5),
-      2,
-      1,
-    )
+    ctx.fillRect(Math.round(pts[i].x) - 1, Math.round(pts[i].y + rad(i) * 0.5), 2, 1)
     ctx.fillStyle = '#5e7466'
-    ctx.fillRect(
-      Math.round(pts[i].x) - 1,
-      Math.round(pts[i].y - rad(i) * 0.6),
-      2,
-      1,
-    )
+    ctx.fillRect(Math.round(pts[i].x) - 1, Math.round(pts[i].y - rad(i) * 0.6), 2, 1)
   }
   const prev = pts[Math.max(0, pts.length - 3)]
   const ang = Math.atan2(pos.y - prev.y, pos.x - prev.x)
@@ -1826,7 +1739,7 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
   ctx.save()
   ctx.translate(pos.x, pos.y)
   ctx.rotate(ang)
-  if (flip) ctx.scale(1, -1) 
+  if (flip) ctx.scale(1, -1)
   const g = 1 + gape * 6 
   ctx.fillStyle = '#0c120f'
   ctx.beginPath()
@@ -1891,7 +1804,6 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
     ctx.fill()
   }
   ctx.fillStyle = '#ece6d6'
-  
   for (let row = 0; row < 3; row++) {
     const inset = row * 3
     for (let tx = -2 + inset; tx < 12; tx += 2) {
@@ -1911,6 +1823,7 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
 
 export const BAND = { snapAfter: 3, reweave: 420 }
 export const SPIDER = { cycle: 240, rest: 100, drop: 14, hang: 50, top: 6 }
+
 export function spiderReach(t) {
   const S = SPIDER
   t = ((t % S.cycle) + S.cycle) % S.cycle
@@ -1919,14 +1832,8 @@ export function spiderReach(t) {
     const u = (t - S.rest) / S.drop
     return { k: u * u, phase: 'drop' }
   }
-  if (t < S.rest + S.drop + S.hang)
-    return {
-      k: 1,
-      phase: 'hang',
-      bob: Math.sin((t - S.rest - S.drop) / 4) * 2,
-    }
-  const u =
-    (t - S.rest - S.drop - S.hang) / (S.cycle - S.rest - S.drop - S.hang)
+  if (t < S.rest + S.drop + S.hang) return { k: 1, phase: 'hang', bob: Math.sin((t - S.rest - S.drop) / 4) * 2 }
+  const u = (t - S.rest - S.drop - S.hang) / (S.cycle - S.rest - S.drop - S.hang)
   return { k: 1 - u, phase: 'climb' }
 }
 
@@ -1953,12 +1860,7 @@ export function drawBandRun(ctx, c0, c1, r, hits, snapT = 0, frame = 0) {
     ]) {
       ctx.beginPath()
       ctx.moveTo(sx, y + 2)
-      ctx.quadraticCurveTo(
-        sx + dir * 4,
-        y + 8,
-        sx + dir * 2 + Math.sin(frame / 15) * 1.5,
-        y + 16,
-      )
+      ctx.quadraticCurveTo(sx + dir * 4, y + 8, sx + dir * 2 + Math.sin(frame / 15) * 1.5, y + 16)
       ctx.stroke()
     }
     const half = ((x1 - x0) / 2) * grow
@@ -2002,12 +1904,7 @@ export function drawSpider(ctx, x, topY, y, frame, phase = 'rest') {
   ctx.moveTo(x + 0.5, topY)
   ctx.lineTo(x + 0.5, y - 4)
   ctx.stroke()
-  const wiggle =
-    phase === 'climb'
-      ? Math.sin(frame / 2)
-      : phase === 'drop'
-        ? 0
-        : Math.sin(frame / 8) * 0.5
+  const wiggle = phase === 'climb' ? Math.sin(frame / 2) : phase === 'drop' ? 0 : Math.sin(frame / 8) * 0.5
   ctx.strokeStyle = '#120c10'
   ctx.lineWidth = 1.5
   for (let k = 0; k < 4; k++) {
@@ -2025,13 +1922,13 @@ export function drawSpider(ctx, x, topY, y, frame, phase = 'rest') {
   ctx.fillStyle = '#1a1016'
   ctx.beginPath()
   ctx.ellipse(x, y + 3, 4.5, 5, 0, 0, Math.PI * 2)
-  ctx.fill()
+  ctx.fill() // abdomen
   ctx.fillStyle = '#2a1a22'
   ctx.beginPath()
   ctx.ellipse(x, y - 2, 3, 2.6, 0, 0, Math.PI * 2)
-  ctx.fill()
+  ctx.fill() // head
   ctx.fillStyle = '#7a2a3a'
-  ctx.fillRect(x - 1, y + 2, 2, 3)
+  ctx.fillRect(x - 1, y + 2, 2, 3) // the mark on its back
   ctx.fillStyle = '#e04050'
   ctx.fillRect(x - 2, y - 3, 1, 1)
   ctx.fillRect(x + 1, y - 3, 1, 1)
@@ -2039,12 +1936,7 @@ export function drawSpider(ctx, x, topY, y, frame, phase = 'rest') {
 
 export function drawShuttle(ctx, x, y, dir, minX, maxX, frame) {
   ctx.fillStyle = 'rgba(140,110,60,0.45)'
-  ctx.fillRect(
-    Math.round(minX - 8),
-    Math.round(y + 4),
-    Math.round(maxX - minX + 16),
-    1,
-  )
+  ctx.fillRect(Math.round(minX - 8), Math.round(y + 4), Math.round(maxX - minX + 16), 1)
   ctx.fillStyle = 'rgba(180,140,70,0.7)'
   ctx.fillRect(Math.round(minX - 9), Math.round(y + 2), 2, 4)
   ctx.fillRect(Math.round(maxX + 7), Math.round(y + 2), 2, 4)
@@ -2052,12 +1944,7 @@ export function drawShuttle(ctx, x, y, dir, minX, maxX, frame) {
   ctx.lineWidth = 1
   ctx.beginPath()
   ctx.moveTo(x - dir * 7, y)
-  ctx.quadraticCurveTo(
-    x - dir * 18,
-    y + 2 + Math.sin(frame / 5),
-    x - dir * 30,
-    y + 3,
-  )
+  ctx.quadraticCurveTo(x - dir * 18, y + 2 + Math.sin(frame / 5), x - dir * 30, y + 3)
   ctx.stroke()
   const cx = Math.round(x),
     cy = Math.round(y)
@@ -2104,15 +1991,7 @@ export function drawSpoolAt(ctx, x, y, frame = 0) {
   ctx.fillRect(cx - 2, cy - 3, 1, 6)
 }
 
-export function drawLoom(
-  ctx,
-  c,
-  r,
-  frame,
-  filled = 0,
-  total = 5,
-  weaving = true,
-) {
+export function drawLoom(ctx, c, r, frame, filled = 0, total = 5, weaving = true) {
   const x = c * TILE,
     base = (r + 1) * TILE,
     w = 5 * TILE,
@@ -2130,7 +2009,7 @@ export function drawLoom(
     tw = w - 16,
     th = 38
   ctx.fillStyle = '#2a2a2e'
-  ctx.fillRect(tx, ty, tw, th) 
+  ctx.fillRect(tx, ty, tw, th)
   ctx.fillStyle = 'rgba(160,160,170,0.25)'
   for (let k = tx; k < tx + tw; k += 2) ctx.fillRect(k, ty, 1, th)
   const stripW = tw / total
@@ -2140,13 +2019,12 @@ export function drawLoom(
     ctx.rect(tx + i * stripW, ty, Math.ceil(stripW), th)
     ctx.clip()
     ctx.fillStyle = '#3a0e40'
-    ctx.fillRect(tx, ty, tw, th) 
+    ctx.fillRect(tx, ty, tw, th)
     ctx.fillStyle = '#1e3a6a'
     ctx.fillRect(tx, ty + th - 10, tw, 10) 
     ctx.fillStyle = '#4a6aa8'
-    for (let k = 0; k < tw; k += 6)
-      ctx.fillRect(tx + k, ty + th - 10 + ((k / 6) % 2), 4, 1)
-    ctx.fillStyle = '#e8e0d0'
+    for (let k = 0; k < tw; k += 6) ctx.fillRect(tx + k, ty + th - 10 + ((k / 6) % 2), 4, 1)
+    ctx.fillStyle = '#e8e0d0' 
     ctx.fillRect(tx + 18, ty + 18, 26, 9)
     ctx.fillRect(tx + 40, ty + 13, 8, 8)
     ctx.fillRect(tx + 46, ty + 11, 2, 3)
@@ -2156,33 +2034,26 @@ export function drawLoom(
     ctx.fillStyle = '#c8a050'
     ctx.fillRect(tx + 26, ty + 10, 6, 9)
     ctx.fillStyle = '#2a1a14'
-    ctx.fillRect(tx + 26, ty + 8, 6, 3)
+    ctx.fillRect(tx + 26, ty + 8, 6, 3) 
     ctx.fillStyle = '#c8a040'
     ctx.fillRect(tx, ty, tw, 2)
-    ctx.fillRect(tx, ty + th - 2, tw, 2)
+    ctx.fillRect(tx, ty + th - 2, tw, 2) 
     ctx.fillStyle = '#4a7a3a'
-    for (let k = 2; k < tw; k += 5) ctx.fillRect(tx + k, ty + 2, 2, 2)
+    for (let k = 2; k < tw; k += 5) ctx.fillRect(tx + k, ty + 2, 2, 2) // ivy
     ctx.restore()
   }
   ctx.strokeStyle = '#1a1210'
   ctx.lineWidth = 1
   ctx.strokeRect(tx - 0.5, ty - 0.5, tw + 1, th + 1)
+  
   ctx.fillStyle = 'rgba(200,190,200,0.35)'
   for (let k = tx + 1; k < tx + tw; k += 3) ctx.fillRect(k, ty + th, 1, 10)
   ctx.fillStyle = '#3a2e28'
-  for (let k = tx + 2; k < tx + tw - 2; k += 7)
-    ctx.fillRect(k, ty + th + 10, 4, 4)
+  for (let k = tx + 2; k < tx + tw - 2; k += 7) ctx.fillRect(k, ty + th + 10, 4, 4)
   if (weaving) drawArachneFigure(ctx, x + w - 2, base, frame, true)
 }
 
-export function drawArachneFigure(
-  ctx,
-  x,
-  base,
-  frame,
-  seated = true,
-  scale = 1,
-) {
+export function drawArachneFigure(ctx, x, base, frame, seated = true, scale = 1) {
   const reach = Math.sin(frame / 9) * 2
   ctx.save()
   ctx.translate(x, base)
@@ -2194,13 +2065,13 @@ export function drawArachneFigure(
     ctx.fillRect(6, -6, 2, 6)
   }
   ctx.fillStyle = '#b8862e'
-  ctx.fillRect(-1, seated ? -20 : -24, 8, seated ? 12 : 18)
+  ctx.fillRect(-1, seated ? -20 : -24, 8, seated ? 12 : 18) 
   ctx.fillStyle = '#8a6420'
   ctx.fillRect(-1, seated ? -12 : -12, 8, 1)
   ctx.fillStyle = '#d4a888'
-  ctx.fillRect(-4 + reach, seated ? -17 : -21, 5, 2)
+  ctx.fillRect(-4 + reach, seated ? -17 : -21, 5, 2) 
   ctx.fillStyle = '#d4a888'
-  ctx.fillRect(1, seated ? -25 : -29, 5, 5)
+  ctx.fillRect(1, seated ? -25 : -29, 5, 5) 
   ctx.fillStyle = '#1a100c'
   ctx.fillRect(1, seated ? -26 : -30, 6, 2)
   ctx.fillRect(5, seated ? -25 : -29, 3, 8)
@@ -2217,7 +2088,7 @@ export function drawAthena(ctx, x, base, frame, alpha = 1, armUp = 0) {
   ctx.fillStyle = glow
   ctx.fillRect(-28, -48, 56, 56)
   ctx.fillStyle = '#c8ccd8'
-  ctx.fillRect(-5, -26, 10, 26)
+  ctx.fillRect(-5, -26, 10, 26) 
   ctx.fillStyle = '#9a9eb0'
   ctx.fillRect(-5, -10, 10, 1)
   ctx.fillRect(-1, -26, 2, 26)
@@ -2249,6 +2120,300 @@ export function drawAthena(ctx, x, base, frame, alpha = 1, armUp = 0) {
   ctx.restore()
 }
 
+export const STARLIGHT = { lit: 600, warn: 120 }
+export const LADON = { cycle: 300, warn: 40, breathe: 90 }
+export const BRAMBLE = { grow: 90, wither: 30, max: 5 }
+export const ATLAS = { every: 900, shake: 90 }
+
+export function drawStarlightRun(ctx, c0, c1, r, group, litT, frame) {
+  const x0 = c0 * TILE,
+    x1 = (c1 + 1) * TILE,
+    y = r * TILE
+  const col = group ? [232, 208, 128] : [200, 216, 240]
+  const warn = litT > 0 && litT < STARLIGHT.warn && Math.floor(frame / 6) % 2 === 0
+  if (litT > 0 && !warn) {
+    const g = ctx.createLinearGradient(0, y - 2, 0, y + 7)
+    g.addColorStop(0, `rgba(${col},0.0)`)
+    g.addColorStop(0.4, `rgba(${col},0.75)`)
+    g.addColorStop(1, `rgba(${col},0.1)`)
+    ctx.fillStyle = g
+    ctx.fillRect(x0, y - 2, x1 - x0, 9)
+    ctx.fillStyle = `rgba(${col},0.95)`
+    ctx.fillRect(x0, y, x1 - x0, 1)
+    for (let x = x0 + 2; x < x1; x += 5) {
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(x + (((frame >> 3) + x) % 3), y + 2, 1, 1)
+    }
+  } else {
+    for (let x = x0 + 2; x < x1; x += 6) {
+      const tw = 0.25 + 0.25 * Math.sin(frame / 20 + x)
+      ctx.fillStyle = `rgba(${col},${warn ? 0.6 : tw})`
+      ctx.fillRect(x, y + 2, 1, 1)
+    }
+  }
+}
+
+export function drawDial(ctx, c, r, group, litT, frame) {
+  const x = c * TILE + 8,
+    base = (r + 1) * TILE
+  const col = group ? '#e8d080' : '#c8d8f0'
+  ctx.fillStyle = '#4a4650'
+  ctx.fillRect(x - 6, base - 9, 12, 9)
+  ctx.fillStyle = '#6a6672'
+  ctx.fillRect(x - 6, base - 9, 12, 1)
+  ctx.fillRect(x - 7, base - 11, 14, 2)
+  const turn = litT > 0 ? (STARLIGHT.lit - litT) / 20 : 0
+  ctx.save()
+  ctx.translate(x, base - 16)
+  ctx.rotate(turn)
+  ctx.fillStyle = litT > 0 ? col : '#5a5662'
+  ctx.beginPath()
+  ctx.arc(0, 0, 5, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = '#2a2632'
+  ctx.beginPath()
+  ctx.arc(2, -1, 4, 0, Math.PI * 2)
+  ctx.fill() 
+  ctx.restore()
+  if (litT > 0) {
+    const g = ctx.createRadialGradient(x, base - 16, 1, x, base - 16, 14)
+    g.addColorStop(0, group ? 'rgba(232,208,128,0.35)' : 'rgba(200,216,240,0.35)')
+    g.addColorStop(1, 'rgba(0,0,0,0)')
+    ctx.fillStyle = g
+    ctx.fillRect(x - 14, base - 30, 28, 28)
+  }
+}
+
+export function drawBramble(ctx, x0, dir, y, len, frame) {
+  if (len <= 0) return
+  const xa = dir > 0 ? x0 : x0 - len
+  for (let x = 0; x < len; x += 3) {
+    const xx = Math.round(xa + x),
+      h = 6 + ((x * 7) % 5) + Math.sin(frame / 30 + x) * 0.8
+    ctx.strokeStyle = '#2a3a1c'
+    ctx.lineWidth = 1.5
+    ctx.beginPath()
+    ctx.moveTo(xx, y)
+    ctx.quadraticCurveTo(xx + 2, y - h * 0.6, xx + 1, y - h)
+    ctx.stroke()
+    ctx.fillStyle = '#c8b890'
+    ctx.fillRect(xx + 2, y - Math.round(h * 0.5), 1, 1)
+    ctx.fillRect(xx - 1, y - Math.round(h * 0.8), 1, 1) 
+  }
+  ctx.fillStyle = '#4a5a2a'
+  const tip = dir > 0 ? xa + len : xa
+  ctx.fillRect(Math.round(tip) - 1, y - 4, 2, 2)
+}
+
+export function drawApple(ctx, c, r, frame) {
+  const x = c * TILE + 8,
+    y = (r + 1) * TILE - 6 + Math.sin(frame / 25 + c) * 0.8
+  const g = ctx.createRadialGradient(x, y, 1, x, y, 12)
+  g.addColorStop(0, `rgba(255,220,100,${0.35 + 0.1 * Math.sin(frame / 12)})`)
+  g.addColorStop(1, 'rgba(255,220,100,0)')
+  ctx.fillStyle = g
+  ctx.fillRect(x - 12, y - 12, 24, 24)
+  drawAppleAt(ctx, x, y)
+}
+export function drawAppleAt(ctx, x, y) {
+  const cx = Math.round(x),
+    cy = Math.round(y)
+  ctx.fillStyle = '#8a5a10'
+  ctx.beginPath()
+  ctx.arc(cx, cy, 4, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = '#e8b830'
+  ctx.beginPath()
+  ctx.arc(cx, cy, 3.4, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillStyle = '#fff0a0'
+  ctx.fillRect(cx - 2, cy - 2, 1, 2)
+  ctx.fillStyle = '#4a3010'
+  ctx.fillRect(cx, cy - 6, 1, 3)
+  ctx.fillStyle = '#3a6a2a'
+  ctx.fillRect(cx + 1, cy - 6, 3, 2)
+}
+
+export function drawPedestal(ctx, c, r, frame, apples = 0) {
+  const x = c * TILE + 8,
+    base = (r + 1) * TILE
+  ctx.fillStyle = '#5a5662'
+  ctx.fillRect(x - 7, base - 4, 14, 4)
+  ctx.fillRect(x - 4, base - 20, 8, 16)
+  ctx.fillRect(x - 8, base - 24, 16, 4)
+  ctx.fillStyle = '#7a7684'
+  ctx.fillRect(x - 8, base - 24, 16, 1)
+  ctx.fillRect(x - 4, base - 20, 1, 16)
+  for (let k = 0; k < apples; k++) drawAppleAt(ctx, x - 4 + k * 4, base - 28 - (k === 1 ? 2 : 0))
+}
+
+export function drawTreeCrown(ctx, x0, w, yTop, yBase, groundY, frame) {
+  ctx.fillStyle = '#22160e'
+  for (const side of [-1, 1]) {
+    const ex = side < 0 ? x0 : x0 + w
+    ctx.beginPath()
+    ctx.moveTo(ex - side * 10, yBase)
+    ctx.quadraticCurveTo(ex + side * 4, yBase + 10, ex + side * 22, groundY)
+    ctx.lineTo(ex + side * 8, groundY)
+    ctx.quadraticCurveTo(ex - side * 2, yBase + 16, ex - side * 18, yBase)
+    ctx.closePath()
+    ctx.fill()
+  }
+  ctx.fillStyle = '#3a2818'
+  ctx.fillRect(x0 + 6, yBase, w - 12, 3)
+  const rand = seeded(x0 * 31 + yTop)
+  const clusters = []
+  for (let k = 0; k < 46; k++) {
+    const u = rand()
+    const y = yTop - 18 + u * (yBase - yTop) * 0.62
+    const spread = 40 + (1 - Math.abs(u - 0.35)) * 70
+    clusters.push([x0 + w / 2 + (rand() - 0.5) * spread * 2, y, 8 + rand() * 9])
+  }
+  for (const [cx, cy, r] of clusters) {
+    ctx.fillStyle = 'rgba(14,30,18,0.9)'
+    ctx.beginPath()
+    ctx.arc(cx, cy, r, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  for (const [cx, cy, r] of clusters) {
+    ctx.fillStyle = 'rgba(30,56,34,0.8)'
+    ctx.beginPath()
+    ctx.arc(cx - r * 0.25, cy - r * 0.3, r * 0.55, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  for (let k = 0; k < 10; k++) {
+    const [cx, cy] = clusters[(k * 7) % clusters.length]
+    const on = 0.4 + 0.6 * Math.max(0, Math.sin(frame / 30 + k * 2))
+    ctx.fillStyle = `rgba(255,220,110,${0.5 * on})`
+    ctx.fillRect(Math.round(cx), Math.round(cy), 1, 1)
+  }
+}
+
+export function drawLadon(ctx, x0, w, yTop, yBase, frame, lanes = []) {
+  const turns = Math.max(3, Math.round((yBase - yTop) / 40))
+  ctx.lineCap = 'round'
+  for (let pass = 0; pass < 2; pass++) {
+    ctx.strokeStyle = pass ? '#3e5a34' : '#0e1a0e'
+    ctx.lineWidth = pass ? 6 : 8
+    ctx.beginPath()
+    for (let i = 0; i <= turns * 24; i++) {
+      const u = i / (turns * 24),
+        a = u * turns * Math.PI * 2 + frame / 90
+      const y = yBase - u * (yBase - yTop) + Math.sin(a) * 3
+      const x = x0 + w / 2 + Math.cos(a) * (w / 2 + 3)
+      if (Math.sin(a) < -0.2) {
+        ctx.moveTo(x, y)
+        continue
+      } 
+      if (i === 0) ctx.moveTo(x, y)
+      else ctx.lineTo(x, y)
+    }
+    ctx.stroke()
+  }
+  ctx.lineCap = 'butt'
+  ctx.fillStyle = '#c8b040'
+  for (let i = 0; i < turns * 12; i++) {
+    const u = i / (turns * 12),
+      a = u * turns * Math.PI * 2 + frame / 90
+    if (Math.sin(a) < 0.3) continue
+    ctx.fillRect(
+      Math.round(x0 + w / 2 + Math.cos(a) * (w / 2 + 3)),
+      Math.round(yBase - u * (yBase - yTop) + Math.sin(a) * 3) - 1,
+      1,
+      1,
+    )
+  }
+  for (let k = 0; k < 9; k++) {
+    const hx = x0 + ((k * 37) % w),
+      hy = yTop + 20 + ((k * 53) % Math.max(10, yBase - yTop - 30))
+    const look = Math.sin(frame / 40 + k) > 0 ? 1 : -1
+    ctx.fillStyle = '#2a4226'
+    ctx.fillRect(hx - 2, hy - 2, 5, 3)
+    ctx.fillRect(hx + look * 3 - 1, hy - 1, 3, 2)
+    ctx.fillStyle = '#e8c840'
+    ctx.fillRect(hx + (look > 0 ? 1 : -1), hy - 2, 1, 1)
+  }
+  for (const ln of lanes) drawLadonHead(ctx, ln.x, ln.y, ln.dir, ln.state, frame)
+}
+
+export function drawLadonHead(ctx, x, y, dir, state, frame) {
+  ctx.save()
+  ctx.translate(Math.round(x), Math.round(y))
+  ctx.scale(dir, 1)
+  const rear = state === 'warn' ? -2 : 0,
+    gape = state === 'breathe' ? 3 : state === 'warn' ? 1 : 0
+  ctx.fillStyle = '#0e1a0e'
+  ctx.fillRect(-4, -6 + rear, 14, 9 + gape)
+  ctx.fillStyle = '#3e5a34'
+  ctx.fillRect(-3, -5 + rear, 12, 4) 
+  ctx.fillStyle = '#34502c'
+  ctx.fillRect(-3, 0 + rear + gape, 11, 2) 
+  ctx.fillStyle = '#5a1a14'
+  ctx.fillRect(2, -1 + rear, 7, 1 + gape)
+  ctx.fillStyle = '#e8e4d8'
+  for (let k = 2; k < 9; k += 2) {
+    ctx.fillRect(k, -1 + rear, 1, 1)
+    ctx.fillRect(k, rear + gape, 1, 1)
+  }
+  ctx.fillStyle = state === 'warn' ? '#ffe060' : '#c8a030'
+  ctx.fillRect(1, -5 + rear, 2, 1)
+  ctx.fillStyle = '#2a4226'
+  ctx.fillRect(-5, -7 + rear, 3, 2)
+  ctx.fillRect(-2, -8 + rear, 2, 2) // crest
+  if (state === 'warn') {
+    for (let k = 0; k < 3; k++) {
+      ctx.fillStyle = `rgba(200,220,120,${0.3 - k * 0.08})`
+      ctx.fillRect(10 + k * 3 + (frame % 4), -3 - k, 2, 2)
+    }
+  }
+  ctx.restore()
+}
+
+export function drawBreath(ctx, x, y, dir, len, frame) {
+  const n = Math.ceil(len / 4)
+  for (let i = 0; i < n; i++) {
+    const u = i / n,
+      xx = x + dir * i * 4,
+      wob = Math.sin(frame / 3 + i) * 2
+    const r = 3 + u * 4
+    const g = ctx.createRadialGradient(xx, y + wob, 0, xx, y + wob, r + 3)
+    g.addColorStop(0, 'rgba(255,240,150,0.9)')
+    g.addColorStop(0.5, `rgba(${200 - u * 80},${220 - u * 60},60,0.7)`)
+    g.addColorStop(1, 'rgba(80,120,20,0)')
+    ctx.fillStyle = g
+    ctx.fillRect(xx - r - 3, y + wob - r - 3, (r + 3) * 2, (r + 3) * 2)
+  }
+}
+
+export function drawHesperis(ctx, x, base, frame, alpha = 1, hue = 0) {
+  ctx.save()
+  ctx.globalAlpha = alpha
+  ctx.translate(Math.round(x), base)
+  const dress = ['#c86a4a', '#a85a8a', '#d8a050'][hue % 3]
+  const glow = ctx.createRadialGradient(0, -16, 1, 0, -16, 20)
+  glow.addColorStop(0, 'rgba(255,200,140,0.2)')
+  glow.addColorStop(1, 'rgba(255,200,140,0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(-20, -36, 40, 40)
+  const sway = Math.sin(frame / 20 + hue) * 1
+  ctx.fillStyle = dress
+  ctx.beginPath()
+  ctx.moveTo(-5 + sway, 0)
+  ctx.lineTo(-3, -18)
+  ctx.lineTo(3, -18)
+  ctx.lineTo(5 + sway, 0)
+  ctx.closePath()
+  ctx.fill()
+  ctx.fillStyle = '#d8b090'
+  ctx.fillRect(-2, -24, 4, 5)
+  ctx.fillStyle = hue === 1 ? '#1a100c' : '#6a3a1a'
+  ctx.fillRect(-3, -25, 6, 2)
+  ctx.fillRect(2, -24, 2, 7)
+  ctx.fillStyle = '#e8c840'
+  ctx.fillRect(-1, -26, 2, 1)
+  ctx.restore()
+}
+
 export const METALS = [
   { name: 'bronze', body: '#c87a3a', hi: '#f0a868', dk: '#7a4418' },
   { name: 'tin', body: '#a8aeb8', hi: '#dce0e8', dk: '#6a707a' },
@@ -2274,12 +2439,7 @@ export function drawIngot(ctx, c, r, metal, frame) {
   for (let i = 0; i < 3; i++) {
     const t = (frame / 2 + i * 20 + c * 7) % 60
     ctx.fillStyle = `rgba(200,200,210,${0.25 * (1 - t / 60)})`
-    ctx.fillRect(
-      x - 3 + i * 3 + Math.sin((frame + i * 9) / 10),
-      y - 9 - t / 4,
-      2,
-      2,
-    )
+    ctx.fillRect(x - 3 + i * 3 + Math.sin((frame + i * 9) / 10), y - 9 - t / 4, 2, 2)
   }
   drawIngotBar(ctx, metal, x, y - 7)
   ctx.fillStyle = '#3a3634'
@@ -2287,8 +2447,7 @@ export function drawIngot(ctx, c, r, metal, frame) {
   ctx.fillStyle = '#56524e'
   ctx.fillRect(x - 7, y - 5, 14, 1)
   ctx.fillStyle = '#1e2a3a'
-  ctx.fillRect(x - 6, y - 4, 12, 2)
-}
+  ctx.fillRect(x - 6, y - 4, 12, 2) }
 
 export function drawLift(ctx, x, y, w, topY) {
   const anchor = topY - 20
@@ -2409,21 +2568,8 @@ export function drawGeyser(ctx, c, r, phaseT) {
     ctx.fillStyle = grad
     ctx.fillRect(x + 3, top, 10, h)
     ctx.fillStyle = 'rgba(255,200,90,0.8)'
-    for (let k = 0; k < 4; k++)
-      ctx.fillRect(
-        x + 2 + ((e * 3 + k * 5) % 12),
-        top - 2 - ((e + k * 3) % 5),
-        2,
-        2,
-      )
-    const glow = ctx.createRadialGradient(
-      x + 8,
-      top + h / 2,
-      2,
-      x + 8,
-      top + h / 2,
-      30,
-    )
+    for (let k = 0; k < 4; k++) ctx.fillRect(x + 2 + ((e * 3 + k * 5) % 12), top - 2 - ((e + k * 3) % 5), 2, 2)
+    const glow = ctx.createRadialGradient(x + 8, top + h / 2, 2, x + 8, top + h / 2, 30)
     glow.addColorStop(0, 'rgba(255,120,30,0.35)')
     glow.addColorStop(1, 'rgba(255,120,30,0)')
     ctx.fillStyle = glow
@@ -2433,9 +2579,9 @@ export function drawGeyser(ctx, c, r, phaseT) {
     ctx.fillStyle = `rgba(255,140,40,${0.3 + b * 0.5})`
     ctx.fillRect(x + 3, floor - 3, 10, 2)
     ctx.fillStyle = '#ffb040'
-    if (Math.floor(t / 4) % 2)
-      ctx.fillRect(x + 4 + ((t * 7) % 8), floor - 4 - (t % 6), 2, 2)
+    if (Math.floor(t / 4) % 2) ctx.fillRect(x + 4 + ((t * 7) % 8), floor - 4 - (t % 6), 2, 2)
   }
+  // the grate itself
   ctx.fillStyle = '#1a1416'
   ctx.fillRect(x + 2, floor - 2, 12, 2)
   ctx.fillStyle = '#4a3e3a'
@@ -2443,25 +2589,10 @@ export function drawGeyser(ctx, c, r, phaseT) {
   return top
 }
 
-export function drawForge(
-  ctx,
-  sprites,
-  c,
-  r,
-  frame,
-  delivered = [],
-  forged = false,
-) {
+export function drawForge(ctx, sprites, c, r, frame, delivered = [], forged = false) {
   const x = c * TILE,
     floor = (r + 1) * TILE
-  const glow = ctx.createRadialGradient(
-    x + 34,
-    floor - 10,
-    2,
-    x + 34,
-    floor - 10,
-    34,
-  )
+  const glow = ctx.createRadialGradient(x + 34, floor - 10, 2, x + 34, floor - 10, 34)
   glow.addColorStop(0, `rgba(255,120,30,${0.35 + 0.1 * Math.sin(frame / 7)})`)
   glow.addColorStop(1, 'rgba(255,120,30,0)')
   ctx.fillStyle = glow
@@ -2476,30 +2607,14 @@ export function drawForge(
   drawSprite(ctx, sprites.hephaestus, 'hammer', fr, x + 14, floor, false)
   if (fr === 2) {
     ctx.fillStyle = '#ffd060'
-    for (let k = 0; k < 5; k++)
-      ctx.fillRect(
-        x + 28 + ((frame + k * 7) % 10),
-        floor - 14 - ((k * 5 + frame) % 7),
-        1,
-        1,
-      )
+    for (let k = 0; k < 5; k++) ctx.fillRect(x + 28 + ((frame + k * 7) % 10), floor - 14 - ((k * 5 + frame) % 7), 1, 1)
   }
-  delivered.forEach((m, i) =>
-    drawIngotBar(
-      ctx,
-      m,
-      x + 6 + (i % 2) * 6,
-      floor - 2 - Math.floor(i / 2) * 4,
-    ),
-  )
+  delivered.forEach((m, i) => drawIngotBar(ctx, m, x + 6 + (i % 2) * 6, floor - 2 - Math.floor(i / 2) * 4))
   if (forged) {
     const sx = x + 36,
       sy = floor - 22
     const halo = ctx.createRadialGradient(sx, sy, 2, sx, sy, 20)
-    halo.addColorStop(
-      0,
-      `rgba(255,230,140,${0.45 + 0.15 * Math.sin(frame / 8)})`,
-    )
+    halo.addColorStop(0, `rgba(255,230,140,${0.45 + 0.15 * Math.sin(frame / 8)})`)
     halo.addColorStop(1, 'rgba(255,230,140,0)')
     ctx.fillStyle = halo
     ctx.fillRect(sx - 20, sy - 20, 40, 40)
@@ -2547,10 +2662,7 @@ export function drawSeed(ctx, c, r, frame) {
   const cx = c * TILE + 8,
     cy = r * TILE + 8 + bob
   const halo = ctx.createRadialGradient(cx, cy, 1, cx, cy, 8)
-  halo.addColorStop(
-    0,
-    `rgba(220,30,50,${0.35 + 0.15 * Math.sin(frame / 8 + c)})`,
-  )
+  halo.addColorStop(0, `rgba(220,30,50,${0.35 + 0.15 * Math.sin(frame / 8 + c)})`)
   halo.addColorStop(1, 'rgba(220,30,50,0)')
   ctx.fillStyle = halo
   ctx.fillRect(cx - 8, cy - 8, 16, 16)
@@ -2575,7 +2687,7 @@ export function drawObol(ctx, c, r, frame) {
   if (w > 2) {
     ctx.fillStyle = '#8a909a'
     ctx.fillRect(cx - 1, cy - 2, 2, 3)
-  }
+  } // the owl, in miniature
   if (Math.floor(frame / 18 + c) % 5 === 0) {
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(cx - w, cy - 3, 1, 1)
@@ -2590,7 +2702,7 @@ export function drawThrones(ctx, c, r, frame, offered = false) {
     bronze = '#8a6430',
     bronzeHi = '#c09048'
   ctx.fillStyle = ob
-  ctx.fillRect(x, y + 27, 48, 5)
+  ctx.fillRect(x, y + 27, 48, 5) 
   ctx.fillStyle = obHi
   ctx.fillRect(x, y + 27, 48, 1)
   ctx.fillStyle = ob
@@ -2617,18 +2729,8 @@ export function drawThrones(ctx, c, r, frame, offered = false) {
   ctx.fillStyle = bronzeHi
   ctx.fillRect(x + 19, y + 16, 10, 1)
   if (offered) {
-    const glow = ctx.createRadialGradient(
-      x + 24,
-      y + 14,
-      1,
-      x + 24,
-      y + 14,
-      22,
-    )
-    glow.addColorStop(
-      0,
-      `rgba(230,60,70,${0.45 + 0.15 * Math.sin(frame / 9)})`,
-    )
+    const glow = ctx.createRadialGradient(x + 24, y + 14, 1, x + 24, y + 14, 22)
+    glow.addColorStop(0, `rgba(230,60,70,${0.45 + 0.15 * Math.sin(frame / 9)})`)
     glow.addColorStop(1, 'rgba(230,60,70,0)')
     ctx.fillStyle = glow
     ctx.fillRect(x + 2, y - 8, 44, 44)
@@ -2659,15 +2761,8 @@ export function drawFerry(ctx, x, deckY, dir, sprites, frame, moving = false) {
   ctx.fillRect(lx, deckY - 16, dir > 0 ? 4 : -3, 1)
   const lan = lx + (dir > 0 ? 3 : -3)
   const flick = 0.6 + 0.25 * Math.sin(frame / 3) + 0.15 * Math.sin(frame / 7)
-  const glow = ctx.createRadialGradient(
-    lan,
-    deckY - 12,
-    1,
-    lan,
-    deckY - 12,
-    18,
-  )
-  glow.addColorStop(0, `rgba(160,220,170,${0.35 * flick})`) // a cold, corpse-light green
+  const glow = ctx.createRadialGradient(lan, deckY - 12, 1, lan, deckY - 12, 18)
+  glow.addColorStop(0, `rgba(160,220,170,${0.35 * flick})`) 
   glow.addColorStop(1, 'rgba(160,220,170,0)')
   ctx.fillStyle = glow
   ctx.fillRect(lan - 18, deckY - 30, 36, 36)
@@ -2675,9 +2770,7 @@ export function drawFerry(ctx, x, deckY, dir, sprites, frame, moving = false) {
   ctx.fillRect(lan - 1, deckY - 14, 2, 3)
   const sx = dir > 0 ? x + 10 : x + 38
   const anim = moving ? 'pole' : 'idle'
-  const fr =
-    Math.floor(frame / (moving ? 12 : 30)) %
-    sprites.charon.meta.animations[anim].frames
+  const fr = Math.floor(frame / (moving ? 12 : 30)) % sprites.charon.meta.animations[anim].frames
   drawSprite(ctx, sprites.charon, anim, fr, sx, deckY, dir < 0)
 }
 
@@ -2694,9 +2787,7 @@ export function drawCerberus(ctx, sprites, x, y, dir, anim, frame, postX) {
     const ly = y - 4 + (collarY - (y - 4)) * t + Math.sin(t * Math.PI) * 4
     ctx.fillRect(Math.round(lx), Math.round(ly), 2, 1)
   }
-  const fr =
-    Math.floor(frame / (anim === 'run' ? 5 : 20)) %
-    sprites.cerberus.meta.animations[anim].frames
+  const fr = Math.floor(frame / (anim === 'run' ? 5 : 20)) % sprites.cerberus.meta.animations[anim].frames
   drawSprite(ctx, sprites.cerberus, anim, fr, x, y, dir < 0)
 }
 
@@ -2733,40 +2824,18 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'eurydice':
       ctx.globalAlpha = 0.85
-      drawSprite(
-        ctx,
-        sprites.eurydice,
-        'drift',
-        Math.floor(frame / 12) % 4,
-        footX,
-        footY,
-        false,
-      )
+      drawSprite(ctx, sprites.eurydice, 'drift', Math.floor(frame / 12) % 4, footX, footY, false)
       ctx.globalAlpha = 1
       break
     case 'sisyphus': {
       const d = (e.dir ?? -1) < 0 ? -1 : 1
       const sx = e.c * TILE + TILE
-      drawSprite(
-        ctx,
-        sprites.sisyphus,
-        'push',
-        Math.floor(frame / 15) % 4,
-        sx - d * 4,
-        footY,
-        d < 0,
-      )
+      drawSprite(ctx, sprites.sisyphus, 'push', Math.floor(frame / 15) % 4, sx - d * 4, footY, d < 0)
       drawBoulder(ctx, sx + d * 9, footY - 7, 0)
       break
     }
     case 'wheel':
-      drawWheel(
-        ctx,
-        e.c * TILE + 2 * TILE,
-        (e.r + 1) * TILE - 2 * TILE,
-        frame * 0.03 * (e.dir ?? 1),
-        frame,
-      )
+      drawWheel(ctx, e.c * TILE + 2 * TILE, (e.r + 1) * TILE - 2 * TILE, frame * 0.03 * (e.dir ?? 1), frame)
       break
     case 'statue':
       drawStatue(ctx, sprites, e.c, e.r, e.variant ?? 0)
@@ -2774,24 +2843,10 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
     case 'sandals':
     case 'shield':
     case 'helm':
-      drawGift(
-        ctx,
-        e.type,
-        e.c * TILE + 8,
-        e.r * TILE + 9 + Math.sin(frame / 12 + e.c) * 1.2,
-        frame,
-      )
+      drawGift(ctx, e.type, e.c * TILE + 8, e.r * TILE + 9 + Math.sin(frame / 12 + e.c) * 1.2, frame)
       break
     case 'medusa':
-      drawMedusa(
-        ctx,
-        sprites,
-        e.c * TILE + TILE,
-        footY,
-        (e.dir ?? -1) < 0 ? -1 : 1,
-        'rest',
-        frame,
-      )
+      drawMedusa(ctx, sprites, e.c * TILE + TILE, footY, (e.dir ?? -1) < 0 ? -1 : 1, 'rest', frame)
       break
     case 'ingot':
       drawIngot(ctx, e.c, e.r, e.variant ?? 0, frame)
@@ -2808,6 +2863,29 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
     case 'spool':
       drawSpool(ctx, e.c, e.r, frame)
       break
+    case 'apple':
+      drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'pedestal':
+      drawPedestal(ctx, e.c, e.r, frame, 0)
+      break
+    case 'dial':
+      drawDial(ctx, e.c, e.r, e.variant ?? 0, STARLIGHT.lit, frame)
+      break
+    case 'bramble': {
+      const d = (e.dir ?? 1) < 0 ? -1 : 1
+      drawBramble(ctx, d > 0 ? e.c * TILE : (e.c + 1) * TILE, d, (e.r + 1) * TILE, 3 * TILE, frame)
+      break
+    }
+    case 'ladon':
+      drawLadon(ctx, e.c * TILE, 4 * TILE, (e.r - 10) * TILE, (e.r + 1) * TILE, frame)
+      break
+    case 'breath': {
+      const d = (e.dir ?? 1) < 0 ? -1 : 1
+      drawLadonHead(ctx, d > 0 ? e.c * TILE : (e.c + 1) * TILE, (e.r + 1) * TILE - 12, d, 'warn', frame)
+      drawBreath(ctx, d > 0 ? e.c * TILE + 10 : (e.c + 1) * TILE - 10, (e.r + 1) * TILE - 12, d, 3 * TILE, frame)
+      break
+    }
     case 'loom':
       drawLoom(ctx, e.c, e.r, frame, 0, 5, true)
       break
@@ -2839,14 +2917,7 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     }
     case 'charybdis':
-      drawSea(
-        ctx,
-        (e.r + 1) * TILE - 6,
-        frame,
-        [[e.c - 1, e.c + 1]],
-        { x: e.c * TILE + 8 },
-        'drain',
-      )
+      drawSea(ctx, (e.r + 1) * TILE - 6, frame, [[e.c - 1, e.c + 1]], { x: e.c * TILE + 8 }, 'drain')
       break
     case 'ship':
       drawShipDeck(ctx, e.c * TILE, (e.r + 1) * TILE, 8 * TILE, frame)
@@ -2880,26 +2951,10 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     }
     case 'maiden':
-      drawSprite(
-        ctx,
-        sprites.maiden,
-        'walk',
-        Math.floor(frame / 10) % 4,
-        e.c * TILE + TILE,
-        footY,
-        (e.dir ?? 1) < 0,
-      )
+      drawSprite(ctx, sprites.maiden, 'walk', Math.floor(frame / 10) % 4, e.c * TILE + TILE, footY, (e.dir ?? 1) < 0)
       break
     case 'minotaur':
-      drawSprite(
-        ctx,
-        sprites.minotaur,
-        'walk',
-        Math.floor(frame / 10) % 4,
-        e.c * TILE + TILE,
-        footY,
-        (e.dir ?? 1) < 0,
-      )
+      drawSprite(ctx, sprites.minotaur, 'walk', Math.floor(frame / 10) % 4, e.c * TILE + TILE, footY, (e.dir ?? 1) < 0)
       break
     case 'thrones':
       drawThrones(ctx, e.c, e.r, frame, false)
@@ -2908,39 +2963,14 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       drawFerry(ctx, e.c * TILE, footY, 1, sprites, frame, false)
       break
     case 'skeleton':
-      drawSprite(
-        ctx,
-        sprites.skeleton,
-        'walk',
-        Math.floor(frame / 8) % 4,
-        footX,
-        footY,
-        e.dir < 0,
-      )
+      drawSprite(ctx, sprites.skeleton, 'walk', Math.floor(frame / 8) % 4, footX, footY, e.dir < 0)
       break
     case 'shade':
-      drawSprite(
-        ctx,
-        sprites.shade,
-        'drift',
-        Math.floor(frame / 10) % 4,
-        footX,
-        footY,
-        false,
-      )
+      drawSprite(ctx, sprites.shade, 'drift', Math.floor(frame / 10) % 4, footX, footY, false)
       break
     case 'cerberus': {
       const cx = e.c * TILE + TILE
-      drawCerberus(
-        ctx,
-        sprites,
-        cx,
-        footY,
-        (e.dir ?? -1) < 0 ? -1 : 1,
-        'idle',
-        frame,
-        cx,
-      )
+      drawCerberus(ctx, sprites, cx, footY, (e.dir ?? -1) < 0 ? -1 : 1, 'idle', frame, cx)
       break
     }
   }
