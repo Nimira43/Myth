@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-## 1st December 2026
+## 3 December 2026
 
 ## Premise
 
@@ -151,7 +151,7 @@ A few beats worth adding:
 
 ## All levels at a glance
 
-Every level in play order, with where each stands as of 1 December 2026. The Greek zone is complete: all ten of its levels are built and playable. The other 32 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
+Every level in play order, with where each stands as of 3 December 2026. The Greek zone is complete, with all ten of its levels built and playable, and the Egyptian zone has begun with the Hall of Two Truths. The other 31 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -165,7 +165,7 @@ Every level in play order, with where each stands as of 1 December 2026. The Gre
 | 8 | Greek | The Strait of Scylla and Charybdis | Odysseus between the monsters | Built |
 | 9 | Greek | The Tapestry Hall of Arachne | Arachne and Athena | Built |
 | 10 | Greek | The Garden of the Hesperides | The golden apples, under Atlas | Built |
-| 11 | Egyptian | The Hall of Two Truths | The Weighing of the Heart | Planned |
+| 11 | Egyptian | The Hall of Two Truths | The Weighing of the Heart | Built |
 | 12 | Egyptian | The Night Barque of Ra | Ra's night journey and Apophis | Planned |
 | 13 | Egyptian | The Tomb of Osiris | Isis gathers the fourteen pieces | Planned |
 | 14 | Egyptian | The Pyramid of Unas | The king's climb to the stars | Planned |
@@ -221,7 +221,7 @@ Open question:
 
 ## Faithfulness notes
 
-The draft is strong and mostly true to its sources. These are the places where it drifts, given the aim of staying as close to the stories as possible. All of these fixes are now applied in Revised level entries, below. They're written from knowledge of the text; the Finnish Sun and Moon entry was checked against Crawford's translation of canto 49.
+The draft is mostly true to its sources. These are the places where it drifts, given the aim of staying as close to the stories as possible. All of these fixes are now applied in Revised level entries, below. They're written from knowledge of the texts; the Finnish Sun and Moon entry was checked against Crawford's translation of canto 49.
 
 | Level | Where it drifts | Suggested fix |
 | --- | --- | --- |
@@ -373,6 +373,15 @@ These replace the matching entries in the level outlines draft. Every other leve
 - This combines two episodes: the pike on the voyage to Pohjola (canto 40) and Louhi's eagle attack on the way home with the Sampo (canto 43). Keep the merger, but frame it as one voyage there and back.
 
 ### Egyptian
+
+**1. The Hall of Two Truths (the Weighing of the Heart)** *(built)*
+
+- **The myth:** the Book of the Dead, spell 125, as the Papyrus of Ani shows it. In the Hall of the Two Truths, before Osiris and the forty-two judges, Anubis weighs the dead man's heart against the feather of Ma'at. Thoth, ibis-headed scribe of the gods, records the verdict, and Ammit, the Devourer (crocodile's head, lion's forequarters, hippopotamus's hindquarters), waits for any heart heavier than the feather. The heart scarab laid on the mummy's breast (spell 30B) begs the heart not to bear witness against its owner. The level tells Ani the scribe's own judgement, so the name restored on this zone's first cartouche is his.
+- **The hall:** painted sandstone under a ceiling of yellow stars on blue (Nut's body), the forty-two judges seated along the frieze, oil lamps, hieroglyph pillars, lotus-painted ledges, and the gilded doors to the Field of Reeds at the back. Anubis kneels at the post of the great scale, steadying the plummet.
+- **Mechanics, as drafted:** Sally's weight sinks the pan she stands on, and the other rises. When she steps off, the beam swings back past level and back again. A stone cradle hangs beside each pan and rides with it but doesn't feel her weight, so stepping across to it near the bottom carries her up on the swing to the high ledges.
+- **Hazards, as drafted:** Ammit paces the floor beneath the scale and rushes to lunge at any pan that sinks too far. Two of Thoth's ibis-headed scribes, one on each high ledge, raise their reed pens and fire beams of ink-light across the upper hall in turn, until the beams meet the stone column the scale hangs from.
+- **Level goal:** three heart scarabs, one on each high ledge and one on the floor under Ammit's nose, laid on the right-hand pan by the heart.
+- **Ending:** the game's fifth cutscene. The beam settles level, heart and feather balanced. Ammit slinks away hungry. Thoth writes the verdict, and Ani's name glows in its cartouche, reed leaf, water, reed leaf and the seated scribe, as the gilded doors swing open on golden light and the reeds of the Field of Reeds. *Thoth wrote the verdict: Ani, true of voice. And the doors to the Field of Reeds stood open.*
 
 **3. The Tomb of Osiris (The Fourteen Pieces)**
 

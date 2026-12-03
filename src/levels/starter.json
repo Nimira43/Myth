@@ -1112,9 +1112,84 @@
         "setting": "storm",
         "intro": "In the Field of Ares, Jason sowed the dragon’s teeth, and armed men sprang from the furrows."
       }
+    ],
+    "egyptian": [
+      {
+        "name": "The Hall of Two Truths",
+        "setting": "temple",
+        "cutscene": "weighing",
+        "rev": 1,
+        "intro": "In the Hall of the Two Truths the dead stand before Osiris and the forty-two judges. Anubis weighs the heart against the feather of Ma'at; Thoth, scribe of the gods, writes down the verdict; and Ammit, Devourer of the Dead, waits for any heart heavier than the feather. This is the judgement of Ani the scribe, as his papyrus tells it. The grey water has washed the heart scarabs from his breast. Lay them by his heart, so that it will not speak against him.",
+        "tiles": [
+          "...............XX...............",
+          "...............XX...............",
+          "...............XX...............",
+          "...............XX...............",
+          "...............XX...............",
+          "...............XX...............",
+          "ZZZZ........................ZZZZ",
+          "................................",
+          "............G......G............",
+          "............G......G............",
+          "............G......G............",
+          "ZHZZZ.......G......G.......ZZZHZ",
+          ".H..........G......G..........H.",
+          ".H..........G......G..........H.",
+          ".H..........G......G..........H.",
+          ".H..........G......G..........H.",
+          ".H..........G......G..........H.",
+          ".H..........G......G..........H.",
+          "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 2,
+            "r": 10
+          },
+          {
+            "type": "scale",
+            "c": 15,
+            "r": 6
+          },
+          {
+            "type": "ammit",
+            "c": 14,
+            "r": 17
+          },
+          {
+            "type": "scribe",
+            "c": 3,
+            "r": 5,
+            "dir": 1
+          },
+          {
+            "type": "scribe",
+            "c": 28,
+            "r": 5,
+            "dir": -1
+          },
+          {
+            "type": "scarab",
+            "c": 1,
+            "r": 5
+          },
+          {
+            "type": "scarab",
+            "c": 30,
+            "r": 5
+          },
+          {
+            "type": "scarab",
+            "c": 18,
+            "r": 17
+          }
+        ]
+      }
     ]
   },
-  "starterVersion": 13,
+  "starterVersion": 14,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

@@ -1,0 +1,221 @@
+import { TILE } from '../config.js'
+import { drawSprite } from '../sprites.js'
+import { drawExit } from './exits.js'
+import { GEYSER, drawForge, drawGear, drawGeyser, drawGong, drawIngot, drawLift } from './forge.js'
+import {
+  STARLIGHT,
+  drawApple,
+  drawBramble,
+  drawBreath,
+  drawDial,
+  drawLadon,
+  drawLadonHead,
+  drawPedestal,
+} from './garden.js'
+import { drawGift, drawMedusa, drawStatue } from './gorgons.js'
+import { drawLabrys, drawTorch } from './labyrinth.js'
+import { drawOar, drawRope, drawScyllaCave, drawSea, drawShipDeck, drawSiren, drawWax } from './strait.js'
+import { drawLoom, drawShuttle, drawSpider, drawSpool } from './tapestry.js'
+import { drawBoulder, drawFruit, drawTantalus, drawWheel } from './tartarus.js'
+import { drawAmmit, drawAnubis, drawScale, drawScarab, drawScribe, scaleGeometry } from './temple.js'
+import { drawCerberus, drawFerry, drawObol, drawRelic, drawSeed, drawThrones } from './underworld.js'
+
+export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
+  const footX = e.c * TILE + TILE / 2
+  const footY = (e.r + 1) * TILE
+  switch (e.type) {
+    case 'spawn':
+      drawSprite(ctx, sprites.sally, 'idle', 0, footX, footY, false)
+      break
+    case 'exit':
+      drawExit(ctx, e.c, e.r, zone, true, frame, e.style)
+      break
+    case 'relic':
+      drawRelic(ctx, e.c, e.r, frame)
+      break
+    case 'seed':
+      drawSeed(ctx, e.c, e.r, frame)
+      break
+    case 'obol':
+      drawObol(ctx, e.c, e.r, frame)
+      break
+    case 'labrys':
+      drawLabrys(ctx, e.c, e.r, frame)
+      break
+    case 'torch':
+      drawTorch(ctx, e.c, e.r, frame)
+      break
+    case 'fruit':
+      drawFruit(ctx, e.c * TILE + 8, e.r * TILE + 9, frame)
+      break
+    case 'tantalus':
+      drawTantalus(ctx, sprites, e.c, e.r, frame)
+      break
+    case 'eurydice':
+      ctx.globalAlpha = 0.85
+      drawSprite(ctx, sprites.eurydice, 'drift', Math.floor(frame / 12) % 4, footX, footY, false)
+      ctx.globalAlpha = 1
+      break
+    case 'sisyphus': {
+      const d = (e.dir ?? -1) < 0 ? -1 : 1
+      const sx = e.c * TILE + TILE
+      drawSprite(ctx, sprites.sisyphus, 'push', Math.floor(frame / 15) % 4, sx - d * 4, footY, d < 0)
+      drawBoulder(ctx, sx + d * 9, footY - 7, 0)
+      break
+    }
+    case 'wheel':
+      drawWheel(ctx, e.c * TILE + 2 * TILE, (e.r + 1) * TILE - 2 * TILE, frame * 0.03 * (e.dir ?? 1), frame)
+      break
+    case 'statue':
+      drawStatue(ctx, sprites, e.c, e.r, e.variant ?? 0)
+      break
+    case 'sandals':
+    case 'shield':
+    case 'helm':
+      drawGift(ctx, e.type, e.c * TILE + 8, e.r * TILE + 9 + Math.sin(frame / 12 + e.c) * 1.2, frame)
+      break
+    case 'medusa':
+      drawMedusa(ctx, sprites, e.c * TILE + TILE, footY, (e.dir ?? -1) < 0 ? -1 : 1, 'rest', frame)
+      break
+    case 'ingot':
+      drawIngot(ctx, e.c, e.r, e.variant ?? 0, frame)
+      break
+    case 'rope':
+      drawRope(ctx, e.c, e.r, frame)
+      break
+    case 'wax':
+      drawWax(ctx, e.c, e.r, frame)
+      break
+    case 'oar':
+      drawOar(ctx, e.c, e.r, frame)
+      break
+    case 'spool':
+      drawSpool(ctx, e.c, e.r, frame)
+      break
+    case 'apple':
+      drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'scarab':
+      drawScarab(ctx, e.c, e.r, frame)
+      break
+    case 'scale':
+      drawScale(ctx, scaleGeometry(e.c, e.r), 0, frame, 0)
+      drawAnubis(ctx, e.c * TILE + TILE - 12, 288, frame)
+      break
+    case 'ammit':
+      drawAmmit(ctx, e.c * TILE + 24, (e.r + 1) * TILE, 1, 0, frame)
+      break
+    case 'scribe': {
+      const d = (e.dir ?? 1) < 0 ? -1 : 1
+      drawScribe(ctx, e.c * TILE + 8, (e.r + 1) * TILE, d, 'warn', frame)
+      break
+    }
+    case 'pedestal':
+      drawPedestal(ctx, e.c, e.r, frame, 0)
+      break
+    case 'dial':
+      drawDial(ctx, e.c, e.r, e.variant ?? 0, STARLIGHT.lit, frame)
+      break
+    case 'bramble': {
+      const d = (e.dir ?? 1) < 0 ? -1 : 1
+      drawBramble(ctx, d > 0 ? e.c * TILE : (e.c + 1) * TILE, d, (e.r + 1) * TILE, 3 * TILE, frame)
+      break
+    }
+    case 'ladon':
+      drawLadon(ctx, e.c * TILE, 4 * TILE, (e.r - 10) * TILE, (e.r + 1) * TILE, frame)
+      break
+    case 'breath': {
+      const d = (e.dir ?? 1) < 0 ? -1 : 1
+      drawLadonHead(ctx, d > 0 ? e.c * TILE : (e.c + 1) * TILE, (e.r + 1) * TILE - 12, d, 'warn', frame)
+      drawBreath(ctx, d > 0 ? e.c * TILE + 10 : (e.c + 1) * TILE - 10, (e.r + 1) * TILE - 12, d, 3 * TILE, frame)
+      break
+    }
+    case 'loom':
+      drawLoom(ctx, e.c, e.r, frame, 0, 5, true)
+      break
+    case 'spider': {
+      const x = e.c * TILE + 8,
+        y = (e.r + 1) * TILE - 6
+      drawSpider(ctx, x, 0, y, frame, 'hang')
+      break
+    }
+    case 'shuttle': {
+      const len = (4 + 2 * (e.variant ?? 0)) * TILE
+      const minX = e.c * TILE + 8,
+        maxX = minX + len - TILE
+      drawShuttle(ctx, minX, (e.r + 1) * TILE - 7, 1, minX, maxX, frame)
+      break
+    }
+    case 'siren':
+      drawSiren(ctx, e.c, e.r, frame, e.dir ?? 1, true)
+      break
+    case 'scylla':
+      drawScyllaCave(ctx, e.c, e.r, frame)
+      break
+    case 'head': {
+      ctx.fillStyle = 'rgba(200,60,40,0.5)'
+      ctx.fillRect(e.c * TILE + 4, e.r * TILE + 4, 8, 8)
+      ctx.fillStyle = '#e8e4d8'
+      ctx.fillRect(e.c * TILE + 5, e.r * TILE + 7, 6, 1)
+      ctx.fillRect(e.c * TILE + 5, e.r * TILE + 9, 6, 1)
+      break
+    }
+    case 'charybdis':
+      drawSea(ctx, (e.r + 1) * TILE - 6, frame, [[e.c - 1, e.c + 1]], { x: e.c * TILE + 8 }, 'drain')
+      break
+    case 'ship':
+      drawShipDeck(ctx, e.c * TILE, (e.r + 1) * TILE, 8 * TILE, frame)
+      break
+    case 'forge':
+      drawForge(ctx, sprites, e.c, e.r, frame, [], false)
+      break
+    case 'gong':
+      drawGong(ctx, e.c, e.r, frame, 0)
+      break
+    case 'geyser':
+      drawGeyser(ctx, e.c, e.r, (frame + (e.variant ?? 0) * 65) % GEYSER.cycle)
+      break
+    case 'lift': {
+      const top = (e.r + 1) * TILE - (3 + (e.variant ?? 0)) * TILE
+      drawLift(ctx, e.c * TILE, (e.r + 1) * TILE, 32, top)
+      break
+    }
+    case 'gear': {
+      const R = 32 + 8 * (e.variant ?? 0),
+        cx = e.c * TILE + 8,
+        cy = (e.r + 1) * TILE
+      const a = frame * 0.012
+      const gs = [0, 1, 2, 3].map((k) => {
+        const aa = a + (k * Math.PI) / 2
+        const px = cx + Math.cos(aa) * R,
+          py = cy + Math.sin(aa) * R
+        return { pinX: px, pinY: py, x: px - 11, y: py, w: 22 }
+      })
+      drawGear(ctx, cx, cy, R, a, gs)
+      break
+    }
+    case 'maiden':
+      drawSprite(ctx, sprites.maiden, 'walk', Math.floor(frame / 10) % 4, e.c * TILE + TILE, footY, (e.dir ?? 1) < 0)
+      break
+    case 'minotaur':
+      drawSprite(ctx, sprites.minotaur, 'walk', Math.floor(frame / 10) % 4, e.c * TILE + TILE, footY, (e.dir ?? 1) < 0)
+      break
+    case 'thrones':
+      drawThrones(ctx, e.c, e.r, frame, false)
+      break
+    case 'ferry':
+      drawFerry(ctx, e.c * TILE, footY, 1, sprites, frame, false)
+      break
+    case 'skeleton':
+      drawSprite(ctx, sprites.skeleton, 'walk', Math.floor(frame / 8) % 4, footX, footY, e.dir < 0)
+      break
+    case 'shade':
+      drawSprite(ctx, sprites.shade, 'drift', Math.floor(frame / 10) % 4, footX, footY, false)
+      break
+    case 'cerberus': {
+      const cx = e.c * TILE + TILE
+      drawCerberus(ctx, sprites, cx, footY, (e.dir ?? -1) < 0 ? -1 : 1, 'idle', frame, cx)
+      break
+    }
+  }
+}

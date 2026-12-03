@@ -108,7 +108,7 @@ export class Editor {
     for (const et of ENTITY_TYPES) {
       groupsE[et.group] ??= section(et.group)
       const [w, h] = et.size
-      const scale = Math.max(1, w / 2, h / 2.25)
+      const scale = Math.max(1, w / 2, h / 2.25) 
       const cv = this.swatchCanvas(32, 36, (g) => {
         g.save()
         g.translate(16, 34)
@@ -356,6 +356,7 @@ export class Editor {
       'oar',
       'spool',
       'apple',
+      'scarab',
       'wax',
       'statue',
       'torch',
@@ -375,6 +376,7 @@ export class Editor {
       'shuttle',
       'breath',
       'bramble',
+      'scribe',
       'sisyphus',
       'wheel',
       'ferry',
@@ -434,6 +436,7 @@ export class Editor {
     e.preventDefault()
 
     if (e.altKey || e.button === 1) {
+      // eyedropper
       const code = getTile(this.level, cell.c, cell.r)
       if (code !== EMPTY) this.select({ kind: 'tile', code })
       return
@@ -548,8 +551,9 @@ export class Editor {
 
   exitStyleFor(setting) {
     return (
-      { underworld: 'gates', labyrinth: 'minoan', ascent: 'cave', loom: 'temple', garden: 'temple' }[setting] ??
-      'temple'
+      { underworld: 'gates', labyrinth: 'minoan', ascent: 'cave', loom: 'temple', garden: 'temple', temple: 'temple' }[
+        setting
+      ] ?? 'temple'
     )
   }
 
@@ -640,7 +644,8 @@ export class Editor {
       if (en.type === 'geyser') note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
       if (en.type === 'head' || en.type === 'spider') note = ` (timing ${(en.variant ?? 0) + 1} of 4)`
       if (en.type === 'dial') note = (en.variant ?? 0) ? ' (gold starlight)' : ' (silver starlight)'
-      if (en.type === 'breath' || en.type === 'bramble') note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
+      if (en.type === 'breath' || en.type === 'bramble' || en.type === 'scribe')
+        note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
       if (en.type === 'shuttle') note = ` (track ${4 + 2 * (en.variant ?? 0)} tiles)`
       if (en.type === 'siren') note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
       if (en.type === 'maiden') note = (en.dir ?? 1) < 0 ? ' (facing left)' : ' (facing right)'
@@ -658,7 +663,7 @@ export class Editor {
   }
 
   tick() {
-    const mode = ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden'].includes(this.level.setting)
+    const mode = ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden', 'temple'].includes(this.level.setting)
       ? this.level.setting
       : 'storm'
     if (this.weather.mode !== mode) this.weather = createWeather(3, mode)

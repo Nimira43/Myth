@@ -1,0 +1,442 @@
+import { HUD_H, ROWS, TILE, VIEW_H, VIEW_W } from '../config.js'
+import {
+  ATLAS,
+  GEYSER,
+  METALS,
+  SEA,
+  drawAaruDoors,
+  drawAmmit,
+  drawAnubis,
+  drawApple,
+  drawAppleAt,
+  drawBackdrop,
+  drawBandRun,
+  drawBoulder,
+  drawBramble,
+  drawBreath,
+  drawCerberus,
+  drawDarkness,
+  drawDial,
+  drawExit,
+  drawFerry,
+  drawForge,
+  drawFruit,
+  drawGaze,
+  drawGear,
+  drawGeyser,
+  drawGift,
+  drawGong,
+  drawIngot,
+  drawInkBeam,
+  drawLabrys,
+  drawLadon,
+  drawLift,
+  drawLoom,
+  drawLoomWindowFlash,
+  drawMedusa,
+  drawOar,
+  drawOarCarried,
+  drawOarOnDeck,
+  drawObol,
+  drawPedestal,
+  drawRelic,
+  drawRope,
+  drawRopeCoil,
+  drawScale,
+  drawScarab,
+  drawScarabAt,
+  drawScribe,
+  drawScyllaCave,
+  drawScyllaHead,
+  drawSea,
+  drawSeed,
+  drawShipDeck,
+  drawShuttle,
+  drawSiren,
+  drawSpider,
+  drawSpool,
+  drawSpoolAt,
+  drawStarlightRun,
+  drawStatue,
+  drawTantalus,
+  drawThrones,
+  drawTiles,
+  drawTorch,
+  drawTreeCrown,
+  drawWax,
+  drawWeatherBack,
+  drawWeatherFront,
+  drawWheel,
+  seaPhase,
+} from '../render.js'
+import { drawSprite, frameAt } from '../sprites.js'
+import { ARA, BOULDER, BREATH_LEN, GIFTS, HES, LIGHT, MAIDEN, MEDUSA, ODY, WGH } from './constants.js'
+import { wrap, banner } from './ui.js'
+
+export const drawMethods = {
+  draw(ctx) {
+    const f = this.frame
+    const at = this.tick % ATLAS.every
+    const shaking = this.setting === 'garden' && at >= ATLAS.every - ATLAS.shake && this.status === 'playing'
+    if (shaking) {
+      const k = Math.sin(((at - (ATLAS.every - ATLAS.shake)) / ATLAS.shake) * Math.PI)
+      ctx.save()
+      ctx.translate(Math.round((Math.random() - 0.5) * 3 * k), Math.round((Math.random() - 0.5) * 3 * k))
+    }
+    drawBackdrop(ctx, this.zone, this.setting)
+    if (this.scene && this.scene.kind === 'weighing' && this.scene.t >= WGH.doors)
+      drawAaruDoors(ctx, Math.min(1, (this.scene.t - WGH.doors) / 90), f)
+    drawWeatherBack(ctx, this.weather)
+    if (this.setting === 'loom') drawLoomWindowFlash(ctx, this.weather.flash)
+    if (this.ladon)
+      drawTreeCrown(ctx, this.ladon.x, this.ladon.w, this.ladon.yTop, this.ladon.yBase, (ROWS - 2) * TILE, f)
+    drawTiles(ctx, { tiles: this.tilesNoBands }, f, this.crumble)
+    for (const b of this.bands) drawBandRun(ctx, b.c0, b.c1, b.r, b.hits, b.snapT, f)
+    for (const sr of this.starRuns) drawStarlightRun(ctx, sr.c0, sr.c1, sr.r, sr.group, this.starLit[sr.group], f)
+    if (this.thrones) drawThrones(ctx, this.thrones.c, this.thrones.r, f, this.offered)
+    if (this.exit) drawExit(ctx, this.exit.c, this.exit.r, this.zone, this.exitOpen, f, this.exit.style)
+    for (const t of this.torches) drawTorch(ctx, t.c, t.r, f)
+    const odyScene = this.scene && this.scene.kind === 'odysseus'
+    const araScene = this.scene && this.scene.kind === 'arachne'
+    const hesScene = this.scene && this.scene.kind === 'hesperides'
+    const wghScene = this.scene && this.scene.kind === 'weighing'
+    if (this.scale) {
+      drawScale(ctx, this.scale.G, this.scale.tilt, f, this.scarabLaid, (ROWS - 2) * TILE)
+      drawAnubis(ctx, this.scale.G.px - 16, (ROWS - 2) * TILE, f)
+    }
+    for (const sb of this.scarabs) if (!sb.got) drawScarab(ctx, sb.c, sb.r, f)
+    for (const sc of this.scribes) {
+      drawScribe(ctx, sc.x, sc.base, sc.dir, wghScene ? 'idle' : sc.state, f)
+      if (sc.state === 'fire' && !wghScene) drawInkBeam(ctx, sc.x0, sc.x1, sc.y, f)
+    }
+    if (this.ammit) {
+      const fade = wghScene ? Math.max(0, 1 - Math.max(0, this.scene.t - WGH.slink) / 60) : 1
+      if (fade > 0) {
+        ctx.save()
+        ctx.globalAlpha = fade
+        drawAmmit(
+          ctx,
+          this.ammit.x + (wghScene ? -Math.max(0, this.scene.t - WGH.slink) * 0.6 : 0),
+          this.ammit.y,
+          wghScene && this.scene.t > WGH.slink ? -1 : this.ammit.dir,
+          this.ammit.lunge,
+          f,
+        )
+        ctx.restore()
+      }
+    }
+    if (this.ladon) {
+      const quiet = hesScene && this.scene.t >= HES.dark
+      drawLadon(
+        ctx,
+        this.ladon.x,
+        this.ladon.w,
+        this.ladon.yTop,
+        this.ladon.yBase,
+        f,
+        quiet ? [] : this.breaths.map((b) => ({ x: b.x, y: b.y, dir: b.dir, state: b.state })),
+      )
+      if (!quiet)
+        for (const b of this.breaths)
+          if (b.state === 'breathe') drawBreath(ctx, b.x + b.dir * 10, b.y, b.dir, BREATH_LEN - 10, f)
+    }
+    for (const d of this.dials) drawDial(ctx, d.c, d.r, d.group, this.starLit[d.group], f)
+    for (const br of this.brambles) drawBramble(ctx, br.x0, br.dir, br.y, br.len, f)
+    if (this.pedestal && !(hesScene && this.scene.t >= HES.dark))
+      drawPedestal(ctx, this.pedestal.c, this.pedestal.r, f, this.appleLaid)
+    for (const ap of this.apples) if (!ap.got && !hesScene) drawApple(ctx, ap.c, ap.r, f)
+    if (this.loom && !(araScene && this.scene.t >= ARA.dark))
+      drawLoom(ctx, this.loom.c, this.loom.r, f, this.spoolLaid, this.spools.length, true)
+    for (const sp of this.spools) if (!sp.got) drawSpool(ctx, sp.c, sp.r, f)
+    if (!(araScene && this.scene.t >= ARA.dark)) {
+      for (const sh of this.shuttles) drawShuttle(ctx, sh.x, sh.y, sh.dir, sh.minX, sh.maxX, f)
+      for (const sp of this.spiders) drawSpider(ctx, sp.x, 0, sp.y, f, sp.phaseName)
+    }
+    if (this.cave) drawScyllaCave(ctx, this.cave.c, this.cave.r, f)
+    for (const sn of this.sirens) drawSiren(ctx, sn.c, sn.r, f, sn.dir, true)
+    if (this.ship && !(odyScene && this.scene.t >= ODY.dark)) {
+      drawShipDeck(
+        ctx,
+        this.ship.x,
+        this.ship.y,
+        this.ship.w,
+        f,
+        this.cargo === 'rope' ? this.ropeTied : 0,
+        this.cargo === 'rope' ? this.ropes.length : 0,
+      )
+      if (this.cargo === 'oar')
+        for (let k = 0; k < this.ropeTied; k++)
+          drawOarOnDeck(ctx, this.ship.x + 14 + k * 3, this.ship.y - 2 - k, this.ship.w - 34)
+    }
+    for (const rp of this.ropes) if (!rp.got) (rp.kind === 'oar' ? drawOar : drawRope)(ctx, rp.c, rp.r, f)
+    for (const wx of this.waxes) if (!wx.got) drawWax(ctx, wx.c, wx.r, f)
+    for (const g of this.gears) drawGear(ctx, g.cx, g.cy, g.R, g.angle, g.gondolas)
+    for (const L of this.lifts) drawLift(ctx, L.x, L.y, L.w, L.top)
+    for (const g of this.gongs) drawGong(ctx, g.c, g.r, f, g.swing)
+    for (const gy of this.geysers) drawGeyser(ctx, gy.c, gy.r, (this.tick + gy.phase) % GEYSER.cycle)
+    for (const ig of this.ingots) if (!ig.got) drawIngot(ctx, ig.c, ig.r, ig.metal, f)
+    if (this.forge) drawForge(ctx, this.sprites, this.forge.c, this.forge.r, f, this.delivered, this.forged)
+    for (const m of this.maidens) {
+      const thrust = m.state === 'thrust'
+      const fr = thrust
+        ? Math.min(2, Math.floor(((MAIDEN.thrust - m.timer) / MAIDEN.thrust) * 3))
+        : Math.floor(m.t / 12) % 4
+      drawSprite(ctx, this.sprites.maiden, thrust ? 'thrust' : 'walk', fr, m.x, m.y, m.dir < 0)
+    }
+    for (const it of this.items) {
+      if (it.got) continue
+      if (it.type === 'relic') drawRelic(ctx, it.c, it.r, f)
+      else if (it.type === 'seed') drawSeed(ctx, it.c, it.r, f)
+      else if (it.type === 'labrys') drawLabrys(ctx, it.c, it.r, f)
+      else if (GIFTS.includes(it.type))
+        drawGift(ctx, it.type, it.c * TILE + 8, it.r * TILE + 9 + Math.sin(f / 12 + it.c) * 1.2, f)
+      else drawObol(ctx, it.c, it.r, f)
+    }
+    for (const st of this.statues) drawStatue(ctx, this.sprites, st.c, st.r, st.variant ?? 0)
+    for (const m of this.medusas) {
+      drawMedusa(ctx, this.sprites, m.x, m.y, m.dir, m.state, m.t)
+      if (m.state !== 'rest' && this.status !== 'cutscene') {
+        const e = this.medusaEye(m)
+        drawGaze(ctx, e.x, e.y, m.dir, MEDUSA.range, m.state === 'gaze' ? 1 : 0.35 * (1 - m.timer / MEDUSA.wake), f)
+      }
+    }
+    for (const t of this.tantali) drawTantalus(ctx, this.sprites, t.c, t.r, f)
+    for (const fr of this.fruits) if (!fr.got) drawFruit(ctx, fr.x, fr.y, f)
+    for (const w of this.wheels) drawWheel(ctx, w.cx, w.cy, w.angle, f)
+    for (const sy of this.sisyphi) {
+      const pushing = sy.state === 'push'
+      drawSprite(
+        ctx,
+        this.sprites.sisyphus,
+        pushing ? 'push' : 'despair',
+        pushing ? Math.floor(sy.t / 15) % 4 : 0,
+        sy.x - sy.dir * 4,
+        sy.y,
+        sy.dir < 0,
+      )
+      if (pushing) drawBoulder(ctx, sy.x + sy.dir * 10, sy.y - BOULDER.r, sy.t * 0.02 * sy.dir)
+      if (sy.boulder) drawBoulder(ctx, sy.boulder.x, sy.boulder.y, sy.boulder.angle)
+    }
+    for (const fy of this.ferries) drawFerry(ctx, fy.x, fy.deckY, fy.dir, this.sprites, f, fy.vx !== 0)
+    for (const cb of this.cerberi) {
+      const anim = cb.state === 'lunge' ? 'run' : cb.state === 'return' ? 'run' : cb.state === 'rest' ? 'rest' : 'idle'
+      drawCerberus(ctx, this.sprites, cb.x, cb.y, cb.dir, anim, f, cb.post)
+    }
+    for (const s of this.skeletons) {
+      drawSprite(ctx, this.sprites.skeleton, 'walk', frameAt(this.sprites.skeleton, 'walk', s.t), s.x, s.y, s.dir < 0)
+    }
+    for (const m of this.minotaurs) {
+      const anim = m.state === 'patrol' ? 'walk' : m.state
+      drawSprite(ctx, this.sprites.minotaur, anim, frameAt(this.sprites.minotaur, anim, m.t), m.x, m.y, m.dir < 0)
+    }
+    this.drawHero(ctx)
+    if (this.scarabCarried && this.status === 'playing') {
+      for (let k = 0; k < this.scarabCarried; k++)
+        drawScarabAt(ctx, this.hero.x - this.hero.dir * 5 + k * 4 - 4, this.hero.y - 13 - (k % 2) * 3)
+    }
+    if (this.appleCarried && this.status === 'playing') {
+      for (let k = 0; k < this.appleCarried; k++)
+        drawAppleAt(ctx, this.hero.x - this.hero.dir * 5 + k * 3 - 3, this.hero.y - 13 - (k % 2) * 3)
+    }
+    if (this.spoolCarried && this.status === 'playing') {
+      for (let k = 0; k < Math.min(this.spoolCarried, 3); k++)
+        drawSpoolAt(ctx, this.hero.x - this.hero.dir * 6, this.hero.y - 12 - k * 5, f)
+    }
+    if (this.ropeCarried && this.status === 'playing') {
+      if (this.cargo === 'oar') drawOarCarried(ctx, this.hero.x, this.hero.y - 20, this.hero.dir, this.ropeCarried)
+      else drawRopeCoil(ctx, this.hero.x - this.hero.dir * 4, this.hero.y - 16)
+    }
+    if (this.charybdis) {
+      const calm = odyScene && this.scene.t >= ODY.dark
+      const cx = this.charybdis.c * TILE + 8
+      drawSea(
+        ctx,
+        calm ? SEA.mid : this.seaY,
+        f,
+        this.seaCols,
+        calm ? null : { x: cx },
+        calm ? null : seaPhase(this.tick),
+      )
+    }
+    if (this.cave && !(odyScene && this.scene.t >= ODY.dark)) {
+      this.heads.forEach((hd, i) => drawScyllaHead(ctx, hd.anchor, hd.pos ?? hd.anchor, hd.gape, f, i))
+    }
+    if (this.songOn && this.status === 'playing') {
+      const h = this.hero
+      let sn = null
+      for (const s2 of this.sirens) if (!sn || Math.abs(s2.x - h.x) < Math.abs(sn.x - h.x)) sn = s2
+      const sx = sn.x,
+        sy = sn.y,
+        hx = h.x,
+        hy = h.y - 18
+      for (let strand = 0; strand < 2; strand++) {
+        for (let k = 0; k < 40; k++) {
+          const u = (k / 40 + f / 160 + strand * 0.5) % 1
+          const x = hx + (sx - hx) * u,
+            y = hy + (sy - hy) * u + Math.sin(u * 12 + f / 8 + strand * 3) * 4
+          ctx.fillStyle = `rgba(220,180,255,${0.55 * Math.sin(u * Math.PI)})`
+          ctx.fillRect(Math.round(x), Math.round(y), 2, 1)
+        }
+      }
+    }
+    for (const s of this.shades) {
+      drawSprite(
+        ctx,
+        this.sprites.shade,
+        'drift',
+        frameAt(this.sprites.shade, 'drift', s.t),
+        s.x,
+        s.y,
+        this.hero.x < s.x,
+      )
+    }
+    if (this.eury) {
+      ctx.globalAlpha = 0.8 * (1 - this.eury.fade)
+      drawSprite(
+        ctx,
+        this.sprites.eurydice,
+        'drift',
+        frameAt(this.sprites.eurydice, 'drift', this.eury.t),
+        this.eury.x,
+        this.eury.y,
+        this.eury.x > this.hero.x,
+      )
+      ctx.globalAlpha = 1
+    }
+    if (this.setting === 'labyrinth') this.drawLabyrinthLight(ctx)
+    if (this.setting === 'ascent') {
+      const lights = [{ x: this.hero.x, y: this.hero.y - 16, r: LIGHT.ascentSally }]
+      if (this.eury && this.eury.fade < 1)
+        lights.push({ x: this.eury.x, y: this.eury.y - 16, r: LIGHT.eurydice * (1 - this.eury.fade) + 1 })
+      if (this.exit) lights.push({ x: this.exit.c * TILE + TILE, y: this.exit.r * TILE, r: LIGHT.daylight })
+      for (const t of this.torches) lights.push({ x: t.c * TILE + 8, y: t.r * TILE + 4, r: LIGHT.torch, warm: true })
+      drawDarkness(ctx, lights, 0.9)
+    }
+    drawWeatherFront(ctx, this.weather)
+    if (shaking) ctx.restore()
+    this.drawHud(ctx)
+
+    if (this.status === 'cutscene' || (this.status === 'won' && this.scene)) this.drawScene(ctx)
+    if (this.intro) {
+      this.drawIntro(ctx)
+      return
+    }
+    if (this.status === 'dead') {
+      ctx.fillStyle = `rgba(120,10,10,${0.4 * Math.abs(Math.sin(this.timer / 6))})`
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H)
+      banner(ctx, 'You have perished', '#c86a5a')
+    }
+    if (this.status === 'lost' && this.timer > 30) banner(ctx, 'Eurydice is lost', '#a8b4c4')
+    if (this.status === 'stone' && this.timer > 30) banner(ctx, 'Turned to stone', '#a8a49c')
+    if (this.status === 'won') {
+      ctx.fillStyle = 'rgba(0,0,0,0.45)'
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H)
+      banner(ctx, 'The tale is remembered', this.zone.accent, 'ENTER TO PLAY AGAIN  ·  ESC FOR THE EDITOR')
+    }
+  },
+
+  drawIntro(ctx) {
+    const a = Math.min(1, this.intro.t / 30)
+    ctx.fillStyle = `rgba(3,2,5,${0.82 * a})`
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H)
+    ctx.globalAlpha = a
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'top'
+    ctx.fillStyle = this.zone.accent
+    ctx.font = '14px Almendra, serif'
+    ctx.fillText(this.zone.name.toUpperCase(), VIEW_W / 2, 70)
+    ctx.font = '30px Almendra, serif'
+    ctx.fillStyle = '#e8dcc0'
+    ctx.fillText(this.source.name, VIEW_W / 2, 90)
+    ctx.fillStyle = this.zone.accent
+    ctx.fillRect(VIEW_W / 2 - 60, 132, 120, 1)
+    if (this.source.intro) {
+      ctx.font = 'italic 15px Almendra, serif'
+      ctx.fillStyle = '#b8ae98'
+      wrap(ctx, this.source.intro, VIEW_W / 2, 146, 400, 19)
+    }
+    ctx.font = '16px VT323, monospace'
+    ctx.fillStyle = '#7d7486'
+    ctx.fillText(
+      'QAOP / ARROWS MOVE  ·  SPACE JUMP  ·  SHIFT SHIELD  ·  R RESTART  ·  ESC EDITOR',
+      VIEW_W / 2,
+      VIEW_H - 46,
+    )
+    if (this.intro.t > 20 && Math.floor(this.frame / 30) % 2) ctx.fillText('PRESS ANY KEY', VIEW_W / 2, VIEW_H - 28)
+    ctx.globalAlpha = 1
+  },
+
+  drawHud(ctx) {
+    const y = VIEW_H
+    ctx.fillStyle = '#08070a'
+    ctx.fillRect(0, y, VIEW_W, HUD_H)
+    ctx.fillStyle = this.zone.accent
+    ctx.globalAlpha = 0.6
+    ctx.fillRect(0, y, VIEW_W, 1)
+    ctx.globalAlpha = 1
+    ctx.textBaseline = 'top'
+    ctx.textAlign = 'left'
+    ctx.font = '13px Almendra, serif'
+    ctx.fillStyle = this.zone.accent
+    ctx.fillText(this.zone.name, 6, y + 2)
+    ctx.font = '16px VT323, monospace'
+    ctx.fillStyle = '#cfc6b2'
+    ctx.fillText(this.source.name, 6, y + 16)
+
+    const c = this.collected
+    const counters = []
+    if (c.relicsTotal) counters.push(`RELICS ${c.relics}/${c.relicsTotal}`)
+    if (this.seedsTotal) counters.push(`SEEDS ${c.seeds}/${this.seedsTotal}`)
+    if (c.axesTotal) counters.push(`AXES ${c.axes}/${c.axesTotal}`)
+    if (c.fruitTotal) counters.push(`FRUIT ${c.fruit}/${c.fruitTotal}`)
+    if (c.giftsTotal) counters.push(`GIFTS ${c.gifts}/${c.giftsTotal}`)
+    if (this.eury) counters.push(this.eury.lost ? 'EURYDICE IS LOST' : 'EURYDICE FOLLOWS')
+    if (this.thread) counters.push(this.thread.broken ? 'THREAD CUT' : 'THREAD WHOLE')
+    if (this.scarabs.length) {
+      counters.push(`SCARABS ${this.scarabLaid}/${this.scarabs.length}`)
+      if (this.scarabCarried) counters.push(`CARRYING ${this.scarabCarried}`)
+    }
+    if (this.apples.length) {
+      counters.push(`APPLES ${this.appleLaid}/${this.apples.length}`)
+      if (this.appleCarried) counters.push(`CARRYING ${this.appleCarried}`)
+      if (this.starLit[0] > 0) counters.push(`SILVER ${Math.ceil(this.starLit[0] / 60)}s`)
+      if (this.starLit[1] > 0) counters.push(`GOLD ${Math.ceil(this.starLit[1] / 60)}s`)
+    }
+    if (this.spools.length) {
+      counters.push(`THREAD ${this.spoolLaid}/${this.spools.length}`)
+      if (this.spoolCarried) counters.push(`CARRYING ${this.spoolCarried}`)
+    }
+    if (this.ropes.length) {
+      counters.push(`${this.cargo === 'oar' ? 'OARS' : 'ROPE'} ${this.ropeTied}/${this.ropes.length}`)
+      if (this.ropeCarried) counters.push(`CARRYING ${this.ropeCarried}`)
+      if (this.waxT > 0) counters.push(`WAX ${Math.ceil(this.waxT / 60)}s`)
+      else if (this.songOn) counters.push('THE SONG!')
+    }
+    if (this.ingots.length) {
+      counters.push(this.forged ? 'THE SHIELD IS FORGED' : `METALS ${this.delivered.length}/${this.ingots.length}`)
+      if (this.carrying !== null) counters.push(`CARRYING ${METALS[this.carrying].name.toUpperCase()}`)
+    }
+    if (this.ferries.length || this.items.some((i) => i.type === 'obol')) counters.push(`OBOLS ${this.obols}`)
+    ctx.textAlign = 'right'
+    ctx.fillStyle = '#cfc6b2'
+    ctx.fillText(counters.join('   '), VIEW_W - 6, y + 2)
+    ctx.fillStyle = '#9a5a4e'
+    ctx.fillText(`DEATHS ${this.deaths}`, VIEW_W - 6, y + 16)
+
+    if (this.msg) {
+      const fade = Math.min(1, this.msg.t / 30, (this.msg.max - this.msg.t + 1) / 10)
+      ctx.font = 'italic 14px Almendra, serif'
+      const w = ctx.measureText(this.msg.text).width + 24
+      ctx.globalAlpha = fade
+      ctx.fillStyle = 'rgba(4,3,6,0.78)'
+      ctx.fillRect(VIEW_W / 2 - w / 2, 22, w, 20)
+      ctx.fillStyle = this.zone.accent
+      ctx.fillRect(VIEW_W / 2 - w / 2, 22, w, 1)
+      ctx.fillRect(VIEW_W / 2 - w / 2, 41, w, 1)
+      ctx.textAlign = 'center'
+      ctx.fillStyle = '#e0d4b8'
+      ctx.fillText(this.msg.text, VIEW_W / 2, 25)
+      ctx.globalAlpha = 1
+    }
+  },
+}

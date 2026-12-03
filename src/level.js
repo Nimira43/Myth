@@ -9,6 +9,10 @@ export const SETTINGS = [
   { id: 'forge', name: 'The forge – under the volcano, sparks and magma glow' },
   { id: 'loom', name: 'The Tapestry Hall: a dark weaving hall, the storm at its high windows' },
   { id: 'garden', name: 'The Garden of the Hesperides: twilight at the edge of the world, Atlas on the horizon' },
+  {
+    id: 'temple',
+    name: 'The Hall of Two Truths: painted sandstone and lamplight, the gilded doors to the Field of Reeds',
+  },
 ]
 
 export const CUTSCENES = [
@@ -17,6 +21,7 @@ export const CUTSCENES = [
   { id: 'odysseus', name: 'Odysseus sails past the Sirens' },
   { id: 'arachne', name: 'Athena and Arachne' },
   { id: 'hesperides', name: 'The apples return to the garden' },
+  { id: 'weighing', name: 'Thoth writes the verdict' },
 ]
 
 export const ENTITY_TYPES = [
@@ -89,6 +94,22 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 2],
     hint: 'Press UP beside it to strike it: every gear on the screen turns the other way',
+  },
+  {
+    type: 'scale',
+    group: 'Set pieces',
+    name: 'The great scale',
+    unique: true,
+    size: [2, 1],
+    hint: 'Place at the pivot. Pans hang 7 tiles either side, 6 tiles below. Sally\u2019s weight sinks a pan, and the beam swings back when she steps off. The stone cradle beside each pan moves with it but does not feel her weight',
+  },
+  {
+    type: 'ammit',
+    group: 'Guardians',
+    name: 'Ammit',
+    unique: true,
+    size: [3, 2],
+    hint: 'The Devourer paces the floor beneath the scale, and lunges at a pan that sinks too far',
   },
   {
     type: 'pedestal',
@@ -241,6 +262,14 @@ export const ENTITY_TYPES = [
     hint: 'Sally can carry every coil at once. Take them to the ship\u2019s mast',
   },
   {
+    type: 'scarab',
+    group: 'Collectables',
+    name: 'Heart scarab',
+    unique: false,
+    size: [1, 1],
+    hint: 'Sally can carry every scarab at once. Lay them on the right-hand pan of the great scale, by the heart',
+  },
+  {
     type: 'apple',
     group: 'Collectables',
     name: 'Golden apple',
@@ -369,6 +398,15 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [3, 3],
     hint: 'High in the cliff. Each of Scylla\u2019s heads strikes out from here',
+  },
+  {
+    type: 'scribe',
+    group: 'Hazards',
+    name: 'Ibis-headed scribe',
+    unique: false,
+    size: [1, 2],
+    toggle: 'dir',
+    hint: 'One of Thoth\u2019s scribes: raises his reed pen, then fires a beam of ink-light across the hall until it meets stone. Scribes facing left and right take turns. Click again to face the other way',
   },
   {
     type: 'breath',
@@ -509,7 +547,10 @@ export function validateLevel(level) {
   const problems = []
   const count = (type) => level.entities.filter((e) => e.type === type).length
   if (!count('spawn')) problems.push('No start placed for Sally')
-  if (!count('exit') && !count('ship') && !count('loom') && !count('pedestal')) problems.push('No exit placed')
+  if (!count('exit') && !count('ship') && !count('loom') && !count('pedestal') && !count('scale'))
+    problems.push('No exit placed')
+  if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
+  if (count('scarab') && !count('scale')) problems.push('Scarabs but no scale to lay them on')
   if (count('pedestal') && !count('apple')) problems.push('A pedestal but no golden apples')
   if (count('apple') && !count('pedestal')) problems.push('Golden apples but no pedestal to take them to')
   if (count('breath') && !count('ladon')) problems.push('Ladon\u2019s breath but no Ladon')
@@ -538,6 +579,7 @@ export function validateLevel(level) {
       'oar',
       'spool',
       'apple',
+      'scarab',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

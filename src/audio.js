@@ -169,7 +169,7 @@ export function whoosh() {
 export function sirenPhrase(volume = 0.15) {
   if (!ctx || ctx.state !== 'running') return
   const now = ctx.currentTime
-  const scale = [587.33, 523.25, 466.16, 440, 392, 349.23] // D C B♭ A G F
+  const scale = [587.33, 523.25, 466.16, 440, 392, 349.23]
   const start = Math.floor(Math.random() * 2)
   const notes = [scale[start], scale[start + 1], scale[start + 3], scale[start + 2]]
   notes.forEach((f, i) => {
@@ -268,4 +268,18 @@ export function hissBreath() {
 
 export function rumble() {
   noiseBurst({ dur: 1.8, type: 'lowpass', freq: 90, volume: 0.4, attack: 0.3, shape: 1.3 })
+}
+
+export function creak() {
+  noiseBurst({ dur: 0.35, type: 'bandpass', freq: 420, volume: 0.06, attack: 0.05, shape: 2 })
+}
+
+export function devour() {
+  noiseBurst({ dur: 0.6, type: 'lowpass', freq: 160, volume: 0.3, attack: 0.05, shape: 1.5 })
+  setTimeout(() => noiseBurst({ dur: 0.08, type: 'highpass', freq: 1800, volume: 0.25, attack: 0.002, shape: 3 }), 380)
+}
+
+export function inkZap() {
+  pluck(1046, 0.05)
+  noiseBurst({ dur: 0.5, type: 'bandpass', freq: 2600, volume: 0.06, attack: 0.02, shape: 1.5 })
 }

@@ -17,6 +17,9 @@ export const TILES = [
   { code: 'H', name: 'Ladder', category: 'Structure', behaviour: 'ladder', draw: drawLadder },
   { code: 'S', name: 'Silk Thread', category: 'Structure', behaviour: 'ladder', draw: drawSilk },
   { code: 'W', name: 'Woven Band', category: 'Ground', behaviour: 'platform', bounce: true, draw: drawBand },
+  { code: 'X', name: 'Sandstone', category: 'Ground', behaviour: 'solid', draw: drawSandstone },
+  { code: 'Z', name: 'Lotus Ledge', category: 'Ground', behaviour: 'platform', draw: drawLotusLedge },
+  { code: 'G', name: 'Hieroglyph Pillar', category: 'Structure', behaviour: 'decor', draw: drawHieroPillar },
   { code: 'Q', name: 'Golden Bark', category: 'Structure', behaviour: 'solid', draw: drawBark },
   { code: 'J', name: 'Bough', category: 'Ground', behaviour: 'platform', draw: drawBough },
   {
@@ -120,6 +123,12 @@ function variantKey(code, n) {
       return `${n.left === 'W'}${n.right === 'W'}`
     case 'J':
       return `${n.left === 'J'}${n.right === 'J'}`
+    case 'X':
+      return `${n.up === 'X'}`
+    case 'Z':
+      return `${n.left === 'Z'}${n.right === 'Z'}`
+    case 'G':
+      return `${n.up === 'G'}${n.down === 'G'}`
     case 'Q':
       return `${n.up === 'Q'}${n.left === 'Q'}${n.right === 'Q'}`
     case 'U':
@@ -181,8 +190,8 @@ function drawMud(g, n, rand) {
   speckle(g, rand, 0, 0, TILE, h, ['#1a110b', '#3a2a1d', '#22170f'], 18)
   if (!(GROUNDISH.has(n.up) || n.up === 'm')) {
     px(g, 0, 0, TILE, 2, '#3e2e20')
-    px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#5a6070') 
-    for (let x = 1; x < TILE; x += 4 + Math.floor(rand() * 3)) px(g, x, 2, 2, 1, '#120c08') 
+    px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#5a6070')
+    for (let x = 1; x < TILE; x += 4 + Math.floor(rand() * 3)) px(g, x, 2, 2, 1, '#120c08')
   }
   raggedUnderside(g, rand, h, '#1a110b')
 }
@@ -202,8 +211,8 @@ function drawSwamp(g, n, rand) {
   if (!(GROUNDISH.has(n.up) || n.up === 'w')) {
     px(g, 0, 0, TILE, 3, '#2e3a22')
     for (let x = 0; x < TILE; x += 3) if (rand() < 0.6) px(g, x, 1, 2, 1, '#3e4c2c')
-    if (rand() < 0.7) px(g, 3 + Math.floor(rand() * 9), -4, 1, 4, '#3a3420') 
-    if (rand() < 0.5) px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#6a7a52') 
+    if (rand() < 0.7) px(g, 3 + Math.floor(rand() * 9), -4, 1, 4, '#3a3420')
+    if (rand() < 0.5) px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#6a7a52')
   }
   raggedUnderside(g, rand, h, '#141a0e')
 }
@@ -290,6 +299,54 @@ function drawSilk(g, n) {
   }
 }
 
+function drawSandstone(g, n, rand) {
+  px(g, 0, 0, TILE, TILE, '#8a6a40')
+  px(g, 0, 7, TILE, 1, '#5a4228')
+  px(g, (rand() * 8) | 0, 0, 1, 7, '#5a4228')
+  px(g, 8 + ((rand() * 7) | 0), 8, 1, 8, '#5a4228')
+  for (let k = 0; k < 6; k++) px(g, (rand() * 16) | 0, (rand() * 16) | 0, 1, 1, rand() < 0.5 ? '#a08050' : '#74583a')
+  if (n.up !== 'X') {
+    px(g, 0, 0, TILE, 2, '#b8935a')
+    px(g, 0, 2, TILE, 1, '#6a5030')
+  }
+}
+
+function drawLotusLedge(g, n) {
+  px(g, 0, 0, TILE, 2, '#d4a84a')
+  px(g, 0, 2, TILE, 3, '#2a5a8a')
+  for (let x = 1; x < TILE; x += 4) px(g, x, 2, 2, 3, '#a83a2a')
+  px(g, 0, 5, TILE, 1, '#3a2a18')
+  if (n.left !== 'Z') {
+    px(g, 0, -3, 2, 3, '#4a8a6a')
+    px(g, 2, -5, 1, 5, '#e8e0d0')
+    px(g, 0, -5, 1, 2, '#e8e0d0')
+  }
+  if (n.right !== 'Z') {
+    px(g, TILE - 2, -3, 2, 3, '#4a8a6a')
+    px(g, TILE - 3, -5, 1, 5, '#e8e0d0')
+    px(g, TILE - 1, -5, 1, 2, '#e8e0d0')
+  }
+}
+
+function drawHieroPillar(g, n, rand) {
+  px(g, 3, 0, 10, TILE, '#a8864e')
+  px(g, 3, 0, 1, TILE, '#c8a468')
+  px(g, 12, 0, 1, TILE, '#6a5030')
+  const glyph = ['#2a5a8a', '#a83a2a', '#3a2a18', '#4a8a6a']
+  for (let y = 1; y < TILE; y += 4) {
+    px(g, 5, y, 2, 2, glyph[(rand() * 4) | 0])
+    px(g, 9, y + 1, 2, 2, glyph[(rand() * 4) | 0])
+  }
+  if (n.up !== 'G') {
+    px(g, 0, 0, TILE, 3, '#d4a84a')
+    px(g, 1, 3, 14, 1, '#4a8a6a')
+    px(g, 2, 4, 12, 1, '#a8864e')
+  }
+  if (n.down !== 'G') {
+    px(g, 1, 13, 14, 3, '#7a5a34')
+  }
+}
+
 function drawBark(g, n, rand) {
   px(g, 0, 0, TILE, TILE, '#2a1c12')
   for (let k = 0; k < 4; k++) {
@@ -351,7 +408,7 @@ function drawTree(g, n, rand) {
   px(g, 5, 0, 5, TILE, '#2a2118')
   px(g, 5, 0, 1, TILE, '#3c3024')
   px(g, 9, 0, 1, TILE, '#17110c')
-  px(g, 7, 3 + Math.floor(rand() * 8), 1, 2, '#120d09') // knot
+  px(g, 7, 3 + Math.floor(rand() * 8), 1, 2, '#120d09')
   if (n.down !== 'T') {
     px(g, 3, 13, 9, 3, '#2a2118')
     px(g, 2, 15, 12, 1, '#17110c')
@@ -385,6 +442,7 @@ function drawTree(g, n, rand) {
       g.lineTo(x + dx + (dx > 0 ? 2 : -2), y + dy - 2)
       g.stroke()
     }
+    
     for (let x = -4; x < 20; x++) {
       const t = 1 + (Math.abs(x - 7) < 4 ? 1 : 0) + (rand() < 0.25 ? 1 : 0)
       px(g, x, 2 - (t > 2 ? 1 : 0), 1, t, '#2a2118')
@@ -488,7 +546,7 @@ function drawMagma(g, n, rand, anim) {
   }
   if (n.up !== 'L') {
     px(g, 0, 0, TILE, 2, '#ffb030')
-    for (let x = 0; x < TILE; x++) if ((x + anim * 2) % 7 < 2) px(g, x, 2, 1, 1, '#4a1a0a') 
+    for (let x = 0; x < TILE; x++) if ((x + anim * 2) % 7 < 2) px(g, x, 2, 1, 1, '#4a1a0a')
     px(g, (anim * 4) % TILE, -1, 2, 1, '#ffe080')
   }
 }
@@ -496,12 +554,11 @@ function drawMagma(g, n, rand, anim) {
 function drawCatwalk(g, n, rand) {
   px(g, 0, 0, TILE, 5, '#2e2c30')
   px(g, 0, 0, TILE, 1, '#5a565e')
-  for (let x = 1; x < TILE; x += 3) px(g, x, 1, 1, 3, '#16141a') 
+  for (let x = 1; x < TILE; x += 3) px(g, x, 1, 1, 3, '#16141a')
   px(g, 0, 4, TILE, 1, '#16141a')
   px(g, 2, 2, 1, 1, '#8a8690')
-  px(g, 13, 2, 1, 1, '#8a8690') 
-  px(g, 6, 5, 4, 3, '#24222a') 
-}
+  px(g, 13, 2, 1, 1, '#8a8690')
+  px(g, 6, 5, 4, 3, '#24222a')}
 
 function drawLabyrinthWall(g, n, rand) {
   px(g, 0, 0, TILE, TILE, '#5a4630')
@@ -515,8 +572,8 @@ function drawLabyrinthWall(g, n, rand) {
   if (rand() < 0.22) {
     const x = 3 + Math.floor(rand() * 7),
       y = rand() < 0.5 ? 2 : 10
-    px(g, x, y, 1, 4, '#3a2c1c') 
-    px(g, x - 2, y, 2, 2, '#3a2c1c') 
+    px(g, x, y, 1, 4, '#3a2c1c') // haft
+    px(g, x - 2, y, 2, 2, '#3a2c1c')
     px(g, x + 1, y, 2, 2, '#3a2c1c')
   }
 }
@@ -525,10 +582,10 @@ function drawGreekColumn(g, n, rand) {
   const top = n.up !== 'P',
     bottom = n.down !== 'P'
   px(g, 4, 0, 8, TILE, '#7e7a72')
-  for (let x = 5; x < 12; x += 2) px(g, x, 0, 1, TILE, '#5e5a54') 
+  for (let x = 5; x < 12; x += 2) px(g, x, 0, 1, TILE, '#5e5a54')
   px(g, 4, 0, 1, TILE, '#4a4642')
   px(g, 11, 0, 1, TILE, '#9a968e')
-  if (rand() < 0.4) px(g, 6 + Math.floor(rand() * 4), Math.floor(rand() * 12), 1, 3, '#3a3632') 
+  if (rand() < 0.4) px(g, 6 + Math.floor(rand() * 4), Math.floor(rand() * 12), 1, 3, '#3a3632')
   if (top) {
     px(g, 2, 0, 12, 2, '#8a867e')
     px(g, 3, 2, 10, 1, '#6a665e')
@@ -549,9 +606,9 @@ function drawMinoanColumn(g, n) {
     px(g, 8 + half - 2, y, 1, 1, '#b04a34')
   }
   if (top) {
-    px(g, 2, 0, 12, 3, '#1a1414') 
+    px(g, 2, 0, 12, 3, '#1a1414')
     px(g, 3, 3, 10, 1, '#c8a050')
-    px(g, 1, -2, 14, 2, '#2a2220') 
+    px(g, 1, -2, 14, 2, '#2a2220')
   }
   if (bottom) {
     px(g, 4, 13, 8, 3, '#1a1414')
