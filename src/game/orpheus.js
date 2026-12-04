@@ -1,8 +1,11 @@
+// Where Orpheus Looked Back: Eurydice following in Sally's footsteps
+
 import { lyreLament } from '../audio.js'
 import { TILE } from '../config.js'
 import { EURYDICE_GAP } from './constants.js'
 
 export const orpheusMethods = {
+  /** Eurydice follows the path Sally walked. Turning back towards her loses her. */
   updateEurydice() {
     const e = this.eury
     if (!e || e.lost) return
@@ -14,6 +17,7 @@ export const orpheusMethods = {
       e.total += step
       e.trail.push({ x: h.x, y: h.y, d: e.total })
     }
+    // place her EURYDICE_GAP behind Sally along the trail
     const want = Math.max(0, e.total - EURYDICE_GAP)
     let i = e.trail.length - 1
     while (i > 0 && e.trail[i - 1].d > want) i--
@@ -42,6 +46,7 @@ export const orpheusMethods = {
   },
 
   initAscent(ents, of, lvl) {
+    // the ascent: Eurydice's shade follows Sally's exact path
     const eu = ents.find((e) => e.type === 'eurydice')
     this.eury = eu
       ? {
@@ -55,6 +60,7 @@ export const orpheusMethods = {
         }
       : null
     if (this.eury) {
+      // the path runs from where she stands to where Sally starts
       const d = Math.hypot(this.hero.x - this.eury.x, this.hero.y - this.eury.y)
       this.eury.total = d
       this.eury.trail.push({ x: this.hero.x, y: this.hero.y, d })

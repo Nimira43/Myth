@@ -1,3 +1,5 @@
+// The Gates of the Underworld: Charon's ferry, the skeletons, the shades and Cerberus
+
 import { HERO_BOX, PHYSICS, SKELETON_BOX, SKELETON_SPEED, TILE, VIEW_H } from '../config.js'
 import { CERBERUS, FERRY_BOARD_DELAY, FERRY_SPEED, SHADE_BOX, SHADE_SPEED } from './constants.js'
 
@@ -7,6 +9,7 @@ export const underworldMethods = {
     for (const f of this.ferries) {
       const aboard = h.state === 'ground' && this.ferryAt(h.x, h.y, HERO_BOX.w) === f
       if (f.vx) {
+        // sailing: carry Sally with the boat
         const nx = Math.max(f.minX, Math.min(f.maxX, f.x + f.vx))
         const moved = nx - f.x
         f.x = nx
@@ -51,6 +54,7 @@ export const underworldMethods = {
         } else s.y = ny
         continue
       }
+      // turn at walls and at the end of a ledge
       const aheadX = s.x + s.dir * (w / 2 + SKELETON_SPEED)
       const ac = Math.floor(aheadX / TILE)
       const blocked = this.isSolid(ac, Math.floor((s.y - 1) / TILE)) || this.isSolid(ac, Math.floor((s.y - h) / TILE))
@@ -60,6 +64,7 @@ export const underworldMethods = {
     }
   },
 
+  /** Shades drift straight up and down through platforms, turning at solid tiles or the screen edge. */
   updateShades() {
     const c = (s) => Math.floor(s.x / TILE)
     for (const s of this.shades) {
@@ -72,6 +77,11 @@ export const underworldMethods = {
     }
   },
 
+  /**
+   * Cerberus keeps the dead from leaving. He stays at his stake unless Sally,
+   * within reach of his chain, moves towards the exit. Then he lunges to the
+   * end of the chain, snarls, pads back, and lies down to rest for a while.
+   */
   updateCerberi() {
     const h = this.hero
     const exitX = this.exit ? this.exit.c * TILE + TILE : null

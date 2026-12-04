@@ -1,12 +1,15 @@
+// The Crag of Tartarus: Tantalus and his fruit, Sisyphus's boulder and Ixion's wheel
+
 import { TILE } from '../config.js'
 import { drawSprite } from '../sprites.js'
 
+/** One of the fruits that hang over Tantalus: a pear, with a leaf. */
 export function drawFruit(ctx, x, y, frame) {
   const cx = Math.round(x),
     cy = Math.round(y + Math.sin(frame / 15 + x) * 1)
   ctx.fillStyle = '#4a6a2a'
   ctx.fillRect(cx, cy - 7, 1, 2)
-  ctx.fillRect(cx + 1, cy - 7, 3, 1)
+  ctx.fillRect(cx + 1, cy - 7, 3, 1) // stalk and leaf
   ctx.fillStyle = '#7a8a2a'
   ctx.fillRect(cx - 1, cy - 5, 3, 3)
   ctx.fillRect(cx - 3, cy - 2, 7, 5)
@@ -17,6 +20,7 @@ export function drawFruit(ctx, x, y, frame) {
   ctx.fillRect(cx + 2, cy, 2, 3)
 }
 
+/** Sisyphus's boulder, rolling. */
 export function drawBoulder(ctx, x, y, angle) {
   const r = 7
   ctx.fillStyle = '#4a4440'
@@ -30,6 +34,7 @@ export function drawBoulder(ctx, x, y, angle) {
   ctx.strokeStyle = '#2a2622'
   ctx.lineWidth = 1
   for (let k = 0; k < 3; k++) {
+    // cracks turn with the roll
     const a = angle + k * 2.1
     ctx.beginPath()
     ctx.moveTo(x + Math.cos(a) * 2, y + Math.sin(a) * 2)
@@ -40,6 +45,7 @@ export function drawBoulder(ctx, x, y, angle) {
 
 export const WHEEL_R = 26
 
+/** Ixion bound to his burning wheel. Returns the positions of its three fires. */
 export function drawWheel(ctx, cx, cy, angle, frame) {
   const fires = []
   ctx.strokeStyle = '#6a4a24'
@@ -62,6 +68,7 @@ export function drawWheel(ctx, cx, cy, angle, frame) {
     ctx.lineTo(cx + Math.cos(a) * WHEEL_R, cy + Math.sin(a) * WHEEL_R)
     ctx.stroke()
   }
+  // Ixion, spread-eagled on the hub
   ctx.strokeStyle = '#9c9084'
   ctx.lineWidth = 2
   for (const off of [0.7, 2.4, 3.9, 5.5]) {
@@ -75,7 +82,7 @@ export function drawWheel(ctx, cx, cy, angle, frame) {
   ctx.fillRect(cx - 2, cy - 2, 4, 4)
   ctx.fillStyle = '#3a3430'
   ctx.fillRect(cx + Math.cos(angle) * 4 - 1, cy + Math.sin(angle) * 4 - 1, 3, 3)
-    
+  // three fires on the rim
   for (let k = 0; k < 3; k++) {
     const a = angle + (k * Math.PI * 2) / 3
     const fx = cx + Math.cos(a) * WHEEL_R,
@@ -97,6 +104,7 @@ export function drawWheel(ctx, cx, cy, angle, frame) {
   return fires
 }
 
+/** Tantalus in his pool, with the water lapping at his knees. */
 export function drawTantalus(ctx, sprites, c, r, frame) {
   const x = c * TILE + TILE / 2,
     y = (r + 1) * TILE

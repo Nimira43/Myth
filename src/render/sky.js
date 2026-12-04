@@ -1,4 +1,7 @@
+// The sky behind every screen: storm, moon and hills, the open-air ascent, and the switch that picks each level's backdrop
+
 import { VIEW_H, VIEW_W } from '../config.js'
+import { drawDuatBackdrop } from './barque.js'
 import { drawForgeBackdrop } from './forge.js'
 import { drawGardenBackdrop } from './garden.js'
 import { drawLabyrinthBackdrop } from './labyrinth.js'
@@ -7,6 +10,8 @@ import { drawTempleBackdrop } from './temple.js'
 import { drawUnderworldBackdrop } from './underworld.js'
 import { backdrops, deadTree, hashString, seeded } from './util.js'
 
+// A storm-dark sky per zone: a moon fighting through cloud, distant hills,
+// two layers of dead-tree forest and a band of ground mist. Cached per zone.
 export function drawBackdrop(ctx, zone, setting = 'storm') {
   if (setting === 'underworld') {
     drawUnderworldBackdrop(ctx, zone)
@@ -36,6 +41,10 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
     drawTempleBackdrop(ctx, zone)
     return
   }
+  if (setting === 'duat') {
+    drawDuatBackdrop(ctx, zone)
+    return
+  }
   let cv = backdrops.get(zone.id)
   if (!cv) {
     cv = document.createElement('canvas')
@@ -51,6 +60,7 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
     g.fillStyle = grad
     g.fillRect(0, 0, VIEW_W, VIEW_H)
 
+    // aurora (Norse)
     if (zone.aurora) {
       for (let i = 0; i < 3; i++) {
         g.strokeStyle = zone.accent
@@ -68,6 +78,7 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
       g.globalAlpha = 1
     }
 
+    // moon with a halo, half lost in cloud
     const mx = 90 + rand() * (VIEW_W - 180),
       my = 38 + rand() * 20
     const halo = g.createRadialGradient(mx, my, 6, mx, my, 70)
@@ -82,8 +93,9 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
     g.fillStyle = zone.sky[0] + 'aa'
     g.beginPath()
     g.arc(mx + 4, my - 2, 9, 0, Math.PI * 2)
-    g.fill()
+    g.fill() // crescent shadow
 
+    // cloud bands drifting across the moon
     for (let i = 0; i < 9; i++) {
       const cy = 20 + rand() * 90,
         cx = rand() * VIEW_W,
@@ -98,6 +110,7 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
     }
     g.globalAlpha = 1
 
+    // distant hills
     g.fillStyle = zone.far
     g.globalAlpha = 0.85
     for (let x = 0; x < VIEW_W; x++) {
@@ -106,6 +119,7 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
     }
     g.globalAlpha = 1
 
+    // two rows of dead trees: far (lighter, smaller) and near (black)
     g.lineCap = 'round'
     g.strokeStyle = zone.far
     g.globalAlpha = 0.9
@@ -118,6 +132,7 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
       deadTree(g, x, VIEW_H + 4, 70 + rand() * 50, rand)
     }
 
+    // ground mist
     const mist = g.createLinearGradient(0, VIEW_H - 90, 0, VIEW_H)
     mist.addColorStop(0, zone.mist + '00')
     mist.addColorStop(1, zone.mist + '55')
@@ -129,6 +144,7 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
   ctx.drawImage(cv, 0, 0)
 }
 
+/** The path up from Hades: steep black rock, a faint grey light far above. */
 function drawAscentBackdrop(ctx, zone) {
   const key = zone.id + '|ascent'
   let cv = backdrops.get(key)
@@ -144,11 +160,13 @@ function drawAscentBackdrop(ctx, zone) {
     grad.addColorStop(1, '#050506')
     g.fillStyle = grad
     g.fillRect(0, 0, VIEW_W, VIEW_H)
+    // the far-off light of the living world
     const light = g.createRadialGradient(VIEW_W * 0.85, -20, 10, VIEW_W * 0.85, -20, 220)
     light.addColorStop(0, 'rgba(190,200,210,0.35)')
     light.addColorStop(1, 'rgba(190,200,210,0)')
     g.fillStyle = light
     g.fillRect(0, 0, VIEW_W, VIEW_H)
+    // jagged rock walls closing in from both sides
     for (const side of [0, 1]) {
       g.fillStyle = side ? '#08090b' : '#0b0c0f'
       g.beginPath()

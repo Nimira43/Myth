@@ -1,9 +1,12 @@
+// The Forge of Etna: lifts, gears, gongs, geysers, the golden maidens and the four metals
+
 import { clang, gong, whoosh } from '../audio.js'
 import { HERO_BOX, TILE } from '../config.js'
 import { GEYSER, METALS } from '../render.js'
 import { GEAR, GONG_COOLDOWN, LIFT, MAIDEN, overlap } from './constants.js'
 
 export const forgeMethods = {
+  // the forge: moving platforms
   placeGondolas(first = false) {
     for (const g of this.gears) {
       g.gondolas.forEach((m, k) => {
@@ -18,6 +21,7 @@ export const forgeMethods = {
     }
   },
 
+  /** Lifts, gears and their riders are done; now the gongs, geysers, maidens and the forge itself. */
   updateForge() {
     const h = this.hero
     const box = { l: h.x - HERO_BOX.w / 2, r: h.x + HERO_BOX.w / 2, t: h.y - HERO_BOX.h, b: h.y }
@@ -66,6 +70,7 @@ export const forgeMethods = {
     if (this.forge && !this.forged && this.tick % 30 === 20) clang(0.025)
   },
 
+  /** The bronze maiden's spear, while it is thrust out. */
   spearBox(m) {
     if (m.state !== 'thrust') return null
     const k = MAIDEN.thrust - m.timer
@@ -76,6 +81,7 @@ export const forgeMethods = {
   },
 
   initForge(ents, of, lvl) {
+    // the Forge of Etna: lifts, great gears, gongs, lava geysers, bronze maidens, the four metals
     this.lifts = of('lift').map((e) => {
       const base = (e.r + 1) * TILE
       return {
@@ -118,6 +124,7 @@ export const forgeMethods = {
   },
 
   pickupsForge(h, box) {
+    // the four metals, carried one at a time to Hephaestus
     for (const ig of this.ingots) {
       if (ig.got) continue
       const near = overlap(box, { l: ig.c * TILE + 2, r: ig.c * TILE + 14, t: ig.r * TILE + 4, b: (ig.r + 1) * TILE })

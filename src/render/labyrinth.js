@@ -1,6 +1,9 @@
+// The Labyrinth of Knossos: the maze walls, the labrys and the torches
+
 import { TILE, VIEW_H, VIEW_W } from '../config.js'
 import { backdrops, hashString, seeded } from './util.js'
 
+/** The Labyrinth: deep ashlar walls, a faded fresco band, warm torch-soot. */
 export function drawLabyrinthBackdrop(ctx, zone) {
   const key = zone.id + '|labyrinth'
   let cv = backdrops.get(key)
@@ -12,6 +15,7 @@ export function drawLabyrinthBackdrop(ctx, zone) {
     const rand = seeded(hashString(key))
     g.fillStyle = '#1a130d'
     g.fillRect(0, 0, VIEW_W, VIEW_H)
+    // big recessed blocks
     for (let y = 0; y < VIEW_H; y += 24) {
       const off = (y / 24) % 2 ? 20 : 0
       for (let x = -off; x < VIEW_W; x += 40) {
@@ -20,6 +24,7 @@ export function drawLabyrinthBackdrop(ctx, zone) {
         g.fillRect(x + 1, y + 1, 38, 22)
       }
     }
+    // a faded fresco band: blue running spirals and, here and there, a charging bull
     for (const by of [54, 134, 214]) {
       g.fillStyle = 'rgba(40,56,70,0.55)'
       g.fillRect(0, by, VIEW_W, 10)
@@ -37,6 +42,7 @@ export function drawLabyrinthBackdrop(ctx, zone) {
       [330, 180],
       [210, 260],
     ]) {
+      // a simple bull silhouette: body, head, horns and legs
       g.fillRect(bx, by, 26, 9)
       g.fillRect(bx + 24, by - 3, 8, 7)
       g.fillRect(bx + 29, by - 7, 1, 4)
@@ -45,6 +51,7 @@ export function drawLabyrinthBackdrop(ctx, zone) {
       g.fillRect(bx + 20, by + 9, 2, 6)
       g.fillRect(bx - 4, by + 1, 4, 1)
     }
+    // soot from centuries of torches
     const soot = g.createLinearGradient(0, 0, 0, VIEW_H)
     soot.addColorStop(0, 'rgba(0,0,0,0.55)')
     soot.addColorStop(1, 'rgba(0,0,0,0.15)')
@@ -55,15 +62,16 @@ export function drawLabyrinthBackdrop(ctx, zone) {
   ctx.drawImage(cv, 0, 0)
 }
 
+/** A bronze double axe (labrys), turning slowly. */
 export function drawLabrys(ctx, c, r, frame) {
   const cx = c * TILE + 8,
     cy = r * TILE + 7 + Math.sin(frame / 13 + c) * 1.2
   const w = Math.max(1, Math.round(Math.abs(Math.cos(frame / 20 + c)) * 4))
   ctx.fillStyle = '#5a3a14'
-  ctx.fillRect(cx, cy - 4, 1, 11)
+  ctx.fillRect(cx, cy - 4, 1, 11) // haft
   ctx.fillStyle = '#b8863a'
-  ctx.fillRect(cx - w - 1, cy - 4, w + 1, 6)
-  ctx.fillRect(cx + 1, cy - 4, w + 1, 6)
+  ctx.fillRect(cx - w - 1, cy - 4, w + 1, 6) // left blade
+  ctx.fillRect(cx + 1, cy - 4, w + 1, 6) // right blade
   ctx.fillStyle = '#e8c070'
   ctx.fillRect(cx - w - 1, cy - 4, 1, 6)
   ctx.fillRect(cx + w + 1, cy - 4, 1, 6)
@@ -73,6 +81,7 @@ export function drawLabrys(ctx, c, r, frame) {
   }
 }
 
+/** A wall torch in an iron bracket, flame flickering. */
 export function drawTorch(ctx, c, r, frame) {
   const x = c * TILE + 8,
     y = r * TILE + 8

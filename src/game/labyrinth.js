@@ -1,8 +1,15 @@
+// The Labyrinth of Knossos: the Minotaur, Ariadne's thread and the torchlight
+
 import { PHYSICS, TILE } from '../config.js'
 import { drawDarkness, drawThread } from '../render.js'
 import { LIGHT, MINOTAUR, THREAD_STEP } from './constants.js'
 
 export const labyrinthMethods = {
+  /**
+   * The Minotaur walks his floor. When Sally is ahead of him on the same
+   * level with nothing solid between, he paws the ground, then charges until
+   * he hits a wall (and stuns himself) or runs out of floor.
+   */
   updateMinotaurs() {
     const h = this.hero
     const { w, h: mh } = MINOTAUR
@@ -57,10 +64,12 @@ export const labyrinthMethods = {
           }
           break
       }
+      // he tramples the thread wherever he walks over it
       if (this.thread) this.trampleThread(m)
     }
   },
 
+  /** Is Sally ahead of this Minotaur, on his level, with no wall between? */
   canSee(m) {
     const h = this.hero
     const dx = h.x - m.x
@@ -88,6 +97,7 @@ export const labyrinthMethods = {
     }
   },
 
+  /** Lay the thread as Sally moves, wind it back up as she retraces, rejoin a cut end. */
   updateThread() {
     const t = this.thread
     if (!t || this.status !== 'playing') return
@@ -103,6 +113,7 @@ export const labyrinthMethods = {
       }
       return
     }
+    // walking back along it winds the thread up
     for (let k = pts.length - 4; k >= 0; k--) {
       if (Math.hypot(here.x - pts[k].x, here.y - pts[k].y) < 5) {
         pts.length = k + 1
@@ -112,6 +123,7 @@ export const labyrinthMethods = {
     if (d > THREAD_STEP) pts.push(here)
   },
 
+  /** Darkness with pools of light, then the things that glimmer through it. */
   drawLabyrinthLight(ctx) {
     const f = this.frame
     const lights = [{ x: this.hero.x, y: this.hero.y - 16, r: LIGHT.sally }]
@@ -130,6 +142,7 @@ export const labyrinthMethods = {
       const tail = this.thread.broken ? null : { x: this.hero.x, y: this.hero.y - 8 }
       drawThread(ctx, this.thread.points, tail, this.thread.broken, f)
     }
+    // the Minotaur's eyes burn in the dark
     for (const m of this.minotaurs) {
       const ex = m.x + m.dir * (m.state === 'charge' || m.state === 'paw' ? 9 : 6)
       const ey = m.y - (m.state === 'charge' || m.state === 'paw' ? 24 : 28)
@@ -141,6 +154,7 @@ export const labyrinthMethods = {
   },
 
   initThread(ents, of, lvl) {
+    // Ariadne's thread, tied off at the way in
     this.thread = null
     if (this.setting === 'labyrinth') {
       const anchor = this.exit

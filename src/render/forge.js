@@ -1,7 +1,10 @@
+// The Forge of Etna: the volcano, the metals, lifts, gears, gongs, geysers and the forge itself
+
 import { TILE, VIEW_H, VIEW_W } from '../config.js'
 import { drawSprite } from '../sprites.js'
 import { backdrops, hashString, seeded } from './util.js'
 
+/** Inside Mount Etna: black rock, the red glow of magma below, great idle gears and hanging chains. */
 export function drawForgeBackdrop(ctx, zone) {
   const key = zone.id + '|forge'
   let cv = backdrops.get(key)
@@ -17,6 +20,7 @@ export function drawForgeBackdrop(ctx, zone) {
     grad.addColorStop(1, '#4a1608')
     g.fillStyle = grad
     g.fillRect(0, 0, VIEW_W, VIEW_H)
+    // distant gears, still, cut out against the glow
     g.fillStyle = '#140a08'
     for (const [x, y, r] of [
       [60, 120, 46],
@@ -38,12 +42,14 @@ export function drawForgeBackdrop(ctx, zone) {
       g.fill()
       g.fillStyle = '#140a08'
     }
+    // chains hanging from the dark
     g.fillStyle = '#100806'
     for (let k = 0; k < 7; k++) {
       const x = 20 + rand() * (VIEW_W - 40),
         len = 40 + rand() * 120
       for (let y = 0; y < len; y += 4) g.fillRect(x + (y % 8 ? 0 : 1), y, 2, 3)
     }
+    // rock walls at the edges
     for (const side of [0, 1]) {
       g.fillStyle = '#0c0606'
       g.beginPath()
@@ -57,6 +63,7 @@ export function drawForgeBackdrop(ctx, zone) {
       g.closePath()
       g.fill()
     }
+    // heat haze glow from below
     const glow = g.createLinearGradient(0, VIEW_H - 120, 0, VIEW_H)
     glow.addColorStop(0, 'rgba(255,90,20,0)')
     glow.addColorStop(1, 'rgba(255,90,20,0.35)')
@@ -74,6 +81,7 @@ export const METALS = [
   { name: 'silver', body: '#d8dce4', hi: '#ffffff', dk: '#8a8e98' },
 ]
 
+/** One ingot bar, centred at (x, y). */
 export function drawIngotBar(ctx, metal, x, y) {
   const m = METALS[metal % 4]
   const cx = Math.round(x),
@@ -86,6 +94,7 @@ export function drawIngotBar(ctx, metal, x, y) {
   ctx.fillRect(cx - 3, cy - 2, 6, 1)
 }
 
+/** An ingot cooling in its stone trough, steam rising. */
 export function drawIngot(ctx, c, r, metal, frame) {
   const x = c * TILE + 8,
     y = (r + 1) * TILE
@@ -100,9 +109,10 @@ export function drawIngot(ctx, c, r, metal, frame) {
   ctx.fillStyle = '#56524e'
   ctx.fillRect(x - 7, y - 5, 14, 1)
   ctx.fillStyle = '#1e2a3a'
-  ctx.fillRect(x - 6, y - 4, 12, 2)
+  ctx.fillRect(x - 6, y - 4, 12, 2) // quenching water
 }
 
+/** A chain lift: an iron platform hanging from two chains to a pulley above. */
 export function drawLift(ctx, x, y, w, topY) {
   const anchor = topY - 20
   ctx.fillStyle = '#3a363c'
@@ -123,6 +133,7 @@ export function drawLift(ctx, x, y, w, topY) {
   ctx.fillRect(x, y + 4, w, 1)
 }
 
+/** A great iron cog turning, with four platforms riding its rim. */
 export function drawGear(ctx, cx, cy, R, angle, gondolas) {
   const teeth = Math.round(R / 4)
   ctx.fillStyle = '#2a2420'
@@ -157,6 +168,7 @@ export function drawGear(ctx, cx, cy, R, angle, gondolas) {
   ctx.fillStyle = '#8a7a60'
   ctx.fillRect(cx - 1, cy - 1, 2, 2)
   for (const g of gondolas) {
+    // an arm from the rim pin, and the platform hanging level beneath it
     ctx.strokeStyle = '#4a3e34'
     ctx.lineWidth = 2
     ctx.beginPath()
@@ -172,6 +184,7 @@ export function drawGear(ctx, cx, cy, R, angle, gondolas) {
   }
 }
 
+/** A bronze gong on a frame; `swing` (0..1) shakes it after a strike. */
 export function drawGong(ctx, c, r, frame, swing = 0) {
   const x = c * TILE + 8,
     top = (r - 1) * TILE
@@ -205,6 +218,7 @@ export function drawGong(ctx, c, r, frame, swing = 0) {
 
 export const GEYSER = { cycle: 260, idle: 150, bubble: 40, height: 4 * TILE }
 
+/** A floor grate; it bubbles, then a column of lava bursts out of it. Returns the column's top (or null). */
 export function drawGeyser(ctx, c, r, phaseT) {
   const x = c * TILE,
     floor = (r + 1) * TILE
@@ -235,6 +249,7 @@ export function drawGeyser(ctx, c, r, phaseT) {
     ctx.fillStyle = '#ffb040'
     if (Math.floor(t / 4) % 2) ctx.fillRect(x + 4 + ((t * 7) % 8), floor - 4 - (t % 6), 2, 2)
   }
+  // the grate itself
   ctx.fillStyle = '#1a1416'
   ctx.fillRect(x + 2, floor - 2, 12, 2)
   ctx.fillStyle = '#4a3e3a'
@@ -242,14 +257,17 @@ export function drawGeyser(ctx, c, r, phaseT) {
   return top
 }
 
+/** Hephaestus at his anvil; the metals brought so far stacked beside it; the shield when it is done. */
 export function drawForge(ctx, sprites, c, r, frame, delivered = [], forged = false) {
   const x = c * TILE,
     floor = (r + 1) * TILE
+  // the hearth glow
   const glow = ctx.createRadialGradient(x + 34, floor - 10, 2, x + 34, floor - 10, 34)
   glow.addColorStop(0, `rgba(255,120,30,${0.35 + 0.1 * Math.sin(frame / 7)})`)
   glow.addColorStop(1, 'rgba(255,120,30,0)')
   ctx.fillStyle = glow
   ctx.fillRect(x - 10, floor - 50, 70, 54)
+  // the anvil
   ctx.fillStyle = '#2a282e'
   ctx.fillRect(x + 26, floor - 12, 18, 4)
   ctx.fillRect(x + 31, floor - 8, 8, 8)
@@ -264,6 +282,7 @@ export function drawForge(ctx, sprites, c, r, frame, delivered = [], forged = fa
   }
   delivered.forEach((m, i) => drawIngotBar(ctx, m, x + 6 + (i % 2) * 6, floor - 2 - Math.floor(i / 2) * 4))
   if (forged) {
+    // the Shield of Achilles, propped against the anvil: rings of earth, sea and sky
     const sx = x + 36,
       sy = floor - 22
     const halo = ctx.createRadialGradient(sx, sy, 2, sx, sy, 20)

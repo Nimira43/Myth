@@ -1,3 +1,5 @@
+// The Garden of the Hesperides: starlight bridges, Ladon, the brambles and the golden apples
+
 import { chime, hissBreath, pluck, rumble } from '../audio.js'
 import { COLS, HERO_BOX, ROWS, TILE, VIEW_H, VIEW_W } from '../config.js'
 import { ATLAS, BRAMBLE, LADON, STARLIGHT, drawApple, drawAppleAt, drawHesperis, drawPedestal } from '../render.js'
@@ -54,6 +56,11 @@ export const gardenMethods = {
     }
   },
 
+  /**
+   * Apollodorus, Library II.5.11: Eurystheus gave the apples back to Heracles, who gave them to Athena,
+   * and she carried them back again, for it was not right that they should be kept anywhere else.
+   * The nymphs of evening come to the gate; the apples rise back to the highest boughs; the tree shines.
+   */
   drawHesperidesScene(ctx) {
     const t = this.scene.t,
       f = this.frame,
@@ -67,6 +74,7 @@ export const gardenMethods = {
         ;[-22, 22, 40].forEach((dx, i) => drawHesperis(ctx, px + dx, base, f, a, i))
       }
       if (t >= S.rise) {
+        // each apple rises in a slow arc from the pedestal back to its bough
         const k = Math.min(1, (t - S.rise) / (S.glow - S.rise))
         this.apples.forEach((ap, i) => {
           const tx = ap.c * TILE + 8,
@@ -86,6 +94,7 @@ export const gardenMethods = {
         })
       }
       if (t >= S.glow && this.ladon) {
+        // the tree shines gold for a moment, from its roots to its crown
         const g = Math.max(0, 1 - (t - S.glow) / 160)
         const cx = this.ladon.x + this.ladon.w / 2,
           cy = (this.ladon.yTop + this.ladon.yBase) / 2
@@ -119,6 +128,7 @@ export const gardenMethods = {
   },
 
   initGarden(ents, of, lvl) {
+    // the Garden of the Hesperides: starlight bridges and their dials, Ladon, brambles, apples, the pedestal
     this.starLit = [0, 0]
     this.starRuns = []
     for (let r = 0; r < ROWS; r++) {
@@ -182,6 +192,7 @@ export const gardenMethods = {
   },
 
   pickupsGarden(h, box) {
+    // the garden: golden apples, carried to the pedestal at the gate
     for (const ap of this.apples) {
       if (
         ap.got ||

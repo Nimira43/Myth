@@ -1,3 +1,5 @@
+// The exits: temple portal, the gates of Hades, the Minoan door, the cave mouth and the shore stone
+
 import { TILE } from '../config.js'
 
 export function drawExit(ctx, c, r, zone, open, frame, style = 'temple') {
@@ -17,10 +19,12 @@ export function drawExit(ctx, c, r, zone, open, frame, style = 'temple') {
     drawShoreStone(ctx, c, r, open, frame)
     return
   }
+  // 2×2 tiles; (c, r) is the bottom-left cell
   const x = c * TILE,
     y = (r - 1) * TILE
   const stone = '#8c867a',
     shade = '#4e4a42'
+  // columns
   for (const cx of [x + 1, x + 26]) {
     ctx.fillStyle = stone
     ctx.fillRect(cx, y + 5, 5, 27)
@@ -29,15 +33,17 @@ export function drawExit(ctx, c, r, zone, open, frame, style = 'temple') {
     ctx.fillStyle = stone
     ctx.fillRect(cx - 1, y + 29, 7, 3)
   }
+  // lintel + pediment
   ctx.fillStyle = stone
   ctx.fillRect(x, y + 2, 32, 4)
   ctx.fillStyle = shade
   ctx.fillRect(x, y + 5, 32, 1)
   ctx.fillStyle = stone
-  ctx.fillRect(x + 2, y + 1, 28, 1)
+  ctx.fillRect(x + 2, y + 1, 28, 1) // pediment, stepped triangle
   ctx.fillRect(x + 6, y, 20, 1)
   ctx.fillRect(x + 10, y - 1, 12, 1)
   ctx.fillRect(x + 14, y - 2, 4, 1)
+  // doorway
   ctx.fillStyle = '#120a18'
   ctx.fillRect(x + 6, y + 6, 20, 26)
   if (open) {
@@ -57,12 +63,14 @@ export function drawExit(ctx, c, r, zone, open, frame, style = 'temple') {
   }
 }
 
+/** The bronze gates of the underworld: sealed with a red glow, or thrown open. */
 function drawGates(ctx, c, r, open, frame) {
   const x = c * TILE,
     y = (r - 1) * TILE
   const bronze = '#8a6430',
     hi = '#c09048',
     dk = '#4a3418'
+  // posts and lintel
   ctx.fillStyle = bronze
   ctx.fillRect(x, y, 4, 32)
   ctx.fillRect(x + 28, y, 4, 32)
@@ -72,8 +80,9 @@ function drawGates(ctx, c, r, open, frame) {
   ctx.fillRect(x + 28, y, 1, 32)
   ctx.fillRect(x, y, 32, 1)
   ctx.fillStyle = dk
-  for (let k = 0; k < 7; k++) ctx.fillRect(x + 3 + k * 4, y + 2, 2, 1)
+  for (let k = 0; k < 7; k++) ctx.fillRect(x + 3 + k * 4, y + 2, 2, 1) // meander band
   if (open) {
+    // pale light from beyond, doors swung back against the posts
     const pulse = 0.55 + 0.15 * Math.sin(frame / 10)
     ctx.fillStyle = `rgba(200,206,214,${pulse})`
     ctx.fillRect(x + 4, y + 4, 24, 28)
@@ -92,13 +101,13 @@ function drawGates(ctx, c, r, open, frame) {
     ctx.fillStyle = '#0a0806'
     ctx.fillRect(x + 4, y + 4, 24, 28)
     ctx.fillStyle = bronze
-    for (let bx = x + 6; bx < x + 27; bx += 4) ctx.fillRect(bx, y + 4, 2, 28)
+    for (let bx = x + 6; bx < x + 27; bx += 4) ctx.fillRect(bx, y + 4, 2, 28) // bars
     ctx.fillRect(x + 4, y + 12, 24, 2)
     ctx.fillRect(x + 4, y + 24, 24, 2)
     ctx.fillStyle = dk
-    ctx.fillRect(x + 15, y + 4, 2, 28)
+    ctx.fillRect(x + 15, y + 4, 2, 28) // the join
     const glow = 0.45 + 0.35 * Math.sin(frame / 12)
-    ctx.fillStyle = `rgba(200,40,24,${glow})`
+    ctx.fillStyle = `rgba(200,40,24,${glow})` // the seal
     ctx.beginPath()
     ctx.arc(x + 16, y + 18, 4, 0, Math.PI * 2)
     ctx.fill()
@@ -107,15 +116,18 @@ function drawGates(ctx, c, r, open, frame) {
   }
 }
 
+/** The way out of the Labyrinth: a red-pillared doorway under the horns of consecration. */
 function drawMinoanDoor(ctx, c, r, open, frame) {
   const x = c * TILE,
     y = (r - 1) * TILE
+  // horns of consecration on the lintel
   ctx.fillStyle = '#d8ccb0'
   ctx.fillRect(x + 6, y - 3, 20, 3)
   ctx.fillRect(x + 6, y - 9, 3, 6)
   ctx.fillRect(x + 23, y - 9, 3, 6)
   ctx.fillRect(x + 5, y - 10, 2, 2)
   ctx.fillRect(x + 25, y - 10, 2, 2)
+  // lintel and two downward-tapering red pillars
   ctx.fillStyle = '#1a1414'
   ctx.fillRect(x, y, 32, 4)
   ctx.fillStyle = '#c8a050'
@@ -127,6 +139,7 @@ function drawMinoanDoor(ctx, c, r, open, frame) {
       ctx.fillRect(px + 3 - half, y + yy, half * 2, 1)
     }
   }
+  // the opening
   if (open) {
     const pulse = 0.6 + 0.15 * Math.sin(frame / 10)
     const grad = ctx.createLinearGradient(0, y + 5, 0, y + 32)
@@ -138,12 +151,14 @@ function drawMinoanDoor(ctx, c, r, open, frame) {
     ctx.fillStyle = '#0c0806'
     ctx.fillRect(x + 7, y + 5, 18, 27)
   }
+  // a painted labrys above the door
   ctx.fillStyle = open ? '#f0d080' : '#8a6a30'
   ctx.fillRect(x + 15, y + 8, 2, 7)
   ctx.fillRect(x + 11, y + 8, 4, 3)
   ctx.fillRect(x + 17, y + 8, 4, 3)
 }
 
+/** A fissure in the rock: black when sealed, grey daylight when open. */
 function drawCaveMouth(ctx, c, r, open, frame) {
   const x = c * TILE,
     y = (r - 1) * TILE
@@ -185,6 +200,7 @@ function drawCaveMouth(ctx, c, r, open, frame) {
   }
 }
 
+/** A flat offering stone at the water's edge, with three hollows for the gifts. */
 function drawShoreStone(ctx, c, r, open, frame) {
   const x = c * TILE,
     y = (r + 1) * TILE

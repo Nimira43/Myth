@@ -1,3 +1,5 @@
+// Text helpers for the title card and banners
+
 import { VIEW_H, VIEW_W } from '../config.js'
 
 export function wrap(ctx, text, x, y, maxW, lineH) {

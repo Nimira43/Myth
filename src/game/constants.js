@@ -1,3 +1,5 @@
+// Tuning for every system in the game: speeds, sizes and the timelines of the cutscenes
+
 import { TILE } from '../config.js'
 
 export const KEYS = {
@@ -11,7 +13,7 @@ export const KEYS = {
 
 export const FERRY_W = 48
 export const FERRY_SPEED = 0.9
-export const FERRY_BOARD_DELAY = 30 
+export const FERRY_BOARD_DELAY = 30 // frames Sally must stand on the deck before Charon sets off
 export const SHADE_SPEED = 0.5
 export const SHADE_BOX = { w: 10, h: 26 }
 export const CERBERUS = {
@@ -25,16 +27,16 @@ export const CERBERUS = {
   h: 20,
 }
 export const MINOTAUR = { walk: 0.7, charge: 3.2, sight: 9 * TILE, paw: 36, stunWall: 100, stunEdge: 50, w: 16, h: 32 }
-export const THREAD_STEP = 6
+export const THREAD_STEP = 6 // px Sally moves before the thread gets a new point
 export const LIGHT = { sally: 62, torch: 46, exit: 40, ascentSally: 84, eurydice: 26, daylight: 70 }
 export const FRUIT = { sense: 44, flee: 1.3, home: 0.3 }
 export const BOULDER = { r: 7, speed: 1.5, push: 150, life: 2400 }
 export const WHEEL_SPIN = 0.025
-export const EURYDICE_GAP = 34
+export const EURYDICE_GAP = 34 // how far behind Sally she walks, along the path
 export const MEDUSA = { rest: 170, wake: 45, gaze: 140, range: 15 * TILE, w: 16, h: 32 }
-export const SANDALS_JUMP = 1.22
+export const SANDALS_JUMP = 1.22 // the winged sandals lift every jump
 export const GIFTS = ['sandals', 'shield', 'helm']
-
+// the Perseus cutscene, in frames from the moment Sally lays the gifts down
 export const SCENE = {
   gone: 50,
   dark: 80,
@@ -51,14 +53,16 @@ export const SCENE = {
   text: 1000,
 }
 
+// the Forge of Etna
 export const LIFT = { speed: 0.8, wait: 50, w: 32 }
 export const GEAR = { spin: 0.012, gondolaW: 22 }
 export const MAIDEN = { walk: 0.5, every: 160, thrust: 30, w: 12, h: 28, reach: 18 }
 export const GONG_COOLDOWN = 60
-
-export const BOUNCE_V = -6.0 
+// the Tapestry Hall
+export const BOUNCE_V = -6.0 // a woven band throws Sally about five and a half tiles up
 export const SHUTTLE = { speed: 1.4, w: 14, h: 6 }
-
+// the Arachne cutscene, in frames from the moment the last spool is laid at the loom
+// the Hesperides cutscene, in frames from the moment the last apple is laid on the pedestal
 export const HES = {
   gone: 50,
   dark: 80,
@@ -72,9 +76,10 @@ export const HES = {
   text: 780,
 }
 export const BREATH_LEN = 4 * TILE
+// the Hall of Two Truths
 export const AMMIT = { pace: 0.6, rush: 2.2, lunge: 50, recover: 70, low: 0.8 }
 export const SCRIBE = { cycle: 200, warn: 40, fire: 50 }
-
+// the weighing cutscene, in frames from the moment the last scarab is laid by the heart
 export const WGH = {
   gone: 50,
   dark: 80,
@@ -104,10 +109,51 @@ export const ARA = {
   end: 860,
   text: 880,
 }
-
+// the Strait of Anthemoessa
 export const WAX_TIME = 480
 export const PULL = { idle: 0.6, toward: 0.7, away: 0.85 }
-export const DROWN = 6
+export const DROWN = 6 // how far below the surface Sally's feet can go before the sea has her
+// the Odysseus cutscene, in frames from the moment the last rope is tied
 export const ODY = { gone: 50, dark: 80, light: 180, lit: 210, sail: 820, end: 880, text: 900 }
 
 export const overlap = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t
+
+// The Night Barque of Ra: the brazier's light, and Apophis
+export const LIGHT_RA = {
+  Rmax: 420, // the reach of the brazier's light when it has just been fed (px)
+  Rmin: 64, // what is left when it has burned down: the barque itself
+  drain: 1 / 3600, // fuel lost per frame on its own: a full brazier lasts a minute
+  first: 360, // the first time Apophis drinks, in frames from the start
+  cycle: 660, // then every 11 seconds
+  warn: 60, // his eyes burn and his jaws open first
+  drink: 150, // then he drinks for two and a half seconds
+  drinkDrain: 0.22 / 150, // and takes this much of the fuel each frame he drinks
+  edge: 22, // akh-light this close to the edge of the light flickers
+}
+export const APOPHIS = {
+  rise: 32, // how high each coil rises above the sand
+  period: 260, // frames for a coil to rise and fall
+  aim: 55, // his head draws back, eyes fixed on where she stands
+  strike: 12, // the lunge
+  bite: 18, // jaws shut on the spot
+  back: 28, // and back up
+  cool: 70, // a breath before he can strike again
+  plantGap: 18, // frames between knives
+}
+// the ending: frames from the moment the last knife goes in
+export const RA = {
+  gone: 50,
+  dark: 80,
+  light: 170,
+  lit: 200,
+  isis: 230,
+  serqet: 320,
+  bind: 400,
+  spew: 500,
+  sail: 620,
+  dawn: 820,
+  write: 900,
+  done: 1140,
+  end: 1200,
+  text: 1220,
+}

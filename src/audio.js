@@ -1,3 +1,7 @@
+// Synthesised thunder: filtered noise with a slow, rolling decay.
+// Browsers only allow audio after a key press or click, so the context is
+// created lazily and resumed on the first input.
+
 let ctx = null
 
 export function unlockAudio() {
@@ -15,6 +19,7 @@ export function thunder(volume = 0.6) {
   const len = Math.floor(ctx.sampleRate * dur)
   const buf = ctx.createBuffer(1, len, ctx.sampleRate)
   const data = buf.getChannelData(0)
+  // brown-ish noise with a few rumbling swells
   let last = 0
   const swells = [0, 0.3 + Math.random() * 0.4, 1 + Math.random()]
   for (let i = 0; i < len; i++) {
@@ -35,6 +40,9 @@ export function thunder(volume = 0.6) {
   src.start()
 }
 
+// lyre
+// A plucked string (Karplus–Strong): a burst of noise fed round a short,
+// slowly damped delay line. Notes come from the Dorian mode on D.
 const DORIAN = [146.83, 164.81, 174.61, 196.0, 220.0, 246.94, 261.63, 293.66, 329.63, 349.23]
 
 export function pluck(freq, volume = 0.18) {
@@ -65,6 +73,7 @@ export function pluck(freq, volume = 0.18) {
   src.start()
 }
 
+/** A few slow notes, rising: Orpheus's music lingering on the path. */
 export function lyrePhrase(volume = 0.16) {
   if (!ctx || ctx.state !== 'running') return
   const start = Math.floor(Math.random() * 4)
@@ -74,11 +83,13 @@ export function lyrePhrase(volume = 0.16) {
   )
 }
 
+/** Falling notes when Eurydice is lost. */
 export function lyreLament(volume = 0.2) {
   if (!ctx || ctx.state !== 'running') return
   ;[7, 5, 4, 2, 0].forEach((n, i) => setTimeout(() => pluck(DORIAN[n], volume), i * 300))
 }
 
+// the isle
 function noiseBurst({ dur, type = 'lowpass', freq = 800, q = 1, volume = 0.3, attack = 0.01, shape = 3 }) {
   if (!ctx || ctx.state !== 'running') return
   const len = Math.floor(ctx.sampleRate * dur)
@@ -101,15 +112,18 @@ function noiseBurst({ dur, type = 'lowpass', freq = 800, q = 1, volume = 0.3, at
   src.start()
 }
 
+/** Medusa's serpents hissing as she wakes. */
 export function hiss() {
   noiseBurst({ dur: 0.9, type: 'highpass', freq: 3500, volume: 0.12, attack: 0.15, shape: 1.5 })
 }
 
+/** Flesh turning to stone: a dry, grinding crack. */
 export function stoneCrack() {
   noiseBurst({ dur: 0.5, type: 'lowpass', freq: 500, volume: 0.5, attack: 0.005, shape: 4 })
   setTimeout(() => noiseBurst({ dur: 0.7, type: 'bandpass', freq: 1200, q: 2, volume: 0.25, shape: 2 }), 120)
 }
 
+/** Slow waves on a dark shore. */
 export function waves(seconds = 3) {
   for (let i = 0; i < seconds / 1.5; i++) {
     setTimeout(
@@ -119,6 +133,7 @@ export function waves(seconds = 3) {
   }
 }
 
+// the forge
 function tone(freqs, { dur = 2, volume = 0.2, type = 'sine' } = {}) {
   if (!ctx || ctx.state !== 'running') return
   const now = ctx.currentTime
@@ -138,6 +153,7 @@ function tone(freqs, { dur = 2, volume = 0.2, type = 'sine' } = {}) {
   })
 }
 
+/** A bronze gong: inharmonic partials, long decay. */
 export function gong() {
   tone(
     [
@@ -151,6 +167,7 @@ export function gong() {
   )
 }
 
+/** Hephaestus's hammer on the anvil. */
 export function clang(volume = 0.05) {
   tone(
     [
@@ -162,14 +179,17 @@ export function clang(volume = 0.05) {
   )
 }
 
+/** Lava bursting from a grate. */
 export function whoosh() {
   noiseBurst({ dur: 0.8, type: 'lowpass', freq: 400, volume: 0.25, attack: 0.04, shape: 2 })
 }
 
+// the strait
+/** Two voices, close together and impossibly sweet, in a slow descending phrase. */
 export function sirenPhrase(volume = 0.15) {
   if (!ctx || ctx.state !== 'running') return
   const now = ctx.currentTime
-  const scale = [587.33, 523.25, 466.16, 440, 392, 349.23]
+  const scale = [587.33, 523.25, 466.16, 440, 392, 349.23] // D C B♭ A G F
   const start = Math.floor(Math.random() * 2)
   const notes = [scale[start], scale[start + 1], scale[start + 3], scale[start + 2]]
   notes.forEach((f, i) => {
@@ -201,6 +221,7 @@ export function sirenPhrase(volume = 0.15) {
   })
 }
 
+/** Scylla's voice is no louder than a newborn puppy's, says Homer: a thin, horrible yelp. */
 export function yelp() {
   if (!ctx || ctx.state !== 'running') return
   const now = ctx.currentTime
@@ -217,14 +238,18 @@ export function yelp() {
   o.stop(now + 0.25)
 }
 
+/** Charybdis throws the sea back up. */
 export function roar() {
   noiseBurst({ dur: 2.2, type: 'lowpass', freq: 300, volume: 0.35, attack: 0.3, shape: 1.5 })
 }
 
+/** Charybdis drinks the sea down. */
 export function gurgle() {
   noiseBurst({ dur: 2.5, type: 'bandpass', freq: 180, volume: 0.25, attack: 0.6, shape: 1 })
 }
 
+// the Tapestry Hall
+/** A woven band thrumming as Sally springs off it; looser (lower) the more it has stretched. */
 export function twang(hits = 1) {
   if (!ctx || ctx.state !== 'running') return
   const now = ctx.currentTime
@@ -243,43 +268,79 @@ export function twang(hits = 1) {
   o.stop(now + 0.65)
 }
 
+/** A thread snapping. */
 export function snapThread() {
   noiseBurst({ dur: 0.12, type: 'highpass', freq: 2500, volume: 0.3, attack: 0.002, shape: 3 })
   pluck(880, 0.08)
 }
 
+/** A spider letting go of the rafters: a dry little scratch. */
 export function skitter() {
   noiseBurst({ dur: 0.18, type: 'bandpass', freq: 3800, volume: 0.06, attack: 0.01, shape: 2 })
 }
 
+/** The boxwood shuttle striking. */
 export function strike() {
   noiseBurst({ dur: 0.25, type: 'lowpass', freq: 600, volume: 0.35, attack: 0.002, shape: 3 })
   pluck(110, 0.12)
 }
 
+// the garden
+/** The moon dial turning: a soft bright chime (silver higher, gold lower). */
 export function chime(group = 0) {
   const base = group ? 659.25 : 880
   ;[1, 1.5, 2].forEach((m, i) => setTimeout(() => pluck(base * m, 0.07), i * 70))
 }
 
+/** Ladon drawing breath, then the hiss of it. */
 export function hissBreath() {
   noiseBurst({ dur: 1.4, type: 'bandpass', freq: 1800, volume: 0.12, attack: 0.08, shape: 1.2 })
 }
 
+/** Atlas straining under the sky: a long low tremor. */
 export function rumble() {
   noiseBurst({ dur: 1.8, type: 'lowpass', freq: 90, volume: 0.4, attack: 0.3, shape: 1.3 })
 }
 
+// the Hall of Two Truths
+/** The great beam creaking on its pivot. */
 export function creak() {
   noiseBurst({ dur: 0.35, type: 'bandpass', freq: 420, volume: 0.06, attack: 0.05, shape: 2 })
 }
 
+/** Ammit's jaws: a growl and a snap. */
 export function devour() {
   noiseBurst({ dur: 0.6, type: 'lowpass', freq: 160, volume: 0.3, attack: 0.05, shape: 1.5 })
   setTimeout(() => noiseBurst({ dur: 0.08, type: 'highpass', freq: 1800, volume: 0.25, attack: 0.002, shape: 3 }), 380)
 }
 
+/** A scribe's beam of ink-light. */
 export function inkZap() {
   pluck(1046, 0.05)
   noiseBurst({ dur: 0.5, type: 'bandpass', freq: 2600, volume: 0.06, attack: 0.02, shape: 1.5 })
+}
+
+// the Night Barque of Ra
+/** Apophis drinking the light: a long, low, sucking breath. */
+export function drinkLight() {
+  noiseBurst({ dur: 2.8, type: 'bandpass', freq: 240, q: 1.2, volume: 0.3, attack: 1.4, shape: 1.1 })
+  noiseBurst({ dur: 2.4, type: 'lowpass', freq: 110, volume: 0.25, attack: 1.0, shape: 1.2 })
+}
+
+/** The brazier taking fire again: a soft roar of flame and a bright note. */
+export function kindle() {
+  noiseBurst({ dur: 0.7, type: 'lowpass', freq: 900, volume: 0.22, attack: 0.05, shape: 1.6 })
+  ;[523.25, 783.99].forEach((f, i) => setTimeout(() => pluck(f, 0.06), 60 + i * 90))
+}
+
+/** Picking up a knife: a thin ring of stone and copper. */
+export function knifeShing() {
+  noiseBurst({ dur: 0.18, type: 'highpass', freq: 4200, volume: 0.08, attack: 0.002, shape: 2 })
+  pluck(1567.98, 0.06)
+}
+
+/** A knife driven into the serpent: a thud, and his hiss. */
+export function stab() {
+  noiseBurst({ dur: 0.18, type: 'lowpass', freq: 260, volume: 0.4, attack: 0.002, shape: 3 })
+  setTimeout(() => noiseBurst({ dur: 0.8, type: 'highpass', freq: 3000, volume: 0.1, attack: 0.05, shape: 1.6 }), 90)
 }

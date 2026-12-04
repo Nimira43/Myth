@@ -1,3 +1,5 @@
+// Myth — entry point. Boots the level editor and switches into test-play.
+
 import './style.css'
 import { VIEW_W, VIEW_H, HUD_H } from './config.js'
 import { loadAllSprites } from './sprites.js'
@@ -32,7 +34,7 @@ function startPlay(level, zone) {
   document.body.classList.add('playing')
   document.getElementById('btnPlay').textContent = '■ Stop (Esc)'
   sizeCanvas()
-  document.activeElement?.blur()
+  document.activeElement?.blur() // stop Space from re-clicking a focused button
 }
 
 function stopPlay() {
@@ -43,6 +45,7 @@ function stopPlay() {
   sizeCanvas()
 }
 
+// Fixed 60 fps simulation step regardless of display refresh rate
 const STEP = 1000 / 60
 let last = performance.now()
 let acc = 0
@@ -90,6 +93,7 @@ async function boot() {
   })
   window.addEventListener('resize', sizeCanvas)
 
+  // handy for poking at state from the browser console
   window.myth = {
     get editor() {
       return editor

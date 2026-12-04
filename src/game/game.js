@@ -1,3 +1,15 @@
+// Myth — test-play mode. Manic Miner–style rules:
+//  • fixed-arc jumps: direction is locked at take-off
+//  • walking off a ledge drops you straight down
+//  • falling too far kills you (PHYSICS.fatalFallTiles)
+//  • the exit opens when the level is solved: every relic collected and, if
+//    the level has thrones, every pomegranate seed offered there
+//  • guardians and deadly water kill you; the screen then resets
+//
+// Set pieces: Charon's ferry (a moving platform that costs an obol per
+// crossing), shades (drift up and down through platforms), and Cerberus
+// (chained; lunges only when Sally heads for the exit, then rests).
+
 import { lyrePhrase, thunder, unlockAudio } from '../audio.js'
 import { HERO_BOX, ROWS, SKELETON_BOX, TILE } from '../config.js'
 import { cloneLevel, ferryRoute } from '../level.js'
@@ -12,6 +24,7 @@ import {
   MEDUSA,
   MINOTAUR,
   ODY,
+  RA,
   SCENE,
   SHADE_BOX,
   WGH,
@@ -31,6 +44,7 @@ import { straitMethods } from './strait.js'
 import { tapestryMethods } from './tapestry.js'
 import { gardenMethods } from './garden.js'
 import { templeMethods } from './temple.js'
+import { barqueMethods } from './barque.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -46,16 +60,17 @@ export class Game {
     this.setting = this.source.setting ?? 'storm'
     this.weather = createWeather(
       7,
-      ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden', 'temple'].includes(this.setting)
+      ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden', 'temple', 'duat'].includes(this.setting)
         ? this.setting
         : 'storm',
     )
     this.lyreT = 60
-    this.intro = { t: 0 }
+    this.intro = { t: 0 } // the title card, shown once when the level starts
     unlockAudio()
     this.reset()
   }
 
+  // setup
   reset() {
     const lvl = cloneLevel(this.source)
     const ents = lvl.entities
@@ -114,7 +129,7 @@ export class Game {
         minX,
         maxX,
         vx: 0,
-        dir: x - minX <= maxX - x ? 1 : -1, 
+        dir: x - minX <= maxX - x ? 1 : -1, // the prow points the way it will next sail
         boardT: 0,
         waitForLeave: false,
         warned: false,
@@ -143,6 +158,7 @@ export class Game {
     this.initGarden(ents, of, lvl)
     this.initTemple(ents, of, lvl)
     this.initLoom(ents, of, lvl)
+    this.initBarque(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -188,6 +204,7 @@ export class Game {
     this.msg = { text, t: frames, max: frames }
   }
 
+  // input
   keyDown(e) {
     unlockAudio()
     if (e.code === 'Escape') {
@@ -197,7 +214,7 @@ export class Game {
     if (this.intro && this.intro.t > 20) {
       this.intro = null
       return
-    } 
+    } // any key dismisses the title card
     if (e.code === 'KeyR') {
       this.reset()
       return
@@ -213,7 +230,9 @@ export class Game {
               ? HES.text + 60
               : this.scene.kind === 'weighing'
                 ? WGH.text + 60
-                : SCENE.text
+                : this.scene.kind === 'ra'
+                  ? RA.text + 60
+                  : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -233,6 +252,7 @@ export class Game {
     return KEYS[action].some((k) => this.held.has(k))
   }
 
+  // update
   update() {
     this.frame++
     updateWeather(this.weather, () => thunder())
@@ -272,6 +292,7 @@ export class Game {
     this.tick++
     this.updateFerries()
     this.updateStrait()
+    this.updateBarque()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -330,6 +351,7 @@ export class Game {
       }
     }
 
+    // offering at the thrones
     if (this.thrones && !this.offered) {
       const t = this.thrones
       const tb = { l: t.c * TILE + 4, r: (t.c + 3) * TILE - 4, t: (t.r - 1) * TILE, b: (t.r + 1) * TILE }
@@ -347,11 +369,13 @@ export class Game {
       }
     }
 
+    if (this.pickupsBarque(h, box)) return
     if (this.pickupsTemple(h, box)) return
     if (this.pickupsGarden(h, box)) return
     if (this.pickupsHall(h, box)) return
     if (this.pickupsStrait(h, box)) return
     if (this.pickupsForge(h, box)) return
+    // deadly tiles (shrink the box a little so grazing an edge is fair)
     const inner = { l: box.l + 2, r: box.r - 2, t: box.t + 4, b: box.b - 2 }
     for (let r = Math.floor(inner.t / TILE); r <= Math.floor(inner.b / TILE); r++) {
       for (let c = Math.floor(inner.l / TILE); c <= Math.floor(inner.r / TILE); c++) {
@@ -415,6 +439,7 @@ export class Game {
         return
       }
     }
+    if (this.dangerBarque(h, inner)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -438,6 +463,7 @@ export class Game {
       }
       if (overlap(box, eb)) {
         if (this.exitOpen && this.eury) {
+          // at the threshold she stops, as the myth says she must
           this.status = 'farewell'
           this.timer = 0
           this.say(
@@ -469,6 +495,7 @@ export class Game {
   }
 }
 
+// Each myth's systems live in their own file; they are mixed into the Game class here.
 for (const methods of [
   worldMethods,
   heroMethods,
@@ -482,6 +509,7 @@ for (const methods of [
   tapestryMethods,
   gardenMethods,
   templeMethods,
+  barqueMethods,
   scenesMethods,
   drawMethods,
 ])

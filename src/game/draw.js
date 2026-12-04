@@ -1,3 +1,5 @@
+// Drawing a frame: the world in layers, the title card and the HUD
+
 import { HUD_H, ROWS, TILE, VIEW_H, VIEW_W } from '../config.js'
 import {
   ATLAS,
@@ -5,7 +7,16 @@ import {
   METALS,
   SEA,
   drawAaruDoors,
+  drawAkhTile,
   drawAmmit,
+  drawApophis,
+  drawBarque,
+  drawBrazier,
+  drawKnife,
+  drawKnifeAt,
+  drawLightEdge,
+  drawLightStream,
+  drawStrikeMark,
   drawAnubis,
   drawApple,
   drawAppleAt,
@@ -70,10 +81,25 @@ import {
   seaPhase,
 } from '../render.js'
 import { drawSprite, frameAt } from '../sprites.js'
-import { ARA, BOULDER, BREATH_LEN, GIFTS, HES, LIGHT, MAIDEN, MEDUSA, ODY, WGH } from './constants.js'
+import {
+  APOPHIS,
+  ARA,
+  LIGHT_RA,
+  BOULDER,
+  BREATH_LEN,
+  GIFTS,
+  HES,
+  LIGHT,
+  MAIDEN,
+  MEDUSA,
+  ODY,
+  RA,
+  WGH,
+} from './constants.js'
 import { wrap, banner } from './ui.js'
 
 export const drawMethods = {
+  // draw
   draw(ctx) {
     const f = this.frame
     const at = this.tick % ATLAS.every
@@ -96,6 +122,43 @@ export const drawMethods = {
     if (this.thrones) drawThrones(ctx, this.thrones.c, this.thrones.r, f, this.offered)
     if (this.exit) drawExit(ctx, this.exit.c, this.exit.r, this.zone, this.exitOpen, f, this.exit.style)
     for (const t of this.torches) drawTorch(ctx, t.c, t.r, f)
+    const raScene = this.scene && this.scene.kind === 'ra'
+    const raS = this.raSceneState()
+    const drawRaBarque = () => {
+      if (this.barque) {
+        const d = this.barque.deck
+        drawBarque(ctx, d.x + raS.sail, d.y - raS.rise * 0.6, d.w, f, {
+          isisCast: raS.cast,
+          oarDip: raS.sail > 0 ? Math.sin(f / 12) * 2 : 0,
+        })
+      }
+      if (this.brazier)
+        drawBrazier(
+          ctx,
+          this.brazier.x + raS.sail,
+          this.brazier.base - raS.rise * 0.6,
+          this.brazier.fuel,
+          f,
+          this.brazier.kindleT / 24,
+        )
+    }
+    if (!raS.sail) drawRaBarque()
+    if (this.apophis) {
+      const A = this.apophis
+      drawApophis(ctx, A.G, A.humps, A.head, f, {
+        bound: raScene ? Math.min(1, Math.max(0, (this.scene.t - RA.bind) / 40)) : 0,
+      })
+    }
+    if (raS.sail) drawRaBarque() // sailing on, over the bound serpent
+    if (raS.rise > 0) {
+      // the river given back: dark water rising over the sandbank
+      const wy = 272 - raS.rise
+      ctx.fillStyle = 'rgba(20,40,70,0.9)'
+      ctx.fillRect(0, wy, VIEW_W, VIEW_H - wy)
+      ctx.fillStyle = 'rgba(120,160,210,0.5)'
+      for (let x = 0; x < VIEW_W; x += 8) ctx.fillRect(x + ((f >> 2) % 8), wy + (x % 3), 4, 1)
+    }
+    for (const kn of this.knives) if (!kn.got) drawKnife(ctx, kn.c, kn.r, f)
     const odyScene = this.scene && this.scene.kind === 'odysseus'
     const araScene = this.scene && this.scene.kind === 'arachne'
     const hesScene = this.scene && this.scene.kind === 'hesperides'
@@ -230,6 +293,15 @@ export const drawMethods = {
       drawSprite(ctx, this.sprites.minotaur, anim, frameAt(this.sprites.minotaur, anim, m.t), m.x, m.y, m.dir < 0)
     }
     this.drawHero(ctx)
+    if (this.knifeCarried && this.status === 'playing') {
+      for (let k = 0; k < Math.min(this.knifeCarried, 6); k++)
+        drawKnifeAt(
+          ctx,
+          this.hero.x - this.hero.dir * (5 + (k % 3) * 2),
+          this.hero.y - 10 - (k >> 1) * 2,
+          this.hero.dir * (0.5 + k * 0.12),
+        )
+    }
     if (this.scarabCarried && this.status === 'playing') {
       for (let k = 0; k < this.scarabCarried; k++)
         drawScarabAt(ctx, this.hero.x - this.hero.dir * 5 + k * 4 - 4, this.hero.y - 13 - (k % 2) * 3)
@@ -262,6 +334,7 @@ export const drawMethods = {
       this.heads.forEach((hd, i) => drawScyllaHead(ctx, hd.anchor, hd.pos ?? hd.anchor, hd.gape, f, i))
     }
     if (this.songOn && this.status === 'playing') {
+      // the song, drawn as threads of light pulling Sally towards the nearest Siren
       const h = this.hero
       let sn = null
       for (const s2 of this.sirens) if (!sn || Math.abs(s2.x - h.x) < Math.abs(sn.x - h.x)) sn = s2
@@ -271,7 +344,7 @@ export const drawMethods = {
         hy = h.y - 18
       for (let strand = 0; strand < 2; strand++) {
         for (let k = 0; k < 40; k++) {
-          const u = (k / 40 + f / 160 + strand * 0.5) % 1
+          const u = (k / 40 + f / 160 + strand * 0.5) % 1 // flowing towards the Siren
           const x = hx + (sx - hx) * u,
             y = hy + (sy - hy) * u + Math.sin(u * 12 + f / 8 + strand * 3) * 4
           ctx.fillStyle = `rgba(220,180,255,${0.55 * Math.sin(u * Math.PI)})`
@@ -312,6 +385,7 @@ export const drawMethods = {
       for (const t of this.torches) lights.push({ x: t.c * TILE + 8, y: t.r * TILE + 4, r: LIGHT.torch, warm: true })
       drawDarkness(ctx, lights, 0.9)
     }
+    if (this.setting === 'duat') this.drawDuatLight(ctx)
     drawWeatherFront(ctx, this.weather)
     if (shaking) ctx.restore()
     this.drawHud(ctx)
@@ -335,6 +409,35 @@ export const drawMethods = {
     }
   },
 
+  /** The Duat is dark but for Ra's brazier, Sally's own small light, the glint of the knives and the serpent's eye. */
+  drawDuatLight(ctx) {
+    const f = this.frame,
+      B = this.brazier,
+      A = this.apophis
+    const raS = this.raSceneState()
+    const lights = []
+    if (B) lights.push({ x: B.lx + raS.sail, y: B.ly - raS.rise * 0.6, r: this.lightR, warm: true })
+    if (this.status !== 'cutscene') lights.push({ x: this.hero.x, y: this.hero.y - 16, r: LIGHT.sally })
+    for (const kn of this.knives) if (!kn.got) lights.push({ x: kn.c * TILE + 8, y: kn.r * TILE + 10, r: 20 })
+    if (A) lights.push({ x: A.head.x, y: A.head.y + 4, r: 30 + A.head.eye * 26 })
+    if (this.scene?.kind === 'ra' && this.scene.t > RA.serqet && A)
+      lights.push({ x: A.G.neckX - 6, y: A.G.base - 14, r: 40 })
+    drawDarkness(ctx, lights, 0.94)
+    // the akh-light: solid inside the light, flickering at its edge, a ghost of dots beyond it
+    for (const t of this.akhTiles) {
+      const d = this.akhDepth(t.c, t.r)
+      drawAkhTile(ctx, t.c, t.r, d < 0 ? 'dark' : d < LIGHT_RA.edge ? 'warn' : 'lit', f)
+    }
+    if (B && this.status === 'playing') {
+      drawLightEdge(ctx, B.lx, B.ly, this.lightR, f, A?.drinking)
+      if (A && A.drinking) drawLightStream(ctx, B.lx, B.ly, this.lightR, A.head.x - 12, A.head.y + 6, 1, f)
+    }
+    if (A && A.state === 'aim' && this.status === 'playing') {
+      drawStrikeMark(ctx, A.tx, this.apophisSurface(A.tx), Math.min(1, A.t / 20), f, A.head.x - 6, A.head.y)
+    }
+  },
+
+  /** Title card: zone, level name and the Keeper's note, in Almendra. */
   drawIntro(ctx) {
     const a = Math.min(1, this.intro.t / 30)
     ctx.fillStyle = `rgba(3,2,5,${0.82 * a})`
@@ -402,6 +505,14 @@ export const drawMethods = {
       if (this.starLit[0] > 0) counters.push(`SILVER ${Math.ceil(this.starLit[0] / 60)}s`)
       if (this.starLit[1] > 0) counters.push(`GOLD ${Math.ceil(this.starLit[1] / 60)}s`)
     }
+    if (this.apophis) {
+      counters.push(`KNIVES ${this.knifePlanted}/6`)
+      if (this.knifeCarried) counters.push(`CARRYING ${this.knifeCarried}`)
+    }
+    if (this.brazier) {
+      if (this.apophis?.drinking) counters.push('APOPHIS DRINKS THE LIGHT')
+      else counters.push(`LIGHT ${Math.round(this.brazier.fuel * 100)}%`)
+    }
     if (this.spools.length) {
       counters.push(`THREAD ${this.spoolLaid}/${this.spools.length}`)
       if (this.spoolCarried) counters.push(`CARRYING ${this.spoolCarried}`)
@@ -423,6 +534,7 @@ export const drawMethods = {
     ctx.fillStyle = '#9a5a4e'
     ctx.fillText(`DEATHS ${this.deaths}`, VIEW_W - 6, y + 16)
 
+    // messages from the world appear in a strip at the top of the screen
     if (this.msg) {
       const fade = Math.min(1, this.msg.t / 30, (this.msg.max - this.msg.t + 1) / 10)
       ctx.font = 'italic 14px Almendra, serif'

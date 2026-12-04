@@ -1,3 +1,7 @@
+// Myth — level editor.
+// Paint tiles, place entities, manage levels per zone. Everything autosaves
+// to localStorage; use Export all to keep a copy in the repo.
+
 import { TILE, COLS, ROWS, VIEW_W, VIEW_H } from '../config.js'
 import { TILES, TILE_BY_CODE, TILE_HINTS, EMPTY, drawTile } from '../tiles.js'
 import { ZONES, zoneById } from '../zones.js'
@@ -47,8 +51,8 @@ export class Editor {
     this.showGrid = true
     this.storm = true
     this.weather = createWeather(3)
-    this.hover = null 
-    this.drag = null 
+    this.hover = null // { c, r }
+    this.drag = null // { button, start: {c,r}, before: string }
     this.undoStack = []
     this.redoStack = []
     this.saveTimer = null
@@ -60,6 +64,7 @@ export class Editor {
     this.refreshSidebar()
   }
 
+  // accessors
   get zone() {
     return zoneById(this.zoneId)
   }
@@ -70,6 +75,7 @@ export class Editor {
     return this.levels[this.levelIndex]
   }
 
+  // palette
   buildPalette() {
     const host = $('palette')
     host.innerHTML = ''
@@ -104,11 +110,12 @@ export class Editor {
       )
     })
 
+    // entities, grouped; each swatch is drawn by the same code as the level
     const groupsE = {}
     for (const et of ENTITY_TYPES) {
       groupsE[et.group] ??= section(et.group)
       const [w, h] = et.size
-      const scale = Math.max(1, w / 2, h / 2.25) 
+      const scale = Math.max(1, w / 2, h / 2.25) // shrink big set pieces to fit the swatch
       const cv = this.swatchCanvas(32, 36, (g) => {
         g.save()
         g.translate(16, 34)
@@ -197,12 +204,13 @@ export class Editor {
       .forEach((b) => b.classList.toggle('active', b.dataset.tool === this.tool))
   }
 
+  // UI wiring
   bindUI() {
     $('zoneSelect').addEventListener('change', (e) => {
       this.zoneId = e.target.value
       this.levelIndex = 0
       this.afterLevelSwitch()
-      this.buildPalette()
+      this.buildPalette() // exit swatch uses the zone colours
     })
     $('levelSelect').addEventListener('change', (e) => {
       this.levelIndex = Number(e.target.value)
@@ -389,6 +397,7 @@ export class Editor {
     ].join('')
   }
 
+  // saving / undo
   changed() {
     this.refreshSidebar()
     $('saveState').textContent = 'Saving…'
@@ -423,6 +432,7 @@ export class Editor {
     this.changed()
   }
 
+  // mouse
   cellFromEvent(e) {
     const rect = this.canvas.getBoundingClientRect()
     const x = ((e.clientX - rect.left) / rect.width) * VIEW_W
@@ -481,6 +491,7 @@ export class Editor {
     this.updateStatus()
   }
 
+  // editing ops
   paint(c, r, erase) {
     if (erase) {
       const idx = this.entityIndexAt(c, r)
@@ -531,6 +542,7 @@ export class Editor {
     const ents = this.level.entities
     c = Math.min(c, COLS - def.size[0])
     r = Math.max(r, def.size[1] - 1)
+    // clicking a placed one of the same type toggles it instead of stacking a copy
     const idx = this.entityIndexAt(this.hover?.c ?? c, this.hover?.r ?? r)
     const existing = idx >= 0 && ents[idx].type === type ? ents[idx] : null
     if (existing) {
@@ -561,6 +573,7 @@ export class Editor {
     return type === 'cerberus' || type === 'sisyphus' || type === 'medusa' ? -1 : 1
   }
 
+  // keyboard
   keyDown(e) {
     if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return
     const ctrl = e.ctrlKey || e.metaKey
@@ -617,6 +630,7 @@ export class Editor {
     this.onPlay(this.level, this.zone)
   }
 
+  // status + draw
   updateStatus() {
     const bar = $('statusbar')
     if (!this.hover) {
@@ -662,8 +676,11 @@ export class Editor {
     bar.textContent = parts.join('  ·  ')
   }
 
+  /** Advance the storm one 60 fps tick. */
   tick() {
-    const mode = ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden', 'temple'].includes(this.level.setting)
+    const mode = ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden', 'temple', 'duat'].includes(
+      this.level.setting,
+    )
       ? this.level.setting
       : 'storm'
     if (this.weather.mode !== mode) this.weather = createWeather(3, mode)
@@ -681,6 +698,7 @@ export class Editor {
     this.drawCursor(ctx, frame)
   }
 
+  /** Editor-only hints: each ferry's route, each Cerberus's chain reach. */
   drawGuides(ctx) {
     for (const en of this.level.entities) {
       if (en.type === 'ferry') {

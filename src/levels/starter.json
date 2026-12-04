@@ -1186,10 +1186,91 @@
             "r": 17
           }
         ]
+      },
+      {
+        "name": "The Night Barque of Ra",
+        "setting": "duat",
+        "cutscene": "ra",
+        "rev": 1,
+        "intro": "The seventh hour of the night. Apophis, the serpent of chaos, has drunk the river of the Duat dry to strand the barque of Ra. Keep the brazier burning, for the akh-light holds only where its light reaches. Find the six knives of him who is over his knives, and pin the serpent's coils, as the Amduat tells it.",
+        "tiles": [
+          "R..............................R",
+          "R..............................R",
+          "R..............................R",
+          "R..............................R",
+          "R..............................R",
+          "RAA.AAAAAAAAAAARRRR.AAAA.EEEEEER",
+          "R..............RRRR............R",
+          "R...AA.........................R",
+          "R..............................R",
+          "RAAA...AA......................R",
+          "R..............................R",
+          "R...AA....AA...................R",
+          "R...................EEEEE......R",
+          "RAAA.........AA................R",
+          "R..............................R",
+          "R..............................R",
+          "R...............sssssssssssssssR",
+          "Rssssssssssss~~~RRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRR~~~RRRRRRRRRRRRRRRR",
+          "RRRRRRRRRRRRR~~~RRRRRRRRRRRRRRRR"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 3,
+            "r": 14
+          },
+          {
+            "type": "barque",
+            "c": 1,
+            "r": 14
+          },
+          {
+            "type": "brazier",
+            "c": 6,
+            "r": 14
+          },
+          {
+            "type": "apophis",
+            "c": 16,
+            "r": 15
+          },
+          {
+            "type": "knife",
+            "c": 2,
+            "r": 12
+          },
+          {
+            "type": "knife",
+            "c": 1,
+            "r": 4
+          },
+          {
+            "type": "knife",
+            "c": 17,
+            "r": 4
+          },
+          {
+            "type": "knife",
+            "c": 7,
+            "r": 8
+          },
+          {
+            "type": "knife",
+            "c": 29,
+            "r": 4
+          },
+          {
+            "type": "knife",
+            "c": 22,
+            "r": 11
+          }
+        ]
       }
     ]
   },
-  "starterVersion": 14,
+  "starterVersion": 15,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

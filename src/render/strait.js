@@ -1,5 +1,8 @@
+// The Meadow of Anthemoessa and the Strait: the sea, the ship, ropes and oars, the Sirens and Scylla
+
 import { TILE, VIEW_H } from '../config.js'
 
+/** Charybdis: the sea's surface (px) through her cycle — she drains it, then throws it back up. */
 export const SEA = { low: 296, mid: 264, high: 216, cycle: 420 }
 
 const SEA_KEYS = [
@@ -30,6 +33,7 @@ export function seaLevel(t) {
   return SEA.mid
 }
 
+/** 'drain' while she sucks the sea down, 'surge' while she throws it up, else null. */
 export function seaPhase(t) {
   t = ((t % SEA.cycle) + SEA.cycle) % SEA.cycle
   if (t >= 60 && t < 220) return 'drain'
@@ -39,12 +43,14 @@ export function seaPhase(t) {
 
 export const SONG_RANGE = 18 * TILE
 
+/** Scylla's heads: swaying at the cave mouth, rearing back with jaws open, a lunge, a bite held, a slow withdrawal. */
 export const SCYLLA = { cycle: 220, rest: 90, windup: 22, strike: 12, hold: 30 }
 
 export function scyllaAnchor(cave) {
   return { x: cave.c * TILE + 24, y: (cave.r - 1) * TILE + 10 }
 }
 
+/** How far out a head is (0..1), whether its jaws can take Sally, and how wide they gape (0..1). */
 export function headReach(t) {
   const S = SCYLLA
   t = ((t % S.cycle) + S.cycle) % S.cycle
@@ -71,6 +77,7 @@ export function headPos(anchor, target, k) {
   return { x: anchor.x + (target.x - anchor.x) * k, y: anchor.y + (target.y - anchor.y) * k }
 }
 
+/** The open sea, from its surface down, wherever no tile stands in the bottom row. */
 export function drawSea(ctx, seaY, frame, cols, whirl = null, phase = null) {
   const y0 = Math.round(seaY)
   for (const [a, b] of cols) {
@@ -101,6 +108,7 @@ export function drawSea(ctx, seaY, frame, cols, whirl = null, phase = null) {
     }
   }
   if (whirl) {
+    // the whirlpool itself, spinning hard while she drinks the sea down
     const spin = frame * (phase === 'drain' ? 0.12 : 0.04)
     const strength = phase === 'drain' ? 1 : 0.45
     ctx.save()
@@ -122,9 +130,11 @@ export function drawSea(ctx, seaY, frame, cols, whirl = null, phase = null) {
   }
 }
 
+/** Odysseus's black ship: hull, painted eye, mast with the sail furled, and the rope at its foot. */
 export function drawShipDeck(ctx, x, deckY, w, frame, ropes = 0, total = 0) {
   const y = Math.round(deckY)
   const mastX = x + Math.round(w / 2)
+  // mast, yard and furled sail
   ctx.fillStyle = '#3a2418'
   ctx.fillRect(mastX - 1, y - 78, 3, 78)
   ctx.fillStyle = '#2e1c12'
@@ -139,6 +149,7 @@ export function drawShipDeck(ctx, x, deckY, w, frame, ropes = 0, total = 0) {
   ctx.moveTo(mastX, y - 78)
   ctx.lineTo(x + w - 10, y - 2)
   ctx.stroke()
+  // hull: black, with a stern that curls up and a prow with the painted eye
   ctx.fillStyle = '#16100e'
   ctx.beginPath()
   ctx.moveTo(x - 6, y - 14)
@@ -156,14 +167,14 @@ export function drawShipDeck(ctx, x, deckY, w, frame, ropes = 0, total = 0) {
   ctx.fillStyle = '#5a3a28'
   ctx.fillRect(x, y, w, 1)
   ctx.fillStyle = '#7a1a14'
-  ctx.fillRect(x + 4, y + 9, w - 12, 2)
+  ctx.fillRect(x + 4, y + 9, w - 12, 2) // a red band
   ctx.fillStyle = '#0a0808'
-  for (let k = x + 10; k < x + w - 14; k += 10) ctx.fillRect(k, y + 5, 3, 2)
+  for (let k = x + 10; k < x + w - 14; k += 10) ctx.fillRect(k, y + 5, 3, 2) // oar ports
   ctx.fillStyle = '#e8e0cc'
   ctx.fillRect(x + w - 12, y + 4, 6, 3)
   ctx.fillStyle = '#1a1014'
   ctx.fillRect(x + w - 10, y + 4, 2, 3)
-  
+  // the rope delivered so far, coiled at the foot of the mast
   for (let k = 0; k < ropes; k++) drawRopeCoil(ctx, mastX + (k % 2 ? 7 : -6), y - 3 - Math.floor(k / 2) * 4)
   if (total && ropes < total && Math.floor(frame / 30) % 2) {
     ctx.fillStyle = 'rgba(240,220,160,0.5)'
@@ -191,6 +202,7 @@ export function drawRope(ctx, c, r, frame) {
   ctx.fillRect(c * TILE + 12, (r + 1) * TILE - 4 - bob, 1, 4)
 }
 
+/** An oar lying where the grey water left it. */
 export function drawOar(ctx, c, r, frame) {
   const x = c * TILE,
     y = (r + 1) * TILE - 3
@@ -205,6 +217,7 @@ export function drawOar(ctx, c, r, frame) {
   ctx.fillRect(x + 15, y - 2, 6, 1)
 }
 
+/** Oars laid along the benches. */
 export function drawOarOnDeck(ctx, x, y, len) {
   ctx.fillStyle = '#5a3c1c'
   ctx.fillRect(Math.round(x), Math.round(y), len, 2)
@@ -212,6 +225,7 @@ export function drawOarOnDeck(ctx, x, y, len) {
   ctx.fillRect(Math.round(x), Math.round(y), len, 1)
 }
 
+/** Oars over Sally's shoulder. */
 export function drawOarCarried(ctx, x, y, dir, n) {
   for (let k = 0; k < Math.min(n, 4); k++) {
     const yy = Math.round(y - k * 2)
@@ -240,12 +254,14 @@ export function drawWax(ctx, c, r, frame) {
   ctx.fillRect(x + 2, y - 4, 1, 1)
 }
 
+/** A Siren on her rock among the bones: a bird's body and wings, a woman's head, singing. */
 export function drawSiren(ctx, c, r, frame, dir = 1, singing = true) {
   const x = c * TILE + TILE,
     y = (r + 1) * TILE
   ctx.save()
   ctx.translate(x, 0)
   if (dir < 0) ctx.scale(-1, 1)
+  // bones at her feet
   ctx.fillStyle = '#c8c0a8'
   ctx.fillRect(-14, y - 2, 7, 2)
   ctx.fillRect(6, y - 2, 8, 2)
@@ -254,10 +270,12 @@ export function drawSiren(ctx, c, r, frame, dir = 1, singing = true) {
   ctx.fillRect(9, y - 5, 4, 3)
   ctx.fillStyle = '#2a2420'
   ctx.fillRect(10, y - 4, 1, 1)
+  // the rock she sits on
   ctx.fillStyle = '#3a3634'
   ctx.fillRect(-8, y - 6, 16, 6)
   ctx.fillStyle = '#4e4a46'
   ctx.fillRect(-8, y - 6, 16, 1)
+  // talons, tail and body
   ctx.fillStyle = '#c8a050'
   ctx.fillRect(-3, y - 7, 2, 2)
   ctx.fillRect(2, y - 7, 2, 2)
@@ -274,6 +292,7 @@ export function drawSiren(ctx, c, r, frame, dir = 1, singing = true) {
   ctx.fill()
   ctx.fillStyle = '#7a5a40'
   ctx.fillRect(1, y - 16, 3, 5)
+  // wings, lifting slowly as she sings
   const lift = singing ? Math.sin(frame / 18) * 3 : 0
   ctx.fillStyle = '#4a3428'
   ctx.beginPath()
@@ -285,6 +304,7 @@ export function drawSiren(ctx, c, r, frame, dir = 1, singing = true) {
   ctx.fill()
   ctx.fillStyle = '#6a4c38'
   for (let k = 0; k < 3; k++) ctx.fillRect(-12 + k * 3, y - 20 - lift + k * 2, 2, 5)
+  // a woman's head, with long dark hair
   ctx.fillStyle = '#1e1614'
   ctx.fillRect(-1, y - 27, 7, 9)
   ctx.fillRect(-2, y - 22, 3, 7)
@@ -300,6 +320,7 @@ export function drawSiren(ctx, c, r, frame, dir = 1, singing = true) {
   ctx.fillRect(4, y - 22, 2, open ? 2 : 1)
   ctx.restore()
   if (singing) {
+    // the song, drifting out over the water
     for (let k = 0; k < 3; k++) {
       const t = (frame + k * 40 + c * 17) % 120
       ctx.fillStyle = `rgba(230,200,255,${0.5 * (1 - t / 120)})`
@@ -313,6 +334,7 @@ export function drawSiren(ctx, c, r, frame, dir = 1, singing = true) {
   }
 }
 
+/** Scylla's cave, high in the cliff: her bulk half-seen inside, and her twelve feet dangling, as Homer says. */
 export function drawScyllaCave(ctx, c, r, frame) {
   const x = c * TILE,
     top = (r - 2) * TILE
@@ -323,6 +345,7 @@ export function drawScyllaCave(ctx, c, r, frame) {
   ctx.quadraticCurveTo(x + 48, top + 4, x + 46, top + 48)
   ctx.closePath()
   ctx.fill()
+  // the body, a grey-green bulk breathing in the dark
   const breathe = Math.sin(frame / 40) * 1.5
   ctx.fillStyle = '#18201c'
   ctx.beginPath()
@@ -336,6 +359,7 @@ export function drawScyllaCave(ctx, c, r, frame) {
     ctx.fillStyle = '#2c3a33'
     ctx.fillRect(x + 16 + k * 4, top + 17 + (k % 2) * 3, 2, 2)
   }
+  // twelve feet, thin and dangling below the mouth of the cave
   ctx.strokeStyle = '#2a3430'
   ctx.lineWidth = 1
   for (let k = 0; k < 12; k++) {
@@ -358,11 +382,13 @@ export function drawScyllaCave(ctx, c, r, frame) {
   ctx.stroke()
 }
 
+/** Where along the neck a point lies: a sagging, swaying curve from the cave to the head. */
 function neckPoint(a, ctrl, p, u) {
   const v = 1 - u
   return { x: v * v * a.x + 2 * v * u * ctrl.x + u * u * p.x, y: v * v * a.y + 2 * v * u * ctrl.y + u * u * p.y }
 }
 
+/** One of Scylla's six heads on its thick, scaled neck, with three rows of teeth. */
 export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
   const len = Math.hypot(pos.x - anchor.x, pos.y - anchor.y)
   const sway = Math.sin(frame / 23 + idx * 1.7) * Math.min(14, 4 + len * 0.08)
@@ -374,6 +400,7 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
   const pts = []
   for (let i = 0; i <= n; i++) pts.push(neckPoint(anchor, ctrl, pos, i / n))
   const rad = (i) => 5.5 - 2 * (i / n)
+  // outline, then the scaled body of the neck, then a pale belly stripe
   ctx.fillStyle = '#0c120f'
   for (let i = 0; i < pts.length; i++) {
     ctx.beginPath()
@@ -392,14 +419,16 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
     ctx.fillStyle = '#5e7466'
     ctx.fillRect(Math.round(pts[i].x) - 1, Math.round(pts[i].y - rad(i) * 0.6), 2, 1)
   }
+  // the head, turned along the last stretch of neck
   const prev = pts[Math.max(0, pts.length - 3)]
   const ang = Math.atan2(pos.y - prev.y, pos.x - prev.x)
   const flip = Math.cos(ang) < 0
   ctx.save()
   ctx.translate(pos.x, pos.y)
   ctx.rotate(ang)
-  if (flip) ctx.scale(1, -1)
-  const g = 1 + gape * 6
+  if (flip) ctx.scale(1, -1) // keep the eye on top whichever way she strikes
+  const g = 1 + gape * 6 // how wide the jaws are open
+  // lower jaw
   ctx.fillStyle = '#0c120f'
   ctx.beginPath()
   ctx.moveTo(-7, 2)
@@ -418,6 +447,7 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
   ctx.lineTo(-6, 5)
   ctx.closePath()
   ctx.fill()
+  // the red maw
   ctx.fillStyle = '#5a0e10'
   ctx.beginPath()
   ctx.moveTo(-5, 0)
@@ -426,6 +456,7 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
   ctx.lineTo(-5, 2)
   ctx.closePath()
   ctx.fill()
+  // upper jaw and skull, with a ridge of spines
   ctx.fillStyle = '#0c120f'
   ctx.beginPath()
   ctx.moveTo(-9, -1)
@@ -462,6 +493,7 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
     ctx.closePath()
     ctx.fill()
   }
+  // three rows of teeth, top and bottom
   ctx.fillStyle = '#ece6d6'
   for (let row = 0; row < 3; row++) {
     const inset = row * 3
@@ -472,6 +504,7 @@ export function drawScyllaHead(ctx, anchor, pos, gape = 0, frame = 0, idx = 0) {
       ctx.fillRect(Math.round(tx), Math.round(tLo) - 1, 1, 2)
     }
   }
+  // the eye, a burning slit
   const glow = 0.7 + 0.3 * Math.sin(frame / 5 + idx)
   ctx.fillStyle = `rgba(255,210,60,${glow})`
   ctx.fillRect(-2, -5, 4, 2)

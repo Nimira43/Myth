@@ -1,3 +1,6 @@
+// Small helpers shared by the drawing code: seeded randomness and the backdrop cache
+
+// Each backdrop is painted once per zone and setting, then reused.
 export const backdrops = new Map()
 
 export function seeded(seed) {
@@ -11,6 +14,7 @@ export function hashString(str) {
   return h >>> 0
 }
 
+/** A gnarled, leafless tree silhouette, drawn with recursive branches. */
 export function deadTree(g, x, baseY, height, rand) {
   const branch = (bx, by, len, ang, w) => {
     if (len < 3 || w < 0.6) return

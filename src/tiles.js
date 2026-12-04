@@ -1,3 +1,18 @@
+// Myth — tile registry and tile artwork.
+//
+// Each tile has a single-character code (so level files stay readable in
+// JSON), a category for the editor palette, and a behaviour used by the game:
+//
+//   solid    – blocks from every side (walls, bedrock)
+//   platform – stand on it from above, jump up through it (Manic Miner floors)
+//   crumble  – platform that gives way after you've stood on it briefly
+//   slow     – platform that slows walking
+//   hazard   – touching it kills
+//   ladder   – climb with up/down; the top of a ladder can be stood on
+//   tree     – decoration; the top-most tree tile (canopy) is a platform
+//
+// To add a tile: give it an unused code, a behaviour and a draw() function.
+
 import { TILE } from './config.js'
 
 export const EMPTY = '.'
@@ -38,6 +53,16 @@ export const TILES = [
     starlight: 1,
     draw: (g, n) => drawStarlight(g, n, 1),
   },
+  { code: 'R', name: 'Duat Rock', category: 'Structure', behaviour: 'solid', draw: drawDuatRock },
+  { code: 'E', name: 'Rock Ledge', category: 'Ground', behaviour: 'platform', draw: drawRockLedge },
+  {
+    code: 'A',
+    name: 'Akh Light',
+    category: 'Ground',
+    behaviour: 'platform',
+    spectral: true,
+    draw: drawAkhLight,
+  },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
   { code: 'o', name: 'Obsidian', category: 'Structure', behaviour: 'solid', draw: drawObsidian },
@@ -61,7 +86,13 @@ export const TILE_HINTS = {
   decor: 'Decoration only',
 }
 
+// Ground-type tiles that visually "join" with each other when stacked
 const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r'])
+
+// tile cache
+// Tiles are drawn once into small offscreen canvases and reused. A tile's
+// look can depend on its neighbours (e.g. grass only has a green top when
+// nothing is above it), so the cache key includes that variant.
 
 const cache = new Map()
 
@@ -79,11 +110,16 @@ function rng(seed) {
   }
 }
 
+/** Neighbour info for the tile at (c, r) in a level's tile grid. */
 export function neighbours(grid, c, r) {
   const at = (cc, rr) => (grid[rr] && grid[rr][cc]) || EMPTY
   return { up: at(c, r - 1), down: at(c, r + 1), left: at(c - 1, r), right: at(c + 1, r) }
 }
 
+/**
+ * Draw tile `code` at pixel (x, y). `n` is its neighbour info, `c`/`r` its
+ * cell (used to pick a texture variant), `frame` the animation tick.
+ */
 export function drawTile(ctx, code, x, y, n, c, r, frame = 0) {
   const def = TILE_BY_CODE[code]
   if (!def) return
@@ -92,6 +128,7 @@ export function drawTile(ctx, code, x, y, n, c, r, frame = 0) {
   const key = `${code}|${variantKey(code, n)}|${variant}|${anim}`
   let entry = cache.get(key)
   if (!entry) {
+    // Allow some tiles (tree canopies) to spill outside their cell
     const pad = 12
     const cv = document.createElement('canvas')
     cv.width = TILE + pad * 2
@@ -106,6 +143,7 @@ export function drawTile(ctx, code, x, y, n, c, r, frame = 0) {
 }
 
 function variantKey(code, n) {
+  // Only neighbours that change a tile's look go into the key
   switch (code) {
     case 'T':
       return `${n.up === 'T'}${n.down === 'T'}`
@@ -133,7 +171,12 @@ function variantKey(code, n) {
       return `${n.up === 'Q'}${n.left === 'Q'}${n.right === 'Q'}`
     case 'U':
     case 'V':
+    case 'E':
       return `${n.left === code}${n.right === code}`
+    case 'R':
+      return `${n.up === 'R'}${n.down === 'R'}${n.left === 'R'}${n.right === 'R'}`
+    case 'A':
+      return ''
     case '~':
       return `${n.up === '~'}`
     case 'l':
@@ -145,6 +188,7 @@ function variantKey(code, n) {
   }
 }
 
+// artwork
 const px = (g, x, y, w, h, col) => {
   g.fillStyle = col
   g.fillRect(x, y, w, h)
@@ -156,6 +200,7 @@ function speckle(g, rand, x, y, w, h, cols, count) {
   }
 }
 
+/** Platform tiles are drawn as an 8px ledge unless more ground sits below. */
 function ledgeHeight(n, code) {
   return GROUNDISH.has(n.down) || n.down === code ? TILE : 8
 }
@@ -168,6 +213,7 @@ function raggedUnderside(g, rand, h, col) {
 }
 
 function drawGrass(g, n, rand) {
+  // dark, wet moorland turf with wiry grey-green blades
   const h = ledgeHeight(n, 'g')
   const covered = GROUNDISH.has(n.up) || n.up === 'g'
   px(g, 0, 0, TILE, h, '#2e2119')
@@ -190,13 +236,14 @@ function drawMud(g, n, rand) {
   speckle(g, rand, 0, 0, TILE, h, ['#1a110b', '#3a2a1d', '#22170f'], 18)
   if (!(GROUNDISH.has(n.up) || n.up === 'm')) {
     px(g, 0, 0, TILE, 2, '#3e2e20')
-    px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#5a6070')
-    for (let x = 1; x < TILE; x += 4 + Math.floor(rand() * 3)) px(g, x, 2, 2, 1, '#120c08')
+    px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#5a6070') // wet sheen
+    for (let x = 1; x < TILE; x += 4 + Math.floor(rand() * 3)) px(g, x, 2, 2, 1, '#120c08') // cracks
   }
   raggedUnderside(g, rand, h, '#1a110b')
 }
 
 function drawSand(g, n, rand) {
+  // ashen, grave-coloured sand
   const h = ledgeHeight(n, 's')
   px(g, 0, 0, TILE, h, '#6e6450')
   speckle(g, rand, 0, 0, TILE, h, ['#5a5040', '#827660', '#4c4436'], 22)
@@ -211,8 +258,8 @@ function drawSwamp(g, n, rand) {
   if (!(GROUNDISH.has(n.up) || n.up === 'w')) {
     px(g, 0, 0, TILE, 3, '#2e3a22')
     for (let x = 0; x < TILE; x += 3) if (rand() < 0.6) px(g, x, 1, 2, 1, '#3e4c2c')
-    if (rand() < 0.7) px(g, 3 + Math.floor(rand() * 9), -4, 1, 4, '#3a3420')
-    if (rand() < 0.5) px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#6a7a52')
+    if (rand() < 0.7) px(g, 3 + Math.floor(rand() * 9), -4, 1, 4, '#3a3420') // dead reed
+    if (rand() < 0.5) px(g, 2 + Math.floor(rand() * 10), 0, 2, 1, '#6a7a52') // bubble
   }
   raggedUnderside(g, rand, h, '#141a0e')
 }
@@ -221,6 +268,7 @@ function drawDirt(g, n, rand) {
   px(g, 0, 0, TILE, TILE, '#261b13')
   speckle(g, rand, 0, 0, TILE, TILE, ['#1a120c', '#33251a', '#20160f'], 26)
   for (let i = 0; i < 2; i++) {
+    // stones, or something like bone
     const x = 2 + Math.floor(rand() * 11),
       y = 2 + Math.floor(rand() * 11)
     const bone = rand() < 0.15
@@ -231,6 +279,7 @@ function drawDirt(g, n, rand) {
 }
 
 function drawWater(g, n, rand, anim) {
+  // black water with a cold sheen
   px(g, 0, 0, TILE, TILE, '#0c1620')
   for (let y = 4; y < TILE; y += 4) {
     const off = (anim * 2 + y) % 8
@@ -246,6 +295,7 @@ function drawWater(g, n, rand, anim) {
 }
 
 function drawGreyWater(g, n, rand, anim) {
+  // the water of forgetting: still, colourless, with mist curling off it
   px(g, 0, 0, TILE, TILE, '#3a3c40')
   for (let y = 3; y < TILE; y += 5) {
     const off = (anim + y) % 8
@@ -261,6 +311,7 @@ function drawGreyWater(g, n, rand, anim) {
 }
 
 function drawWood(g, n, rand) {
+  // weathered, rotting planks with rusty nails
   px(g, 0, 0, TILE, 5, '#4a3a2a')
   px(g, 0, 0, TILE, 1, '#625040')
   px(g, 0, 4, TILE, 1, '#241a12')
@@ -288,6 +339,7 @@ function drawLadder(g, n) {
 }
 
 function drawSilk(g, n) {
+  // three taut warp threads, pale and faintly shining, with knots to grip
   for (const x of [5, 8, 11]) {
     px(g, x, 0, 1, TILE, x === 8 ? '#d8d4e4' : '#9a96aa')
   }
@@ -311,7 +363,49 @@ function drawSandstone(g, n, rand) {
   }
 }
 
+function drawDuatRock(g, n, rand) {
+  // the rock of the Mysterious Cavern: blue-black basalt, a few cold glints
+  px(g, 0, 0, TILE, TILE, '#161a26')
+  for (let k = 0; k < 10; k++) px(g, (rand() * 16) | 0, (rand() * 16) | 0, 2, 1, rand() < 0.5 ? '#202638' : '#0e1018')
+  if (rand() < 0.5) px(g, (rand() * 12) | 0, 4 + ((rand() * 8) | 0), 3, 1, '#0a0c12')
+  if (rand() < 0.3) px(g, (rand() * 15) | 0, (rand() * 15) | 0, 1, 1, '#5a6a8a')
+  if (n.up !== 'R') {
+    px(g, 0, 0, TILE, 2, '#2e3650')
+    px(g, 0, 2, TILE, 1, '#0c0e16')
+  }
+  if (n.down !== 'R') {
+    // ragged underside: little stalactites
+    px(g, 0, TILE - 2, TILE, 2, '#0e1018')
+    px(g, 3 + ((rand() * 4) | 0), TILE, 2, 2, '#161a26')
+    px(g, 10 + ((rand() * 3) | 0), TILE, 1, 3, '#161a26')
+  }
+  if (n.left !== 'R') px(g, 0, 0, 1, TILE, '#0a0c12')
+  if (n.right !== 'R') px(g, TILE - 1, 0, 1, TILE, '#242a3c')
+}
+
+function drawRockLedge(g, n, rand) {
+  // a shelf of the same rock jutting from the dark, its underside broken off
+  px(g, 0, 0, TILE, 5, '#1c2130')
+  px(g, 0, 0, TILE, 1, '#3a4462')
+  px(g, 0, 1, TILE, 1, '#262c40')
+  for (let k = 0; k < 4; k++) px(g, (rand() * 15) | 0, 2 + ((rand() * 3) | 0), 2, 1, '#121520')
+  px(g, 1 + ((rand() * 4) | 0), 5, 4, 2, '#1c2130')
+  px(g, 8 + ((rand() * 4) | 0), 5, 3, 1, '#1c2130')
+  if (n.left !== 'E') px(g, 0, 0, 1, 5, '#10131c')
+  if (n.right !== 'E') px(g, TILE - 1, 1, 1, 4, '#10131c')
+}
+
+function drawAkhLight(g, n) {
+  // akh: the shining spirit. A plank of pale gold light (in play it holds only inside the brazier's light)
+  px(g, 0, 0, TILE, 1, '#fff2c0')
+  px(g, 0, 1, TILE, 2, 'rgba(240,210,120,0.8)')
+  px(g, 0, 3, TILE, 2, 'rgba(240,200,110,0.35)')
+  px(g, 3, 1, 1, 1, '#ffffff')
+  px(g, 11, 2, 1, 1, '#ffffff')
+}
+
 function drawLotusLedge(g, n) {
+  // a painted ledge: blue and red bands over a gilded edge, a lotus at each end
   px(g, 0, 0, TILE, 2, '#d4a84a')
   px(g, 0, 2, TILE, 3, '#2a5a8a')
   for (let x = 1; x < TILE; x += 4) px(g, x, 2, 2, 3, '#a83a2a')
@@ -329,6 +423,7 @@ function drawLotusLedge(g, n) {
 }
 
 function drawHieroPillar(g, n, rand) {
+  // a carved column, its shaft covered in hieroglyphs, a papyrus capital at the top
   px(g, 3, 0, 10, TILE, '#a8864e')
   px(g, 3, 0, 1, TILE, '#c8a468')
   px(g, 12, 0, 1, TILE, '#6a5030')
@@ -348,6 +443,7 @@ function drawHieroPillar(g, n, rand) {
 }
 
 function drawBark(g, n, rand) {
+  // the great apple tree's trunk: dark twisted bark with gold in its grain
   px(g, 0, 0, TILE, TILE, '#2a1c12')
   for (let k = 0; k < 4; k++) {
     const x = Math.floor(rand() * 14)
@@ -364,6 +460,7 @@ function drawBark(g, n, rand) {
 }
 
 function drawBough(g, n, rand) {
+  // a thick branch with dark leaves along it
   px(g, 0, 1, TILE, 5, '#3a2818')
   px(g, 0, 1, TILE, 1, '#5a4228')
   px(g, 0, 5, TILE, 1, '#1e140c')
@@ -380,6 +477,7 @@ function drawBough(g, n, rand) {
   }
 }
 
+/** Starlight bridges, as the editor draws them: dotted lines of stars (the game draws them lit or unlit). */
 function drawStarlight(g, n, group) {
   const col = group ? '#e8d080' : '#c8d8f0'
   for (let x = 1; x < TILE; x += 4) px(g, x, 2, 2, 2, col)
@@ -387,6 +485,7 @@ function drawStarlight(g, n, group) {
 }
 
 function drawBand(g, n) {
+  // a band of woven cloth stretched tight between looms: purple weft over pale warp
   px(g, 0, 0, TILE, 5, '#3a1e3e')
   for (let x = 0; x < TILE; x += 2) {
     px(g, x, 0, 1, 5, '#6e3a72')
@@ -405,10 +504,11 @@ function drawBand(g, n) {
 }
 
 function drawTree(g, n, rand) {
+  // a dead, gnarled trunk; the top tile spreads bare branches you can stand on
   px(g, 5, 0, 5, TILE, '#2a2118')
   px(g, 5, 0, 1, TILE, '#3c3024')
   px(g, 9, 0, 1, TILE, '#17110c')
-  px(g, 7, 3 + Math.floor(rand() * 8), 1, 2, '#120d09')
+  px(g, 7, 3 + Math.floor(rand() * 8), 1, 2, '#120d09') // knot
   if (n.down !== 'T') {
     px(g, 3, 13, 9, 3, '#2a2118')
     px(g, 2, 15, 12, 1, '#17110c')
@@ -430,6 +530,7 @@ function drawTree(g, n, rand) {
       g.moveTo(x, y)
       g.lineTo(x + dx, y + dy)
       g.stroke()
+      // a crooked twig off each limb
       g.lineWidth = 1
       const tx = x + dx * 0.65,
         ty = y + dy * 0.65
@@ -442,7 +543,7 @@ function drawTree(g, n, rand) {
       g.lineTo(x + dx + (dx > 0 ? 2 : -2), y + dy - 2)
       g.stroke()
     }
-    
+    // the gnarled bough you stand on: uneven thickness, not a straight bar
     for (let x = -4; x < 20; x++) {
       const t = 1 + (Math.abs(x - 7) < 4 ? 1 : 0) + (rand() < 0.25 ? 1 : 0)
       px(g, x, 2 - (t > 2 ? 1 : 0), 1, t, '#2a2118')
@@ -452,6 +553,7 @@ function drawTree(g, n, rand) {
 }
 
 function drawStone(g, n, rand) {
+  // old, cold masonry with moss in the joints
   px(g, 0, 0, TILE, TILE, '#4a4844')
   px(g, 0, 7, TILE, 1, '#22211f')
   px(g, 0, 15, TILE, 1, '#22211f')
@@ -464,22 +566,24 @@ function drawStone(g, n, rand) {
 }
 
 function drawMarble(g, n, rand) {
+  // cold, veined marble balcony with a bronze-stained lip
   const h = ledgeHeight(n, 'M')
   px(g, 0, 0, TILE, h, '#8a8478')
   speckle(g, rand, 0, 0, TILE, h, ['#7a746a', '#9a948a'], 10)
   const vx = Math.floor(rand() * 10)
-  for (let y = 0; y < h; y++) px(g, vx + Math.round(Math.sin(y / 2) * 2), y, 1, 1, '#5e5a52')
+  for (let y = 0; y < h; y++) px(g, vx + Math.round(Math.sin(y / 2) * 2), y, 1, 1, '#5e5a52') // vein
   if (!(GROUNDISH.has(n.up) || n.up === 'M')) {
     px(g, 0, 0, TILE, 1, '#b4aea2')
     px(g, 0, 1, TILE, 1, '#6e5a3a')
   }
   if (h < TILE) {
     px(g, 0, h - 1, TILE, 1, '#4a4640')
-    for (let x = 1; x < TILE; x += 5) px(g, x, h, 2, 1, '#4a4640')
+    for (let x = 1; x < TILE; x += 5) px(g, x, h, 2, 1, '#4a4640') // dentils
   }
 }
 
 function drawObsidian(g, n, rand) {
+  // black volcanic glass: faceted, with cold highlights
   px(g, 0, 0, TILE, TILE, '#0e0c12')
   for (let i = 0; i < 4; i++) {
     const x = Math.floor(rand() * 14),
@@ -496,6 +600,7 @@ function drawObsidian(g, n, rand) {
 }
 
 function drawCypress(g, n, rand) {
+  // the white cypress that marks the spring of forgetting (Orphic gold tablets)
   const top = n.up !== 'Y',
     bottom = n.down !== 'Y'
   const pale = '#d8dcd8',
@@ -521,6 +626,7 @@ function drawCypress(g, n, rand) {
 }
 
 function drawScree(g, n, rand) {
+  // loose grey scree on the path up: it slides away once you stand on it
   const h = ledgeHeight(n, 'r')
   px(g, 0, 0, TILE, h, '#3e3c3a')
   for (let i = 0; i < 9; i++) {
@@ -536,6 +642,7 @@ function drawScree(g, n, rand) {
 }
 
 function drawMagma(g, n, rand, anim) {
+  // molten rock: bright, slowly churning, with a dark cooling crust drifting on top
   px(g, 0, 0, TILE, TILE, '#b8340c')
   for (let y = 2; y < TILE; y += 4) {
     const off = (anim * 3 + y * 2) % 16
@@ -546,21 +653,25 @@ function drawMagma(g, n, rand, anim) {
   }
   if (n.up !== 'L') {
     px(g, 0, 0, TILE, 2, '#ffb030')
-    for (let x = 0; x < TILE; x++) if ((x + anim * 2) % 7 < 2) px(g, x, 2, 1, 1, '#4a1a0a')
+    for (let x = 0; x < TILE; x++) if ((x + anim * 2) % 7 < 2) px(g, x, 2, 1, 1, '#4a1a0a') // crust
     px(g, (anim * 4) % TILE, -1, 2, 1, '#ffe080')
   }
 }
 
 function drawCatwalk(g, n, rand) {
+  // an iron grating walkway on riveted beams
   px(g, 0, 0, TILE, 5, '#2e2c30')
   px(g, 0, 0, TILE, 1, '#5a565e')
-  for (let x = 1; x < TILE; x += 3) px(g, x, 1, 1, 3, '#16141a')
+  for (let x = 1; x < TILE; x += 3) px(g, x, 1, 1, 3, '#16141a') // the grating
   px(g, 0, 4, TILE, 1, '#16141a')
   px(g, 2, 2, 1, 1, '#8a8690')
-  px(g, 13, 2, 1, 1, '#8a8690')
-  px(g, 6, 5, 4, 3, '#24222a')}
+  px(g, 13, 2, 1, 1, '#8a8690') // rivets
+  px(g, 6, 5, 4, 3, '#24222a') // beam under
+}
 
 function drawLabyrinthWall(g, n, rand) {
+  // ochre limestone ashlar; some blocks carry a mason's mark, often a double axe,
+  // as on the real blocks at Knossos
   px(g, 0, 0, TILE, TILE, '#5a4630')
   speckle(g, rand, 0, 0, TILE, TILE, ['#4c3a26', '#685238', '#52402a'], 16)
   const off = rand() < 0.5 ? 0 : 8
@@ -573,19 +684,20 @@ function drawLabyrinthWall(g, n, rand) {
     const x = 3 + Math.floor(rand() * 7),
       y = rand() < 0.5 ? 2 : 10
     px(g, x, y, 1, 4, '#3a2c1c') // haft
-    px(g, x - 2, y, 2, 2, '#3a2c1c')
+    px(g, x - 2, y, 2, 2, '#3a2c1c') // two blades
     px(g, x + 1, y, 2, 2, '#3a2c1c')
   }
 }
 
 function drawGreekColumn(g, n, rand) {
+  // a fluted Doric column of weathered marble, cracked and stained by the sea
   const top = n.up !== 'P',
     bottom = n.down !== 'P'
   px(g, 4, 0, 8, TILE, '#7e7a72')
-  for (let x = 5; x < 12; x += 2) px(g, x, 0, 1, TILE, '#5e5a54')
+  for (let x = 5; x < 12; x += 2) px(g, x, 0, 1, TILE, '#5e5a54') // flutes
   px(g, 4, 0, 1, TILE, '#4a4642')
   px(g, 11, 0, 1, TILE, '#9a968e')
-  if (rand() < 0.4) px(g, 6 + Math.floor(rand() * 4), Math.floor(rand() * 12), 1, 3, '#3a3632')
+  if (rand() < 0.4) px(g, 6 + Math.floor(rand() * 4), Math.floor(rand() * 12), 1, 3, '#3a3632') // crack
   if (top) {
     px(g, 2, 0, 12, 2, '#8a867e')
     px(g, 3, 2, 10, 1, '#6a665e')
@@ -597,6 +709,8 @@ function drawGreekColumn(g, n, rand) {
 }
 
 function drawMinoanColumn(g, n) {
+  // Minoan columns taper DOWNWARDS: wide at the top, narrow at the foot,
+  // a red shaft with a black cushion capital
   const top = n.up !== 'C',
     bottom = n.down !== 'C'
   for (let y = 0; y < TILE; y++) {
@@ -606,9 +720,9 @@ function drawMinoanColumn(g, n) {
     px(g, 8 + half - 2, y, 1, 1, '#b04a34')
   }
   if (top) {
-    px(g, 2, 0, 12, 3, '#1a1414')
+    px(g, 2, 0, 12, 3, '#1a1414') // capital
     px(g, 3, 3, 10, 1, '#c8a050')
-    px(g, 1, -2, 14, 2, '#2a2220')
+    px(g, 1, -2, 14, 2, '#2a2220') // abacus
   }
   if (bottom) {
     px(g, 4, 13, 8, 3, '#1a1414')

@@ -1,3 +1,8 @@
+// Mythology zones, in play order (see the Story Bible).
+// Each zone has a storm-dark sky, a distant silhouette colour, a mist colour
+// and an accent used for the exit portal and the HUD. Add zones here and the
+// editor picks them up.
+
 export const ZONES = [
   {
     id: 'greek',

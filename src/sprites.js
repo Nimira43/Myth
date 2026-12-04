@@ -1,3 +1,6 @@
+// Sprite-sheet loader. Each sheet is a PNG plus a JSON description generated
+// by tools/make_sprites.py (one row per animation, frames facing right).
+
 const base = import.meta.env.BASE_URL
 
 export async function loadSheet(name) {
@@ -29,12 +32,17 @@ export async function loadAllSprites() {
   return Object.fromEntries(names.map((n, i) => [n, sheets[i]]))
 }
 
+/** Frame index for an animation `t` frames (at 60 fps) after it started. */
 export function frameAt(sheet, anim, t) {
   const a = sheet.meta.animations[anim]
   const i = Math.floor((t / 60) * a.fps)
   return a.loop ? i % a.frames : Math.min(i, a.frames - 1)
 }
 
+/**
+ * Draw a frame with its feet centred at (x, y).
+ * `flip` mirrors it to face left.
+ */
 export function drawSprite(ctx, sheet, anim, frame, x, y, flip = false) {
   const { frameWidth: fw, frameHeight: fh, animations } = sheet.meta
   const a = animations[anim]

@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-## 3 December 2026
+## 4 December 2026
 
 ## Premise
 
@@ -151,7 +151,7 @@ A few beats worth adding:
 
 ## All levels at a glance
 
-Every level in play order, with where each stands as of 3 December 2026. The Greek zone is complete, with all ten of its levels built and playable, and the Egyptian zone has begun with the Hall of Two Truths. The other 31 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
+Every level in play order, with where each stands as of 2 December 2026. The Greek zone is complete, with all ten of its levels built and playable, and the Egyptian zone has begun with the Hall of Two Truths. The other 31 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -166,7 +166,7 @@ Every level in play order, with where each stands as of 3 December 2026. The Gre
 | 9 | Greek | The Tapestry Hall of Arachne | Arachne and Athena | Built |
 | 10 | Greek | The Garden of the Hesperides | The golden apples, under Atlas | Built |
 | 11 | Egyptian | The Hall of Two Truths | The Weighing of the Heart | Built |
-| 12 | Egyptian | The Night Barque of Ra | Ra's night journey and Apophis | Planned |
+| 12 | Egyptian | The Night Barque of Ra | Ra's night journey and Apophis | Built |
 | 13 | Egyptian | The Tomb of Osiris | Isis gathers the fourteen pieces | Planned |
 | 14 | Egyptian | The Pyramid of Unas | The king's climb to the stars | Planned |
 | 15 | Irish | The Hill of Tara | The Lia Fáil and the Four Treasures | Planned |

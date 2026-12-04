@@ -1,3 +1,5 @@
+// Sally herself: walking, jumping, falling, climbing, and how she is drawn
+
 import { HERO_BOX, PHYSICS, TILE, VIEW_H } from '../config.js'
 import { drawIngotBar } from '../render.js'
 import { drawSprite, frameAt } from '../sprites.js'
@@ -13,8 +15,10 @@ export const heroMethods = {
     h.t++
     h.moving = false
     h.input = input
+    // with Athena's shield raised, Sally keeps her back turned and watches the reflection
     h.raised = this.has('shield') && this.pressed('shield')
 
+    // ---- ladders
     const ladderInBody = () => {
       const r0 = Math.floor((h.y - hh) / TILE),
         r1 = Math.floor((h.y - 1) / TILE)
@@ -46,6 +50,7 @@ export const heroMethods = {
         h.moving = true
         h.y += dy * P.climbSpeed
         if (dy > 0) {
+          // climbing down onto a deck or platform passing below
           const m = this.moverAt(h.x, h.y, 2)
           if (m) {
             h.state = 'ground'
@@ -57,10 +62,10 @@ export const heroMethods = {
         const feetRow = Math.floor((h.y - 1) / TILE)
         if (this.behaviour(cc, feetRow) !== 'ladder') {
           if (dy < 0) {
-            h.y = (feetRow + 1) * TILE
+            h.y = (feetRow + 1) * TILE // reached the top rung
             h.state = 'ground'
           } else {
-            h.y = feetRow * TILE
+            h.y = feetRow * TILE // reached the bottom
             if (this.supported(h.x, h.y, w)) h.state = 'ground'
             else this.startFall()
           }
@@ -71,6 +76,7 @@ export const heroMethods = {
       }
     }
 
+    // ---- on the ground
     if (h.state === 'ground') {
       if (this.pressed('jump')) {
         this.startJump(input)
@@ -81,14 +87,16 @@ export const heroMethods = {
           h.moving = true
           const onSwamp = this.code(cc, h.y / TILE) === 'w'
           let speed = onSwamp ? P.swampSpeed : P.walkSpeed
+          // the Sirens' song: easy to walk towards them, hard to walk away
           if (pull) speed += input === pull ? PULL.toward : -PULL.away
           this.moveX(h, w, hh, input * speed)
         } else if (pull) {
-          this.moveX(h, w, hh, pull * PULL.idle)
+          this.moveX(h, w, hh, pull * PULL.idle) // stand still, and the song carries her to them
         }
         if (h.mover) {
           if (this.overMover(h.x, h.mover)) return
           h.mover = null
+          // stepping off onto a floor at (nearly) the same height
           const rowTop = Math.round(h.y / TILE) * TILE
           if (Math.abs(h.y - rowTop) <= 4 && this.supported(h.x, rowTop, w)) {
             h.y = rowTop
@@ -108,9 +116,12 @@ export const heroMethods = {
       }
     }
 
+    // in the air (jumping or falling)
     h.vy = Math.min(h.vy + P.gravity, P.maxFall)
+    // horizontal drift lasts for the arc of the jump, then you drop straight down
     h.airT++
     if (h.state === 'jump' && h.airT <= (2 * -(h.jumpV ?? P.jumpVelocity)) / P.gravity) {
+      // keep pressing forward against a wall, so a jump that rises past a ledge's top steps onto it
       this.moveX(h, w, hh, h.jumpDir * P.walkSpeed)
     }
     const ny = h.y + h.vy
@@ -140,6 +151,7 @@ export const heroMethods = {
         h.vy = 0
         const band = this.bandUnder(h.x, h.y)
         if (band && !this.pressed('down')) {
+          // a woven band catches her and throws her back up, however far she fell
           const input = (this.pressed('right') ? 1 : 0) - (this.pressed('left') ? 1 : 0)
           this.bounceOn(band, input)
           return
@@ -204,6 +216,7 @@ export const heroMethods = {
       return
     }
     if (this.status === 'stone') {
+      // turned to stone: grey and still, then crumbling to dust
       ctx.save()
       ctx.filter = 'grayscale(1) brightness(0.8) contrast(1.3)'
       if (this.timer > 55) ctx.globalAlpha = Math.max(0, 1 - (this.timer - 55) / 30)
@@ -238,13 +251,14 @@ export const heroMethods = {
     } else if (h.moving) {
       anim = 'walk'
       fr = Math.floor(h.x / 4) % 4
-    }
+    } // stride tied to distance, no foot-sliding
     drawSprite(ctx, sheet, anim, fr, h.x, h.y, h.dir < 0)
     ctx.globalAlpha = 1
     if (this.has('shield') && h.state !== 'climb') this.drawShieldOn(ctx, h.x, h.y, h.dir, h.raised, this.frame)
     if (this.carrying !== null && this.status === 'playing') drawIngotBar(ctx, this.carrying, h.x + h.dir * 5, h.y - 14)
   },
 
+  /** The bronze shield: on the arm, or raised before the face with Medusa caught in it. */
   drawShieldOn(ctx, x, y, dir, raised, f) {
     const sx = raised ? x + dir * 6 : x + dir * 1,
       sy = raised ? y - 23 : y - 14

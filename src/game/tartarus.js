@@ -1,7 +1,10 @@
+// The Crag of Tartarus: Tantalus's fruit and Sisyphus's boulder
+
 import { PHYSICS, TILE, VIEW_H } from '../config.js'
 import { BOULDER, FRUIT } from './constants.js'
 
 export const tartarusMethods = {
+  /** Tantalus's fruit drifts away from anyone who comes near, and back home when they leave. */
   updateFruit() {
     const h = this.hero
     for (const f of this.fruits) {
@@ -14,6 +17,10 @@ export const tartarusMethods = {
     }
   },
 
+  /**
+   * Sisyphus pushes; the boulder breaks loose and rolls, bouncing off walls
+   * and dropping off ledges, until it falls away. Then he starts again.
+   */
   updateSisyphi() {
     for (const s of this.sisyphi) {
       s.t++
@@ -35,7 +42,7 @@ export const tartarusMethods = {
       const grounded = feet % TILE === 0 && this.supported(b.x, feet, 12)
       if (grounded) {
         const ac = Math.floor((b.x + Math.sign(b.vx) * (BOULDER.r + 1)) / TILE)
-        if (this.isSolid(ac, Math.floor(b.y / TILE))) b.vx = -b.vx
+        if (this.isSolid(ac, Math.floor(b.y / TILE))) b.vx = -b.vx // bounce off the rock
         b.x += b.vx
         b.angle += b.vx / BOULDER.r
       } else {
@@ -54,6 +61,7 @@ export const tartarusMethods = {
   },
 
   initTartarus(ents, of, lvl) {
+    // Tartarus: Tantalus's fruit, Sisyphus's boulder, Ixion's wheel
     this.fruits = of('fruit').map((e) => {
       const [minX, maxX] = this.rowRange(e.c, e.r)
       return { x: e.c * TILE + 8, y: e.r * TILE + 9, homeX: e.c * TILE + 8, minX, maxX, got: false }

@@ -1,3 +1,16 @@
+// Level data format.
+//
+// A level is plain JSON so it can be exported, diffed and committed:
+// {
+//   "name": "The Gates of the Underworld",
+//   "setting": "underworld",            // "storm" (outdoors) or "underworld"
+//   "intro": "The Keeper's note shown on the title card",
+//   "tiles": ["................", ...],   // ROWS strings of COLS tile codes
+//   "entities": [ { "type": "spawn", "c": 2, "r": 17 }, ... ]
+// }
+// Entity (c, r) is the cell its feet stand in. Wider entities extend right
+// and upwards from that cell (see `size` below).
+
 import { COLS, ROWS } from './config.js'
 import { EMPTY, TILE_BY_CODE } from './tiles.js'
 
@@ -13,6 +26,10 @@ export const SETTINGS = [
     id: 'temple',
     name: 'The Hall of Two Truths: painted sandstone and lamplight, the gilded doors to the Field of Reeds',
   },
+  {
+    id: 'duat',
+    name: 'The Duat, seventh hour: a black cavern lit only by the brazier on Ra\u2019s barque',
+  },
 ]
 
 export const CUTSCENES = [
@@ -22,8 +39,10 @@ export const CUTSCENES = [
   { id: 'arachne', name: 'Athena and Arachne' },
   { id: 'hesperides', name: 'The apples return to the garden' },
   { id: 'weighing', name: 'Thoth writes the verdict' },
+  { id: 'ra', name: 'Apophis bound; the barque sails on to the dawn' },
 ]
 
+// size = [width, height] in tiles. toggle = what clicking a placed one does.
 export const ENTITY_TYPES = [
   { type: 'spawn', group: 'Set pieces', name: 'Sally start', unique: true, size: [1, 2], hint: 'Where Sally begins' },
   {
@@ -102,6 +121,30 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [2, 1],
     hint: 'Place at the pivot. Pans hang 7 tiles either side, 6 tiles below. Sally\u2019s weight sinks a pan, and the beam swings back when she steps off. The stone cradle beside each pan moves with it but does not feel her weight',
+  },
+  {
+    type: 'barque',
+    group: 'Set pieces',
+    name: 'The night barque of Ra',
+    unique: true,
+    size: [12, 1],
+    hint: 'Place on the row Sally stands on: the deck runs 12 tiles to the right, with Ra\u2019s shrine and Isis at the prow. It sits stranded and never moves',
+  },
+  {
+    type: 'brazier',
+    group: 'Set pieces',
+    name: 'Solar Brazier',
+    unique: true,
+    size: [1, 2],
+    hint: 'Ra\u2019s fire. Akh-light tiles hold only inside its light, which slowly shrinks. Sally rekindles it by touching it',
+  },
+  {
+    type: 'apophis',
+    group: 'Guardians',
+    name: 'Apophis',
+    unique: true,
+    size: [15, 1],
+    hint: 'Place on the sandbank row, at his tail. Three coils rise and fall along the next 12 tiles; his head rears at the far end. He drinks the light, and strikes at whoever stands on his coils. Two knives pin each coil',
   },
   {
     type: 'ammit',
@@ -268,6 +311,14 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 1],
     hint: 'Sally can carry every scarab at once. Lay them on the right-hand pan of the great scale, by the heart',
+  },
+  {
+    type: 'knife',
+    group: 'Collectables',
+    name: 'Knife',
+    unique: false,
+    size: [1, 1],
+    hint: 'Sally can carry every knife at once. Drive them into Apophis\u2019s coils: two in each',
   },
   {
     type: 'apple',
@@ -469,6 +520,7 @@ export const ENTITY_TYPES = [
 
 export const entityDef = (type) => ENTITY_TYPES.find((t) => t.type === type)
 
+/** Cells an entity covers. */
 export function footprint(en) {
   const [w, h] = entityDef(en.type)?.size ?? [1, 1]
   return { c0: en.c, c1: en.c + w - 1, r0: en.r - h + 1, r1: en.r }
@@ -491,6 +543,7 @@ export function blankLevel(name = 'Untitled') {
   }
 }
 
+/** Repair anything missing or the wrong size (e.g. after importing). */
 export function normaliseLevel(raw) {
   const lvl = {
     name: raw?.name || 'Untitled',
@@ -532,6 +585,7 @@ export function cloneLevel(level) {
 
 const isWater = (code) => TILE_BY_CODE[code]?.behaviour === 'hazard' && (code === '~' || code === 'l')
 
+/** The water span a ferry at (c, r) can travel along: [leftCol, rightCol] for its left edge. */
 export function ferryRoute(level, en) {
   const r = en.r + 1
   if (!isWater(getTile(level, en.c, r))) return null
@@ -543,14 +597,18 @@ export function ferryRoute(level, en) {
   return [a, b - 2]
 }
 
+/** Basic checks shown in the editor before test-playing. */
 export function validateLevel(level) {
   const problems = []
   const count = (type) => level.entities.filter((e) => e.type === type).length
   if (!count('spawn')) problems.push('No start placed for Sally')
-  if (!count('exit') && !count('ship') && !count('loom') && !count('pedestal') && !count('scale'))
+  if (!count('exit') && !count('ship') && !count('loom') && !count('pedestal') && !count('scale') && !count('apophis'))
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
   if (count('scarab') && !count('scale')) problems.push('Scarabs but no scale to lay them on')
+  if (count('apophis') && count('knife') < 6) problems.push('Apophis needs six knives: two for each coil')
+  if (count('knife') && !count('apophis')) problems.push('Knives but no Apophis to bind')
+  if (count('apophis') && !count('brazier')) problems.push('Apophis but no brazier: the akh-light will never hold')
   if (count('pedestal') && !count('apple')) problems.push('A pedestal but no golden apples')
   if (count('apple') && !count('pedestal')) problems.push('Golden apples but no pedestal to take them to')
   if (count('breath') && !count('ladon')) problems.push('Ladon\u2019s breath but no Ladon')
@@ -580,6 +638,7 @@ export function validateLevel(level) {
       'spool',
       'apple',
       'scarab',
+      'knife',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

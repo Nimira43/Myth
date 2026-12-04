@@ -1,9 +1,12 @@
+// The Hall of Two Truths: the great scale, Ammit, the scribes and the heart scarabs
+
 import { creak, devour, inkZap, pluck } from '../audio.js'
 import { COLS, ROWS, TILE, VIEW_H, VIEW_W } from '../config.js'
 import { SCALE, drawCartouche, drawThoth, scaleGeometry, scaleParts } from '../render.js'
 import { AMMIT, SCRIBE, WGH, overlap } from './constants.js'
 
 export const templeMethods = {
+  /** Hang the pans and cradles where the beam's tilt puts them. */
   placeScale(first = false) {
     const S = this.scale
     const P = scaleParts(S.G, S.tilt)
@@ -16,6 +19,7 @@ export const templeMethods = {
     }
   },
 
+  /** The great scale: Sally's weight on a pan pulls the beam down on that side; off it, the beam swings back, past level and back again. */
   updateScale() {
     const S = this.scale
     if (!S) return
@@ -39,12 +43,14 @@ export const templeMethods = {
     this.placeScale()
   },
 
+  /** The garden: the moon dials and their starlight, Ladon's heads, the brambles, and Atlas straining. */
+  /** Ammit pacing beneath the scale, and Thoth's scribes firing their ink-light. */
   updateTemple() {
     const A = this.ammit
     if (A) {
       A.t++
       const S = this.scale
-      const lowSide = S ? (S.tilt > AMMIT.low ? -1 : S.tilt < -AMMIT.low ? 1 : 0) : 0 
+      const lowSide = S ? (S.tilt > AMMIT.low ? -1 : S.tilt < -AMMIT.low ? 1 : 0) : 0 // -1: the left pan is down
       const panX = (side) => (side < 0 ? S.left.x : S.right.x) + SCALE.panW / 2
       if (A.state === 'pace') {
         A.x += A.dir * AMMIT.pace
@@ -98,6 +104,11 @@ export const templeMethods = {
     }
   },
 
+  /**
+   * The Book of the Dead, spell 125 and the Papyrus of Ani: the heart weighed against the feather of Ma'at.
+   * The balance hangs level; Ammit goes hungry; Thoth, the scribe of the gods, writes the verdict: true of voice.
+   * Ani's name is written in its cartouche again, and the way to the Field of Reeds stands open.
+   */
   drawWeighingScene(ctx) {
     const t = this.scene.t,
       f = this.frame,
@@ -136,6 +147,7 @@ export const templeMethods = {
   },
 
   initTemple(ents, of, lvl) {
+    // the Hall of Two Truths: the great scale, its pans and cradles, Ammit, the scribes, the heart scarabs
     const scaleE = ents.find((e) => e.type === 'scale')
     this.scale = null
     if (scaleE) {
@@ -190,6 +202,7 @@ export const templeMethods = {
   },
 
   pickupsTemple(h, box) {
+    // the Hall of Two Truths: heart scarabs, laid on the right-hand pan by the heart
     for (const sb of this.scarabs) {
       if (
         sb.got ||

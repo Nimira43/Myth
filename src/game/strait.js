@@ -1,3 +1,5 @@
+// The Meadow of Anthemoessa and the Strait of Scylla and Charybdis: the Sirens, Scylla, Charybdis and the ship
+
 import { gurgle, roar, sirenPhrase, yelp } from '../audio.js'
 import { COLS, ROWS, TILE, VIEW_H, VIEW_W } from '../config.js'
 import {
@@ -17,15 +19,18 @@ import { EMPTY } from '../tiles.js'
 import { DROWN, ODY, WAX_TIME, overlap } from './constants.js'
 
 export const straitMethods = {
+  /** The ship's deck rides the sea; with no Charybdis it simply stays where it was placed. */
   shipDeck() {
     return this.seaY === null ? this.ship.home : Math.round((this.seaY - 8) * 4) / 4
   },
 
+  /** Is x over open sea? */
   overSea(x) {
     const c = Math.floor(x / TILE)
     return this.seaCols.some(([a, b]) => c >= a && c <= b)
   },
 
+  /** Can this Siren's song reach Sally: near enough, and no solid rock between? */
   hears(sn) {
     const h = this.hero
     const hx = h.x,
@@ -43,6 +48,7 @@ export const straitMethods = {
     return true
   },
 
+  /** Which way the nearest Siren is calling: -1 or 1. */
   songDir() {
     const h = this.hero
     let best = null
@@ -76,6 +82,7 @@ export const straitMethods = {
     }
     if (this.waxT > 0) this.waxT--
     const was = this.songOn
+    // the song takes hold at once, and lets go only after Sally has been out of its hearing for half a second
     const heard = this.waxT === 0 && this.sirens.some((sn) => this.hears(sn))
     if (heard) this.songHold = 10
     else if (this.songHold > 0) this.songHold--
@@ -101,11 +108,13 @@ export const straitMethods = {
     }
   },
 
+  /** Darkness; then the black ship rows past the Sirens, Odysseus bound to the mast, the crew deaf to the song. */
   drawOdysseusScene(ctx) {
     const t = this.scene.t,
       f = this.frame,
       S = ODY
     if (t >= S.light && t < S.sail + 40) {
+      // the ship that Sally readied: the crew at the oars, Odysseus at the mast, rowing away past the isle
       const deck = this.ship ? this.ship.y : SEA.mid - 8,
         w = this.ship ? this.ship.w : 128
       const x0 = this.ship ? this.ship.x : -w - 20
@@ -166,6 +175,7 @@ export const straitMethods = {
   },
 
   initStrait(ents, of, lvl) {
+    // the Strait of Anthemoessa: the Sirens' song, Scylla's heads, Charybdis's sea, the ship, rope and wax
     this.sirens = of('siren').map((e) => ({
       c: e.c,
       r: e.r,
@@ -176,6 +186,7 @@ export const straitMethods = {
     this.cave = ents.find((e) => e.type === 'scylla') ?? null
     this.heads = this.cave
       ? of('head').map((e, i, all) => {
+          // the six necks fan out from across the mouth of the cave
           const a = scyllaAnchor(this.cave)
           const anchor = { x: a.x + (i - (all.length - 1) / 2) * 4, y: a.y + 8 + (i % 2) * 4 }
           return {
@@ -217,6 +228,7 @@ export const straitMethods = {
       this.ship.y = this.ship.py = this.shipDeck()
       this.movers.push(this.ship)
     }
+    // what the ship needs: coils of rope for the mast, or the oars the grey water took
     this.ropes = [...of('rope'), ...of('oar')].map((e) => ({ c: e.c, r: e.r, kind: e.type, got: false }))
     this.cargo = this.ropes.length && this.ropes.every((x) => x.kind === 'oar') ? 'oar' : 'rope'
     this.ropeCarried = 0
@@ -229,6 +241,7 @@ export const straitMethods = {
   },
 
   pickupsStrait(h, box) {
+    // the strait: rope, wax, and the mast
     for (const rp of this.ropes) {
       if (
         rp.got ||

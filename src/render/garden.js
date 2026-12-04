@@ -1,6 +1,9 @@
+// The Garden of the Hesperides: the dusk garden, starlight bridges, brambles, apples, the tree, Ladon and the Hesperides
+
 import { TILE, VIEW_H, VIEW_W } from '../config.js'
 import { backdrops, hashString, seeded } from './util.js'
 
+/** The Garden of the Hesperides: twilight at the western edge of the world, the Ocean below, Atlas on the horizon. */
 export function drawGardenBackdrop(ctx, zone) {
   const key = zone.id + '|garden'
   let cv = backdrops.get(key)
@@ -10,6 +13,7 @@ export function drawGardenBackdrop(ctx, zone) {
     cv.height = VIEW_H
     const g = cv.getContext('2d')
     const rand = seeded(hashString(key))
+    // evening: deep blue overhead, fading through violet to a last band of gold at the horizon
     const grad = g.createLinearGradient(0, 0, 0, VIEW_H)
     grad.addColorStop(0, '#0a0c22')
     grad.addColorStop(0.45, '#2a1e44')
@@ -23,15 +27,18 @@ export function drawGardenBackdrop(ctx, zone) {
       g.fillStyle = `rgba(230,230,255,${0.2 + rand() * 0.6 * (1 - y / 200)})`
       g.fillRect(Math.floor(rand() * VIEW_W), Math.floor(y), 1, 1)
     }
+    // Hesperus, the evening star, brightest of all
     g.fillStyle = '#fff8e0'
     g.fillRect(96, 70, 2, 2)
     g.fillStyle = 'rgba(255,248,224,0.25)'
     g.fillRect(94, 68, 6, 6)
+    // the Ocean, the river at the edge of the world, far below the cliff
     g.fillStyle = '#1a1a2c'
     g.fillRect(0, 252, VIEW_W, 68)
     g.fillStyle = 'rgba(230,150,90,0.35)'
     for (let k = 0; k < 40; k++)
       g.fillRect(Math.floor(rand() * VIEW_W), 254 + Math.floor(rand() * 20), 6 + Math.floor(rand() * 10), 1)
+    // Atlas on the horizon, kneeling, the vault of the sky on his shoulders
     g.fillStyle = '#120e1c'
     const ax = 430,
       ay = 252
@@ -58,7 +65,8 @@ export function drawGardenBackdrop(ctx, zone) {
     g.lineWidth = 2
     g.beginPath()
     g.arc(ax + 3, ay - 40, 120, Math.PI * 1.15, Math.PI * 1.85)
-    g.stroke()
+    g.stroke() // the sky's vault resting on him
+    // dark cypresses along the garden wall
     g.fillStyle = '#0e1410'
     for (let k = 0; k < 9; k++) {
       const x = 8 + k * 58 + rand() * 20,
@@ -82,6 +90,7 @@ export const BRAMBLE = { grow: 90, wither: 30, max: 5 }
 
 export const ATLAS = { every: 900, shake: 90 }
 
+/** A starlight bridge: a faint line of stars when unlit, planks of light while its dial's moon is turned. */
 export function drawStarlightRun(ctx, c0, c1, r, group, litT, frame) {
   const x0 = c0 * TILE,
     x1 = (c1 + 1) * TILE,
@@ -110,6 +119,7 @@ export function drawStarlightRun(ctx, c0, c1, r, group, litT, frame) {
   }
 }
 
+/** A lunar sundial: a stone drum with a moon disc that turns when Sally presses UP beside it. */
 export function drawDial(ctx, c, r, group, litT, frame) {
   const x = c * TILE + 8,
     base = (r + 1) * TILE
@@ -130,7 +140,7 @@ export function drawDial(ctx, c, r, group, litT, frame) {
   ctx.fillStyle = '#2a2632'
   ctx.beginPath()
   ctx.arc(2, -1, 4, 0, Math.PI * 2)
-  ctx.fill()
+  ctx.fill() // the crescent
   ctx.restore()
   if (litT > 0) {
     const g = ctx.createRadialGradient(x, base - 16, 1, x, base - 16, 14)
@@ -141,6 +151,7 @@ export function drawDial(ctx, c, r, group, litT, frame) {
   }
 }
 
+/** Thorny brambles creeping along a platform: `len` px of them from x0 in direction dir. */
 export function drawBramble(ctx, x0, dir, y, len, frame) {
   if (len <= 0) return
   const xa = dir > 0 ? x0 : x0 - len
@@ -155,13 +166,14 @@ export function drawBramble(ctx, x0, dir, y, len, frame) {
     ctx.stroke()
     ctx.fillStyle = '#c8b890'
     ctx.fillRect(xx + 2, y - Math.round(h * 0.5), 1, 1)
-    ctx.fillRect(xx - 1, y - Math.round(h * 0.8), 1, 1) 
+    ctx.fillRect(xx - 1, y - Math.round(h * 0.8), 1, 1) // thorns
   }
   ctx.fillStyle = '#4a5a2a'
   const tip = dir > 0 ? xa + len : xa
   ctx.fillRect(Math.round(tip) - 1, y - 4, 2, 2)
 }
 
+/** A golden apple on its bough. */
 export function drawApple(ctx, c, r, frame) {
   const x = c * TILE + 8,
     y = (r + 1) * TILE - 6 + Math.sin(frame / 25 + c) * 0.8
@@ -192,6 +204,7 @@ export function drawAppleAt(ctx, x, y) {
   ctx.fillRect(cx + 1, cy - 6, 3, 2)
 }
 
+/** The stone pedestal at the garden gate, with the apples laid on it so far. */
 export function drawPedestal(ctx, c, r, frame, apples = 0) {
   const x = c * TILE + 8,
     base = (r + 1) * TILE
@@ -205,7 +218,9 @@ export function drawPedestal(ctx, c, r, frame, apples = 0) {
   for (let k = 0; k < apples; k++) drawAppleAt(ctx, x - 4 + k * 4, base - 28 - (k === 1 ? 2 : 0))
 }
 
+/** The great apple tree's crown of dark leaves, and its roots arching down into the ground. */
 export function drawTreeCrown(ctx, x0, w, yTop, yBase, groundY, frame) {
+  // roots: twisted, flaring from the trunk's foot to the ground on either side, leaving an arch beneath
   ctx.fillStyle = '#22160e'
   for (const side of [-1, 1]) {
     const ex = side < 0 ? x0 : x0 + w
@@ -219,6 +234,7 @@ export function drawTreeCrown(ctx, x0, w, yTop, yBase, groundY, frame) {
   }
   ctx.fillStyle = '#3a2818'
   ctx.fillRect(x0 + 6, yBase, w - 12, 3)
+  // the crown: clusters of dark leaves around the trunk's head and along the boughs
   const rand = seeded(x0 * 31 + yTop)
   const clusters = []
   for (let k = 0; k < 46; k++) {
@@ -239,6 +255,7 @@ export function drawTreeCrown(ctx, x0, w, yTop, yBase, groundY, frame) {
     ctx.arc(cx - r * 0.25, cy - r * 0.3, r * 0.55, 0, Math.PI * 2)
     ctx.fill()
   }
+  // a few golden glints among the leaves
   for (let k = 0; k < 10; k++) {
     const [cx, cy] = clusters[(k * 7) % clusters.length]
     const on = 0.4 + 0.6 * Math.max(0, Math.sin(frame / 30 + k * 2))
@@ -247,7 +264,9 @@ export function drawTreeCrown(ctx, x0, w, yTop, yBase, groundY, frame) {
   }
 }
 
+/** Ladon, the sleepless serpent, coiled around the trunk from its roots to its crown; many heads. */
 export function drawLadon(ctx, x0, w, yTop, yBase, frame, lanes = []) {
+  // the coils: a fat scaled body spiralling up the trunk
   const turns = Math.max(3, Math.round((yBase - yTop) / 40))
   ctx.lineCap = 'round'
   for (let pass = 0; pass < 2; pass++) {
@@ -262,7 +281,7 @@ export function drawLadon(ctx, x0, w, yTop, yBase, frame, lanes = []) {
       if (Math.sin(a) < -0.2) {
         ctx.moveTo(x, y)
         continue
-      }
+      } // behind the trunk
       if (i === 0) ctx.moveTo(x, y)
       else ctx.lineTo(x, y)
     }
@@ -281,6 +300,7 @@ export function drawLadon(ctx, x0, w, yTop, yBase, frame, lanes = []) {
       1,
     )
   }
+  // small heads peering out all over the coils (Apollodorus gives him a hundred)
   for (let k = 0; k < 9; k++) {
     const hx = x0 + ((k * 37) % w),
       hy = yTop + 20 + ((k * 53) % Math.max(10, yBase - yTop - 30))
@@ -294,6 +314,7 @@ export function drawLadon(ctx, x0, w, yTop, yBase, frame, lanes = []) {
   for (const ln of lanes) drawLadonHead(ctx, ln.x, ln.y, ln.dir, ln.state, frame)
 }
 
+/** One of Ladon's great heads at a bough, rearing as it draws breath. */
 export function drawLadonHead(ctx, x, y, dir, state, frame) {
   ctx.save()
   ctx.translate(Math.round(x), Math.round(y))
@@ -303,9 +324,9 @@ export function drawLadonHead(ctx, x, y, dir, state, frame) {
   ctx.fillStyle = '#0e1a0e'
   ctx.fillRect(-4, -6 + rear, 14, 9 + gape)
   ctx.fillStyle = '#3e5a34'
-  ctx.fillRect(-3, -5 + rear, 12, 4)
+  ctx.fillRect(-3, -5 + rear, 12, 4) // upper jaw
   ctx.fillStyle = '#34502c'
-  ctx.fillRect(-3, 0 + rear + gape, 11, 2)
+  ctx.fillRect(-3, 0 + rear + gape, 11, 2) // lower jaw
   ctx.fillStyle = '#5a1a14'
   ctx.fillRect(2, -1 + rear, 7, 1 + gape)
   ctx.fillStyle = '#e8e4d8'
@@ -317,7 +338,7 @@ export function drawLadonHead(ctx, x, y, dir, state, frame) {
   ctx.fillRect(1, -5 + rear, 2, 1)
   ctx.fillStyle = '#2a4226'
   ctx.fillRect(-5, -7 + rear, 3, 2)
-  ctx.fillRect(-2, -8 + rear, 2, 2)
+  ctx.fillRect(-2, -8 + rear, 2, 2) // crest
   if (state === 'warn') {
     for (let k = 0; k < 3; k++) {
       ctx.fillStyle = `rgba(200,220,120,${0.3 - k * 0.08})`
@@ -327,6 +348,7 @@ export function drawLadonHead(ctx, x, y, dir, state, frame) {
   ctx.restore()
 }
 
+/** Ladon's breath: a hissing stream of burning venom along a bough. */
 export function drawBreath(ctx, x, y, dir, len, frame) {
   const n = Math.ceil(len / 4)
   for (let i = 0; i < n; i++) {
@@ -343,6 +365,7 @@ export function drawBreath(ctx, x, y, dir, len, frame) {
   }
 }
 
+/** One of the Hesperides, the nymphs of evening, in a long dress the colour of the sunset. */
 export function drawHesperis(ctx, x, base, frame, alpha = 1, hue = 0) {
   ctx.save()
   ctx.globalAlpha = alpha

@@ -1,3 +1,5 @@
+// The Tapestry Hall of Arachne: woven bands, spiders, shuttles and the spools of thread
+
 import { pluck, skitter, snapThread, twang } from '../audio.js'
 import { COLS, HERO_BOX, ROWS, TILE, VIEW_H, VIEW_W } from '../config.js'
 import { BAND, SPIDER, drawArachneFigure, drawAthena, drawLoom, drawSpider, spiderReach } from '../render.js'
@@ -5,6 +7,7 @@ import { EMPTY } from '../tiles.js'
 import { ARA, BOUNCE_V, SHUTTLE, overlap } from './constants.js'
 
 export const tapestryMethods = {
+  /** The woven band (not snapped) under feet at (x, y), if any. */
   bandUnder(x, y) {
     if (!this.bands.length || y % TILE !== 0) return null
     const r = y / TILE
@@ -16,6 +19,7 @@ export const tapestryMethods = {
     return null
   },
 
+  /** Spring off a woven band; every bounce stretches it, and the third snaps it. */
   bounceOn(band, dir) {
     band.hits++
     if (band.hits >= BAND.snapAfter) {
@@ -35,6 +39,7 @@ export const tapestryMethods = {
     this.startJump(dir, BOUNCE_V)
   },
 
+  /** The Tapestry Hall: bands re-weaving, spiders dropping on their lines, shuttles flying. */
   updateHall() {
     for (const b of this.bands) {
       if (b.snapT > 0 && --b.snapT === 0) b.hits = 0
@@ -58,6 +63,11 @@ export const tapestryMethods = {
     }
   },
 
+  /**
+   * Ovid, Metamorphoses VI: the tapestry is finished and flawless. Athena, in a rage, tears it and strikes
+   * Arachne with her boxwood shuttle, three times. Then she sprinkles her with Hecate's herbs and Arachne
+   * shrinks into a spider: "Live, then, but hang." She weaves still.
+   */
   drawArachneScene(ctx) {
     const t = this.scene.t,
       f = this.frame,
@@ -68,6 +78,7 @@ export const tapestryMethods = {
         w = 5 * TILE,
         top = base - 4 * TILE
       const torn = t >= S.tear
+      // the finished tapestry, flawless; then Athena tears it from the loom
       drawLoom(ctx, this.loom.c, this.loom.r, f, torn ? 0 : this.spools.length, this.spools.length, false)
       if (torn) {
         ctx.save()
@@ -76,6 +87,7 @@ export const tapestryMethods = {
         ctx.clip()
         drawLoom(ctx, this.loom.c, this.loom.r, f, this.spools.length, this.spools.length, false)
         ctx.restore()
+        // the rent: a jagged dark tear down the cloth, its halves sagging
         const k = Math.min(1, (t - S.tear) / 30)
         ctx.fillStyle = '#0a0608'
         ctx.beginPath()
@@ -85,7 +97,7 @@ export const tapestryMethods = {
         ctx.closePath()
         ctx.fill()
       }
-      const ax = lx + w + 4
+      const ax = lx + w + 4 // Arachne, risen from her stool
       const shrink = t >= S.change ? Math.max(0, 1 - (t - S.change) / 40) : 1
       if (shrink > 0) drawArachneFigure(ctx, ax, base, t < S.athena ? f : 0, t < S.athena, shrink)
       if (t >= S.athena) {
@@ -106,6 +118,7 @@ export const tapestryMethods = {
         ctx.fillRect(0, 0, VIEW_W, VIEW_H)
       } // Hecate's herbs
       if (t >= S.spider) {
+        // the spider climbs her own thread to the top of the loom, then starts to weave
         const climb = Math.min(1, (t - S.spider) / 70)
         const sx = ax + 3,
           sy = base - 6 - climb * (base - 6 - (top + 10))
@@ -157,6 +170,7 @@ export const tapestryMethods = {
   },
 
   initHall(ents, of, lvl) {
+    // the Tapestry Hall: woven bands, spiders, shuttles, spools of Tyrian thread and Arachne's loom
     this.bands = []
     this.bandAt = new Map()
     for (let r = 0; r < ROWS; r++) {
@@ -175,8 +189,8 @@ export const tapestryMethods = {
         this.bands.push(b)
       }
     }
-    this.tilesNoBands = /[WUV]/.test(this.tiles.join(''))
-      ? this.tiles.map((row) => row.replace(/[WUV]/g, EMPTY))
+    this.tilesNoBands = /[WUVA]/.test(this.tiles.join(''))
+      ? this.tiles.map((row) => row.replace(/[WUVA]/g, EMPTY))
       : this.tiles
   },
 
@@ -200,6 +214,7 @@ export const tapestryMethods = {
   },
 
   pickupsHall(h, box) {
+    // the Tapestry Hall: spools of Tyrian thread, carried to Arachne's loom
     for (const sp of this.spools) {
       if (
         sp.got ||

@@ -1,5 +1,8 @@
+// Drawing any level entity: the one place that maps an entity type to its drawing
+
 import { TILE } from '../config.js'
 import { drawSprite } from '../sprites.js'
+import { apophisGeometry, drawApophis, drawBarque, drawBrazier, drawKnife } from './barque.js'
 import { drawExit } from './exits.js'
 import { GEYSER, drawForge, drawGear, drawGeyser, drawGong, drawIngot, drawLift } from './forge.js'
 import {
@@ -20,6 +23,7 @@ import { drawBoulder, drawFruit, drawTantalus, drawWheel } from './tartarus.js'
 import { drawAmmit, drawAnubis, drawScale, drawScarab, drawScribe, scaleGeometry } from './temple.js'
 import { drawCerberus, drawFerry, drawObol, drawRelic, drawSeed, drawThrones } from './underworld.js'
 
+/** Editor/preview drawing for any entity. */
 export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
   const footX = e.c * TILE + TILE / 2
   const footY = (e.r + 1) * TILE
@@ -94,6 +98,26 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'barque':
+      drawBarque(ctx, e.c * TILE, (e.r + 1) * TILE, 12 * TILE, frame)
+      break
+    case 'brazier':
+      drawBrazier(ctx, footX, footY, 1, frame)
+      break
+    case 'apophis': {
+      const G = apophisGeometry(e.c, e.r)
+      drawApophis(
+        ctx,
+        G,
+        G.humps.map((hp) => ({ ...hp, y: G.base, knives: 0 })),
+        { x: G.restX, y: G.restY, open: 0, eye: 0.3 },
+        frame,
+      )
+      break
+    }
+    case 'knife':
+      drawKnife(ctx, e.c, e.r, frame)
       break
     case 'scarab':
       drawScarab(ctx, e.c, e.r, frame)

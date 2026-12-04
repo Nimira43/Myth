@@ -1,9 +1,17 @@
+// The Isle of the Gorgons: Medusa's gaze, the statues and Perseus
+
 import { hiss, stoneCrack } from '../audio.js'
 import { TILE } from '../config.js'
 import { drawSprite } from '../sprites.js'
 import { MEDUSA } from './constants.js'
 
 export const gorgonsMethods = {
+  /**
+   * Medusa rests (eyes shut), wakes with a hiss, then gazes the way she faces.
+   * Anyone in her sight who is facing her turns to stone, unless they are
+   * hidden behind rock or a statue, climbing, or looking only into a raised
+   * shield. After each gaze she turns about.
+   */
   updateMedusas() {
     for (const m of this.medusas) {
       m.t++
@@ -36,6 +44,7 @@ export const gorgonsMethods = {
     return { x: m.x + m.dir * 2, y: m.y - 25 }
   },
 
+  /** Can this Medusa see Sally's face right now? */
   inGaze(m) {
     const h = this.hero
     if (h.state === 'climb' || h.raised) return false

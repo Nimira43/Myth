@@ -1,5 +1,9 @@
+// Torchlit darkness and Ariadne's thread
+
 import { VIEW_H, VIEW_W } from '../config.js'
 
+// For torchlit levels: the screen is near-black except for soft pools of
+// light around Sally, the torches and an open exit.
 let darkCv = null
 
 export function drawDarkness(ctx, lights, alpha = 0.965) {
@@ -23,6 +27,7 @@ export function drawDarkness(ctx, lights, alpha = 0.965) {
     g.fillRect(l.x - l.r, l.y - l.r, l.r * 2, l.r * 2)
   }
   ctx.drawImage(darkCv, 0, 0)
+  // a warm tint where the torches burn
   ctx.globalCompositeOperation = 'lighter'
   for (const l of lights) {
     if (!l.warm) continue
@@ -35,6 +40,7 @@ export function drawDarkness(ctx, lights, alpha = 0.965) {
   ctx.globalCompositeOperation = 'source-over'
 }
 
+/** Ariadne's thread: a glimmering red line from the entrance to Sally (or to its cut end). */
 export function drawThread(ctx, points, tail, broken, frame) {
   if (!points.length) return
   for (const [col, w] of [
@@ -50,6 +56,7 @@ export function drawThread(ctx, points, tail, broken, frame) {
     ctx.stroke()
   }
   if (broken) {
+    // the loose end pulses so it can be found in the dark
     const p = points[points.length - 1]
     const pulse = 0.5 + 0.5 * Math.sin(frame / 6)
     const glow = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, 10)

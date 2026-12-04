@@ -1,8 +1,15 @@
+// The tile layer and the editor grid
+
 import { COLS, ROWS, TILE, VIEW_H, VIEW_W } from '../config.js'
 import { EMPTY, TILE_BY_CODE, drawTile, neighbours } from '../tiles.js'
 
+/**
+ * Draw the whole tile layer. `crumble` (optional) maps "c,r" → 0..1 of how
+ * far a mud tile has crumbled; fully crumbled tiles are skipped.
+ */
 export function drawTiles(ctx, level, frame = 0, crumble = null) {
   const grid = level.tiles
+  // trees first so canopies sit behind ground and ladders
   for (let pass = 0; pass < 2; pass++) {
     for (let r = 0; r < ROWS; r++) {
       const row = grid[r]
@@ -18,6 +25,7 @@ export function drawTiles(ctx, level, frame = 0, crumble = null) {
         const x = c * TILE,
           y = r * TILE
         if (amount > 0) {
+          // crumbling mud sinks and loses its top edge
           const cut = Math.ceil(amount * 8)
           ctx.save()
           ctx.beginPath()

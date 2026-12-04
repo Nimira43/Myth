@@ -1,8 +1,14 @@
+// Rain, lightning, embers and the vignette
+
 import { VIEW_H, VIEW_W } from '../config.js'
 import { seeded } from './util.js'
 
+// Rain, lightning and a vignette. One weather object per screen; call
+// updateWeather once per 60 fps tick and draw it in two passes:
+// drawWeatherBack after the backdrop (the bolt sits in the sky) and
+// drawWeatherFront after everything else (rain, flash, vignette).
 export function createWeather(seed = 1, mode = 'storm') {
-  if (mode === 'temple') mode = 'labyrinth'
+  if (mode === 'temple' || mode === 'duat') mode = 'labyrinth' // dust drifting in the lamplight
   const rand = seeded(seed * 7919 + 13)
   const drops = []
   for (let i = 0; i < 140; i++) {
@@ -24,6 +30,7 @@ export function createWeather(seed = 1, mode = 'storm') {
 export function updateWeather(w, onThunder) {
   w.t++
   if (w.mode === 'forge') {
+    // sparks flying up from the forge
     for (const m of w.motes) {
       m.y -= m.vy * 2.2
       m.x += Math.sin(w.t / 20 + m.ph) * 0.5
@@ -46,6 +53,7 @@ export function updateWeather(w, onThunder) {
     return
   }
   if (w.mode === 'garden') {
+    // fireflies drifting among the trees; no storm here, only the sky trembling now and then
     for (const m of w.motes) {
       m.x += Math.sin(w.t / 50 + m.ph) * 0.4
       m.y += Math.cos(w.t / 63 + m.ph * 1.7) * 0.3
@@ -58,6 +66,7 @@ export function updateWeather(w, onThunder) {
     return
   }
   if (w.mode === 'loom') {
+    // loose fibres and dust drifting down through the hall; the storm only shows at the windows
     for (const m of w.motes) {
       m.y += m.vy * 0.25
       m.x += Math.sin(w.t / 70 + m.ph) * 0.3
@@ -81,6 +90,7 @@ export function updateWeather(w, onThunder) {
     return
   }
   if (w.mode === 'labyrinth') {
+    // dust sifting down through the torchlight
     for (const m of w.motes) {
       m.y += m.vy * 0.4
       m.x += Math.sin(w.t / 50 + m.ph) * 0.15
@@ -92,6 +102,7 @@ export function updateWeather(w, onThunder) {
     return
   }
   if (w.mode === 'underworld') {
+    // ash and embers rising slowly through the dark
     for (const m of w.motes) {
       m.y -= m.vy
       m.x += Math.sin(w.t / 40 + m.ph) * 0.2
@@ -114,6 +125,7 @@ export function updateWeather(w, onThunder) {
   w.flash *= 0.88
   if (w.bolt && --w.bolt.life <= 0) w.bolt = null
   if (--w.next <= 0) {
+    // strike: a jagged bolt from the clouds, a flash, then thunder a beat later
     const pts = []
     let x = 40 + w.rand() * (VIEW_W - 80),
       y = 0
@@ -124,6 +136,7 @@ export function updateWeather(w, onThunder) {
     }
     w.bolt = { pts, life: 7 }
     w.flash = 0.55 + w.rand() * 0.3
+    // sometimes a double strike
     w.next = w.rand() < 0.25 ? 10 + w.rand() * 10 : 240 + w.rand() * 420
     const delay = 20 + Math.floor(w.rand() * 50)
     w.thunder.push(delay)
@@ -167,9 +180,11 @@ export function drawWeatherFront(ctx, w, { rain = true } = {}) {
     rain = false
   }
   if (w.mode === 'ascent') {
+    // banks of fog rolling slowly across the path
     for (let i = 0; i < 7; i++) {
       const y = 20 + i * 44 + Math.sin(w.t / 140 + i) * 8
       const x = ((w.t * (0.15 + i * 0.03) + i * 97) % (VIEW_W + 300)) - 150
+      // an oval bank: a round gradient squashed flat, so it has no hard edges
       ctx.save()
       ctx.translate(x, y)
       ctx.scale(1, 0.35)
@@ -244,7 +259,7 @@ export function drawWeatherFront(ctx, w, { rain = true } = {}) {
   }
   ctx.globalAlpha = w.mode === 'labyrinth' || w.mode === 'ascent' || w.mode === 'forge' ? 0.5 : 1 - w.flash * 0.6
   if (w.mode === 'loom') ctx.globalAlpha = 0.75 - w.flash * 0.4
-  if (w.mode === 'garden') ctx.globalAlpha = 0.9
+  if (w.mode === 'garden') ctx.globalAlpha = 0.9 // lightning briefly lifts the gloom
   ctx.drawImage(vignette, 0, 0)
   ctx.globalAlpha = 1
 }

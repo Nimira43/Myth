@@ -1,3 +1,5 @@
+// The cutscenes: timing, and the Perseus ending
+
 import { chime, lyrePhrase, pluck, sirenPhrase, snapThread, strike, waves } from '../audio.js'
 import { TILE, VIEW_H, VIEW_W } from '../config.js'
 import { drawGift, drawShip } from '../render.js'
@@ -7,7 +9,12 @@ export const scenesMethods = {
   updateScene() {
     const sc = this.scene
     sc.t++
+    if (sc.kind === 'ra') {
+      this.updateRaScene(sc)
+      return
+    }
     if (sc.kind === 'weighing') {
+      // the beam settles level, whatever it was doing
       if (this.scale) {
         const k = Math.min(1, Math.max(0, (sc.t - WGH.lit) / (WGH.level - WGH.lit)))
         this.scale.tilt = sc.tilt0 * (1 - k * k * (3 - 2 * k))
@@ -45,6 +52,7 @@ export const scenesMethods = {
     if (sc.t >= SCENE.text + 240) this.status = 'won'
   },
 
+  /** Sally lays the gifts down; darkness; Perseus comes ashore and takes them up. */
   drawScene(ctx) {
     if (this.scene.kind === 'odysseus') {
       this.drawOdysseusScene(ctx)
@@ -62,6 +70,10 @@ export const scenesMethods = {
       this.drawWeighingScene(ctx)
       return
     }
+    if (this.scene.kind === 'ra') {
+      this.drawRaScene(ctx)
+      return
+    }
     const t = this.scene.t,
       f = this.frame,
       S = SCENE
@@ -69,8 +81,10 @@ export const scenesMethods = {
       ground = (this.exit.r + 1) * TILE
     const stoneX = ex + 16
     const waterY = ground + 16
+    // gifts on the stone until Perseus takes each one
     const onStone = GIFTS.filter((g, i) => t < [S.sandals, S.helm, S.shield][i])
     if (t >= S.light) {
+      // the shore again, without Sally
       const shipX = Math.min(ex - 6, -100 + (Math.max(0, t - S.lit) / (S.shipIn - S.lit)) * (ex + 94))
       drawShip(ctx, shipX, waterY)
       if (t >= S.shipIn) {
@@ -86,7 +100,7 @@ export const scenesMethods = {
           px = stoneX - 6 + (t - S.turn) * 0.6
           dir = -1
           walking = true
-        } 
+        } // walking backwards towards the temple
         this.drawPerseus(ctx, px, ground, dir, walking, f, {
           sandals: t >= S.sandals,
           helm: t >= S.helm,
@@ -98,6 +112,7 @@ export const scenesMethods = {
     onStone.forEach((g, i) => {
       if (t >= S.gone - 20) drawGift(ctx, g, ex + 7 + i * 9, ground - 10, f)
     })
+    // darkness
     let dark = 0
     if (t >= S.gone && t < S.dark) dark = (t - S.gone) / (S.dark - S.gone)
     else if (t >= S.dark && t < S.light) dark = 1
