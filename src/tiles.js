@@ -63,6 +63,23 @@ export const TILES = [
     spectral: true,
     draw: drawAkhLight,
   },
+  { code: 'B', name: 'Mudbrick', category: 'Structure', behaviour: 'solid', draw: drawMudbrick },
+  {
+    code: 'F',
+    name: 'Portcullis I',
+    category: 'Structure',
+    behaviour: 'solid',
+    draw: (g, n) => drawPortcullis(g, n, 'F'),
+  },
+  {
+    code: 'N',
+    name: 'Portcullis II',
+    category: 'Structure',
+    behaviour: 'solid',
+    draw: (g, n) => drawPortcullis(g, n, 'N'),
+  },
+  { code: 'O', name: 'Inscribed Limestone', category: 'Structure', behaviour: 'solid', draw: drawInscribedLimestone },
+  { code: 'q', name: 'Limestone Ledge', category: 'Ground', behaviour: 'platform', draw: drawLimestoneLedge },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
   { code: 'o', name: 'Obsidian', category: 'Structure', behaviour: 'solid', draw: drawObsidian },
@@ -175,6 +192,15 @@ function variantKey(code, n) {
       return `${n.left === code}${n.right === code}`
     case 'R':
       return `${n.up === 'R'}${n.down === 'R'}${n.left === 'R'}${n.right === 'R'}`
+    case 'B':
+      return `${n.up === 'B'}`
+    case 'O':
+      return `${n.up === 'O'}`
+    case 'q':
+      return ''
+    case 'F':
+    case 'N':
+      return ''
     case 'A':
       return ''
     case '~':
@@ -393,6 +419,54 @@ function drawRockLedge(g, n, rand) {
   px(g, 8 + ((rand() * 4) | 0), 5, 3, 1, '#1c2130')
   if (n.left !== 'E') px(g, 0, 0, 1, 5, '#10131c')
   if (n.right !== 'E') px(g, TILE - 1, 1, 1, 4, '#10131c')
+}
+
+function drawMudbrick(g, n, rand) {
+  // sun-dried Nile mud: courses of dark brown brick, worn at the edges
+  px(g, 0, 0, TILE, TILE, '#5a3e28')
+  for (let row = 0; row < 4; row++) {
+    const off = row % 2 ? 4 : 0
+    px(g, 0, row * 4 + 3, TILE, 1, '#3a2818')
+    for (let x = off; x < TILE; x += 8) px(g, x, row * 4, 1, 3, '#3a2818')
+    if (rand() < 0.5) px(g, (rand() * 14) | 0, row * 4 + 1, 2, 1, '#6e4e34')
+  }
+  if (rand() < 0.3) px(g, (rand() * 12) | 0, (rand() * 12) | 0, 3, 2, '#4a3220')
+  if (n.up !== 'B') {
+    px(g, 0, 0, TILE, 1, '#8a6a48')
+    px(g, (rand() * 10) | 0, 0, 3, 1, '#5a3e28') // a crumbled notch
+  }
+}
+
+/** A granite portcullis slab. In play, the game draws it raised or lowered; in the editor, I is red-banded and II blue. */
+function drawPortcullis(g, n, code) {
+  px(g, 0, 0, TILE, TILE, '#4a4448')
+  px(g, 1, 0, 1, TILE, '#5e585c')
+  px(g, TILE - 2, 0, 1, TILE, '#2e2a2e')
+  for (let k = 0; k < 6; k++) px(g, ((k * 5) % 14) + 1, (k * 7) % 15, 1, 1, k % 2 ? '#6e6268' : '#2a2428')
+  px(g, 3, 6, TILE - 6, 2, code === 'F' ? '#8a3a2a' : '#2a4a7a')
+}
+
+function drawInscribedLimestone(g, n, rand) {
+  // fine white Tura limestone, carved with columns of spells filled with blue-green pigment, as in Unas's chambers
+  px(g, 0, 0, TILE, TILE, '#d8d0bc')
+  px(g, 0, TILE - 1, TILE, 1, '#b8ae98')
+  if (rand() < 0.5) px(g, TILE - 1, 0, 1, TILE, '#c4baa4')
+  for (const x of [3, 9]) {
+    px(g, x - 1, 0, 1, TILE, '#c8bea8') // the column dividers
+    for (let y = 1; y < TILE - 2; y += 4) {
+      if (rand() < 0.25) continue
+      const w = 2 + ((rand() * 2) | 0)
+      px(g, x, y, w, 2 + ((rand() * 2) | 0), rand() < 0.8 ? '#3a8a84' : '#2a5a6a')
+    }
+  }
+  if (n.up !== 'O') px(g, 0, 0, TILE, 1, '#f0ead8')
+}
+
+function drawLimestoneLedge(g, n, rand) {
+  px(g, 0, 0, TILE, 5, '#cec6b0')
+  px(g, 0, 0, TILE, 1, '#f0ead8')
+  px(g, 0, 4, TILE, 1, '#a89e88')
+  for (let k = 0; k < 3; k++) px(g, (rand() * 14) | 0, 2, 2, 1, '#3a8a84')
 }
 
 function drawAkhLight(g, n) {

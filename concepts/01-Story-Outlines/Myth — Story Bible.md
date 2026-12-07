@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-## 4 December 2026
+## 7 December 2026
 
 ## Premise
 
@@ -167,8 +167,8 @@ Every level in play order, with where each stands as of 2 December 2026. The Gre
 | 10 | Greek | The Garden of the Hesperides | The golden apples, under Atlas | Built |
 | 11 | Egyptian | The Hall of Two Truths | The Weighing of the Heart | Built |
 | 12 | Egyptian | The Night Barque of Ra | Ra's night journey and Apophis | Built |
-| 13 | Egyptian | The Tomb of Osiris | Isis gathers the fourteen pieces | Planned |
-| 14 | Egyptian | The Pyramid of Unas | The king's climb to the stars | Planned |
+| 13 | Egyptian | The Tomb of Osiris | Isis gathers the fourteen pieces | Built |
+| 14 | Egyptian | The Pyramid of Unas | The king's climb to the stars | Built |
 | 15 | Irish | The Hill of Tara | The Lia Fáil and the Four Treasures | Planned |
 | 16 | Irish | The Great Hall of the Dagda | The Cauldron and the three strains | Planned |
 | 17 | Irish | The Sea of Moyle | The Children of Lir | Planned |

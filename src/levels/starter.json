@@ -1267,10 +1267,271 @@
             "r": 11
           }
         ]
+      },
+      {
+        "name": "The Tomb of Osiris",
+        "setting": "abydos",
+        "cutscene": "lament",
+        "rev": 1,
+        "intro": "Abydos, under the full moon. Set tore the body of his brother Osiris into fourteen pieces and scattered them; thirteen lie here in their shrines, and the fish of the Nile have taken the fourteenth. Carry the pieces to the bier where Isis and Nephthys keep vigil, and beware the wind off the desert. It is Set's.",
+        "tiles": [
+          "B..............................B",
+          "B..............................B",
+          "B..............................B",
+          "B..............................B",
+          "B.........BB........BB........BB",
+          "B.........BB........BB........BB",
+          "B.....BB..BB.BBBBBB.BB..BB....BB",
+          "B.....BB..BB.BBBBBB.BB..BB....BB",
+          "BBHBBBBBBBBBBBBBBBBBBBBBBBBBBHBB",
+          "B.H........B........B........H.B",
+          "B.H........B........B........H.B",
+          "B.H........B........B........H.B",
+          "B.H........B........B........H.B",
+          "B.H.ss.....B........B.....ss.H.B",
+          "B.H........B........B........H.B",
+          "B.H....sss.B...ss...B.sss....H.B",
+          "B.H........F........N........H.B",
+          "B.H..ss....Fss....ssN....ss..H.B",
+          "B.H........F........N........H.B",
+          "BXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXB"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 12,
+            "r": 18
+          },
+          {
+            "type": "bier",
+            "c": 14,
+            "r": 18
+          },
+          {
+            "type": "obelisk",
+            "c": 12,
+            "r": 7
+          },
+          {
+            "type": "obelisk",
+            "c": 19,
+            "r": 7
+          },
+          {
+            "type": "setbeast",
+            "c": 6,
+            "r": 18,
+            "dir": 1
+          },
+          {
+            "type": "setbeast",
+            "c": 25,
+            "r": 18,
+            "dir": -1
+          },
+          {
+            "type": "setbeast",
+            "c": 15,
+            "r": 5,
+            "dir": 1
+          },
+          {
+            "type": "reliquary",
+            "c": 6,
+            "r": 5
+          },
+          {
+            "type": "reliquary",
+            "c": 11,
+            "r": 3
+          },
+          {
+            "type": "reliquary",
+            "c": 16,
+            "r": 5
+          },
+          {
+            "type": "reliquary",
+            "c": 20,
+            "r": 3
+          },
+          {
+            "type": "reliquary",
+            "c": 25,
+            "r": 5
+          },
+          {
+            "type": "reliquary",
+            "c": 30,
+            "r": 3
+          },
+          {
+            "type": "reliquary",
+            "c": 8,
+            "r": 14
+          },
+          {
+            "type": "reliquary",
+            "c": 4,
+            "r": 12
+          },
+          {
+            "type": "reliquary",
+            "c": 9,
+            "r": 18
+          },
+          {
+            "type": "reliquary",
+            "c": 23,
+            "r": 14
+          },
+          {
+            "type": "reliquary",
+            "c": 27,
+            "r": 12
+          },
+          {
+            "type": "reliquary",
+            "c": 22,
+            "r": 18
+          },
+          {
+            "type": "reliquary",
+            "c": 16,
+            "r": 14
+          }
+        ]
+      },
+      {
+        "name": "The Pyramid of Unas",
+        "setting": "pyramid",
+        "cutscene": "ascent",
+        "rev": 1,
+        "intro": "Saqqara: the pyramid of Unas, the first whose walls were written with spells to lift a king to the sky. “A staircase to the sky is laid for him,” they say, and here it is laid in sand that runs like a clock. Bring the Seven Sacred Oils to his sarcophagus, and mind the serpents the spells were carved against.",
+        "tiles": [
+          "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+          "O..............................O",
+          "O..............................O",
+          "O..............................O",
+          "O.qqqqqq................qqqqqq.O",
+          "O..............................O",
+          "O..............................O",
+          "O..............................O",
+          "O..............................O",
+          "Oqqq..........qqqq..........qqqO",
+          "O..............................O",
+          "O..............................O",
+          "O..............................O",
+          "O..............................O",
+          "O..qq......................qq..O",
+          "O..............................O",
+          "O..............................O",
+          "O..............................O",
+          "O..............................O",
+          "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 5,
+            "r": 18
+          },
+          {
+            "type": "sarcophagus",
+            "c": 1,
+            "r": 18
+          },
+          {
+            "type": "sandstair",
+            "c": 6,
+            "r": 17,
+            "dir": 1,
+            "steps": 4,
+            "phase": 0
+          },
+          {
+            "type": "sandstair",
+            "c": 25,
+            "r": 17,
+            "dir": -1,
+            "steps": 4,
+            "phase": 0.5
+          },
+          {
+            "type": "sandstair",
+            "c": 13,
+            "r": 8,
+            "dir": -1,
+            "steps": 3,
+            "phase": 0.25
+          },
+          {
+            "type": "sandstair",
+            "c": 18,
+            "r": 8,
+            "dir": 1,
+            "steps": 3,
+            "phase": 0.75
+          },
+          {
+            "type": "cobra",
+            "c": 15,
+            "r": 18,
+            "dir": 1
+          },
+          {
+            "type": "cobra",
+            "c": 27,
+            "r": 18,
+            "dir": 1
+          },
+          {
+            "type": "cobra",
+            "c": 14,
+            "r": 8,
+            "dir": 1,
+            "offset": 92
+          },
+          {
+            "type": "oil",
+            "c": 16,
+            "r": 8
+          },
+          {
+            "type": "oil",
+            "c": 2,
+            "r": 3
+          },
+          {
+            "type": "oil",
+            "c": 29,
+            "r": 3
+          },
+          {
+            "type": "oil",
+            "c": 1,
+            "r": 8
+          },
+          {
+            "type": "oil",
+            "c": 30,
+            "r": 8
+          },
+          {
+            "type": "oil",
+            "c": 17,
+            "r": 18
+          },
+          {
+            "type": "oil",
+            "c": 29,
+            "r": 18
+          }
+        ]
       }
     ]
   },
-  "starterVersion": 15,
+  "starterVersion": 16,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

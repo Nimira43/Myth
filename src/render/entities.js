@@ -4,6 +4,8 @@ import { TILE } from '../config.js'
 import { drawSprite } from '../sprites.js'
 import { apophisGeometry, drawApophis, drawBarque, drawBrazier, drawKnife } from './barque.js'
 import { drawExit } from './exits.js'
+import { drawBier, drawObelisk, drawReliquary, drawSetBeast } from './osiris.js'
+import { drawCobra, drawOilJar, drawSandStair, drawSarcophagus } from './unas.js'
 import { GEYSER, drawForge, drawGear, drawGeyser, drawGong, drawIngot, drawLift } from './forge.js'
 import {
   STARLIGHT,
@@ -98,6 +100,35 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'sandstair':
+      drawSandStair(
+        ctx,
+        { c: e.c, r: e.r, dir: e.dir || 1, steps: e.steps || 4 },
+        (e.steps || 4) * 0.999 + 0.001,
+        frame,
+      )
+      break
+    case 'sarcophagus':
+      drawSarcophagus(ctx, e.c * TILE, (e.r + 1) * TILE, 0, 7, frame)
+      break
+    case 'cobra':
+      drawCobra(ctx, footX, footY, 1, e.dir || 1, frame)
+      break
+    case 'oil':
+      drawOilJar(ctx, e.c, e.r, frame)
+      break
+    case 'bier':
+      drawBier(ctx, e.c * TILE, (e.r + 1) * TILE, 0, frame)
+      break
+    case 'obelisk':
+      drawObelisk(ctx, footX, footY, frame)
+      break
+    case 'reliquary':
+      drawReliquary(ctx, e.c, e.r, false, frame)
+      break
+    case 'setbeast':
+      drawSetBeast(ctx, footX, footY, e.dir || 1, frame)
       break
     case 'barque':
       drawBarque(ctx, e.c * TILE, (e.r + 1) * TILE, 12 * TILE, frame)

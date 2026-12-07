@@ -30,6 +30,8 @@ npm run dev
 - **Greek 10: The Garden of the Hesperides**. Twilight at the western edge of the world, the Ocean below and Atlas on the horizon, straining under the sky (every so often the whole garden trembles). A great golden apple tree with Ladon, the sleepless many-headed serpent, coiled up its trunk. Turn a lunar sundial (UP) and every starlight bridge of its colour, silver or gold, shines solid for ten seconds, then flickers out. Ladon's heads breathe burning venom along the boughs, side and height taking turns; brambles creep across the ground while Sally is up in the tree and wither back when she returns. Pluck the three golden apples from the highest boughs and the top of the trunk and lay them on the pedestal at the garden gate: the game's fourth cutscene, in which the Hesperides come to the gate and the apples rise back to their boughs.
 - **Egyptian 1: The Hall of Two Truths**. The Book of the Dead, spell 125, and the Papyrus of Ani. A painted sandstone hall under a ceiling of stars, the forty-two judges in the frieze, Anubis kneeling at the great scale. Sally's weight sinks a pan; when she steps off, the beam swings back past level and back again, and the stone cradle beside each pan rides with it without feeling her weight, so stepping across to it at the bottom carries her up on the swing. Let a pan sink too far and Ammit, the Devourer, lunges at it; she paces the floor beneath the scale. Thoth's ibis-headed scribes fire beams of ink-light across the upper hall in turn. Lay three heart scarabs on the right-hand pan by the heart: the beam hangs level and Thoth writes the verdict, Ani, true of voice, as the doors to the Field of Reeds open.
 - **Egyptian 2: The Night Barque of Ra**. The Amduat, the seventh hour of the night: the Mysterious Cavern, where Apophis lies on his sandbank and has drunk the river dry to strand Ra's barque. The cavern is black but for the Solar Brazier on the barque's deck. Its light reaches out in a circle, and the platforms of akh-light (the shining spirit) hold only inside it. The brazier slowly burns down, and every eleven seconds Apophis opens his jaws and drinks the light, so the circle shrinks fast and the furthest platforms flicker and vanish first. Sally rekindles the brazier by touching it, so the rhythm is: wait for him to finish drinking, feed the fire, then race out along the akh-light. Six knives lie in the dark. Drive two into each of the serpent's three coils, which rise and fall in a slow wave along his body. While Sally stands on his sandbank his eye fixes on her spot (a red line of sight and a ring on the sand) and he strikes; he never strikes while he drinks. With all three coils pinned, Isis speaks her words of power, Serqet binds his throat, the serpent gives the river back, and the barque sails on to the twelfth hour, where Khepri rolls the newborn sun over the horizon and Ra's name is written in its cartouche.
+- **Egyptian 3: The Tomb of Osiris**. Plutarch, _On Isis and Osiris_. Abydos under a full moon: the desert necropolis above, the painted tomb below, its frieze of djed pillars and tyet knots. Set tore his brother's body into fourteen pieces; thirteen lie in little reliquary shrines across the level, and Sally carries them to the bier where Isis and Nephthys kneel with their kite's wings spread. Set's sandstorm blows in gusts, first from the west, then from the east: under open sky it pushes Sally about while she stands, slows her walking into it and carries her jumps; inside the tomb and in its shafts she is sheltered. One shrine, on a wall top by the eastern shaft, is only comfortably reached by jumping with the west wind behind her. Granite portcullises seal the tomb's two wings; touching an obelisk on the surface (standing at its foot) swaps which gate is open. Set-animals prowl both wings and the chapel roof, and never pass a gate. With all thirteen laid, the two sisters sing their lament, Isis fashions the fourteenth piece (the one the fish of the Nile had taken), and Osiris wakes green-skinned and crowned: not to the world of the living, but to rule the dead as their king.
+- **Egyptian 4: The Pyramid of Unas**. The Pyramid Texts, the first to be carved inside a pyramid: "a staircase to the sky is laid for him". Unas's burial chamber, limestone walls carved with columns of blue-green spells, a ceiling of stars, the palace façade at the west end behind his greywacke sarcophagus. Sand pours from slots in the ceiling and builds staircases step by step from the bottom, which stand full and then drain from the top: the two great stairs of the sand clock rise to a summit from either side of the chamber in turn, and two smaller stairs above it, on their own rhythms, reach the high ledges. A draining stair drops Sally to whatever is below; from the upper stairs that is a fatal fall. Cobras of the serpent spells rise from holes, rear and strike at anything just in front of them. Bring the Seven Sacred Oils to the sarcophagus: the king is anointed, his ba climbs a staircase of light out through the ceiling, and he becomes one of the imperishable stars around the pole, which never set.
 - **Greek 6: The Field of Ares**, the original test level.
 
 ## Editor
@@ -60,37 +62,42 @@ Everything autosaves to `localStorage`. When the starter set gains new levels, t
 
 ## Tiles
 
-| Code | Tile               | Behaviour                                                                                                   |
-| ---- | ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `g`  | Grass              | Platform: stand on it, jump up through it                                                                   |
-| `m`  | Mud                | Crumbles after you've stood on it for half a second                                                         |
-| `s`  | Sand               | Platform                                                                                                    |
-| `w`  | Swamp              | Platform that slows you down                                                                                |
-| `d`  | Dirt               | Solid on every side                                                                                         |
-| `~`  | Water              | Deadly                                                                                                      |
-| `L`  | Magma              | Deadly, glowing and churning                                                                                |
-| `l`  | Grey Water         | Deadly: the water of forgetting (Lethe)                                                                     |
-| `=`  | Wood               | Plank platform                                                                                              |
-| `M`  | Marble             | Platform: palace balconies                                                                                  |
-| `I`  | Iron Catwalk       | Platform: riveted iron grating                                                                              |
-| `Q`  | Golden Bark        | Solid: the apple tree's trunk                                                                               |
-| `J`  | Bough              | Platform: a leafy branch                                                                                    |
-| `U`  | Starlight (silver) | Platform only while a silver moon dial is turned (10 s)                                                     |
-| `V`  | Starlight (gold)   | Platform only while a gold moon dial is turned (10 s)                                                       |
-| `R`  | Duat Rock          | Solid: the blue-black rock of the Mysterious Cavern                                                         |
-| `E`  | Rock Ledge         | Platform: a shelf of cavern rock                                                                            |
-| `A`  | Akh Light          | Platform only inside the Solar Brazier's light; flickers at its edge and vanishes beyond it                 |
-| `W`  | Woven Band         | Platform that throws Sally about five tiles up; snaps after three bounces and re-weaves (hold DOWN to land) |
-| `H`  | Ladder             | Climbable. The top rung can be stood on                                                                     |
-| `S`  | Silk Thread        | Climbable like a ladder: a loom's warp threads                                                              |
-| `T`  | Tree               | A dead tree. Its top tile's branches are a platform                                                         |
-| `#`  | Stone              | Solid wall                                                                                                  |
-| `o`  | Obsidian           | Solid wall: the halls of Hades                                                                              |
-| `r`  | Scree              | Loose rock: crumbles away like mud once you stand on it                                                     |
-| `K`  | Labyrinth Wall     | Solid ochre ashlar; some blocks carry a double-axe mason's mark, as at Knossos                              |
-| `P`  | Greek Column       | Decoration: a fluted Doric column of weathered marble                                                       |
-| `C`  | Minoan Column      | Decoration: red, tapering downwards, with a black capital                                                   |
-| `Y`  | White Cypress      | Decoration: marks the spring of Lethe                                                                       |
+| Code | Tile                | Behaviour                                                                                                   |
+| ---- | ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `g`  | Grass               | Platform: stand on it, jump up through it                                                                   |
+| `m`  | Mud                 | Crumbles after you've stood on it for half a second                                                         |
+| `s`  | Sand                | Platform                                                                                                    |
+| `w`  | Swamp               | Platform that slows you down                                                                                |
+| `d`  | Dirt                | Solid on every side                                                                                         |
+| `~`  | Water               | Deadly                                                                                                      |
+| `L`  | Magma               | Deadly, glowing and churning                                                                                |
+| `l`  | Grey Water          | Deadly: the water of forgetting (Lethe)                                                                     |
+| `=`  | Wood                | Plank platform                                                                                              |
+| `M`  | Marble              | Platform: palace balconies                                                                                  |
+| `I`  | Iron Catwalk        | Platform: riveted iron grating                                                                              |
+| `Q`  | Golden Bark         | Solid: the apple tree's trunk                                                                               |
+| `J`  | Bough               | Platform: a leafy branch                                                                                    |
+| `U`  | Starlight (silver)  | Platform only while a silver moon dial is turned (10 s)                                                     |
+| `V`  | Starlight (gold)    | Platform only while a gold moon dial is turned (10 s)                                                       |
+| `R`  | Duat Rock           | Solid: the blue-black rock of the Mysterious Cavern                                                         |
+| `E`  | Rock Ledge          | Platform: a shelf of cavern rock                                                                            |
+| `A`  | Akh Light           | Platform only inside the Solar Brazier's light; flickers at its edge and vanishes beyond it                 |
+| `B`  | Mudbrick            | Solid: sun-dried Nile brick                                                                                 |
+| `F`  | Portcullis I        | Solid granite gate, raised while the obelisks are turned (Portcullis II is lowered then)                    |
+| `N`  | Portcullis II       | Solid granite gate, raised until an obelisk is touched; the opposite of Portcullis I                        |
+| `O`  | Inscribed Limestone | Solid: white limestone carved with columns of blue-green spells                                             |
+| `q`  | Limestone Ledge     | Platform                                                                                                    |
+| `W`  | Woven Band          | Platform that throws Sally about five tiles up; snaps after three bounces and re-weaves (hold DOWN to land) |
+| `H`  | Ladder              | Climbable. The top rung can be stood on                                                                     |
+| `S`  | Silk Thread         | Climbable like a ladder: a loom's warp threads                                                              |
+| `T`  | Tree                | A dead tree. Its top tile's branches are a platform                                                         |
+| `#`  | Stone               | Solid wall                                                                                                  |
+| `o`  | Obsidian            | Solid wall: the halls of Hades                                                                              |
+| `r`  | Scree               | Loose rock: crumbles away like mud once you stand on it                                                     |
+| `K`  | Labyrinth Wall      | Solid ochre ashlar; some blocks carry a double-axe mason's mark, as at Knossos                              |
+| `P`  | Greek Column        | Decoration: a fluted Doric column of weathered marble                                                       |
+| `C`  | Minoan Column       | Decoration: red, tapering downwards, with a black capital                                                   |
+| `Y`  | White Cypress       | Decoration: marks the spring of Lethe                                                                       |
 
 Ground tiles draw as thin 8px ledges unless more ground is stacked below them, which gives the classic Manic Miner look. Grass only grows on exposed tops.
 
@@ -147,6 +154,14 @@ Ground tiles draw as thin 8px ledges unless more ground is stacked below them, w
 | Solar Brazier               | 1×2          | Ra's fire. Akh-light holds only inside its light, which burns down and shrinks when Apophis drinks; Sally rekindles it by touching it                                                                                                                                                                             |
 | Apophis                     | 15×1         | Place at his tail on the sandbank row. Three coils rise and fall; his head rears at the far end, drinks the light every 11 s, and strikes at Sally's spot on the sand. Pinning all three coils ends the level (with "Apophis bound")                                                                              |
 | Knife                       | 1×1          | Sally carries any number at once. Two pin each of Apophis's coils                                                                                                                                                                                                                                                 |
+| The bier of Osiris          | 4×1          | Isis kneels at the head, Nephthys at the foot. Bring every piece from the reliquaries here to end the level (with "The lament")                                                                                                                                                                                   |
+| Obelisk                     | 1×4          | Standing at its foot swaps the portcullises: Portcullis I rises and II falls, or the other way about                                                                                                                                                                                                              |
+| Set-animal                  | 1×2          | Prowls back and forth; turns at walls, ledge ends and portcullises. Click to flip which way it sets off                                                                                                                                                                                                           |
+| Reliquary                   | 1×1          | A little shrine holding a piece of Osiris. Sally carries any number                                                                                                                                                                                                                                               |
+| Sand-clock stair            | 2×1          | Place on the tile row of its bottom step. Four steps (or "steps" in the file) rising two tiles up and two across; click to flip its direction. Sand fills it from the bottom, it stands full, then drains from the top. "phase" (0 to 1) in the file sets its place in the 11-second cycle                        |
+| Sarcophagus of Unas         | 3×1          | Bring every jar of oil here to end the level (with "A staircase to the sky")                                                                                                                                                                                                                                      |
+| Cobra                       | 1×2          | Rises from its hole, rears, strikes at anything just in front of it, and sinks back. Click to flip which way it faces; "offset" in the file shifts its timing                                                                                                                                                     |
+| Sacred oil                  | 1×1          | One of the Seven Sacred Oils. Sally carries any number                                                                                                                                                                                                                                                            |
 | Pedestal at the garden gate | 1×2          | Bring every golden apple here to end the level (with "The apples return to the garden" ending)                                                                                                                                                                                                                    |
 | Golden apple                | 1×1          | Sally carries any number at once                                                                                                                                                                                                                                                                                  |
 | Lunar sundial               | 1×1          | Press UP beside it: its colour's starlight bridges shine solid for 10 seconds. Silver or gold                                                                                                                                                                                                                     |
@@ -237,6 +252,8 @@ src/
     garden.js        dusk backdrop, starlight, brambles, apples, Ladon
     temple.js        hall backdrop, scale, scarabs, Ammit, scribes, Thoth
     barque.js        Duat cavern, akh-light, barque, brazier, Apophis, knives, dawn
+    osiris.js        Abydos, obelisks, portcullises, reliquaries, bier, Set-animal
+    unas.js          inscribed chamber, sand-clock stairs, oils, sarcophagus, cobras
   editor/editor.js   level editor
   game/
     game.js          the Game class: reset, update loop, pickups and dangers
@@ -257,6 +274,8 @@ src/
     garden.js        starlight, Ladon, brambles, apples
     temple.js        the scale, Ammit, scribes, scarabs
     barque.js        the brazier's light, Apophis, the knives, the ending
+    osiris.js        Set's wind, the gates, the Set-animals, the pieces
+    unas.js          the sand clock, the cobras, the oils, the ascent
   levels/starter.json
 tools/make_sprites.py
 ```

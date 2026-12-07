@@ -16,6 +16,7 @@ import { cloneLevel, ferryRoute } from '../level.js'
 import { WHEEL_R, createWeather, updateWeather } from '../render.js'
 import {
   ARA,
+  ASCENT,
   BOULDER,
   CERBERUS,
   GIFTS,
@@ -23,6 +24,7 @@ import {
   KEYS,
   MEDUSA,
   MINOTAUR,
+  LAMENT,
   ODY,
   RA,
   SCENE,
@@ -45,6 +47,8 @@ import { tapestryMethods } from './tapestry.js'
 import { gardenMethods } from './garden.js'
 import { templeMethods } from './temple.js'
 import { barqueMethods } from './barque.js'
+import { osirisMethods } from './osiris.js'
+import { unasMethods } from './unas.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -60,7 +64,9 @@ export class Game {
     this.setting = this.source.setting ?? 'storm'
     this.weather = createWeather(
       7,
-      ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden', 'temple', 'duat'].includes(this.setting)
+      ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden', 'temple', 'duat', 'abydos', 'pyramid'].includes(
+        this.setting,
+      )
         ? this.setting
         : 'storm',
     )
@@ -159,6 +165,8 @@ export class Game {
     this.initTemple(ents, of, lvl)
     this.initLoom(ents, of, lvl)
     this.initBarque(ents, of, lvl)
+    this.initOsiris(ents, of, lvl)
+    this.initUnas(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -232,7 +240,11 @@ export class Game {
                 ? WGH.text + 60
                 : this.scene.kind === 'ra'
                   ? RA.text + 60
-                  : SCENE.text
+                  : this.scene.kind === 'lament'
+                    ? LAMENT.text + 60
+                    : this.scene.kind === 'ascent'
+                      ? ASCENT.text + 60
+                      : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -293,6 +305,8 @@ export class Game {
     this.updateFerries()
     this.updateStrait()
     this.updateBarque()
+    this.updateOsiris()
+    this.updateUnas()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -370,6 +384,8 @@ export class Game {
     }
 
     if (this.pickupsBarque(h, box)) return
+    if (this.pickupsOsiris(h, box)) return
+    if (this.pickupsUnas(h, box)) return
     if (this.pickupsTemple(h, box)) return
     if (this.pickupsGarden(h, box)) return
     if (this.pickupsHall(h, box)) return
@@ -440,6 +456,8 @@ export class Game {
       }
     }
     if (this.dangerBarque(h, inner)) return
+    if (this.dangerOsiris(h, inner)) return
+    if (this.dangerUnas(h, inner)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -510,6 +528,8 @@ for (const methods of [
   gardenMethods,
   templeMethods,
   barqueMethods,
+  osirisMethods,
+  unasMethods,
   scenesMethods,
   drawMethods,
 ])

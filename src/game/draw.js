@@ -8,6 +8,16 @@ import {
   SEA,
   drawAaruDoors,
   drawAkhTile,
+  drawCobra,
+  drawOilJar,
+  drawOilJarAt,
+  drawSandStair,
+  drawSarcophagus,
+  drawGust,
+  drawObelisk,
+  drawPortcullisRun,
+  drawReliquary,
+  drawSetBeast,
   drawAmmit,
   drawApophis,
   drawBarque,
@@ -81,21 +91,7 @@ import {
   seaPhase,
 } from '../render.js'
 import { drawSprite, frameAt } from '../sprites.js'
-import {
-  APOPHIS,
-  ARA,
-  LIGHT_RA,
-  BOULDER,
-  BREATH_LEN,
-  GIFTS,
-  HES,
-  LIGHT,
-  MAIDEN,
-  MEDUSA,
-  ODY,
-  RA,
-  WGH,
-} from './constants.js'
+import { ARA, LIGHT_RA, BOULDER, BREATH_LEN, GIFTS, HES, LIGHT, MAIDEN, MEDUSA, ODY, RA, WGH } from './constants.js'
 import { wrap, banner } from './ui.js'
 
 export const drawMethods = {
@@ -159,6 +155,19 @@ export const drawMethods = {
       for (let x = 0; x < VIEW_W; x += 8) ctx.fillRect(x + ((f >> 2) % 8), wy + (x % 3), 4, 1)
     }
     for (const kn of this.knives) if (!kn.got) drawKnife(ctx, kn.c, kn.r, f)
+    for (const run of this.gateRuns) drawPortcullisRun(ctx, run, run.code === 'F' ? this.gateK : 1 - this.gateK, f)
+    for (const ob of this.obelisks) drawObelisk(ctx, ob.x, ob.base, f, ob.flare)
+    for (const rq of this.reliquaries) drawReliquary(ctx, rq.c, rq.r, rq.taken, f)
+    this.drawBierNow(ctx)
+    for (const sb of this.setBeasts) drawSetBeast(ctx, sb.x, sb.y, sb.dir, sb.t)
+    for (const st of this.stairs) drawSandStair(ctx, st, st.fill, f, { pouring: st.pouring, draining: st.draining })
+    if (this.sarcophagus) {
+      const S = this.sarcophagus
+      const t = this.scene?.kind === 'ascent' ? this.scene.t : -1
+      drawSarcophagus(ctx, S.x, S.base, S.laid, this.oils.length, f, t > 0 ? Math.min(1, t / 200) : 0)
+    }
+    for (const o of this.oils) if (!o.got) drawOilJar(ctx, o.c, o.r, f)
+    for (const cb of this.cobras) drawCobra(ctx, cb.x, cb.y, cb.k, cb.dir, f, cb.lunge)
     const odyScene = this.scene && this.scene.kind === 'odysseus'
     const araScene = this.scene && this.scene.kind === 'arachne'
     const hesScene = this.scene && this.scene.kind === 'hesperides'
@@ -293,6 +302,17 @@ export const drawMethods = {
       drawSprite(ctx, this.sprites.minotaur, anim, frameAt(this.sprites.minotaur, anim, m.t), m.x, m.y, m.dir < 0)
     }
     this.drawHero(ctx)
+    if (this.oilsCarried && this.status === 'playing') {
+      for (let k = 0; k < Math.min(this.oilsCarried, 7); k++)
+        drawOilJarAt(ctx, this.hero.x - this.hero.dir * 4 + (k % 3) * 3 - 3, this.hero.y - 12 - (k >> 1) * 3)
+    }
+    if (this.piecesCarried && this.status === 'playing') {
+      // the pieces, wrapped in linen, carried in her arms
+      for (let k = 0; k < Math.min(this.piecesCarried, 6); k++) {
+        ctx.fillStyle = k % 2 ? '#d8ccb0' : '#e8e0cc'
+        ctx.fillRect(Math.round(this.hero.x) - 4 + (k % 3) * 3, Math.round(this.hero.y) - 16 - (k >> 1) * 3, 4, 3)
+      }
+    }
     if (this.knifeCarried && this.status === 'playing') {
       for (let k = 0; k < Math.min(this.knifeCarried, 6); k++)
         drawKnifeAt(
@@ -386,6 +406,7 @@ export const drawMethods = {
       drawDarkness(ctx, lights, 0.9)
     }
     if (this.setting === 'duat') this.drawDuatLight(ctx)
+    if (this.gusty && this.gustK > 0.02) drawGust(ctx, this.gustDir, this.gustK, f, this.skyLine())
     drawWeatherFront(ctx, this.weather)
     if (shaking) ctx.restore()
     this.drawHud(ctx)
@@ -407,6 +428,21 @@ export const drawMethods = {
       ctx.fillRect(0, 0, VIEW_W, VIEW_H)
       banner(ctx, 'The tale is remembered', this.zone.accent, 'ENTER TO PLAY AGAIN  ·  ESC FOR THE EDITOR')
     }
+  },
+
+  /** Where the open sky ends: the usual height of the first solid tile from the top, column by column. */
+  skyLine() {
+    if (this._skyLine !== undefined && this._skyLineFor === this.tiles) return this._skyLine
+    const rows = []
+    for (let c = 0; c < (this.tiles[0] || '').length; c++) {
+      let r = 0
+      while (r < this.tiles.length && !this.isSolid(c, r)) r++
+      rows.push(r)
+    }
+    rows.sort((a, b) => a - b)
+    this._skyLine = (rows[rows.length >> 1] || 0) * TILE
+    this._skyLineFor = this.tiles
+    return this._skyLine
   },
 
   /** The Duat is dark but for Ra's brazier, Sally's own small light, the glint of the knives and the serpent's eye. */
@@ -504,6 +540,15 @@ export const drawMethods = {
       if (this.appleCarried) counters.push(`CARRYING ${this.appleCarried}`)
       if (this.starLit[0] > 0) counters.push(`SILVER ${Math.ceil(this.starLit[0] / 60)}s`)
       if (this.starLit[1] > 0) counters.push(`GOLD ${Math.ceil(this.starLit[1] / 60)}s`)
+    }
+    if (this.sarcophagus) {
+      counters.push(`OILS ${this.sarcophagus.laid}/${this.oils.length}`)
+      if (this.oilsCarried) counters.push(`CARRYING ${this.oilsCarried}`)
+    }
+    if (this.bier) {
+      counters.push(`PIECES ${this.bier.laid}/${this.reliquaries.length}`)
+      if (this.piecesCarried) counters.push(`CARRYING ${this.piecesCarried}`)
+      if (this.gustOn) counters.push(this.gustDir > 0 ? 'SET\u2019S WIND \u2192' : '\u2190 SET\u2019S WIND')
     }
     if (this.apophis) {
       counters.push(`KNIVES ${this.knifePlanted}/6`)

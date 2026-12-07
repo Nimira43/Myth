@@ -157,3 +157,56 @@ export const RA = {
   end: 1200,
   text: 1220,
 }
+
+// The Tomb of Osiris: Set's sandstorm, the Set-animals, and the lament
+export const GUST = {
+  first: 240, // frames before Set's first gust
+  cycle: 600, // a gust every 10 seconds
+  warn: 70, // the sand starts streaming first
+  blow: 190, // then it blows for three seconds
+  idle: 0.5, // standing in it, she is pushed along
+  with: 0.5, // walking with it is faster
+  against: 0.9, // walking into it is slow going
+  air: 0.75, // and it carries her through the air
+}
+export const SETBEAST = { speed: 0.9, w: 18, h: 18 }
+export const LAMENT = {
+  gone: 50,
+  dark: 80,
+  light: 170,
+  lit: 200,
+  sing: 230,
+  fourteenth: 420,
+  green: 560,
+  rise: 640,
+  kite: 700,
+  sink: 900,
+  write: 980,
+  done: 1180,
+  end: 1240,
+  text: 1260,
+}
+
+// The Pyramid of Unas: the sand-clock stairs, the cobras, and the ascent
+export const SANDCLOCK = {
+  period: 660, // frames for one stair to fill, hold, drain and stand empty: 11 seconds
+  rise: 0.36, // fraction of the period spent filling (4 s for four steps)
+  hold: 0.14, // standing full (1.5 s)
+}
+export const COBRA = { hidden: 150, rise: 36, up: 120, sink: 24 }
+export const ASCENT = {
+  gone: 50,
+  dark: 80,
+  light: 170,
+  lit: 200,
+  anoint: 230,
+  ba: 400,
+  stair: 470,
+  climb: 560,
+  sky: 760,
+  star: 860,
+  write: 920,
+  done: 1160,
+  end: 1220,
+  text: 1240,
+}

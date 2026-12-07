@@ -27,6 +27,14 @@ export const SETTINGS = [
     name: 'The Hall of Two Truths: painted sandstone and lamplight, the gilded doors to the Field of Reeds',
   },
   {
+    id: 'abydos',
+    name: 'Abydos: the desert under a full moon above, the painted tomb of Osiris below; Set\u2019s wind under open sky',
+  },
+  {
+    id: 'pyramid',
+    name: 'The pyramid of Unas: limestone carved with spells, a ceiling of stars, the palace fa\u00e7ade at the west',
+  },
+  {
     id: 'duat',
     name: 'The Duat, seventh hour: a black cavern lit only by the brazier on Ra\u2019s barque',
   },
@@ -40,6 +48,8 @@ export const CUTSCENES = [
   { id: 'hesperides', name: 'The apples return to the garden' },
   { id: 'weighing', name: 'Thoth writes the verdict' },
   { id: 'ra', name: 'Apophis bound; the barque sails on to the dawn' },
+  { id: 'lament', name: 'The lament of Isis and Nephthys; Osiris wakes as king of the dead' },
+  { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
 ]
 
 // size = [width, height] in tiles. toggle = what clicking a placed one does.
@@ -123,6 +133,39 @@ export const ENTITY_TYPES = [
     hint: 'Place at the pivot. Pans hang 7 tiles either side, 6 tiles below. Sally\u2019s weight sinks a pan, and the beam swings back when she steps off. The stone cradle beside each pan moves with it but does not feel her weight',
   },
   {
+    type: 'sandstair',
+    group: 'Set pieces',
+    name: 'Sand-clock stair',
+    toggle: 'dir',
+    unique: false,
+    size: [2, 1],
+    hint: 'Place on the tile row of its bottom step. Four steps rise two tiles up and two across (click to flip which way); sand fills them from the bottom, they stand full, then drain from the top. In the level file, "phase" (0 to 1) sets its place in the cycle',
+  },
+  {
+    type: 'sarcophagus',
+    group: 'Set pieces',
+    name: 'Sarcophagus of Unas',
+    unique: true,
+    size: [3, 1],
+    hint: 'Bring every jar of oil here to end the level (with \u201cA staircase to the sky\u201d)',
+  },
+  {
+    type: 'bier',
+    group: 'Set pieces',
+    name: 'The bier of Osiris',
+    unique: true,
+    size: [4, 1],
+    hint: 'A lion couch with Isis kneeling at the head and Nephthys at the foot. Bring every piece from the reliquaries here to end the level (with \u201cThe lament\u201d)',
+  },
+  {
+    type: 'obelisk',
+    group: 'Set pieces',
+    name: 'Obelisk',
+    unique: false,
+    size: [1, 4],
+    hint: 'Touch it to swap the portcullises: Portcullis I tiles rise and Portcullis II fall, or the other way about',
+  },
+  {
     type: 'barque',
     group: 'Set pieces',
     name: 'The night barque of Ra',
@@ -145,6 +188,24 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [15, 1],
     hint: 'Place on the sandbank row, at his tail. Three coils rise and fall along the next 12 tiles; his head rears at the far end. He drinks the light, and strikes at whoever stands on his coils. Two knives pin each coil',
+  },
+  {
+    type: 'cobra',
+    group: 'Guardians',
+    name: 'Cobra',
+    toggle: 'dir',
+    unique: false,
+    size: [1, 2],
+    hint: 'Rises from its hole, rears, strikes at anything just in front of it, and sinks back. Click to flip which way it faces',
+  },
+  {
+    type: 'setbeast',
+    group: 'Guardians',
+    name: 'Set-animal',
+    toggle: 'dir',
+    unique: false,
+    size: [1, 2],
+    hint: 'Prowls back and forth; turns at walls, ledge ends and portcullises',
   },
   {
     type: 'ammit',
@@ -311,6 +372,22 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 1],
     hint: 'Sally can carry every scarab at once. Lay them on the right-hand pan of the great scale, by the heart',
+  },
+  {
+    type: 'oil',
+    group: 'Collectables',
+    name: 'Sacred oil',
+    unique: false,
+    size: [1, 1],
+    hint: 'One of the Seven Sacred Oils. Sally carries any number to the sarcophagus',
+  },
+  {
+    type: 'reliquary',
+    group: 'Collectables',
+    name: 'Reliquary',
+    unique: false,
+    size: [1, 1],
+    hint: 'A little shrine holding a piece of Osiris. Sally carries any number to the bier',
   },
   {
     type: 'knife',
@@ -602,10 +679,23 @@ export function validateLevel(level) {
   const problems = []
   const count = (type) => level.entities.filter((e) => e.type === type).length
   if (!count('spawn')) problems.push('No start placed for Sally')
-  if (!count('exit') && !count('ship') && !count('loom') && !count('pedestal') && !count('scale') && !count('apophis'))
+  if (
+    !count('exit') &&
+    !count('ship') &&
+    !count('loom') &&
+    !count('pedestal') &&
+    !count('scale') &&
+    !count('apophis') &&
+    !count('bier') &&
+    !count('sarcophagus')
+  )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
   if (count('scarab') && !count('scale')) problems.push('Scarabs but no scale to lay them on')
+  if (count('sarcophagus') && !count('oil')) problems.push('A sarcophagus but no oils to bring to it')
+  if (count('oil') && !count('sarcophagus')) problems.push('Oils but no sarcophagus to bring them to')
+  if (count('bier') && !count('reliquary')) problems.push('A bier but no reliquaries: nothing to bring to it')
+  if (count('reliquary') && !count('bier')) problems.push('Reliquaries but no bier to bring the pieces to')
   if (count('apophis') && count('knife') < 6) problems.push('Apophis needs six knives: two for each coil')
   if (count('knife') && !count('apophis')) problems.push('Knives but no Apophis to bind')
   if (count('apophis') && !count('brazier')) problems.push('Apophis but no brazier: the akh-light will never hold')
@@ -639,6 +729,8 @@ export function validateLevel(level) {
       'apple',
       'scarab',
       'knife',
+      'reliquary',
+      'oil',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

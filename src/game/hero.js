@@ -3,7 +3,7 @@
 import { HERO_BOX, PHYSICS, TILE, VIEW_H } from '../config.js'
 import { drawIngotBar } from '../render.js'
 import { drawSprite, frameAt } from '../sprites.js'
-import { PULL, SANDALS_JUMP, SCENE } from './constants.js'
+import { GUST, PULL, SANDALS_JUMP, SCENE } from './constants.js'
 
 export const heroMethods = {
   updateHero() {
@@ -82,6 +82,7 @@ export const heroMethods = {
         this.startJump(input)
       } else {
         const pull = this.songOn ? this.songDir() : 0
+        const gust = pull ? 0 : this.gustAt(h) // Set's sandstorm, under open sky
         if (input) {
           if (!h.raised) h.dir = input
           h.moving = true
@@ -89,9 +90,12 @@ export const heroMethods = {
           let speed = onSwamp ? P.swampSpeed : P.walkSpeed
           // the Sirens' song: easy to walk towards them, hard to walk away
           if (pull) speed += input === pull ? PULL.toward : -PULL.away
+          if (gust) speed += input === gust ? GUST.with : -GUST.against
           this.moveX(h, w, hh, input * speed)
         } else if (pull) {
           this.moveX(h, w, hh, pull * PULL.idle) // stand still, and the song carries her to them
+        } else if (gust) {
+          this.moveX(h, w, hh, gust * GUST.idle)
         }
         if (h.mover) {
           if (this.overMover(h.x, h.mover)) return
@@ -124,6 +128,8 @@ export const heroMethods = {
       // keep pressing forward against a wall, so a jump that rises past a ledge's top steps onto it
       this.moveX(h, w, hh, h.jumpDir * P.walkSpeed)
     }
+    const gustAir = this.gustAt(h)
+    if (gustAir) this.moveX(h, w, hh, gustAir * GUST.air)
     const ny = h.y + h.vy
     if (h.vy < 0) {
       const headRow = Math.floor((ny - hh) / TILE)

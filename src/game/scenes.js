@@ -9,6 +9,14 @@ export const scenesMethods = {
   updateScene() {
     const sc = this.scene
     sc.t++
+    if (sc.kind === 'ascent') {
+      this.updateAscentScene(sc)
+      return
+    }
+    if (sc.kind === 'lament') {
+      this.updateLamentScene(sc)
+      return
+    }
     if (sc.kind === 'ra') {
       this.updateRaScene(sc)
       return
@@ -72,6 +80,14 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'ra') {
       this.drawRaScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'lament') {
+      this.drawLamentScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'ascent') {
+      this.drawAscentScene(ctx)
       return
     }
     const t = this.scene.t,

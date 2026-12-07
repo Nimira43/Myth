@@ -15,6 +15,8 @@ export const worldMethods = {
     if (ch === 'W' && this.bandAt?.get(`${c},${r}`)?.snapT > 0) return EMPTY
     if ((ch === 'U' || ch === 'V') && !(this.starLit?.[ch === 'V' ? 1 : 0] > 0)) return EMPTY
     if (ch === 'A' && !this.akhLit(c, r)) return EMPTY
+    if ((ch === 'F' && this.gateState === 1) || (ch === 'N' && this.gateState !== 1)) return EMPTY
+    if (ch === EMPTY && this.sandCells?.has(r * 64 + c)) return 'q' // a sand-clock step, filled
     return ch
   },
 

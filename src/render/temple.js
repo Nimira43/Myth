@@ -412,6 +412,56 @@ export function drawCartouche(ctx, x, y, k, frame, name = 'ani') {
   ctx.arc(-w / 2 + h / 2, 0, h / 2, Math.PI / 2, Math.PI * 1.5)
   ctx.stroke()
   ctx.fillRect(w / 2 + 1, -h / 2, 2, h)
+  if (name === 'osiris') {
+    // OSIRIS: the throne, then the eye
+    const glyphs = Math.floor(k * 2.99)
+    ctx.fillStyle = `rgba(168,58,42,${Math.min(1, k * 1.5)})`
+    if (glyphs > 0) {
+      ctx.fillRect(-14, -5, 2, 9) // throne: its back
+      ctx.fillRect(-14, 2, 9, 2) // and seat
+      ctx.fillRect(-7, -1, 2, 3)
+    }
+    if (glyphs > 1) {
+      ctx.fillStyle = `rgba(30,30,40,${k})`
+      ctx.fillRect(1, -2, 12, 1) // the eye
+      ctx.fillRect(2, 2, 10, 1)
+      ctx.fillRect(1, -1, 1, 3)
+      ctx.fillRect(12, -1, 1, 3)
+      ctx.fillRect(6, -1, 3, 3)
+      ctx.fillRect(13, -4, 3, 1) // brow
+      ctx.fillRect(0, -4, 13, 1)
+    }
+    ctx.restore()
+    return
+  }
+  if (name === 'unas') {
+    // UNAS: the hare (wn), water (n), the reed (i), the folded cloth (s)
+    const glyphs = Math.floor(k * 4.99)
+    ctx.fillStyle = `rgba(168,58,42,${Math.min(1, k * 1.5)})`
+    if (glyphs > 0) {
+      ctx.fillRect(-20, -1, 6, 3) // hare: body
+      ctx.fillRect(-15, -4, 2, 3) // head
+      ctx.fillRect(-15, -7, 1, 3) // long ears
+      ctx.fillRect(-14, -7, 1, 3)
+      ctx.fillRect(-20, 2, 1, 2)
+      ctx.fillRect(-15, 2, 1, 2)
+    }
+    if (glyphs > 1) {
+      ctx.fillStyle = `rgba(42,90,138,${k})`
+      for (let i = 0; i < 4; i++) ctx.fillRect(-10 + i * 2, i % 2 ? 0 : -1, 2, 1) // water
+    }
+    if (glyphs > 2) {
+      ctx.fillStyle = `rgba(168,58,42,${k})`
+      ctx.fillRect(1, -5, 1, 9) // reed
+      ctx.fillRect(2, -5, 2, 2)
+    }
+    if (glyphs > 3) {
+      ctx.fillRect(7, -3, 3, 7) // folded cloth
+      ctx.fillRect(10, -3, 2, 2)
+    }
+    ctx.restore()
+    return
+  }
   if (name === 'ra') {
     // R-A: the mouth, the forearm, then the sun disk as its sign
     const glyphs = Math.floor(k * 3.99)

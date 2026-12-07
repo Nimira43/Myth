@@ -344,3 +344,42 @@ export function stab() {
   noiseBurst({ dur: 0.18, type: 'lowpass', freq: 260, volume: 0.4, attack: 0.002, shape: 3 })
   setTimeout(() => noiseBurst({ dur: 0.8, type: 'highpass', freq: 3000, volume: 0.1, attack: 0.05, shape: 1.6 }), 90)
 }
+
+// the Tomb of Osiris
+/** Set's wind rising off the desert and blowing through. */
+export function sandGust() {
+  noiseBurst({ dur: 4.2, type: 'bandpass', freq: 700, q: 0.8, volume: 0.22, attack: 1.3, shape: 1.0 })
+  noiseBurst({ dur: 3.8, type: 'highpass', freq: 2600, volume: 0.06, attack: 1.4, shape: 1.2 })
+}
+
+/** A granite portcullis grinding in its grooves and settling. */
+export function gateSlam() {
+  noiseBurst({ dur: 0.9, type: 'lowpass', freq: 180, volume: 0.35, attack: 0.3, shape: 1.4 })
+  setTimeout(() => noiseBurst({ dur: 0.25, type: 'lowpass', freq: 120, volume: 0.45, attack: 0.002, shape: 3 }), 650)
+}
+
+/** Lifting a piece of the god from its shrine: a soft, low note. */
+export function relicTake() {
+  pluck(392.0, 0.07)
+  setTimeout(() => pluck(587.33, 0.05), 120)
+}
+
+/** The lament of Isis and Nephthys: two voices falling together in a minor key. */
+export function lament() {
+  const a = [440, 415.3, 392, 349.23, 329.63, 293.66],
+    b = [293.66, 277.18, 261.63, 233.08, 220, 196]
+  a.forEach((f, i) => setTimeout(() => pluck(f, 0.07), i * 420))
+  b.forEach((f, i) => setTimeout(() => pluck(f, 0.06), i * 420 + 200))
+}
+
+// the Pyramid of Unas
+/** Sand beginning to pour from a slot in the ceiling: a soft, dry hiss. */
+export function sandPour() {
+  noiseBurst({ dur: 1.4, type: 'highpass', freq: 3800, volume: 0.05, attack: 0.3, shape: 1.3 })
+}
+
+/** Lifting a jar of sacred oil: two clear notes. */
+export function oilTake() {
+  pluck(659.25, 0.06)
+  setTimeout(() => pluck(987.77, 0.05), 110)
+}

@@ -678,9 +678,18 @@ export class Editor {
 
   /** Advance the storm one 60 fps tick. */
   tick() {
-    const mode = ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden', 'temple', 'duat'].includes(
-      this.level.setting,
-    )
+    const mode = [
+      'underworld',
+      'labyrinth',
+      'ascent',
+      'forge',
+      'loom',
+      'garden',
+      'temple',
+      'duat',
+      'abydos',
+      'pyramid',
+    ].includes(this.level.setting)
       ? this.level.setting
       : 'storm'
     if (this.weather.mode !== mode) this.weather = createWeather(3, mode)

@@ -8,7 +8,7 @@ import { seeded } from './util.js'
 // drawWeatherBack after the backdrop (the bolt sits in the sky) and
 // drawWeatherFront after everything else (rain, flash, vignette).
 export function createWeather(seed = 1, mode = 'storm') {
-  if (mode === 'temple' || mode === 'duat') mode = 'labyrinth' // dust drifting in the lamplight
+  if (mode === 'temple' || mode === 'duat' || mode === 'abydos' || mode === 'pyramid') mode = 'labyrinth' // dust drifting in the lamplight
   const rand = seeded(seed * 7919 + 13)
   const drops = []
   for (let i = 0; i < 140; i++) {
