@@ -1529,9 +1529,107 @@
           }
         ]
       }
+    ],
+    "celtic": [
+      {
+        "name": "The Hill of Tara",
+        "setting": "tara",
+        "cutscene": "roar",
+        "rev": 1,
+        "intro": "Tara, seat of the High Kings, at twilight. On the summit stands the Lia Fáil, one of the Four Treasures the Tuatha Dé Danann brought to Ireland; it roared beneath the rightful king. Bring it the Spear of Lugh and the Sword of Nuada. The old ditches are deep and staked, and only the moonlight bridges them.",
+        "tiles": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "..............gggg..............",
+          "..............dddd..............",
+          ".......ggxxxxxddddyyyyygg.......",
+          ".......dd.....dddd.....dd.......",
+          ".....ggdd.....dddd.....ddkk.....",
+          ".....dddd.....dddd.....dddd.....",
+          "..gggdddd.....dddd.....ddddkkk..",
+          "..ddddddd.....dddd.....ddddddd..",
+          "ggdddddddpppppddddpppppdddddddgg"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 0,
+            "r": 18
+          },
+          {
+            "type": "spear",
+            "c": 7,
+            "r": 12
+          },
+          {
+            "type": "plate",
+            "c": 8,
+            "r": 12,
+            "dir": 1
+          },
+          {
+            "type": "plate",
+            "c": 14,
+            "r": 10,
+            "dir": 1
+          },
+          {
+            "type": "liafail",
+            "c": 15,
+            "r": 10
+          },
+          {
+            "type": "plate",
+            "c": 17,
+            "r": 10,
+            "dir": -1
+          },
+          {
+            "type": "plate",
+            "c": 23,
+            "r": 12,
+            "dir": -1
+          },
+          {
+            "type": "sword",
+            "c": 31,
+            "r": 18
+          },
+          {
+            "type": "wraith",
+            "c": 11,
+            "r": 7,
+            "range": 10,
+            "offset": 0
+          },
+          {
+            "type": "wraith",
+            "c": 20,
+            "r": 7,
+            "range": 10,
+            "offset": 3.14
+          },
+          {
+            "type": "wraith",
+            "c": 30,
+            "r": 11,
+            "range": 7,
+            "offset": 1.2
+          }
+        ]
+      }
     ]
   },
-  "starterVersion": 16,
+  "starterVersion": 17,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

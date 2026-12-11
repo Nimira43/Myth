@@ -210,3 +210,20 @@ export const ASCENT = {
   end: 1220,
   text: 1240,
 }
+
+// The Hill of Tara: the moonbeams, the wraiths, and the roar of the stone
+export const BEAM = { time: 420, warn: 100 } // a trodden plate keeps its moonbeam for seven seconds; it flickers for the last
+export const WRAITH = { speed: 0.014, w: 12, h: 22 } // radians of drift per frame
+export const ROAR = {
+  gone: 50,
+  dark: 80,
+  light: 170,
+  lit: 200,
+  set: 230,
+  roar: 330,
+  hills: 520,
+  write: 640,
+  done: 900,
+  end: 960,
+  text: 980,
+}

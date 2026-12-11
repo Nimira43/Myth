@@ -27,6 +27,7 @@ import {
   LAMENT,
   ODY,
   RA,
+  ROAR,
   SCENE,
   SHADE_BOX,
   WGH,
@@ -49,6 +50,7 @@ import { templeMethods } from './temple.js'
 import { barqueMethods } from './barque.js'
 import { osirisMethods } from './osiris.js'
 import { unasMethods } from './unas.js'
+import { taraMethods } from './tara.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -64,9 +66,19 @@ export class Game {
     this.setting = this.source.setting ?? 'storm'
     this.weather = createWeather(
       7,
-      ['underworld', 'labyrinth', 'ascent', 'forge', 'loom', 'garden', 'temple', 'duat', 'abydos', 'pyramid'].includes(
-        this.setting,
-      )
+      [
+        'underworld',
+        'labyrinth',
+        'ascent',
+        'forge',
+        'loom',
+        'garden',
+        'temple',
+        'duat',
+        'abydos',
+        'pyramid',
+        'tara',
+      ].includes(this.setting)
         ? this.setting
         : 'storm',
     )
@@ -167,6 +179,7 @@ export class Game {
     this.initBarque(ents, of, lvl)
     this.initOsiris(ents, of, lvl)
     this.initUnas(ents, of, lvl)
+    this.initTara(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -244,7 +257,9 @@ export class Game {
                     ? LAMENT.text + 60
                     : this.scene.kind === 'ascent'
                       ? ASCENT.text + 60
-                      : SCENE.text
+                      : this.scene.kind === 'roar'
+                        ? ROAR.text + 60
+                        : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -307,6 +322,7 @@ export class Game {
     this.updateBarque()
     this.updateOsiris()
     this.updateUnas()
+    this.updateTara()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -386,6 +402,7 @@ export class Game {
     if (this.pickupsBarque(h, box)) return
     if (this.pickupsOsiris(h, box)) return
     if (this.pickupsUnas(h, box)) return
+    if (this.pickupsTara(h, box)) return
     if (this.pickupsTemple(h, box)) return
     if (this.pickupsGarden(h, box)) return
     if (this.pickupsHall(h, box)) return
@@ -458,6 +475,7 @@ export class Game {
     if (this.dangerBarque(h, inner)) return
     if (this.dangerOsiris(h, inner)) return
     if (this.dangerUnas(h, inner)) return
+    if (this.dangerTara(h, inner)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -530,6 +548,7 @@ for (const methods of [
   barqueMethods,
   osirisMethods,
   unasMethods,
+  taraMethods,
   scenesMethods,
   drawMethods,
 ])

@@ -9,6 +9,10 @@ export const scenesMethods = {
   updateScene() {
     const sc = this.scene
     sc.t++
+    if (sc.kind === 'roar') {
+      this.updateRoarScene(sc)
+      return
+    }
     if (sc.kind === 'ascent') {
       this.updateAscentScene(sc)
       return
@@ -88,6 +92,10 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'ascent') {
       this.drawAscentScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'roar') {
+      this.drawRoarScene(ctx)
       return
     }
     const t = this.scene.t,

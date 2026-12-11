@@ -8,6 +8,13 @@ import {
   SEA,
   drawAaruDoors,
   drawAkhTile,
+  drawBankRun,
+  drawBeamStone,
+  drawMoonbeamTile,
+  drawPlate,
+  drawSpear,
+  drawSword,
+  drawWraith,
   drawCobra,
   drawOilJar,
   drawOilJarAt,
@@ -91,7 +98,22 @@ import {
   seaPhase,
 } from '../render.js'
 import { drawSprite, frameAt } from '../sprites.js'
-import { ARA, LIGHT_RA, BOULDER, BREATH_LEN, GIFTS, HES, LIGHT, MAIDEN, MEDUSA, ODY, RA, WGH } from './constants.js'
+import {
+  ARA,
+  BEAM,
+  LIGHT_RA,
+  ROAR,
+  BOULDER,
+  BREATH_LEN,
+  GIFTS,
+  HES,
+  LIGHT,
+  MAIDEN,
+  MEDUSA,
+  ODY,
+  RA,
+  WGH,
+} from './constants.js'
 import { wrap, banner } from './ui.js'
 
 export const drawMethods = {
@@ -99,9 +121,15 @@ export const drawMethods = {
   draw(ctx) {
     const f = this.frame
     const at = this.tick % ATLAS.every
-    const shaking = this.setting === 'garden' && at >= ATLAS.every - ATLAS.shake && this.status === 'playing'
+    const atlasShake = this.setting === 'garden' && at >= ATLAS.every - ATLAS.shake && this.status === 'playing'
+    // the Lia Fáil's roar shakes the whole hill
+    const rt = this.scene?.kind === 'roar' ? this.scene.t - ROAR.roar : -1
+    const roarShake = rt >= 0 && rt < 120
+    const shaking = atlasShake || roarShake
     if (shaking) {
-      const k = Math.sin(((at - (ATLAS.every - ATLAS.shake)) / ATLAS.shake) * Math.PI)
+      const k = atlasShake
+        ? Math.sin(((at - (ATLAS.every - ATLAS.shake)) / ATLAS.shake) * Math.PI)
+        : 2.2 * (1 - rt / 120)
       ctx.save()
       ctx.translate(Math.round((Math.random() - 0.5) * 3 * k), Math.round((Math.random() - 0.5) * 3 * k))
     }
@@ -168,6 +196,30 @@ export const drawMethods = {
     }
     for (const o of this.oils) if (!o.got) drawOilJar(ctx, o.c, o.r, f)
     for (const cb of this.cobras) drawCobra(ctx, cb.x, cb.y, cb.k, cb.dir, f, cb.lunge)
+    for (const run of this.bankRuns) drawBankRun(ctx, run, f)
+    for (const run of this.beamRuns) {
+      const t = this.beamT[run.group - 1]
+      const state = t <= 0 ? 'dark' : t < BEAM.warn ? 'warn' : 'lit'
+      for (let c = run.c0; c <= run.c1; c++) drawMoonbeamTile(ctx, c, run.r, run.group, state, f)
+      const glow = t > 0 ? (t < BEAM.warn ? 0.5 + 0.5 * Math.sin(f / 3) : 1) : 0
+      drawBeamStone(ctx, run.c0 * TILE - 4, this.beamStoneBase(run.c0 - 1, run.r), run.group, glow, f)
+      drawBeamStone(ctx, (run.c1 + 1) * TILE + 4, this.beamStoneBase(run.c1 + 1, run.r), run.group, glow, f)
+    }
+    for (const p of this.plates) drawPlate(ctx, p.c, p.r, p.group, this.beamT[p.group - 1] > 0, f)
+    for (const tr of this.treasures) {
+      if (tr.got) continue
+      if (tr.kind === 'spear') drawSpear(ctx, tr.c * TILE + 8, (tr.r + 1) * TILE - 6, f)
+      else drawSword(ctx, tr.c * TILE + 8, (tr.r + 1) * TILE - 8, f)
+    }
+    this.drawLiaFailNow(ctx)
+    // the wraiths melt away when the stone roars
+    const wraithFade = rt >= 0 ? Math.max(0, 1 - rt / 50) : 1
+    if (wraithFade > 0) {
+      ctx.save()
+      ctx.globalAlpha *= wraithFade
+      for (const w of this.wraiths) drawWraith(ctx, w.x, w.y - (1 - wraithFade) * 20, f)
+      ctx.restore()
+    }
     const odyScene = this.scene && this.scene.kind === 'odysseus'
     const araScene = this.scene && this.scene.kind === 'arachne'
     const hesScene = this.scene && this.scene.kind === 'hesperides'
@@ -302,6 +354,13 @@ export const drawMethods = {
       drawSprite(ctx, this.sprites.minotaur, anim, frameAt(this.sprites.minotaur, anim, m.t), m.x, m.y, m.dir < 0)
     }
     this.drawHero(ctx)
+    if (this.treasuresCarried.length && this.status === 'playing') {
+      for (const tr of this.treasuresCarried) {
+        if (tr.kind === 'spear')
+          drawSpear(ctx, this.hero.x - this.hero.dir * 6, this.hero.y - 12, f, this.hero.dir * -0.5)
+        else drawSword(ctx, this.hero.x + this.hero.dir * 2, this.hero.y - 12, f, this.hero.dir * 0.6)
+      }
+    }
     if (this.oilsCarried && this.status === 'playing') {
       for (let k = 0; k < Math.min(this.oilsCarried, 7); k++)
         drawOilJarAt(ctx, this.hero.x - this.hero.dir * 4 + (k % 3) * 3 - 3, this.hero.y - 12 - (k >> 1) * 3)
@@ -540,6 +599,11 @@ export const drawMethods = {
       if (this.appleCarried) counters.push(`CARRYING ${this.appleCarried}`)
       if (this.starLit[0] > 0) counters.push(`SILVER ${Math.ceil(this.starLit[0] / 60)}s`)
       if (this.starLit[1] > 0) counters.push(`GOLD ${Math.ceil(this.starLit[1] / 60)}s`)
+    }
+    if (this.liaFail) {
+      counters.push(`TREASURES ${this.treasures.filter((t) => t.laid).length}/${this.treasures.length}`)
+      for (let g = 0; g < 2; g++)
+        if (this.beamT[g] > 0) counters.push(`MOONBEAM ${g ? 'II' : 'I'} ${Math.ceil(this.beamT[g] / 60)}`)
     }
     if (this.sarcophagus) {
       counters.push(`OILS ${this.sarcophagus.laid}/${this.oils.length}`)

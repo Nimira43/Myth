@@ -4,6 +4,7 @@ import { VIEW_H, VIEW_W } from '../config.js'
 import { drawDuatBackdrop } from './barque.js'
 import { drawAbydosBackdrop } from './osiris.js'
 import { drawPyramidBackdrop } from './unas.js'
+import { drawTaraBackdrop } from './tara.js'
 import { drawForgeBackdrop } from './forge.js'
 import { drawGardenBackdrop } from './garden.js'
 import { drawLabyrinthBackdrop } from './labyrinth.js'
@@ -41,6 +42,10 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
   }
   if (setting === 'temple') {
     drawTempleBackdrop(ctx, zone)
+    return
+  }
+  if (setting === 'tara') {
+    drawTaraBackdrop(ctx, zone)
     return
   }
   if (setting === 'pyramid') {

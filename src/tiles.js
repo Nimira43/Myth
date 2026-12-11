@@ -80,6 +80,24 @@ export const TILES = [
   },
   { code: 'O', name: 'Inscribed Limestone', category: 'Structure', behaviour: 'solid', draw: drawInscribedLimestone },
   { code: 'q', name: 'Limestone Ledge', category: 'Ground', behaviour: 'platform', draw: drawLimestoneLedge },
+  { code: 'k', name: 'Earthen Bank', category: 'Ground', behaviour: 'platform', draw: drawEarthenBank },
+  { code: 'p', name: 'Stakes', category: 'Ground', behaviour: 'hazard', draw: drawStakes },
+  {
+    code: 'x',
+    name: 'Moonbeam I',
+    category: 'Ground',
+    behaviour: 'platform',
+    spectral: true,
+    draw: (g, n) => drawMoonbeam(g, n, 1),
+  },
+  {
+    code: 'y',
+    name: 'Moonbeam II',
+    category: 'Ground',
+    behaviour: 'platform',
+    spectral: true,
+    draw: (g, n) => drawMoonbeam(g, n, 2),
+  },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
   { code: 'o', name: 'Obsidian', category: 'Structure', behaviour: 'solid', draw: drawObsidian },
@@ -106,7 +124,7 @@ export const TILE_HINTS = {
 // Ground-type tiles that visually "join" with each other when stacked
 const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r'])
 
-// tile cache
+// ------------------------------------------------------------- tile cache
 // Tiles are drawn once into small offscreen canvases and reused. A tile's
 // look can depend on its neighbours (e.g. grass only has a green top when
 // nothing is above it), so the cache key includes that variant.
@@ -194,6 +212,11 @@ function variantKey(code, n) {
       return `${n.up === 'R'}${n.down === 'R'}${n.left === 'R'}${n.right === 'R'}`
     case 'B':
       return `${n.up === 'B'}`
+    case 'k':
+    case 'p':
+    case 'x':
+    case 'y':
+      return ''
     case 'O':
       return `${n.up === 'O'}`
     case 'q':
@@ -214,7 +237,7 @@ function variantKey(code, n) {
   }
 }
 
-// artwork
+// ------------------------------------------------------------- artwork
 const px = (g, x, y, w, h, col) => {
   g.fillStyle = col
   g.fillRect(x, y, w, h)
@@ -467,6 +490,38 @@ function drawLimestoneLedge(g, n, rand) {
   px(g, 0, 0, TILE, 1, '#f0ead8')
   px(g, 0, 4, TILE, 1, '#a89e88')
   for (let k = 0; k < 3; k++) px(g, (rand() * 14) | 0, 2, 2, 1, '#3a8a84')
+}
+
+function drawEarthenBank(g, n, rand) {
+  // a raised bank of turf over packed earth, the old earthworks of Tara
+  px(g, 0, 0, TILE, TILE, '#3a2a1c')
+  speckle(g, rand, 0, 4, TILE, TILE - 4, ['#2a1d13', '#4a3624', '#33251a'], 16)
+  px(g, 0, 0, TILE, 4, '#3e5230')
+  px(g, 0, 4, TILE, 1, '#22301a')
+  for (let x = 0; x < TILE; x++)
+    if (rand() < 0.45) px(g, x, -1 - Math.floor(rand() * 2), 1, 2, rand() < 0.5 ? '#5a6e44' : '#6a7a52')
+  if (rand() < 0.6) px(g, 3 + ((rand() * 8) | 0), 7 + ((rand() * 5) | 0), 3, 2, '#6a6458') // a stone in the bank
+}
+
+function drawStakes(g, n, rand) {
+  // a pit of sharpened stakes, the bottom of an old defensive ditch
+  px(g, 0, TILE - 4, TILE, 4, '#1a120c')
+  for (let x = 1; x < TILE; x += 4) {
+    const h = 8 + ((rand() * 5) | 0)
+    px(g, x, TILE - h, 2, h, '#6a5434')
+    px(g, x, TILE - h, 1, h, '#8a7048')
+    px(g, x, TILE - h - 2, 1, 2, '#c8b890') // the sharpened point
+  }
+}
+
+function drawMoonbeam(g, n, group) {
+  // a bridge of moonlight between two standing stones (in play it holds only while its plate has been trodden)
+  const c = group === 1 ? '200,220,255' : '200,255,220'
+  px(g, 0, 0, TILE, 1, `rgb(${c})`)
+  px(g, 0, 1, TILE, 2, `rgba(${c},0.75)`)
+  px(g, 0, 3, TILE, 2, `rgba(${c},0.3)`)
+  px(g, 4, 1, 1, 1, '#ffffff')
+  px(g, 12, 2, 1, 1, '#ffffff')
 }
 
 function drawAkhLight(g, n) {

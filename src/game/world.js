@@ -17,6 +17,8 @@ export const worldMethods = {
     if (ch === 'A' && !this.akhLit(c, r)) return EMPTY
     if ((ch === 'F' && this.gateState === 1) || (ch === 'N' && this.gateState !== 1)) return EMPTY
     if (ch === EMPTY && this.sandCells?.has(r * 64 + c)) return 'q' // a sand-clock step, filled
+    if ((ch === 'x' && !(this.beamT?.[0] > 0)) || (ch === 'y' && !(this.beamT?.[1] > 0))) return EMPTY // moonbeams, unlit
+    if (ch === 'k' && this.bankAt?.get(r * 64 + c)?.collapsed) return 'p' // a bank fallen into its stake pit
     return ch
   },
 

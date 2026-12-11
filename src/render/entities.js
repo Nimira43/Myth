@@ -6,6 +6,7 @@ import { apophisGeometry, drawApophis, drawBarque, drawBrazier, drawKnife } from
 import { drawExit } from './exits.js'
 import { drawBier, drawObelisk, drawReliquary, drawSetBeast } from './osiris.js'
 import { drawCobra, drawOilJar, drawSandStair, drawSarcophagus } from './unas.js'
+import { drawLiaFail, drawPlate, drawSpear, drawSword, drawWraith } from './tara.js'
 import { GEYSER, drawForge, drawGear, drawGeyser, drawGong, drawIngot, drawLift } from './forge.js'
 import {
   STARLIGHT,
@@ -100,6 +101,21 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'liafail':
+      drawLiaFail(ctx, footX, footY, frame)
+      break
+    case 'plate':
+      drawPlate(ctx, e.c, e.r, e.dir === -1 ? 2 : 1, false, frame)
+      break
+    case 'wraith':
+      drawWraith(ctx, footX, footY, frame)
+      break
+    case 'spear':
+      drawSpear(ctx, footX, footY - 6, frame)
+      break
+    case 'sword':
+      drawSword(ctx, footX, footY - 8, frame)
       break
     case 'sandstair':
       drawSandStair(

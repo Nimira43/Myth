@@ -383,3 +383,23 @@ export function oilTake() {
   pluck(659.25, 0.06)
   setTimeout(() => pluck(987.77, 0.05), 110)
 }
+
+// the Hill of Tara
+/** A plate trodden: stone grinding on stone, then a high clear note as the moonlight lies down across the ditch. */
+export function beamLight(group = 1) {
+  noiseBurst({ dur: 0.3, type: 'lowpass', freq: 300, volume: 0.25, attack: 0.01, shape: 2 })
+  setTimeout(() => pluck(group === 1 ? 1046.5 : 1174.66, 0.06), 120)
+  setTimeout(() => pluck(group === 1 ? 1567.98 : 1760, 0.04), 260)
+}
+
+/** An earthen bank collapsing into its ditch. */
+export function bankFall() {
+  noiseBurst({ dur: 0.7, type: 'lowpass', freq: 220, volume: 0.4, attack: 0.01, shape: 1.6 })
+  setTimeout(() => noiseBurst({ dur: 0.3, type: 'bandpass', freq: 900, volume: 0.12, attack: 0.01, shape: 2 }), 180)
+}
+
+/** Taking up one of the Four Treasures. */
+export function treasureTake(kind) {
+  const n = kind === 'spear' ? [392, 587.33, 783.99] : [440, 659.25, 880]
+  n.forEach((f, i) => setTimeout(() => pluck(f, 0.06), i * 110))
+}

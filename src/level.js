@@ -31,6 +31,10 @@ export const SETTINGS = [
     name: 'Abydos: the desert under a full moon above, the painted tomb of Osiris below; Set\u2019s wind under open sky',
   },
   {
+    id: 'tara',
+    name: 'The Hill of Tara at twilight: the moon rising over the plain of Meath, ring-forts and hawthorns',
+  },
+  {
     id: 'pyramid',
     name: 'The pyramid of Unas: limestone carved with spells, a ceiling of stars, the palace fa\u00e7ade at the west',
   },
@@ -50,6 +54,7 @@ export const CUTSCENES = [
   { id: 'ra', name: 'Apophis bound; the barque sails on to the dawn' },
   { id: 'lament', name: 'The lament of Isis and Nephthys; Osiris wakes as king of the dead' },
   { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
+  { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
 ]
 
 // size = [width, height] in tiles. toggle = what clicking a placed one does.
@@ -133,6 +138,23 @@ export const ENTITY_TYPES = [
     hint: 'Place at the pivot. Pans hang 7 tiles either side, 6 tiles below. Sally\u2019s weight sinks a pan, and the beam swings back when she steps off. The stone cradle beside each pan moves with it but does not feel her weight',
   },
   {
+    type: 'liafail',
+    group: 'Set pieces',
+    name: 'Lia F\u00e1il',
+    unique: true,
+    size: [1, 3],
+    hint: 'The Stone of Destiny. Bring the Spear and the Sword here to end the level (with \u201cThe Lia F\u00e1il roars\u201d)',
+  },
+  {
+    type: 'plate',
+    group: 'Set pieces',
+    name: 'Pressure plate',
+    toggle: 'dir',
+    unique: false,
+    size: [1, 1],
+    hint: 'Standing on it lays its moonbeam (Moonbeam I, or II when flipped) across the gap; the beam holds for seven seconds after she steps off',
+  },
+  {
     type: 'sandstair',
     group: 'Set pieces',
     name: 'Sand-clock stair',
@@ -188,6 +210,14 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [15, 1],
     hint: 'Place on the sandbank row, at his tail. Three coils rise and fall along the next 12 tiles; his head rears at the far end. He drinks the light, and strikes at whoever stands on his coils. Two knives pin each coil',
+  },
+  {
+    type: 'wraith',
+    group: 'Guardians',
+    name: 'Druid wraith',
+    unique: false,
+    size: [1, 2],
+    hint: 'Glides down and up from where it is placed, eight tiles by default ("range" in the level file)',
   },
   {
     type: 'cobra',
@@ -372,6 +402,22 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 1],
     hint: 'Sally can carry every scarab at once. Lay them on the right-hand pan of the great scale, by the heart',
+  },
+  {
+    type: 'spear',
+    group: 'Collectables',
+    name: 'Spear of Lugh',
+    unique: true,
+    size: [1, 1],
+    hint: 'One of the Four Treasures. Carry it to the Lia F\u00e1il',
+  },
+  {
+    type: 'sword',
+    group: 'Collectables',
+    name: 'Sword of Nuada',
+    unique: true,
+    size: [1, 1],
+    hint: 'One of the Four Treasures, the Sword of Light. Carry it to the Lia F\u00e1il',
   },
   {
     type: 'oil',
@@ -687,11 +733,16 @@ export function validateLevel(level) {
     !count('scale') &&
     !count('apophis') &&
     !count('bier') &&
-    !count('sarcophagus')
+    !count('sarcophagus') &&
+    !count('liafail')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
   if (count('scarab') && !count('scale')) problems.push('Scarabs but no scale to lay them on')
+  if (count('liafail') && !count('spear') && !count('sword'))
+    problems.push('The Lia F\u00e1il but no treasures to set before it')
+  if ((count('spear') || count('sword')) && !count('liafail'))
+    problems.push('A treasure but no Lia F\u00e1il to bring it to')
   if (count('sarcophagus') && !count('oil')) problems.push('A sarcophagus but no oils to bring to it')
   if (count('oil') && !count('sarcophagus')) problems.push('Oils but no sarcophagus to bring them to')
   if (count('bier') && !count('reliquary')) problems.push('A bier but no reliquaries: nothing to bring to it')
@@ -731,6 +782,8 @@ export function validateLevel(level) {
       'knife',
       'reliquary',
       'oil',
+      'spear',
+      'sword',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

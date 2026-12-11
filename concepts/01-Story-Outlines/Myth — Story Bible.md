@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-## 7 December 2026
+## 11 December 2026
 
 ## Premise
 
@@ -169,7 +169,7 @@ Every level in play order, with where each stands as of 2 December 2026. The Gre
 | 12 | Egyptian | The Night Barque of Ra | Ra's night journey and Apophis | Built |
 | 13 | Egyptian | The Tomb of Osiris | Isis gathers the fourteen pieces | Built |
 | 14 | Egyptian | The Pyramid of Unas | The king's climb to the stars | Built |
-| 15 | Irish | The Hill of Tara | The Lia Fáil and the Four Treasures | Planned |
+| 15 | Irish | The Hill of Tara | The Lia Fáil and the Four Treasures | Built |
 | 16 | Irish | The Great Hall of the Dagda | The Cauldron and the three strains | Planned |
 | 17 | Irish | The Sea of Moyle | The Children of Lir | Planned |
 | 18 | Irish | The Forge of Culann | Sétanta and the hound | Planned |
@@ -397,6 +397,55 @@ These replace the matching entries in the level outlines draft. Every other leve
 
 - **Core Mechanic:** The Dagda's harp plays three strains, sorrow, joy and sleep, as in *Cath Maige Tuired*. Each strain shifts the solid and ghostly blocks a different way.
 - **Level Goal:** Play the three strains in turn, then claim the Cauldron, completing the Four Treasures.
+
+**Irish zone: the original draft notes**
+
+The draft outline for the zone (it calls it the Celtic Zone), kept here so the levels can be built from it. Levels are listed in the build order, which follows the cycles. Each has a line on how the corrections above change it.
+
+**The Hill of Tara (The Lia Fáil).** The inauguration stone of the High Kings, said to roar aloud when touched by the rightful ruler.
+
+- **Screen Layout:** A solemn, windswept stone circle on a terraced green hill under a twilight sky, around a tall standing pillar stone.
+- **Core Mechanic:** Stepping on ancient stone pressure plates aligns the standing stones, casting temporary beams of moonlight that act as solid bridges across wide gaps.
+- **Hazards and Enemies:** Spectral druidic wraiths glide along fixed vertical paths; crumbling earthen embankments collapse into spikes if crossed twice.
+- **Draft goal:** Collect four royal regalia (the Sword of Light, the Spear of Lugh, the Cauldron and the Shield) and bring them to the Lia Fáil at the summit.
+- **Corrected:** No shield. Bring the Spear of Lugh and the Sword of Nuada (the Sword of Light) to the Lia Fáil, the third treasure, which roars. The Cauldron waits in the Dagda's hall.
+
+**The Great Hall of the Dagda (The Cauldron of Plenty).** The Tuatha Dé Danann treasure that never runs empty, kept in the mounds of the Sídhe.
+
+- **Screen Layout:** A grand, symmetrical underground hall of carved megalithic stone, divided into four quadrants by waterfalls of glowing golden light.
+- **Core Mechanic:** Strike bronze harps on the walls; each note shifts the phase of solid and ethereal stone blocks.
+- **Hazards and Enemies:** Mechanical bronze sentinels patrol the central tiers; pools of boiling broth bubble up through grates in the lower floor.
+- **Draft goal:** Play all four harps in sequence to open the inner sanctum, then reach the Cauldron on the high central dais.
+- **Corrected:** Three strains, not four harps: sorrow, joy and sleep, as in Cath Maige Tuired, each shifting the blocks a different way. Claiming the Cauldron completes the Four Treasures.
+
+**The Sea of Moyle (The Children of Lir).** The four children of Lir, turned into swans and cursed to endure nine hundred years of storms on the sea.
+
+- **Screen Layout:** A jagged frozen seascape: floating ice floes, windswept sea stacks, dark churning waves along the bottom.
+- **Core Mechanic:** Gusts of freezing gale blow across the screen, pushing Sally sideways; adjust jumps or shelter behind tall rock pillars.
+- **Hazards and Enemies:** Cracked ice ledges shatter after a single jump; icicles break loose from overhanging cliffs as Sally passes beneath.
+- **Draft goal:** Gather four silver feathers across the sea stacks to break the enchantment and open the coastal sanctuary arch.
+- **Corrected:** A Mythological cycle tale, not Ulster. Keep the three exiles, three hundred years each. The curse is not broken: it runs its course, and the swans become very old people and die. The four feathers must mark or ease their exile, not end it.
+
+**The Forge of Culann (The Hound of Ulster).** The young Sétanta kills the smith Culann's guard hound and pledges to take its place as protector, and so becomes Cú Chulainn.
+
+- **Screen Layout:** A cavernous stone smithy glowing with molten iron: tiered iron catwalks, chains, swinging anvils.
+- **Core Mechanic:** Pulling the forge bellows heats sections of the room, so wrought-iron gates expand and slide open for a limited time.
+- **Hazards and Enemies:** Sparks and molten slag drip at fixed intervals from overhead crucibles; the huge, shadowy Hound of Culann patrols the lower floor in fast, predictable lunges.
+- **Level Goal:** Collect three consecrated iron ingots from the upper cooling racks and place them on the central anvil to forge the protective collar.
+
+**The Bridge of the Leaps (Scáthach's Fortress).** Cú Chulainn's training under the warrior-woman Scáthach, where he must cross the treacherous bridge to her fortress.
+
+- **Screen Layout:** A stark, misty highland chasm spanned by a single narrow stone bridge over a bottomless abyss, flanked by steep cliffside ledges.
+- **Core Mechanic:** The bridge tilts like a seesaw with Sally's weight and position, throwing her back if she lingers too long on one side. It really does throw people off in the tale.
+- **Hazards and Enemies:** Shadowy phantom warriors appear on fixed timers along the cliff ledges, thrusting spears across narrow walkways.
+- **Level Goal:** Cross the bridge three times to fetch the three ancient runes of mastery from the far cliff face and unlock the fortress gate.
+
+**The Well of Segais (The Salmon of Knowledge).** The Fenian tale in which the boy Fionn mac Cumhaill, tending the salmon for the poet Finnegas, burns his thumb on it and gains all the wisdom of the world.
+
+- **Screen Layout:** A tranquil underground cavern around a deep, dark pool, ringed by ancient twisted hazel trees dropping glowing nuts into the water.
+- **Core Mechanic:** Falling hazelnuts make floating lily-pad platforms on the water that sink slowly once stepped on.
+- **Hazards and Enemies:** Rippling currents push Sally towards deadly underwater brambles; stone guardians release rhythmic bursts of scalding steam from vents above the pool.
+- **Level Goal:** Time jumps across the sinking hazel platforms to catch the Salmon of Knowledge as it leaps between the upper and lower pools. This ends the zone: all memory in one fish.
 
 ### Welsh
 
