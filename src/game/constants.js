@@ -227,3 +227,24 @@ export const ROAR = {
   end: 960,
   text: 980,
 }
+
+// The Great Hall of the Dagda: the three strains of his harp, the bronze sentinels, the broth, the light-falls
+export const STRAINS = ['sorrow', 'joy', 'sleep']
+export const STRAIN = { strum: 10, cooldown: 24, hear: 26 } // frames from touching the harp to the blocks shifting
+export const SENTINEL = { w: 12, h: 26, none: 0.6, sorrow: 0.3, joy: 1.25, sleep: 0, ease: 0.05, doze: 1 / 30 }
+export const BROTH = { period: 320, warn: 170, surge: 240, rise: 12, height: 56 } // a grate's cycle: quiet, bubbling, boiling over
+export const LIGHTFALL = { fall: 1.1, press: 0.6 } // the light bears her down slowly, and will not let her rise
+export const PLENTY = {
+  gone: 50,
+  dark: 80,
+  light: 170,
+  lit: 200,
+  strains: 240, // the three strains, one after another
+  fill: 460,
+  dagda: 560,
+  treasures: 680,
+  write: 880,
+  done: 1100,
+  end: 1160,
+  text: 1180,
+}

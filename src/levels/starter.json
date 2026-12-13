@@ -1626,10 +1626,128 @@
             "offset": 1.2
           }
         ]
+      },
+      {
+        "name": "The Great Hall of the Dagda",
+        "setting": "dagda",
+        "cutscene": "plenty",
+        "rev": 1,
+        "intro": "Under the hill lies the hall of the Dagda, the Good God of the Tuatha Dé Danann. His harp Uaithne hangs on the wall. It has three strains, sorrow, joy and sleep: with them he once played the Fomorians to weeping, to laughter and to sleep. Some stones of the hall hold only while their strain sounds. Play each strain beside its standing stone, and the sanctum opens on the Cauldron.",
+        "tiles": [
+          "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+          ".............n....n.............",
+          ".............n....n.............",
+          ".............n....n.............",
+          ".............n....n.............",
+          ".............DDDDDD.............",
+          "................................",
+          "eeeeHe....eee......eee......jjjD",
+          "....H...........................",
+          "....H....j............j..uu.....",
+          "....H...........................",
+          "eHeeeeuuueeeeejjjjeeeeejjjeeeeHe",
+          ".H............................H.",
+          ".H...........u....u...........H.",
+          ".H............................H.",
+          "eeeeeH...eeeee....eeeee...Heeeee",
+          ".....H....................H.....",
+          ".....H..zz............zz..H.....",
+          ".....H....................H.....",
+          "DDbbDDDDDDbbbDDDDDbbDbbDDDDDbbDD"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 0,
+            "r": 18
+          },
+          {
+            "type": "harp",
+            "c": 1,
+            "r": 6
+          },
+          {
+            "type": "strainstone",
+            "c": 11,
+            "r": 10,
+            "variant": 0
+          },
+          {
+            "type": "strainstone",
+            "c": 31,
+            "r": 6,
+            "variant": 1
+          },
+          {
+            "type": "strainstone",
+            "c": 20,
+            "r": 18,
+            "variant": 2
+          },
+          {
+            "type": "cauldron",
+            "c": 14,
+            "r": 4
+          },
+          {
+            "type": "lightfall",
+            "c": 7,
+            "r": 1,
+            "variant": 0
+          },
+          {
+            "type": "lightfall",
+            "c": 24,
+            "r": 1,
+            "variant": 0
+          },
+          {
+            "type": "lightfall",
+            "c": 15,
+            "r": 6,
+            "variant": 1
+          },
+          {
+            "type": "sentinel",
+            "c": 3,
+            "r": 14,
+            "dir": 1
+          },
+          {
+            "type": "sentinel",
+            "c": 11,
+            "r": 14,
+            "dir": -1
+          },
+          {
+            "type": "sentinel",
+            "c": 20,
+            "r": 14,
+            "dir": 1
+          },
+          {
+            "type": "sentinel",
+            "c": 28,
+            "r": 14,
+            "dir": -1
+          },
+          {
+            "type": "sentinel",
+            "c": 9,
+            "r": 10,
+            "dir": 1
+          },
+          {
+            "type": "sentinel",
+            "c": 22,
+            "r": 10,
+            "dir": -1
+          }
+        ]
       }
     ]
   },
-  "starterVersion": 17,
+  "starterVersion": 18,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

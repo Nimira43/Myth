@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-## 11 December 2026
+13th December 2026
 
 ## Premise
 
@@ -23,7 +23,7 @@ Sally is the reason the house lets her in: she writes stories for a living. Her 
 | Born | 1967, so 25 in 1992 |
 | Home | Warwick |
 | Job | Music journalist |
-| Car | Red Mini Cooper, white roof, registration K732 LNT (K plates ran from August 1992) |
+| Car | Red Mini Cooper, white roof, registration K732 LNT |
 | Look | Brunette, hair half up, red-and-black flannel shirt over a Nirvana T-shirt, ripped jeans, black Doc Martens, a patched rucksack |
 | Personality | Strong-minded, says what she thinks |
 | Loves | Grunge: Nirvana, Pearl Jam, Soundgarden, Alice in Chains, Stone Temple Pilots |
@@ -170,7 +170,7 @@ Every level in play order, with where each stands as of 2 December 2026. The Gre
 | 13 | Egyptian | The Tomb of Osiris | Isis gathers the fourteen pieces | Built |
 | 14 | Egyptian | The Pyramid of Unas | The king's climb to the stars | Built |
 | 15 | Irish | The Hill of Tara | The Lia Fáil and the Four Treasures | Built |
-| 16 | Irish | The Great Hall of the Dagda | The Cauldron and the three strains | Planned |
+| 16 | Irish | The Great Hall of the Dagda | The Cauldron and the three strains | Built |
 | 17 | Irish | The Sea of Moyle | The Children of Lir | Planned |
 | 18 | Irish | The Forge of Culann | Sétanta and the hound | Planned |
 | 19 | Irish | The Bridge of the Leaps | Cú Chulainn and Scáthach | Planned |

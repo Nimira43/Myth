@@ -98,6 +98,34 @@ export const TILES = [
     spectral: true,
     draw: (g, n) => drawMoonbeam(g, n, 2),
   },
+  { code: 'D', name: 'Megalith', category: 'Structure', behaviour: 'solid', draw: drawMegalith },
+  { code: 'e', name: 'Stone Lintel', category: 'Ground', behaviour: 'platform', draw: drawLintel },
+  { code: 'b', name: 'Broth Grate', category: 'Ground', behaviour: 'platform', draw: drawBrothGrate },
+  {
+    code: 'u',
+    name: 'Sorrow Stone',
+    category: 'Ground',
+    behaviour: 'platform',
+    spectral: true,
+    draw: (g) => drawStrainBlock(g, 0),
+  },
+  {
+    code: 'j',
+    name: 'Joy Stone',
+    category: 'Ground',
+    behaviour: 'platform',
+    spectral: true,
+    draw: (g) => drawStrainBlock(g, 1),
+  },
+  {
+    code: 'z',
+    name: 'Sleep Stone',
+    category: 'Ground',
+    behaviour: 'platform',
+    spectral: true,
+    draw: (g) => drawStrainBlock(g, 2),
+  },
+  { code: 'n', name: 'Sanctum Seal', category: 'Structure', behaviour: 'solid', draw: drawSanctumSeal },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
   { code: 'o', name: 'Obsidian', category: 'Structure', behaviour: 'solid', draw: drawObsidian },
@@ -122,9 +150,9 @@ export const TILE_HINTS = {
 }
 
 // Ground-type tiles that visually "join" with each other when stacked
-const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r'])
+const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r', 'D'])
 
-// ------------------------------------------------------------- tile cache
+// tile cache
 // Tiles are drawn once into small offscreen canvases and reused. A tile's
 // look can depend on its neighbours (e.g. grass only has a green top when
 // nothing is above it), so the cache key includes that variant.
@@ -237,7 +265,7 @@ function variantKey(code, n) {
   }
 }
 
-// ------------------------------------------------------------- artwork
+// artwork
 const px = (g, x, y, w, h, col) => {
   g.fillStyle = col
   g.fillRect(x, y, w, h)
@@ -522,6 +550,130 @@ function drawMoonbeam(g, n, group) {
   px(g, 0, 3, TILE, 2, `rgba(${c},0.3)`)
   px(g, 4, 1, 1, 1, '#ffffff')
   px(g, 12, 2, 1, 1, '#ffffff')
+}
+
+function drawMegalith(g, n, rand) {
+  // the great grey-blue stones of the Brú, pecked with spirals and lozenges
+  px(g, 0, 0, TILE, TILE, '#3c4250')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#343a46', '#464c5a', '#2e333e', '#4e5462'], 30)
+  if (n.up !== 'D') {
+    px(g, 0, 0, TILE, 1, '#7a8090')
+    px(g, 0, 1, TILE, 1, '#5a6070')
+  }
+  if (n.down !== 'D') px(g, 0, TILE - 1, TILE, 1, '#1e222a')
+  const v = (rand() * 4) | 0
+  if (v === 0) {
+    // a pecked spiral
+    const pts = [
+      [8, 8],
+      [9, 8],
+      [9, 9],
+      [8, 10],
+      [7, 10],
+      [6, 9],
+      [6, 7],
+      [7, 6],
+      [9, 6],
+      [11, 7],
+      [11, 9],
+      [11, 11],
+      [9, 12],
+      [6, 12],
+      [4, 10],
+    ]
+    for (const [x, y] of pts) px(g, x, y, 1, 1, '#22262f')
+    for (const [x, y] of pts) px(g, x, y - 1, 1, 1, '#5a6070')
+  } else if (v === 1) {
+    // a lozenge
+    for (let k = 0; k < 4; k++) {
+      px(g, 8 - k, 4 + k, 1, 1, '#22262f')
+      px(g, 8 + k, 4 + k, 1, 1, '#22262f')
+      px(g, 8 - k, 11 - k, 1, 1, '#22262f')
+      px(g, 8 + k, 11 - k, 1, 1, '#22262f')
+    }
+  } else if (v === 2) px(g, 2 + ((rand() * 10) | 0), 3 + ((rand() * 8) | 0), 4, 1, '#2a2f38') // a seam
+}
+
+function drawLintel(g, n, rand) {
+  // a carved stone lintel: a thick slab, chevrons pecked along its face, lit gold along its top
+  px(g, 0, 0, TILE, 7, '#565c6a')
+  px(g, 0, 0, TILE, 1, '#c8b070')
+  px(g, 0, 1, TILE, 1, '#8a8e9a')
+  px(g, 0, 6, TILE, 1, '#2a2e38')
+  for (let x = 0; x < TILE; x += 4) {
+    px(g, x, 3, 1, 1, '#32363f')
+    px(g, x + 1, 4, 1, 1, '#32363f')
+    px(g, x + 2, 3, 1, 1, '#32363f')
+  }
+  speckle(g, rand, 0, 2, TILE, 4, ['#4a505c', '#62687a'], 5)
+}
+
+function drawBrothGrate(g, n, rand) {
+  // a bronze grate over the pit where the broth of the Cauldron's overflow simmers
+  px(g, 0, 0, TILE, TILE, '#1a0e06')
+  px(g, 0, 6, TILE, TILE - 6, '#5a3412')
+  speckle(g, rand, 0, 6, TILE, TILE - 6, ['#7a4a1a', '#4a2a0e', '#8a5a22'], 14)
+  px(g, 0, 0, TILE, 2, '#a8783a')
+  px(g, 0, 0, TILE, 1, '#e0b060')
+  for (let x = 1; x < TILE; x += 4) {
+    px(g, x, 2, 2, 5, '#8a5e2a')
+    px(g, x, 2, 1, 5, '#b8884a')
+  }
+  px(g, 0, 6, TILE, 1, '#6a4418')
+}
+
+const STRAIN_RGB = ['150,180,230', '240,200,90', '180,140,230']
+
+/** A strain-stone as the editor shows it: a ghostly block with the strain's mark. */
+function drawStrainBlock(g, kind) {
+  const c = STRAIN_RGB[kind]
+  px(g, 0, 0, TILE, TILE, `rgba(${c},0.22)`)
+  px(g, 0, 0, TILE, 1, `rgba(${c},0.9)`)
+  px(g, 0, TILE - 1, TILE, 1, `rgba(${c},0.5)`)
+  px(g, 0, 0, 1, TILE, `rgba(${c},0.5)`)
+  px(g, TILE - 1, 0, 1, TILE, `rgba(${c},0.5)`)
+  strainMark(g, kind, 8, 8, `rgb(${c})`)
+}
+
+/** The mark of a strain: a falling tear (sorrow), a little sun (joy), a crescent moon (sleep). */
+export function strainMark(g, kind, x, y, col) {
+  g.fillStyle = col
+  if (kind === 0) {
+    g.fillRect(x, y - 3, 1, 1)
+    g.fillRect(x - 1, y - 2, 3, 2)
+    g.fillRect(x - 2, y, 5, 2)
+    g.fillRect(x - 1, y + 2, 3, 1)
+  } else if (kind === 1) {
+    g.fillRect(x - 1, y - 1, 3, 3)
+    g.fillRect(x, y - 4, 1, 2)
+    g.fillRect(x, y + 3, 1, 2)
+    g.fillRect(x - 4, y, 2, 1)
+    g.fillRect(x + 3, y, 2, 1)
+    g.fillRect(x - 3, y - 3, 1, 1)
+    g.fillRect(x + 3, y - 3, 1, 1)
+    g.fillRect(x - 3, y + 3, 1, 1)
+    g.fillRect(x + 3, y + 3, 1, 1)
+  } else {
+    g.fillRect(x - 1, y - 4, 2, 1)
+    g.fillRect(x - 2, y - 3, 1, 6)
+    g.fillRect(x - 3, y - 2, 1, 4)
+    g.fillRect(x - 1, y + 3, 2, 1)
+    g.fillRect(x + 1, y + 2, 1, 1)
+    g.fillRect(x + 1, y - 3, 1, 1)
+  }
+}
+
+function drawSanctumSeal(g, n, rand) {
+  // a door-slab of the inner sanctum: carved with the triple spiral and bound with bronze
+  px(g, 0, 0, TILE, TILE, '#4a4a58')
+  speckle(g, rand, 1, 0, TILE - 2, TILE, ['#3e3e4c', '#56566a'], 16)
+  px(g, 0, 0, 1, TILE, '#2a2a34')
+  px(g, TILE - 1, 0, 1, TILE, '#2a2a34')
+  px(g, 0, 7, TILE, 2, '#a07a3a')
+  px(g, 0, 7, TILE, 1, '#d0a858')
+  px(g, 7, 2, 2, 2, '#2a2a34')
+  px(g, 5, 11, 2, 2, '#2a2a34')
+  px(g, 10, 11, 2, 2, '#2a2a34')
 }
 
 function drawAkhLight(g, n) {

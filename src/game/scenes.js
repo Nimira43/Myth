@@ -13,6 +13,10 @@ export const scenesMethods = {
       this.updateRoarScene(sc)
       return
     }
+    if (sc.kind === 'plenty') {
+      this.updatePlentyScene(sc)
+      return
+    }
     if (sc.kind === 'ascent') {
       this.updateAscentScene(sc)
       return
@@ -96,6 +100,10 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'roar') {
       this.drawRoarScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'plenty') {
+      this.drawPlentyScene(ctx)
       return
     }
     const t = this.scene.t,

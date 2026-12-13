@@ -1,7 +1,7 @@
 // Sally herself: walking, jumping, falling, climbing, and how she is drawn
 
 import { HERO_BOX, PHYSICS, TILE, VIEW_H } from '../config.js'
-import { drawIngotBar } from '../render.js'
+import { drawHarp, drawIngotBar } from '../render.js'
 import { drawSprite, frameAt } from '../sprites.js'
 import { GUST, PULL, SANDALS_JUMP, SCENE } from './constants.js'
 
@@ -120,10 +120,11 @@ export const heroMethods = {
       }
     }
 
-    // in the air (jumping or falling)
+    // ---- in the air (jumping or falling)
     h.vy = Math.min(h.vy + P.gravity, P.maxFall)
     // horizontal drift lasts for the arc of the jump, then you drop straight down
     h.airT++
+    this.inLightFall?.(h) // a fall of golden light takes her straight down, slowly
     if (h.state === 'jump' && h.airT <= (2 * -(h.jumpV ?? P.jumpVelocity)) / P.gravity) {
       // keep pressing forward against a wall, so a jump that rises past a ledge's top steps onto it
       this.moveX(h, w, hh, h.jumpDir * P.walkSpeed)
@@ -261,6 +262,10 @@ export const heroMethods = {
     drawSprite(ctx, sheet, anim, fr, h.x, h.y, h.dir < 0)
     ctx.globalAlpha = 1
     if (this.has('shield') && h.state !== 'climb') this.drawShieldOn(ctx, h.x, h.y, h.dir, h.raised, this.frame)
+    if (this.harp?.got && h.state !== 'climb' && this.status !== 'cutscene') {
+      // Uaithne slung at her back, its strings shivering while she plays
+      drawHarp(ctx, h.x - h.dir * 4, h.y - 9, this.frame, 0.7, this.strumT > 0 || this.harpCool > 10 ? 1 : 0)
+    }
     if (this.carrying !== null && this.status === 'playing') drawIngotBar(ctx, this.carrying, h.x + h.dir * 5, h.y - 14)
   },
 

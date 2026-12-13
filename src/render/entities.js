@@ -7,6 +7,7 @@ import { drawExit } from './exits.js'
 import { drawBier, drawObelisk, drawReliquary, drawSetBeast } from './osiris.js'
 import { drawCobra, drawOilJar, drawSandStair, drawSarcophagus } from './unas.js'
 import { drawLiaFail, drawPlate, drawSpear, drawSword, drawWraith } from './tara.js'
+import { drawCauldron, drawHarpOnWall, drawLightFall, drawSentinel, drawStrainStone } from './dagda.js'
 import { GEYSER, drawForge, drawGear, drawGeyser, drawGong, drawIngot, drawLift } from './forge.js'
 import {
   STARLIGHT,
@@ -101,6 +102,27 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'cauldron':
+      drawCauldron(ctx, e.c * TILE + 2 * TILE, footY, frame)
+      break
+    case 'harp':
+      drawHarpOnWall(ctx, footX, footY, frame)
+      break
+    case 'strainstone':
+      drawStrainStone(ctx, footX, footY, (e.variant ?? 0) % 3, 0.6, frame)
+      break
+    case 'lightfall': {
+      const w = (e.variant ?? 0) ? 2 : 1
+      drawLightFall(
+        ctx,
+        { x0: e.c * TILE, x1: (e.c + w) * TILE, top: e.r * TILE, bottom: (e.r + 3) * TILE, spout: true },
+        frame,
+      )
+      break
+    }
+    case 'sentinel':
+      drawSentinel(ctx, footX, footY, (e.dir ?? 1) < 0 ? -1 : 1, 'none', frame * 0.3, 0, frame)
       break
     case 'liafail':
       drawLiaFail(ctx, footX, footY, frame)

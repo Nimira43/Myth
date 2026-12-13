@@ -35,6 +35,10 @@ export const SETTINGS = [
     name: 'The Hill of Tara at twilight: the moon rising over the plain of Meath, ring-forts and hawthorns',
   },
   {
+    id: 'dagda',
+    name: 'The Great Hall of the Dagda: carved stones under the hill, falls of golden light, the Cauldron\u2019s glow',
+  },
+  {
     id: 'pyramid',
     name: 'The pyramid of Unas: limestone carved with spells, a ceiling of stars, the palace fa\u00e7ade at the west',
   },
@@ -55,6 +59,7 @@ export const CUTSCENES = [
   { id: 'lament', name: 'The lament of Isis and Nephthys; Osiris wakes as king of the dead' },
   { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
   { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
+  { id: 'plenty', name: 'The Cauldron fills; the Dagda; the Four Treasures together' },
 ]
 
 // size = [width, height] in tiles. toggle = what clicking a placed one does.
@@ -146,6 +151,42 @@ export const ENTITY_TYPES = [
     hint: 'The Stone of Destiny. Bring the Spear and the Sword here to end the level (with \u201cThe Lia F\u00e1il roars\u201d)',
   },
   {
+    type: 'cauldron',
+    group: 'Set pieces',
+    name: 'The Dagda\u2019s Cauldron',
+    unique: true,
+    size: [4, 2],
+    hint: 'Reach it once every strain stone has heard its strain, to end the level (with \u201cThe Cauldron fills\u201d)',
+  },
+  {
+    type: 'harp',
+    group: 'Set pieces',
+    name: 'Uaithne, the Dagda\u2019s harp',
+    unique: true,
+    size: [1, 2],
+    hint: 'Hangs on the wall. Once Sally has it, Z or Shift plays the next strain: sorrow, joy, sleep, and round again. Sorrow, Joy and Sleep Stone tiles hold only while their strain sounds',
+  },
+  {
+    type: 'strainstone',
+    group: 'Set pieces',
+    name: 'Standing stone of a strain',
+    toggle: 'variant',
+    variants: 3,
+    unique: false,
+    size: [1, 2],
+    hint: 'Wakes when its strain is played beside it. Click again to change which: sorrow / joy / sleep. When all have woken, the Sanctum Seal tiles open',
+  },
+  {
+    type: 'lightfall',
+    group: 'Set pieces',
+    name: 'Fall of golden light',
+    toggle: 'variant',
+    variants: 2,
+    unique: false,
+    size: [1, 1],
+    hint: 'Place at its spout: it pours straight down to the first solid tile. In it Sally sinks slowly and lands unhurt, and cannot jump across. Click again to make it two tiles wide',
+  },
+  {
     type: 'plate',
     group: 'Set pieces',
     name: 'Pressure plate',
@@ -210,6 +251,15 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [15, 1],
     hint: 'Place on the sandbank row, at his tail. Three coils rise and fall along the next 12 tiles; his head rears at the far end. He drinks the light, and strikes at whoever stands on his coils. Two knives pin each coil',
+  },
+  {
+    type: 'sentinel',
+    group: 'Guardians',
+    name: 'Bronze sentinel',
+    toggle: 'dir',
+    unique: false,
+    size: [1, 2],
+    hint: 'Paces its ledge end to end. Slow in the strain of sorrow, quick in joy, asleep (and harmless) in sleep',
   },
   {
     type: 'wraith',
@@ -734,7 +784,8 @@ export function validateLevel(level) {
     !count('apophis') &&
     !count('bier') &&
     !count('sarcophagus') &&
-    !count('liafail')
+    !count('liafail') &&
+    !count('cauldron')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -743,6 +794,10 @@ export function validateLevel(level) {
     problems.push('The Lia F\u00e1il but no treasures to set before it')
   if ((count('spear') || count('sword')) && !count('liafail'))
     problems.push('A treasure but no Lia F\u00e1il to bring it to')
+  if (count('cauldron') && !count('strainstone'))
+    problems.push('The Cauldron but no strain stones: its sanctum will never open')
+  if (count('strainstone') && !count('harp')) problems.push('Strain stones but no harp to play their strains')
+  if (count('strainstone') && !count('cauldron')) problems.push('Strain stones but no Cauldron for them to open')
   if (count('sarcophagus') && !count('oil')) problems.push('A sarcophagus but no oils to bring to it')
   if (count('oil') && !count('sarcophagus')) problems.push('Oils but no sarcophagus to bring them to')
   if (count('bier') && !count('reliquary')) problems.push('A bier but no reliquaries: nothing to bring to it')
@@ -784,6 +839,7 @@ export function validateLevel(level) {
       'oil',
       'spear',
       'sword',
+      'strainstone',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

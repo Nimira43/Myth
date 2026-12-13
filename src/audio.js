@@ -403,3 +403,54 @@ export function treasureTake(kind) {
   const n = kind === 'spear' ? [392, 587.33, 783.99] : [440, 659.25, 880]
   n.forEach((f, i) => setTimeout(() => pluck(f, 0.06), i * 110))
 }
+
+// the Great Hall of the Dagda
+/**
+ * One of the Dagda's three strains on the harp: Goltraí, falling and minor (sorrow); Geantraí, quick and rising (joy);
+ * Suantraí, slow and low (sleep).
+ */
+export function harpStrain(kind, volume = 0.12) {
+  if (!ctx || ctx.state !== 'running') return
+  const A = 220
+  const tune = [
+    [
+      [12, 0],
+      [10, 260],
+      [8, 520],
+      [7, 780],
+      [3, 1100],
+    ],
+    [
+      [7, 0],
+      [11, 110],
+      [14, 220],
+      [19, 330],
+      [16, 440],
+      [19, 550],
+    ],
+    [
+      [0, 0],
+      [7, 520],
+      [4, 1040],
+      [0, 1560],
+    ],
+  ][kind]
+  for (const [semi, at] of tune)
+    setTimeout(() => pluck(A * Math.pow(2, semi / 12), volume * (kind === 2 ? 0.8 : 1)), at)
+}
+
+/** Taking the harp down from its peg: a soft run up the strings. */
+export function harpTake() {
+  ;[0, 4, 7, 12, 16].forEach((s, i) => setTimeout(() => pluck(330 * Math.pow(2, s / 12), 0.06), i * 70))
+}
+
+/** A standing stone answering its strain: a deep hum and a bright note. */
+export function stoneWake(kind) {
+  noiseBurst({ dur: 0.6, type: 'lowpass', freq: 140, volume: 0.25, attack: 0.05, shape: 1.6 })
+  setTimeout(() => pluck([523.25, 659.25, 392][kind], 0.08), 150)
+}
+
+/** Broth boiling up through a grate. */
+export function brothBoil() {
+  noiseBurst({ dur: 0.5, type: 'bandpass', freq: 500, volume: 0.07, attack: 0.03, shape: 1.8 })
+}

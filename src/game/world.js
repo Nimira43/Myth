@@ -19,6 +19,9 @@ export const worldMethods = {
     if (ch === EMPTY && this.sandCells?.has(r * 64 + c)) return 'q' // a sand-clock step, filled
     if ((ch === 'x' && !(this.beamT?.[0] > 0)) || (ch === 'y' && !(this.beamT?.[1] > 0))) return EMPTY // moonbeams, unlit
     if (ch === 'k' && this.bankAt?.get(r * 64 + c)?.collapsed) return 'p' // a bank fallen into its stake pit
+    if ((ch === 'u' && this.strain !== 0) || (ch === 'j' && this.strain !== 1) || (ch === 'z' && this.strain !== 2))
+      return EMPTY // a strain-stone, while another strain (or none) is sounding
+    if (ch === 'n' && this.sanctumOpen) return EMPTY // the sanctum's doors, once the three stones have answered
     return ch
   },
 

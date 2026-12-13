@@ -7,6 +7,13 @@ import {
   METALS,
   SEA,
   drawAaruDoors,
+  drawBroth,
+  drawHarpOnWall,
+  drawLightFall,
+  drawSealTile,
+  drawSentinel,
+  drawStrainStone,
+  drawStrainTile,
   drawAkhTile,
   drawBankRun,
   drawBeamStone,
@@ -103,6 +110,7 @@ import {
   BEAM,
   LIGHT_RA,
   ROAR,
+  STRAINS,
   BOULDER,
   BREATH_LEN,
   GIFTS,
@@ -137,6 +145,7 @@ export const drawMethods = {
     if (this.scene && this.scene.kind === 'weighing' && this.scene.t >= WGH.doors)
       drawAaruDoors(ctx, Math.min(1, (this.scene.t - WGH.doors) / 90), f)
     drawWeatherBack(ctx, this.weather)
+    for (const lf of this.lightfalls) drawLightFall(ctx, lf, f)
     if (this.setting === 'loom') drawLoomWindowFlash(ctx, this.weather.flash)
     if (this.ladon)
       drawTreeCrown(ctx, this.ladon.x, this.ladon.w, this.ladon.yTop, this.ladon.yBase, (ROWS - 2) * TILE, f)
@@ -219,6 +228,22 @@ export const drawMethods = {
       ctx.globalAlpha *= wraithFade
       for (const w of this.wraiths) drawWraith(ctx, w.x, w.y - (1 - wraithFade) * 20, f)
       ctx.restore()
+    }
+    // the Great Hall of the Dagda
+    for (const sc of this.strainCells)
+      drawStrainTile(ctx, sc.c, sc.r, sc.kind, this.blockK[sc.kind], this.strainNext === sc.kind, f)
+    for (const sc of this.sealCells) drawSealTile(ctx, sc.c, sc.r, this.sealK, f)
+    for (const g of this.grates) drawBroth(ctx, this.scene?.kind === 'plenty' ? { ...g, height: 0, warn: 0 } : g, f)
+    for (const s of this.stones) {
+      const listening = this.strain === s.strain && !s.awake ? 1 : 0
+      drawStrainStone(ctx, s.x, s.base, s.strain, s.awake ? 0.3 + 0.7 * s.wakeK : 0, f, listening)
+    }
+    if (this.harp && !this.harp.got) drawHarpOnWall(ctx, this.harp.x, this.harp.y, f)
+    this.drawCauldronNow(ctx)
+    const plenty = this.scene?.kind === 'plenty'
+    for (const s of this.sentinels) {
+      const mode = plenty ? 'sleep' : this.strain < 0 ? 'none' : STRAINS[this.strain]
+      drawSentinel(ctx, s.x, s.y, s.dir, mode, s.gait, plenty ? 1 : s.sleepK, f)
     }
     const odyScene = this.scene && this.scene.kind === 'odysseus'
     const araScene = this.scene && this.scene.kind === 'arachne'
@@ -604,6 +629,13 @@ export const drawMethods = {
       counters.push(`TREASURES ${this.treasures.filter((t) => t.laid).length}/${this.treasures.length}`)
       for (let g = 0; g < 2; g++)
         if (this.beamT[g] > 0) counters.push(`MOONBEAM ${g ? 'II' : 'I'} ${Math.ceil(this.beamT[g] / 60)}`)
+    }
+    if (this.stones.length) {
+      counters.push(`STONES ${this.stones.filter((s) => s.awake).length}/${this.stones.length}`)
+      if (this.harp && !this.harp.got) counters.push('NO HARP')
+      else if (this.strumT > 0) counters.push(`\u266a ${STRAINS[this.strainNext].toUpperCase()}\u2026`)
+      else if (this.strain >= 0) counters.push(`\u266a ${STRAINS[this.strain].toUpperCase()}`)
+      else counters.push('\u266a SILENT')
     }
     if (this.sarcophagus) {
       counters.push(`OILS ${this.sarcophagus.laid}/${this.oils.length}`)

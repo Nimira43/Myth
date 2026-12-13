@@ -5,6 +5,7 @@ import { drawDuatBackdrop } from './barque.js'
 import { drawAbydosBackdrop } from './osiris.js'
 import { drawPyramidBackdrop } from './unas.js'
 import { drawTaraBackdrop } from './tara.js'
+import { drawDagdaBackdrop } from './dagda.js'
 import { drawForgeBackdrop } from './forge.js'
 import { drawGardenBackdrop } from './garden.js'
 import { drawLabyrinthBackdrop } from './labyrinth.js'
@@ -42,6 +43,10 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
   }
   if (setting === 'temple') {
     drawTempleBackdrop(ctx, zone)
+    return
+  }
+  if (setting === 'dagda') {
+    drawDagdaBackdrop(ctx, zone)
     return
   }
   if (setting === 'tara') {
