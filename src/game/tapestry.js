@@ -189,8 +189,8 @@ export const tapestryMethods = {
         this.bands.push(b)
       }
     }
-    this.tilesNoBands = /[WUVAFNkxyujzn]/.test(this.tiles.join(''))
-      ? this.tiles.map((row) => row.replace(/[WUVAFNkxyujzn]/g, EMPTY))
+    this.tilesNoBands = /[WUVAFNkxyujznc]/.test(this.tiles.join(''))
+      ? this.tiles.map((row) => row.replace(/[WUVAFNkxyujznc]/g, EMPTY))
       : this.tiles
   },
 

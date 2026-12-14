@@ -6,7 +6,7 @@ import { GEYSER, METALS } from '../render.js'
 import { GEAR, GONG_COOLDOWN, LIFT, MAIDEN, overlap } from './constants.js'
 
 export const forgeMethods = {
-  // the forge: moving platforms
+  // ------------------------------------------------------------ the forge: moving platforms
   placeGondolas(first = false) {
     for (const g of this.gears) {
       g.gondolas.forEach((m, k) => {

@@ -8,6 +8,14 @@ import {
   SEA,
   drawAaruDoors,
   drawBroth,
+  drawCrackedIceTile,
+  drawFeather,
+  drawFloe,
+  drawIcicle,
+  drawIcicleShards,
+  drawMoyleSea,
+  drawMoyleSnow,
+  drawSeal,
   drawHarpOnWall,
   drawLightFall,
   drawSealTile,
@@ -111,6 +119,7 @@ import {
   LIGHT_RA,
   ROAR,
   STRAINS,
+  ICE,
   BOULDER,
   BREATH_LEN,
   GIFTS,
@@ -228,6 +237,26 @@ export const drawMethods = {
       ctx.globalAlpha *= wraithFade
       for (const w of this.wraiths) drawWraith(ctx, w.x, w.y - (1 - wraithFade) * 20, f)
       ctx.restore()
+    }
+    // the Sea of Moyle
+    if (this.gale) {
+      for (const run of this.iceRuns)
+        for (let c = run.c0; c <= run.c1; c++) {
+          const k = run.state === 'shatter' ? run.t / ICE.shatter : run.state === 'refreeze' ? run.t / ICE.grow : 1
+          drawCrackedIceTile(ctx, c, run.r, run.state, k, f)
+        }
+      for (const ic of this.icicles) {
+        if (ic.state === 'burst') drawIcicleShards(ctx, ic.x, ic.by, ic.t)
+        else drawIcicle(ctx, ic.x, ic.y, ic.k, ic.state === 'shake', f)
+      }
+      if (this.seaTop !== null) drawMoyleSea(ctx, this.seaTop, f, this.galeK, this.galeDir)
+      for (const fl of this.floes) drawFloe(ctx, fl, f)
+      if (this.carraig) {
+        drawSeal(ctx, this.carraig.x + 26, this.carraig.base, -1, f, 0)
+        drawSeal(ctx, this.carraig.x - 42, this.carraig.base + 32, 1, f, 2)
+      }
+      for (const fe of this.feathers) if (!fe.got) drawFeather(ctx, fe.x, fe.y, f, this.galeK, this.galeDir)
+      this.drawSwans(ctx)
     }
     // the Great Hall of the Dagda
     for (const sc of this.strainCells)
@@ -491,6 +520,7 @@ export const drawMethods = {
     }
     if (this.setting === 'duat') this.drawDuatLight(ctx)
     if (this.gusty && this.gustK > 0.02) drawGust(ctx, this.gustDir, this.gustK, f, this.skyLine())
+    if (this.gale) drawMoyleSnow(ctx, f, this.galeK, this.galeDir)
     drawWeatherFront(ctx, this.weather)
     if (shaking) ctx.restore()
     this.drawHud(ctx)
@@ -629,6 +659,13 @@ export const drawMethods = {
       counters.push(`TREASURES ${this.treasures.filter((t) => t.laid).length}/${this.treasures.length}`)
       for (let g = 0; g < 2; g++)
         if (this.beamT[g] > 0) counters.push(`MOONBEAM ${g ? 'II' : 'I'} ${Math.ceil(this.beamT[g] / 60)}`)
+    }
+    if (this.gale && this.feathers.length) {
+      counters.push(`FEATHERS ${this.feathers.filter((fe) => fe.got).length}/${this.feathers.length}`)
+      if (this.status === 'cutscene') {
+        // no gale warnings over the ending
+      } else if (this.galeOn) counters.push(this.galeDir > 0 ? 'GALE \u2192' : '\u2190 GALE')
+      else if (this.galeWarn) counters.push('GALE RISING')
     }
     if (this.stones.length) {
       counters.push(`STONES ${this.stones.filter((s) => s.awake).length}/${this.stones.length}`)

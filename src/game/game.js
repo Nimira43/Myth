@@ -27,6 +27,7 @@ import {
   LAMENT,
   ODY,
   PLENTY,
+  WINGS,
   RA,
   ROAR,
   SCENE,
@@ -53,6 +54,7 @@ import { osirisMethods } from './osiris.js'
 import { unasMethods } from './unas.js'
 import { taraMethods } from './tara.js'
 import { dagdaMethods } from './dagda.js'
+import { moyleMethods } from './moyle.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -81,6 +83,7 @@ export class Game {
         'pyramid',
         'tara',
         'dagda',
+        'moyle',
       ].includes(this.setting)
         ? this.setting
         : 'storm',
@@ -184,6 +187,7 @@ export class Game {
     this.initUnas(ents, of, lvl)
     this.initTara(ents, of, lvl)
     this.initDagda(ents, of, lvl)
+    this.initMoyle(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -265,7 +269,9 @@ export class Game {
                         ? ROAR.text + 60
                         : this.scene.kind === 'plenty'
                           ? PLENTY.text + 60
-                          : SCENE.text
+                          : this.scene.kind === 'wings'
+                            ? WINGS.text + 60
+                            : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -330,6 +336,7 @@ export class Game {
     this.updateUnas()
     this.updateTara()
     this.updateDagda()
+    this.updateMoyle()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -411,6 +418,7 @@ export class Game {
     if (this.pickupsUnas(h, box)) return
     if (this.pickupsTara(h, box)) return
     if (this.pickupsDagda(h, box)) return
+    if (this.pickupsMoyle(h, box)) return
     if (this.pickupsTemple(h, box)) return
     if (this.pickupsGarden(h, box)) return
     if (this.pickupsHall(h, box)) return
@@ -485,6 +493,7 @@ export class Game {
     if (this.dangerUnas(h, inner)) return
     if (this.dangerTara(h, inner)) return
     if (this.dangerDagda(h, inner)) return
+    if (this.dangerMoyle(h, inner)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -559,6 +568,7 @@ for (const methods of [
   unasMethods,
   taraMethods,
   dagdaMethods,
+  moyleMethods,
   scenesMethods,
   drawMethods,
 ])

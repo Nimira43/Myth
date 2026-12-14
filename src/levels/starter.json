@@ -1744,10 +1744,102 @@
             "dir": -1
           }
         ]
+      },
+      {
+        "name": "The Sea of Moyle",
+        "setting": "moyle",
+        "cutscene": "wings",
+        "rev": 1,
+        "intro": "The four children of Lir, turned into swans by their stepmother Aoife and cursed to nine hundred years on the water. These are the worst of them: three hundred years on the Sea of Moyle, in storm and ice. One night the gale scattered them. Find their silver feathers on the frozen rocks, and they will find their way back to one another on Carraig na Rón.",
+        "tiles": [
+          "................................",
+          "................................",
+          "................................",
+          ".......aa.......................",
+          ".......aa.......................",
+          ".......aa...................aaaa",
+          "......caa..............iii...aaa",
+          ".......aai...................aaa",
+          ".......aa....................aaa",
+          "......caa.................aacaaa",
+          "....aa.aa.................aa.aaa",
+          "....aa.aaii..............iaa.aaa",
+          "aa..aa.aa.................aa.aaa",
+          "aa..aa.aa.................aa.aaa",
+          "aa..aa.aa............aaaa.aa.aaa",
+          "aa..aa.aa............aaaa.aa.aaa",
+          "aa..aa.aa.....aa....aaaaa.aa.aaa",
+          "aa..aa.aa.....aa....aaaaa.aa.aaa",
+          "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+          "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 0,
+            "r": 11
+          },
+          {
+            "type": "feather",
+            "c": 8,
+            "r": 2,
+            "variant": 0
+          },
+          {
+            "type": "feather",
+            "c": 30,
+            "r": 4,
+            "variant": 1
+          },
+          {
+            "type": "feather",
+            "c": 28,
+            "r": 8,
+            "variant": 2
+          },
+          {
+            "type": "feather",
+            "c": 15,
+            "r": 15,
+            "variant": 3
+          },
+          {
+            "type": "carraig",
+            "c": 21,
+            "r": 13
+          },
+          {
+            "type": "floe",
+            "c": 9,
+            "r": 17,
+            "variant": 2
+          },
+          {
+            "type": "floe",
+            "c": 16,
+            "r": 17,
+            "variant": 1
+          },
+          {
+            "type": "icicle",
+            "c": 28,
+            "r": 6
+          },
+          {
+            "type": "icicle",
+            "c": 23,
+            "r": 7
+          },
+          {
+            "type": "icicle",
+            "c": 24,
+            "r": 7
+          }
+        ]
       }
     ]
   },
-  "starterVersion": 18,
+  "starterVersion": 19,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

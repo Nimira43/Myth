@@ -17,6 +17,10 @@ export const scenesMethods = {
       this.updatePlentyScene(sc)
       return
     }
+    if (sc.kind === 'wings') {
+      this.updateWingsScene(sc)
+      return
+    }
     if (sc.kind === 'ascent') {
       this.updateAscentScene(sc)
       return
@@ -104,6 +108,10 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'plenty') {
       this.drawPlentyScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'wings') {
+      this.drawWingsScene(ctx)
       return
     }
     const t = this.scene.t,

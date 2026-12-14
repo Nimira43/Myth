@@ -248,3 +248,33 @@ export const PLENTY = {
   end: 1160,
   text: 1180,
 }
+
+// The Sea of Moyle: the gale, the cracked ice, the icicles, the drifting floes, the swans' arrival and the ending
+export const GALE = {
+  first: 300, // frames before the first gale
+  cycle: 480, // a gale every eight seconds
+  warn: 70, // the snow streams first
+  blow: 200, // then it blows for three and a half seconds
+  idle: 0.55, // standing in it, she is pushed along
+  with: 0.5, // walking with it is faster
+  against: 0.9, // walking into it is slow going
+  air: 0.8, // and it carries her through the air
+  lee: 3, // tiles of shelter behind a rock, out of the wind
+}
+export const ICE = { shatter: 24, refreeze: 420, grow: 50 } // cracked ice: breaking, gone, freezing back
+export const ICICLE = { reach: 9, shake: 26, gravity: 0.3, fall: 6, regrow: 360, grow: 60, w: 6, h: 14 }
+export const FLOE = { speed: 0.35, rest: 50, bob: 1.5 }
+export const SWAN = { fly: 150 } // frames for a swan to fly to the rock
+export const WINGS = {
+  gone: 50,
+  dark: 80,
+  light: 160,
+  lit: 190,
+  gather: 230, // the brothers come in under her wings
+  spread: 330,
+  song: 420,
+  write: 720,
+  done: 960,
+  end: 1020,
+  text: 1040,
+}

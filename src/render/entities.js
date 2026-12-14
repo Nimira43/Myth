@@ -7,6 +7,7 @@ import { drawExit } from './exits.js'
 import { drawBier, drawObelisk, drawReliquary, drawSetBeast } from './osiris.js'
 import { drawCobra, drawOilJar, drawSandStair, drawSarcophagus } from './unas.js'
 import { drawLiaFail, drawPlate, drawSpear, drawSword, drawWraith } from './tara.js'
+import { drawFeather, drawFloe, drawIcicle, drawSeal, drawSwan } from './moyle.js'
 import { drawCauldron, drawHarpOnWall, drawLightFall, drawSentinel, drawStrainStone } from './dagda.js'
 import { GEYSER, drawForge, drawGear, drawGeyser, drawGong, drawIngot, drawLift } from './forge.js'
 import {
@@ -102,6 +103,29 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'carraig':
+      drawSwan(ctx, e.c * TILE + 2 * TILE, footY - 2, -1, 'sit', frame, 1, 1.15)
+      drawSeal(ctx, e.c * TILE + 3.5 * TILE, footY, -1, frame)
+      break
+    case 'feather':
+      drawFeather(ctx, footX, footY, frame)
+      ctx.fillStyle = '#dfe6f0'
+      ctx.font = '8px monospace'
+      ctx.textAlign = 'center'
+      ctx.fillText('FACN'[(e.variant ?? 0) % 4], footX, footY - 14)
+      break
+    case 'floe': {
+      const range = ((e.variant ?? 2) % 6) + 1
+      drawFloe(ctx, { x: e.c * TILE, y: footY - 5, w: 2 * TILE }, frame)
+      ctx.strokeStyle = 'rgba(200,220,240,0.6)'
+      ctx.setLineDash([2, 3])
+      ctx.strokeRect(e.c * TILE + 0.5, footY - 6.5, (range + 2) * TILE - 1, 9)
+      ctx.setLineDash([])
+      break
+    }
+    case 'icicle':
+      drawIcicle(ctx, footX, e.r * TILE, 1, false, frame)
       break
     case 'cauldron':
       drawCauldron(ctx, e.c * TILE + 2 * TILE, footY, frame)

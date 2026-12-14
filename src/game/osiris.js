@@ -46,6 +46,7 @@ export const osirisMethods = {
 
   /** Is Sally out under the open sky, where Set's wind can reach her? Then which way it pushes her. */
   gustAt(h) {
+    if (this.gale) return this.galeAt(h) // the Moyle's gale has its own shelter
     if (!this.gustOn) return 0
     const c = Math.floor(h.x / TILE),
       top = Math.floor((h.y - HERO_BOX.h) / TILE)

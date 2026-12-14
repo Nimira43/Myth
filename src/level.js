@@ -35,6 +35,10 @@ export const SETTINGS = [
     name: 'The Hill of Tara at twilight: the moon rising over the plain of Meath, ring-forts and hawthorns',
   },
   {
+    id: 'moyle',
+    name: 'The Sea of Moyle: a winter night on the strait, snow, basalt stacks, and the gale',
+  },
+  {
     id: 'dagda',
     name: 'The Great Hall of the Dagda: carved stones under the hill, falls of golden light, the Cauldron\u2019s glow',
   },
@@ -59,6 +63,7 @@ export const CUTSCENES = [
   { id: 'lament', name: 'The lament of Isis and Nephthys; Osiris wakes as king of the dead' },
   { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
   { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
+  { id: 'wings', name: 'Fionnuala shelters her brothers under her wings' },
   { id: 'plenty', name: 'The Cauldron fills; the Dagda; the Four Treasures together' },
 ]
 
@@ -149,6 +154,42 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [1, 3],
     hint: 'The Stone of Destiny. Bring the Spear and the Sword here to end the level (with \u201cThe Lia F\u00e1il roars\u201d)',
+  },
+  {
+    type: 'carraig',
+    group: 'Set pieces',
+    name: 'Carraig na Rón',
+    unique: true,
+    size: [4, 1],
+    hint: 'The Seal Rock, where the swans gather as their feathers are found. Reach it once all four are there to end the level (with \u201cUnder Fionnuala\u2019s wings\u201d)',
+  },
+  {
+    type: 'feather',
+    group: 'Set pieces',
+    name: 'Silver feather',
+    toggle: 'variant',
+    variants: 4,
+    unique: false,
+    size: [1, 1],
+    hint: 'A feather of one of the children of Lir: Fionnuala, Aodh, Fiachra or Conn (click to change). Taking it sends that swan home to Carraig na Rón',
+  },
+  {
+    type: 'floe',
+    group: 'Set pieces',
+    name: 'Ice floe',
+    toggle: 'variant',
+    variants: 6,
+    unique: false,
+    size: [2, 1],
+    hint: 'Place on the row just above the water, at the left end of its drift. Drifts right and back 1\u20136 tiles (click to change)',
+  },
+  {
+    type: 'icicle',
+    group: 'Guardians',
+    name: 'Icicle',
+    unique: false,
+    size: [1, 1],
+    hint: 'Place under rock or ice. Shakes loose when Sally passes beneath, falls, and grows again',
   },
   {
     type: 'cauldron',
@@ -785,7 +826,8 @@ export function validateLevel(level) {
     !count('bier') &&
     !count('sarcophagus') &&
     !count('liafail') &&
-    !count('cauldron')
+    !count('cauldron') &&
+    !count('carraig')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -794,6 +836,9 @@ export function validateLevel(level) {
     problems.push('The Lia F\u00e1il but no treasures to set before it')
   if ((count('spear') || count('sword')) && !count('liafail'))
     problems.push('A treasure but no Lia F\u00e1il to bring it to')
+  if (count('carraig') && !count('feather'))
+    problems.push('Carraig na Rón but no feathers: the swans will never gather')
+  if (count('feather') && !count('carraig')) problems.push('Feathers but no Carraig na Rón for the swans to fly to')
   if (count('cauldron') && !count('strainstone'))
     problems.push('The Cauldron but no strain stones: its sanctum will never open')
   if (count('strainstone') && !count('harp')) problems.push('Strain stones but no harp to play their strains')
@@ -840,6 +885,7 @@ export function validateLevel(level) {
       'spear',
       'sword',
       'strainstone',
+      'feather',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

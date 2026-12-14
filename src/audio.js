@@ -454,3 +454,89 @@ export function stoneWake(kind) {
 export function brothBoil() {
   noiseBurst({ dur: 0.5, type: 'bandpass', freq: 500, volume: 0.07, attack: 0.03, shape: 1.8 })
 }
+
+// the Sea of Moyle
+/** The gale coming down the strait: a long low howl with a whistle over it. */
+export function galeHowl() {
+  noiseBurst({ dur: 4.6, type: 'bandpass', freq: 380, q: 1.2, volume: 0.24, attack: 1.2, shape: 1.0 })
+  noiseBurst({ dur: 4.0, type: 'bandpass', freq: 1800, q: 6, volume: 0.05, attack: 1.5, shape: 1.2 })
+}
+
+/** Thin ice giving way. */
+export function iceCrack() {
+  noiseBurst({ dur: 0.18, type: 'highpass', freq: 2500, volume: 0.16, attack: 0.002, shape: 3 })
+  setTimeout(() => noiseBurst({ dur: 0.35, type: 'bandpass', freq: 1200, volume: 0.1, attack: 0.01, shape: 2.5 }), 60)
+}
+
+/** An icicle snapping off, or bursting on the rock. */
+export function icicleSnap() {
+  noiseBurst({ dur: 0.12, type: 'highpass', freq: 4000, volume: 0.12, attack: 0.001, shape: 3 })
+  pluck(1760, 0.03)
+}
+
+/** A silver feather taken up: a cold bright run of notes. */
+export function featherTake() {
+  ;[0, 3, 7, 10].forEach((s, i) => setTimeout(() => pluck(880 * Math.pow(2, s / 12), 0.05), i * 80))
+}
+
+/** A whooper swan's call: two soft bugled notes. */
+export function swanCall() {
+  if (!ctx || ctx.state !== 'running') return
+  const now = ctx.currentTime
+  ;[
+    [587.33, 0],
+    [698.46, 0.32],
+  ].forEach(([f, at]) => {
+    const o = ctx.createOscillator()
+    o.type = 'triangle'
+    o.frequency.setValueAtTime(f * 0.94, now + at)
+    o.frequency.linearRampToValueAtTime(f, now + at + 0.08)
+    const g = ctx.createGain()
+    g.gain.setValueAtTime(0.0001, now + at)
+    g.gain.linearRampToValueAtTime(0.06, now + at + 0.04)
+    g.gain.exponentialRampToValueAtTime(0.0001, now + at + 0.3)
+    o.connect(g).connect(ctx.destination)
+    o.start(now + at)
+    o.stop(now + at + 0.35)
+  })
+}
+
+/** The children of Lir singing in the storm: four voices, slow and sad, in a minor key. */
+export function swanSong(volume = 0.07) {
+  if (!ctx || ctx.state !== 'running') return
+  const now = ctx.currentTime
+  const line = [
+    [440, 0, 1.2],
+    [392, 1.2, 0.8],
+    [349.23, 2.0, 1.2],
+    [329.63, 3.2, 0.8],
+    [293.66, 4.0, 2.4],
+  ]
+  for (const [mul, delay] of [
+    [1, 0],
+    [0.75, 0.02],
+    [0.5, 0.04],
+    [1.5, 0.03],
+  ]) {
+    for (const [f, at, dur] of line) {
+      const t0 = now + at + delay
+      const o = ctx.createOscillator()
+      o.type = 'sine'
+      o.frequency.value = f * mul
+      const vib = ctx.createOscillator(),
+        vg = ctx.createGain()
+      vib.frequency.value = 4.6
+      vg.gain.value = f * mul * 0.01
+      vib.connect(vg).connect(o.frequency)
+      const g = ctx.createGain()
+      g.gain.setValueAtTime(0.0001, t0)
+      g.gain.linearRampToValueAtTime(volume * (mul === 1 ? 1 : 0.5), t0 + 0.25)
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.3)
+      o.connect(g).connect(ctx.destination)
+      o.start(t0)
+      vib.start(t0)
+      o.stop(t0 + dur + 0.35)
+      vib.stop(t0 + dur + 0.35)
+    }
+  }
+}

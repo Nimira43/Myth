@@ -126,6 +126,9 @@ export const TILES = [
     draw: (g) => drawStrainBlock(g, 2),
   },
   { code: 'n', name: 'Sanctum Seal', category: 'Structure', behaviour: 'solid', draw: drawSanctumSeal },
+  { code: 'a', name: 'Basalt', category: 'Structure', behaviour: 'solid', draw: drawBasalt },
+  { code: 'i', name: 'Sea Ice', category: 'Ground', behaviour: 'platform', draw: drawSeaIce },
+  { code: 'c', name: 'Cracked Ice', category: 'Ground', behaviour: 'platform', draw: drawCrackedIce },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
   { code: 'o', name: 'Obsidian', category: 'Structure', behaviour: 'solid', draw: drawObsidian },
@@ -238,6 +241,8 @@ function variantKey(code, n) {
       return `${n.left === code}${n.right === code}`
     case 'R':
       return `${n.up === 'R'}${n.down === 'R'}${n.left === 'R'}${n.right === 'R'}`
+    case 'a':
+      return `${n.up === 'a'}${n.left === 'a'}${n.right === 'a'}`
     case 'B':
       return `${n.up === 'B'}`
     case 'k':
@@ -674,6 +679,66 @@ function drawSanctumSeal(g, n, rand) {
   px(g, 7, 2, 2, 2, '#2a2a34')
   px(g, 5, 11, 2, 2, '#2a2a34')
   px(g, 10, 11, 2, 2, '#2a2a34')
+}
+
+function drawBasalt(g, n, rand) {
+  // the columnar basalt of the Antrim coast: dark six-sided columns, frosted where the snow lies on them
+  px(g, 0, 0, TILE, TILE, '#2c2a2e')
+  const off = rand() < 0.5 ? 4 : 0
+  for (let x = off; x < TILE + 8; x += 8) {
+    px(g, x - 8 + 1, 0, 6, TILE, '#34323a')
+    px(g, x - 8 + 1, 0, 1, TILE, '#424048')
+    px(g, x - 1, 0, 1, TILE, '#1a181c') // the joint between two columns
+  }
+  speckle(g, rand, 0, 0, TILE, TILE, ['#26242a', '#3a3840', '#2e3036'], 16)
+  if ((rand() * 3) | 0) px(g, (rand() * 12) | 0, (rand() * 14) | 0, 3, 1, '#1a181c') // a cross-joint
+  if (n.up !== 'a') {
+    // the hexagonal tops of the columns, with snow on them
+    px(g, 0, 0, TILE, 3, '#d8e2ec')
+    px(g, 0, 0, TILE, 1, '#ffffff')
+    for (let x = off; x < TILE; x += 8) {
+      px(g, x + 1, 3, 2, 1, '#a8b4c0')
+      px(g, x + 5, 3, 1, 1, '#a8b4c0')
+    }
+    px(g, 0, 3, TILE, 1, '#5a5c66')
+  }
+  if (n.left !== 'a') px(g, 0, 0, 1, TILE, '#4a4a54')
+  if (n.right !== 'a') px(g, TILE - 1, 0, 1, TILE, '#141216')
+}
+
+function drawSeaIce(g, n, rand) {
+  // a shelf of sea ice frozen to the rock, with a fringe of little icicles under it
+  px(g, 0, 0, TILE, 6, '#b8d4e8')
+  px(g, 0, 0, TILE, 1, '#ffffff')
+  px(g, 0, 1, TILE, 1, '#e4f0fa')
+  px(g, 0, 5, TILE, 1, '#7a9ab4')
+  speckle(g, rand, 0, 2, TILE, 3, ['#a4c4dc', '#cce0f0', '#94b4cc'], 6)
+  for (let x = 1; x < TILE; x += 3 + ((rand() * 2) | 0)) {
+    const l = 1 + ((rand() * 4) | 0)
+    px(g, x, 6, 1, l, '#a8c8e0')
+    px(g, x, 6 + l, 1, 1, '#e4f0fa')
+  }
+}
+
+function drawCrackedIce(g, n, rand) {
+  // thin ice, already cracked: it will not bear her twice
+  px(g, 0, 0, TILE, 5, '#a4c4dc')
+  px(g, 0, 0, TILE, 1, '#eef6fc')
+  px(g, 0, 4, TILE, 1, '#6a8aa4')
+  const cracks = [
+    [2, 1],
+    [3, 2],
+    [4, 2],
+    [5, 3],
+    [9, 1],
+    [10, 2],
+    [10, 3],
+    [11, 3],
+    [13, 2],
+  ]
+  for (const [x, y] of cracks) px(g, x, y, 1, 1, '#4a6a84')
+  px(g, 6, 5, 1, 2, '#a8c8e0')
+  px(g, 12, 5, 1, 3, '#a8c8e0')
 }
 
 function drawAkhLight(g, n) {
