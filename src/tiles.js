@@ -129,6 +129,10 @@ export const TILES = [
   { code: 'a', name: 'Basalt', category: 'Structure', behaviour: 'solid', draw: drawBasalt },
   { code: 'i', name: 'Sea Ice', category: 'Ground', behaviour: 'platform', draw: drawSeaIce },
   { code: 'c', name: 'Cracked Ice', category: 'Ground', behaviour: 'platform', draw: drawCrackedIce },
+  { code: 'f', name: 'Smithy Stone', category: 'Structure', behaviour: 'solid', draw: drawSmithyStone },
+  { code: 'v', name: 'Forge Catwalk', category: 'Ground', behaviour: 'platform', draw: drawIronCatwalk },
+  { code: 'h', name: 'Iron Gate I', category: 'Structure', behaviour: 'solid', draw: (g) => drawIronGate(g, 0) },
+  { code: 't', name: 'Iron Gate II', category: 'Structure', behaviour: 'solid', draw: (g) => drawIronGate(g, 1) },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
   { code: 'o', name: 'Obsidian', category: 'Structure', behaviour: 'solid', draw: drawObsidian },
@@ -155,7 +159,7 @@ export const TILE_HINTS = {
 // Ground-type tiles that visually "join" with each other when stacked
 const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r', 'D'])
 
-// tile cache
+// ------------------------------------------------------------- tile cache
 // Tiles are drawn once into small offscreen canvases and reused. A tile's
 // look can depend on its neighbours (e.g. grass only has a green top when
 // nothing is above it), so the cache key includes that variant.
@@ -270,7 +274,7 @@ function variantKey(code, n) {
   }
 }
 
-// artwork
+// ------------------------------------------------------------- artwork
 const px = (g, x, y, w, h, col) => {
   g.fillStyle = col
   g.fillRect(x, y, w, h)
@@ -739,6 +743,45 @@ function drawCrackedIce(g, n, rand) {
   for (const [x, y] of cracks) px(g, x, y, 1, 1, '#4a6a84')
   px(g, 6, 5, 1, 2, '#a8c8e0')
   px(g, 12, 5, 1, 3, '#a8c8e0')
+}
+
+function drawSmithyStone(g, n, rand) {
+  // the smithy's walls: big sooty blocks, lit red from the forge where they face the room
+  px(g, 0, 0, TILE, TILE, '#3a2a24')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#2e201c', '#46332a', '#241814', '#4e3a2e'], 34)
+  const split = 6 + ((rand() * 4) | 0)
+  px(g, 0, split, TILE, 1, '#1a100c')
+  px(g, (rand() * 12) | 0, 0, 1, split, '#1a100c')
+  px(g, (rand() * 12) | 0, split + 1, 1, TILE - split - 1, '#1a100c')
+  if (n.up !== 'f') {
+    px(g, 0, 0, TILE, 1, '#c06a3a')
+    px(g, 0, 1, TILE, 1, '#7a4430')
+  }
+  if (n.down !== 'f') px(g, 0, TILE - 1, TILE, 1, '#140a08')
+}
+
+function drawIronCatwalk(g, n, rand) {
+  // a riveted iron catwalk: a flat bar on top, a grating, a girder under it
+  px(g, 0, 0, TILE, 2, '#6a6e74')
+  px(g, 0, 0, TILE, 1, '#e0a070') // forge light along its edge
+  for (let x = 0; x < TILE; x += 3) px(g, x, 2, 1, 3, '#4a4c52')
+  px(g, 0, 5, TILE, 2, '#3c3e44')
+  px(g, 0, 7, TILE, 1, '#1e1e22')
+  px(g, 3, 5, 1, 1, '#8a8e96')
+  px(g, 11, 5, 1, 1, '#8a8e96')
+}
+
+/** A wrought-iron gate as the editor shows it: closed, cold, its group marked. */
+function drawIronGate(g, group) {
+  px(g, 0, 0, TILE, TILE, 'rgba(20,12,8,0.6)')
+  for (let x = 1; x < TILE; x += 4) {
+    px(g, x, 0, 2, TILE, '#3a3c42')
+    px(g, x, 0, 1, TILE, '#5a5e66')
+  }
+  px(g, 0, 2, TILE, 2, '#2a2c30')
+  px(g, 0, 12, TILE, 2, '#2a2c30')
+  px(g, 6, 6, 4, 4, group ? '#8a3a8a' : '#3a6a9a') // its group's mark
+  px(g, 7, 7, 2, 2, group ? '#d080d0' : '#80b0e0')
 }
 
 function drawAkhLight(g, n) {

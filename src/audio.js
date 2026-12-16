@@ -540,3 +540,48 @@ export function swanSong(volume = 0.07) {
     }
   }
 }
+
+// the Forge of Culann
+/** The bellows pumped: a great breath of air and the fire roaring up. */
+export function bellowsPump() {
+  noiseBurst({ dur: 0.7, type: 'lowpass', freq: 500, volume: 0.22, attack: 0.05, shape: 1.6 })
+  setTimeout(
+    () => noiseBurst({ dur: 1.2, type: 'bandpass', freq: 220, q: 0.8, volume: 0.16, attack: 0.2, shape: 1.4 }),
+    150,
+  )
+}
+
+/** Molten slag striking stone or iron. */
+export function slagHiss() {
+  noiseBurst({ dur: 0.35, type: 'highpass', freq: 3000, volume: 0.06, attack: 0.005, shape: 2.2 })
+}
+
+/** The hound's growl as it crouches, and its bay as it lunges. */
+export function houndGrowl() {
+  noiseBurst({ dur: 0.5, type: 'bandpass', freq: 120, q: 3, volume: 0.22, attack: 0.05, shape: 1.3 })
+}
+export function houndBay() {
+  if (!ctx || ctx.state !== 'running') return
+  const now = ctx.currentTime
+  const o = ctx.createOscillator()
+  o.type = 'sawtooth'
+  o.frequency.setValueAtTime(180, now)
+  o.frequency.linearRampToValueAtTime(260, now + 0.08)
+  o.frequency.exponentialRampToValueAtTime(140, now + 0.4)
+  const f = ctx.createBiquadFilter()
+  f.type = 'lowpass'
+  f.frequency.value = 900
+  const g = ctx.createGain()
+  g.gain.setValueAtTime(0.0001, now)
+  g.gain.linearRampToValueAtTime(0.08, now + 0.04)
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.45)
+  o.connect(f).connect(g).connect(ctx.destination)
+  o.start(now)
+  o.stop(now + 0.5)
+}
+
+/** Iron laid on the anvil, or the smith's hammer on it. */
+export function anvilRing(volume = 0.1) {
+  clang(volume)
+  setTimeout(() => pluck(1318.5, 0.03), 20)
+}

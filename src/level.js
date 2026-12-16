@@ -35,6 +35,10 @@ export const SETTINGS = [
     name: 'The Hill of Tara at twilight: the moon rising over the plain of Meath, ring-forts and hawthorns',
   },
   {
+    id: 'culann',
+    name: 'The Forge of Culann: a smith\u2019s hall of sooty stone, iron catwalks, the hearth\u2019s red glow',
+  },
+  {
     id: 'moyle',
     name: 'The Sea of Moyle: a winter night on the strait, snow, basalt stacks, and the gale',
   },
@@ -63,6 +67,7 @@ export const CUTSCENES = [
   { id: 'lament', name: 'The lament of Isis and Nephthys; Osiris wakes as king of the dead' },
   { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
   { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
+  { id: 'naming', name: 'S\u00e9tanta kills the hound and becomes C\u00fa Chulainn' },
   { id: 'wings', name: 'Fionnuala shelters her brothers under her wings' },
   { id: 'plenty', name: 'The Cauldron fills; the Dagda; the Four Treasures together' },
 ]
@@ -154,6 +159,61 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [1, 3],
     hint: 'The Stone of Destiny. Bring the Spear and the Sword here to end the level (with \u201cThe Lia F\u00e1il roars\u201d)',
+  },
+  {
+    type: 'greatanvil',
+    group: 'Set pieces',
+    name: 'Culann\u2019s anvil',
+    unique: true,
+    size: [2, 2],
+    hint: 'Culann the smith works here. Bring him every iron ingot to end the level (with \u201cThe Hound of Culann\u201d)',
+  },
+  {
+    type: 'ironingot',
+    group: 'Set pieces',
+    name: 'Iron ingot',
+    unique: false,
+    size: [1, 1],
+    hint: 'Carried one at a time to Culann\u2019s anvil. While carrying iron, Sally\u2019s jumps are lower and shorter',
+  },
+  {
+    type: 'bellows',
+    group: 'Set pieces',
+    name: 'Bellows',
+    toggle: 'variant',
+    variants: 2,
+    unique: false,
+    size: [2, 1],
+    hint: 'Jump onto it to pump it: Iron Gate I tiles (or II: click to change) glow and slide open for 12 seconds',
+  },
+  {
+    type: 'swinganvil',
+    group: 'Set pieces',
+    name: 'Swinging anvil',
+    toggle: 'variant',
+    variants: 6,
+    unique: false,
+    size: [1, 1],
+    hint: 'Place at its pivot, under the roof. Swings on a chain 3\u20138 tiles long (click to change); Sally can ride its face. Facing left swings opposite to facing right',
+  },
+  {
+    type: 'crucible',
+    group: 'Guardians',
+    name: 'Crucible',
+    toggle: 'variant',
+    variants: 4,
+    unique: false,
+    size: [1, 1],
+    hint: 'Hangs from the tile above and pours a gobbet of slag on a fixed beat; click to shift its beat',
+  },
+  {
+    type: 'hound',
+    group: 'Guardians',
+    name: 'The Hound of Culann',
+    toggle: 'dir',
+    unique: true,
+    size: [2, 2],
+    hint: 'Crouches, then lunges the whole length of its floor, skids, turns, and crouches again',
   },
   {
     type: 'carraig',
@@ -827,7 +887,8 @@ export function validateLevel(level) {
     !count('sarcophagus') &&
     !count('liafail') &&
     !count('cauldron') &&
-    !count('carraig')
+    !count('carraig') &&
+    !count('greatanvil')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -836,6 +897,8 @@ export function validateLevel(level) {
     problems.push('The Lia F\u00e1il but no treasures to set before it')
   if ((count('spear') || count('sword')) && !count('liafail'))
     problems.push('A treasure but no Lia F\u00e1il to bring it to')
+  if (count('greatanvil') && !count('ironingot')) problems.push('Culann\u2019s anvil but no iron ingots to bring him')
+  if (count('ironingot') && !count('greatanvil')) problems.push('Iron ingots but no anvil to bring them to')
   if (count('carraig') && !count('feather'))
     problems.push('Carraig na Rón but no feathers: the swans will never gather')
   if (count('feather') && !count('carraig')) problems.push('Feathers but no Carraig na Rón for the swans to fly to')
@@ -886,6 +949,7 @@ export function validateLevel(level) {
       'sword',
       'strainstone',
       'feather',
+      'ironingot',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

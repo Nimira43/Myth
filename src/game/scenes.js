@@ -21,6 +21,10 @@ export const scenesMethods = {
       this.updateWingsScene(sc)
       return
     }
+    if (sc.kind === 'naming') {
+      this.updateNamingScene(sc)
+      return
+    }
     if (sc.kind === 'ascent') {
       this.updateAscentScene(sc)
       return
@@ -112,6 +116,10 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'wings') {
       this.drawWingsScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'naming') {
+      this.drawNamingScene(ctx)
       return
     }
     const t = this.scene.t,

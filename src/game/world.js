@@ -21,6 +21,7 @@ export const worldMethods = {
     if (ch === 'k' && this.bankAt?.get(r * 64 + c)?.collapsed) return 'p' // a bank fallen into its stake pit
     if ((ch === 'u' && this.strain !== 0) || (ch === 'j' && this.strain !== 1) || (ch === 'z' && this.strain !== 2))
       return EMPTY // a strain-stone, while another strain (or none) is sounding
+    if ((ch === 'h' && this.gateHot?.(0, c, r)) || (ch === 't' && this.gateHot?.(1, c, r))) return EMPTY // hot gates slide open
     if (ch === 'c' && this.iceGone?.(c, r)) return EMPTY // cracked ice, shattered and not yet frozen again
     if (ch === 'n' && this.sanctumOpen) return EMPTY // the sanctum's doors, once the three stones have answered
     return ch

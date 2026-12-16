@@ -8,6 +8,12 @@ import {
   SEA,
   drawAaruDoors,
   drawBroth,
+  drawBellows,
+  drawCrucible,
+  drawIronGateTile,
+  drawIronIngot,
+  drawSlag,
+  drawSwingAnvil,
   drawCrackedIceTile,
   drawFeather,
   drawFloe,
@@ -120,6 +126,7 @@ import {
   ROAR,
   STRAINS,
   ICE,
+  HEAT,
   BOULDER,
   BREATH_LEN,
   GIFTS,
@@ -237,6 +244,28 @@ export const drawMethods = {
       ctx.globalAlpha *= wraithFade
       for (const w of this.wraiths) drawWraith(ctx, w.x, w.y - (1 - wraithFade) * 20, f)
       ctx.restore()
+    }
+    // the Forge of Culann
+    if (this.culann) {
+      for (const gt of this.gates)
+        drawIronGateTile(
+          ctx,
+          gt.c,
+          gt.r,
+          gt.group,
+          gt.open,
+          Math.min(1, this.heat[gt.group] / 60),
+          this.heat[gt.group] > 0 && this.heat[gt.group] < HEAT.warn,
+          f,
+        )
+      for (const sw of this.swings) drawSwingAnvil(ctx, sw.pvx, sw.pvy, sw.ax, sw.ay, f)
+      for (const b of this.bellows) drawBellows(ctx, b.x, b.base, b.group, b.squash, this.heat[b.group], f)
+      for (const ig of this.irons) if (!ig.got) drawIronIngot(ctx, ig.x, ig.y, f)
+      for (const cr of this.crucibles) {
+        drawCrucible(ctx, cr.x, cr.y, cr.tip, f)
+        if (cr.slag) drawSlag(ctx, cr.slag.x, cr.slag.y, cr.slag.splash)
+      }
+      this.drawCulannActors(ctx)
     }
     // the Sea of Moyle
     if (this.gale) {
@@ -659,6 +688,11 @@ export const drawMethods = {
       counters.push(`TREASURES ${this.treasures.filter((t) => t.laid).length}/${this.treasures.length}`)
       for (let g = 0; g < 2; g++)
         if (this.beamT[g] > 0) counters.push(`MOONBEAM ${g ? 'II' : 'I'} ${Math.ceil(this.beamT[g] / 60)}`)
+    }
+    if (this.culann && this.irons.length) {
+      counters.push(`INGOTS ${this.ironsIn}/${this.irons.length}${this.ironCarry ? ' +1' : ''}`)
+      const hot = ['I', 'II'].filter((n, g) => this.heat[g] > 0 && this.status === 'playing')
+      for (const n of hot) counters.push(`GATES ${n} ${Math.ceil(this.heat[n === 'I' ? 0 : 1] / 60)}`)
     }
     if (this.gale && this.feathers.length) {
       counters.push(`FEATHERS ${this.feathers.filter((fe) => fe.got).length}/${this.feathers.length}`)

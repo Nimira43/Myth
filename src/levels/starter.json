@@ -1836,10 +1836,128 @@
             "r": 7
           }
         ]
+      },
+      {
+        "name": "The Forge of Culann",
+        "setting": "culann",
+        "cutscene": "naming",
+        "rev": 1,
+        "intro": "The smithy of Culann, smith to Conchobar, king of Ulster. Tonight the king feasts here, and when the guests are in, Culann will loose his great hound to guard the house: it takes three chains to hold it, and three men on each chain. Bring Culann the three ingots of iron from the cooling racks. The bellows heat the iron gates open, for a while.",
+        "tiles": [
+          "ffffffffffffffffffffffffffffffff",
+          ".....f....................f.....",
+          ".....f....................f.....",
+          ".....f....................f.....",
+          ".....f........vvvv........f.....",
+          ".....h....................t.....",
+          ".....h....................t.....",
+          ".vvvvvvvHvv..........vvHvvvvvvv.",
+          "........H..............H........",
+          "........H..............H........",
+          "........H..............H........",
+          "vvvvvvvvvH............Hvvvvvvvvv",
+          ".........H............H.........",
+          ".........H............H.........",
+          ".........H............H.........",
+          "....vvvvvvvvvH....Hvvvvvvvvv....",
+          ".............H....H.............",
+          "ffff.........H....H.........ffff",
+          "ffff.........H....H.........ffff",
+          "ffffffffffffffffffffffffffffffff"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 1,
+            "r": 16
+          },
+          {
+            "type": "greatanvil",
+            "c": 15,
+            "r": 18
+          },
+          {
+            "type": "hound",
+            "c": 10,
+            "r": 18,
+            "dir": 1
+          },
+          {
+            "type": "bellows",
+            "c": 6,
+            "r": 18,
+            "variant": 1
+          },
+          {
+            "type": "bellows",
+            "c": 24,
+            "r": 18,
+            "variant": 0
+          },
+          {
+            "type": "ironingot",
+            "c": 2,
+            "r": 6
+          },
+          {
+            "type": "ironingot",
+            "c": 29,
+            "r": 6
+          },
+          {
+            "type": "ironingot",
+            "c": 16,
+            "r": 3
+          },
+          {
+            "type": "swinganvil",
+            "c": 11,
+            "r": 1,
+            "variant": 3,
+            "dir": 1
+          },
+          {
+            "type": "swinganvil",
+            "c": 20,
+            "r": 1,
+            "variant": 3,
+            "dir": -1
+          },
+          {
+            "type": "crucible",
+            "c": 7,
+            "r": 1,
+            "variant": 0
+          },
+          {
+            "type": "crucible",
+            "c": 24,
+            "r": 1,
+            "variant": 2
+          },
+          {
+            "type": "crucible",
+            "c": 15,
+            "r": 1,
+            "variant": 1
+          },
+          {
+            "type": "crucible",
+            "c": 5,
+            "r": 12,
+            "variant": 3
+          },
+          {
+            "type": "crucible",
+            "c": 26,
+            "r": 12,
+            "variant": 1
+          }
+        ]
       }
     ]
   },
-  "starterVersion": 19,
+  "starterVersion": 20,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

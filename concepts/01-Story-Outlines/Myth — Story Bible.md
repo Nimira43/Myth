@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-14 December 2026
+16th December 2026
 
 ## Premise
 
@@ -172,7 +172,7 @@ Every level in play order, with where each stands as of 2 December 2026. The Gre
 | 15 | Irish | The Hill of Tara | The Lia Fáil and the Four Treasures | Built |
 | 16 | Irish | The Great Hall of the Dagda | The Cauldron and the three strains | Built |
 | 17 | Irish | The Sea of Moyle | The Children of Lir | Built |
-| 18 | Irish | The Forge of Culann | Sétanta and the hound | Planned |
+| 18 | Irish | The Forge of Culann | Sétanta and the hound | Built |
 | 19 | Irish | The Bridge of the Leaps | Cú Chulainn and Scáthach | Planned |
 | 20 | Irish | The Well of Segais | The Salmon of Knowledge | Planned |
 | 21 | Welsh | Cantre'r Gwaelod | The drowned kingdom | Planned |

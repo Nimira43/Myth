@@ -7,6 +7,7 @@ import { drawExit } from './exits.js'
 import { drawBier, drawObelisk, drawReliquary, drawSetBeast } from './osiris.js'
 import { drawCobra, drawOilJar, drawSandStair, drawSarcophagus } from './unas.js'
 import { drawLiaFail, drawPlate, drawSpear, drawSword, drawWraith } from './tara.js'
+import { drawBellows, drawCrucible, drawGreatAnvil, drawHound, drawIronIngot, drawSwingAnvil } from './culann.js'
 import { drawFeather, drawFloe, drawIcicle, drawSeal, drawSwan } from './moyle.js'
 import { drawCauldron, drawHarpOnWall, drawLightFall, drawSentinel, drawStrainStone } from './dagda.js'
 import { GEYSER, drawForge, drawGear, drawGeyser, drawGong, drawIngot, drawLift } from './forge.js'
@@ -103,6 +104,26 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'greatanvil':
+      drawGreatAnvil(ctx, e.c * TILE + TILE, footY, 0, frame)
+      break
+    case 'ironingot':
+      drawIronIngot(ctx, footX, footY, frame)
+      break
+    case 'bellows':
+      drawBellows(ctx, e.c * TILE + TILE, footY, (e.variant ?? 0) % 2, 0, 0, frame)
+      break
+    case 'swinganvil': {
+      const L = (((e.variant ?? 3) % 6) + 3) * TILE
+      drawSwingAnvil(ctx, footX, e.r * TILE, footX, e.r * TILE + L, frame)
+      break
+    }
+    case 'crucible':
+      drawCrucible(ctx, footX, e.r * TILE, 0, frame)
+      break
+    case 'hound':
+      drawHound(ctx, e.c * TILE + TILE, footY, (e.dir ?? 1) < 0 ? -1 : 1, 'wait', 0, frame)
       break
     case 'carraig':
       drawSwan(ctx, e.c * TILE + 2 * TILE, footY - 2, -1, 'sit', frame, 1, 1.15)

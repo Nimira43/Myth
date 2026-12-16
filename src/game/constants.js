@@ -278,3 +278,29 @@ export const WINGS = {
   end: 1020,
   text: 1040,
 }
+
+// The Forge of Culann: the bellows and the iron gates, the crucibles, the swinging anvils, the hound, the ingots
+export const HEAT = { time: 720, warn: 180 } // frames a pumped bellows keeps its gates open, and the warning at the end
+export const SLAG = { gravity: 0.25, fall: 5, splash: 18, w: 6, h: 6 } // a gobbet of molten slag
+export const SWING = { period: 210, amp: 0.55, w: 24 } // a swinging anvil: one full swing, its angle, its top's width
+export const HOUND = { wait: 70, lunge: 3.4, accel: 0.25, skid: 18, w: 42, h: 28 }
+export const IRON_JUMP = 0.9 // carrying an ingot of iron, her jumps are lower and shorter
+export const NAMING = {
+  gone: 50,
+  dark: 80,
+  light: 160,
+  lit: 190,
+  forge: 200, // Culann hammers the collar
+  night: 420, // the feast; the hound is loosed
+  arrive: 470, // Sétanta comes late, driving his ball before him
+  charge: 600,
+  strike: 660,
+  fall: 680,
+  grief: 760,
+  pledge: 880,
+  name: 1010,
+  write: 1060,
+  done: 1300,
+  end: 1360,
+  text: 1380,
+}

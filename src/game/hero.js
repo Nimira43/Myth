@@ -1,9 +1,9 @@
 // Sally herself: walking, jumping, falling, climbing, and how she is drawn
 
 import { HERO_BOX, PHYSICS, TILE, VIEW_H } from '../config.js'
-import { drawHarp, drawIngotBar } from '../render.js'
+import { drawHarp, drawIngotBar, drawIronIngot } from '../render.js'
 import { drawSprite, frameAt } from '../sprites.js'
-import { GALE, GUST, PULL, SANDALS_JUMP, SCENE } from './constants.js'
+import { GALE, GUST, IRON_JUMP, PULL, SANDALS_JUMP, SCENE } from './constants.js'
 
 export const heroMethods = {
   updateHero() {
@@ -184,7 +184,8 @@ export const heroMethods = {
     }
     h.state = 'jump'
     h.mover = null
-    h.jumpV = velocity ?? PHYSICS.jumpVelocity * (this.has('sandals') ? SANDALS_JUMP : 1)
+    h.jumpV =
+      velocity ?? PHYSICS.jumpVelocity * (this.has('sandals') ? SANDALS_JUMP : 1) * (this.ironCarry ? IRON_JUMP : 1) // iron is heavy
     h.vy = h.jumpV
     h.jumpDir = dir
     if (dir && !h.raised) h.dir = dir
@@ -267,6 +268,7 @@ export const heroMethods = {
       // Uaithne slung at her back, its strings shivering while she plays
       drawHarp(ctx, h.x - h.dir * 4, h.y - 9, this.frame, 0.7, this.strumT > 0 || this.harpCool > 10 ? 1 : 0)
     }
+    if (this.ironCarry && this.status === 'playing') drawIronIngot(ctx, h.x + h.dir * 5, h.y - 12, this.frame, true)
     if (this.carrying !== null && this.status === 'playing') drawIngotBar(ctx, this.carrying, h.x + h.dir * 5, h.y - 14)
   },
 
