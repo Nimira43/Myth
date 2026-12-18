@@ -8,6 +8,15 @@ import {
   SEA,
   drawAaruDoors,
   drawBroth,
+  drawGoldNut,
+  drawHazel,
+  drawPoolLight,
+  drawSteamHead,
+  drawWell,
+  drawLeapBridge,
+  drawLeapsMist,
+  drawPhantom,
+  drawStave,
   drawBellows,
   drawCrucible,
   drawIronGateTile,
@@ -127,6 +136,7 @@ import {
   STRAINS,
   ICE,
   HEAT,
+  PHANTOM,
   BOULDER,
   BREATH_LEN,
   GIFTS,
@@ -244,6 +254,22 @@ export const drawMethods = {
       ctx.globalAlpha *= wraithFade
       for (const w of this.wraiths) drawWraith(ctx, w.x, w.y - (1 - wraithFade) * 20, f)
       ctx.restore()
+    }
+    // the Well of Segais
+    if (this.segais) {
+      if (this.well) drawWell(ctx, this.well, f)
+      if (this.salmon) drawPoolLight(ctx, this.salmon.y0 - 4, 64, 448, f, 0.3)
+      for (const t of this.hazels) drawHazel(ctx, t.x, t.base, t.dir, f)
+      for (const n of this.goldNuts) if (!n.got) drawGoldNut(ctx, n.x, n.y, f)
+      this.drawSegaisActors(ctx)
+      for (const hd of this.heads) drawSteamHead(ctx, hd.x, hd.y, hd.warn, hd.jet, hd.len, f)
+    }
+    // the Bridge of the Leaps
+    if (this.leapsOn) {
+      for (const b of this.bridges) drawLeapBridge(ctx, b, f)
+      for (const s of this.staves) if (!s.got) drawStave(ctx, s.x, s.y, f)
+      this.drawLeapsActors(ctx)
+      for (const p of this.phantoms) drawPhantom(ctx, p.x, p.y, p.dir, p.k, p.thrust, PHANTOM.reach, f)
     }
     // the Forge of Culann
     if (this.culann) {
@@ -550,6 +576,7 @@ export const drawMethods = {
     if (this.setting === 'duat') this.drawDuatLight(ctx)
     if (this.gusty && this.gustK > 0.02) drawGust(ctx, this.gustDir, this.gustK, f, this.skyLine())
     if (this.gale) drawMoyleSnow(ctx, f, this.galeK, this.galeDir)
+    if (this.leapsOn) drawLeapsMist(ctx, f)
     drawWeatherFront(ctx, this.weather)
     if (shaking) ctx.restore()
     this.drawHud(ctx)
@@ -689,6 +716,12 @@ export const drawMethods = {
       for (let g = 0; g < 2; g++)
         if (this.beamT[g] > 0) counters.push(`MOONBEAM ${g ? 'II' : 'I'} ${Math.ceil(this.beamT[g] / 60)}`)
     }
+    if (this.segais && this.goldNuts.length) {
+      counters.push(`NUTS ${this.goldNuts.filter((n) => n.got).length}/${this.goldNuts.length}`)
+      if (this.salmon?.since !== null && this.salmon && this.status === 'playing') counters.push('THE SALMON LEAPS')
+    }
+    if (this.leapsOn && this.staves.length)
+      counters.push(`STAVES ${this.stavesIn}/${this.staves.length}${this.staveCarry ? ' +1' : ''}`)
     if (this.culann && this.irons.length) {
       counters.push(`INGOTS ${this.ironsIn}/${this.irons.length}${this.ironCarry ? ' +1' : ''}`)
       const hot = ['I', 'II'].filter((n, g) => this.heat[g] > 0 && this.status === 'playing')

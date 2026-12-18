@@ -1954,10 +1954,214 @@
             "variant": 1
           }
         ]
+      },
+      {
+        "name": "The Bridge of the Leaps",
+        "setting": "leaps",
+        "cutscene": "leap",
+        "rev": 1,
+        "intro": "Dún Scáith, the fortress of Scáthach, the warrior woman who trained the heroes of Ulster, on her island in the mist. The only way to her gate is the Bridge of the Leaps: step on one end and the other rises and throws you back. Her pupils must first bring three ogham staves, cut with the names of her feats, across the bridge to her gate, one at a time.",
+        "tiles": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "..&&&&&&H.......................",
+          "........H.......................",
+          "........H.......................",
+          "........H.......................",
+          "........H.......................",
+          "&H&&&&&&&&............&&&&&&&&&&",
+          ".H....................&&&&&&&&&&",
+          ".H....................&&&&&&&&&&",
+          ".H....................&&&&&&&&&&",
+          "&&&&&&H&..............&&&&&&&&&&",
+          "......H...............&&&&&&&&&&",
+          "......H...............&&&&&&&&&&",
+          "&&&&&&&&&&............&&&&&&&&&&",
+          "&&&&&&&&&&%%%%%%%%%%%%&&&&&&&&&&"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 0,
+            "r": 10
+          },
+          {
+            "type": "leapbridge",
+            "c": 15,
+            "r": 11,
+            "variant": 3
+          },
+          {
+            "type": "scathgate",
+            "c": 27,
+            "r": 10
+          },
+          {
+            "type": "stave",
+            "c": 3,
+            "r": 5
+          },
+          {
+            "type": "stave",
+            "c": 7,
+            "r": 14
+          },
+          {
+            "type": "stave",
+            "c": 1,
+            "r": 17
+          },
+          {
+            "type": "phantom",
+            "c": 6,
+            "r": 5,
+            "dir": -1,
+            "variant": 0
+          },
+          {
+            "type": "phantom",
+            "c": 3,
+            "r": 14,
+            "dir": 1,
+            "variant": 1
+          },
+          {
+            "type": "phantom",
+            "c": 5,
+            "r": 17,
+            "dir": -1,
+            "variant": 2
+          },
+          {
+            "type": "phantom",
+            "c": 23,
+            "r": 10,
+            "dir": -1,
+            "variant": 3
+          }
+        ]
+      },
+      {
+        "name": "The Well of Segais",
+        "setting": "segais",
+        "cutscene": "knowledge",
+        "rev": 1,
+        "intro": "Under the hill lies the Well of Segais, where the Boyne rises. Nine hazels of wisdom drop their nuts into its water, and the salmon that eat them have all the knowledge of the world. The nuts float on their leaves for a while, and sink. Gather the three golden nuts, and the Salmon of Knowledge will rise to leap for the well. Catch it in mid-leap.",
+        "tiles": [
+          "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+          "............@.......@...........",
+          "............@.......@...........",
+          "............@.......@...........",
+          "............@.......@...........",
+          "............@...................",
+          "............@...................",
+          "@@H@@@..@@..@...................",
+          "..H.........@...................",
+          "..H.................H@@@@@@@@@@@",
+          "..H.................H.@@@@@@@@@@",
+          "..H.................H.@@@@@@@@@@",
+          "..H.................H.@@@@@@@@@@",
+          "..H........@@@......H.@@@@@@@@@@",
+          "..H.................H.@@@@@@@@@@",
+          "@@@@................H.@@@@@@@@@@",
+          "@@@@~~~~~~~~~~~~~~~$$$@@@@@@@@@@",
+          "@@@@~~~~~~~~~~~~~~~$$$@@@@@@@@@@",
+          "@@@@~~~~~~~~~~~~~~~$$$@@@@@@@@@@",
+          "@@@@~~~~~~~~~~~~~~~$$$@@@@@@@@@@"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 1,
+            "r": 14
+          },
+          {
+            "type": "hazel",
+            "c": 5,
+            "r": 6,
+            "dir": 1,
+            "variant": 0
+          },
+          {
+            "type": "hazel",
+            "c": 9,
+            "r": 6,
+            "dir": 1,
+            "variant": 2
+          },
+          {
+            "type": "hazel",
+            "c": 13,
+            "r": 12,
+            "dir": 1,
+            "variant": 1
+          },
+          {
+            "type": "hazel",
+            "c": 29,
+            "r": 8,
+            "dir": -1,
+            "variant": 3
+          },
+          {
+            "type": "hazel",
+            "c": 26,
+            "r": 8,
+            "dir": 1,
+            "variant": 1
+          },
+          {
+            "type": "goldnut",
+            "c": 3,
+            "r": 6
+          },
+          {
+            "type": "goldnut",
+            "c": 12,
+            "r": 12
+          },
+          {
+            "type": "goldnut",
+            "c": 28,
+            "r": 8
+          },
+          {
+            "type": "steamhead",
+            "c": 3,
+            "r": 1,
+            "variant": 0
+          },
+          {
+            "type": "steamhead",
+            "c": 12,
+            "r": 9,
+            "variant": 2
+          },
+          {
+            "type": "steamhead",
+            "c": 20,
+            "r": 5,
+            "variant": 1
+          },
+          {
+            "type": "salmon",
+            "c": 16,
+            "r": 15
+          },
+          {
+            "type": "well",
+            "c": 22,
+            "r": 8
+          }
+        ]
       }
     ]
   },
-  "starterVersion": 20,
+  "starterVersion": 22,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

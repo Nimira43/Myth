@@ -133,6 +133,10 @@ export const TILES = [
   { code: 'v', name: 'Forge Catwalk', category: 'Ground', behaviour: 'platform', draw: drawIronCatwalk },
   { code: 'h', name: 'Iron Gate I', category: 'Structure', behaviour: 'solid', draw: (g) => drawIronGate(g, 0) },
   { code: 't', name: 'Iron Gate II', category: 'Structure', behaviour: 'solid', draw: (g) => drawIronGate(g, 1) },
+  { code: '&', name: 'Highland Rock', category: 'Structure', behaviour: 'solid', draw: drawHighlandRock },
+  { code: '%', name: 'Abyss Mist', category: 'Ground', behaviour: 'hazard', draw: drawAbyssMist, animated: true },
+  { code: '@', name: 'Cave Rock', category: 'Structure', behaviour: 'solid', draw: drawCaveRock },
+  { code: '$', name: 'Brambles', category: 'Ground', behaviour: 'hazard', draw: drawBrambles, animated: true },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
   { code: 'o', name: 'Obsidian', category: 'Structure', behaviour: 'solid', draw: drawObsidian },
@@ -159,7 +163,7 @@ export const TILE_HINTS = {
 // Ground-type tiles that visually "join" with each other when stacked
 const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r', 'D'])
 
-// ------------------------------------------------------------- tile cache
+// tile cache
 // Tiles are drawn once into small offscreen canvases and reused. A tile's
 // look can depend on its neighbours (e.g. grass only has a green top when
 // nothing is above it), so the cache key includes that variant.
@@ -274,7 +278,7 @@ function variantKey(code, n) {
   }
 }
 
-// ------------------------------------------------------------- artwork
+// artwork
 const px = (g, x, y, w, h, col) => {
   g.fillStyle = col
   g.fillRect(x, y, w, h)
@@ -782,6 +786,75 @@ function drawIronGate(g, group) {
   px(g, 0, 12, TILE, 2, '#2a2c30')
   px(g, 6, 6, 4, 4, group ? '#8a3a8a' : '#3a6a9a') // its group's mark
   px(g, 7, 7, 2, 2, group ? '#d080d0' : '#80b0e0')
+}
+
+function drawHighlandRock(g, n, rand) {
+  // the grey gabbro of the island's crags, cracked and lichened, with heather and wet grass on top
+  px(g, 0, 0, TILE, TILE, '#4a4c50')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#3e4044', '#56585e', '#44464a', '#5e6266'], 30)
+  for (let i = 0; i < 2; i++) {
+    const x = (rand() * 14) | 0,
+      y = 3 + ((rand() * 10) | 0)
+    px(g, x, y, 3, 1, '#2a2c30')
+    px(g, x + 2, y + 1, 1, 2, '#2a2c30')
+  }
+  if (rand() < 0.4) px(g, (rand() * 12) | 0, 4 + ((rand() * 8) | 0), 2, 2, '#7a8a5a') // lichen
+  if (n.up !== '&') {
+    px(g, 0, 0, TILE, 3, '#3a5a2a')
+    px(g, 0, 0, TILE, 1, '#6a8a4a')
+    for (let x = 0; x < TILE; x += 3) px(g, x + ((rand() * 2) | 0), 3, 1, 1 + ((rand() * 2) | 0), '#3a5a2a')
+    if (rand() < 0.5) px(g, 3 + ((rand() * 9) | 0), 0, 2, 1, '#9a6aa0') // heather
+  }
+  if (n.down !== '&') px(g, 0, TILE - 1, TILE, 1, '#24262a')
+}
+
+function drawAbyssMist(g, n, rand, anim) {
+  // the mist in the bottom of the chasm, with nothing under it
+  px(g, 0, 0, TILE, TILE, '#7a8088')
+  for (let y = 0; y < TILE; y += 3) {
+    const off = (anim * 2 + y * 3) % 16
+    px(g, off - 8, y, 9, 2, 'rgba(200,206,214,0.6)')
+    px(g, off + 4, y + 1, 6, 1, 'rgba(226,230,236,0.5)')
+  }
+  if (n.up !== '%') {
+    px(g, 0, 0, TILE, 2, 'rgba(226,230,236,0.8)')
+    px(g, (anim * 3) % 16, 0, 4, 1, '#ffffff')
+  }
+}
+
+function drawCaveRock(g, n, rand) {
+  // the wet limestone of the cave under the hill, green with moss where the light of the well reaches it
+  px(g, 0, 0, TILE, TILE, '#2e3430')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#262c28', '#384038', '#2a302c', '#424a40'], 30)
+  if (rand() < 0.5) px(g, (rand() * 12) | 0, (rand() * 12) | 0, 3, 2, '#1c221e')
+  if (rand() < 0.35) px(g, (rand() * 13) | 0, (rand() * 13) | 0, 1, 3, 'rgba(160,220,200,0.35)') // a trickle of water
+  if (n.up !== '@') {
+    px(g, 0, 0, TILE, 2, '#3e6a3a')
+    px(g, 0, 0, TILE, 1, '#6a9a5a')
+    for (let x = 1; x < TILE; x += 4) px(g, x, 2, 2, 1 + ((rand() * 2) | 0), '#2e5a2a')
+  }
+  if (n.down !== '@') {
+    px(g, 0, TILE - 1, TILE, 1, '#141a16')
+    if (rand() < 0.6) px(g, 3 + ((rand() * 10) | 0), TILE - 1, 1, 1, 'rgba(180,230,220,0.6)') // a drip forming
+  }
+}
+
+function drawBrambles(g, n, rand, anim) {
+  // brambles under the water: black thorny coils with the water moving over them
+  px(g, 0, 0, TILE, TILE, '#0c1418')
+  const sway = anim % 2
+  for (let i = 0; i < 4; i++) {
+    const x = (i * 5 + 1 + sway) % TILE,
+      y = 2 + ((i * 7) % 12)
+    px(g, x, y, 6, 1, '#2a1a1e')
+    px(g, x + 2, y - 1, 1, 1, '#6a3a3a')
+    px(g, x + 4, y + 1, 1, 1, '#6a3a3a')
+    px(g, x + 1, y + 1, 1, 2, '#2a1a1e')
+  }
+  if (n.up !== '$' && n.up !== '~') {
+    px(g, 0, 0, TILE, 2, '#1c3a3a')
+    px(g, (anim * 3) % 16, 0, 5, 1, '#3a6a6a')
+  }
 }
 
 function drawAkhLight(g, n) {

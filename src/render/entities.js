@@ -7,6 +7,8 @@ import { drawExit } from './exits.js'
 import { drawBier, drawObelisk, drawReliquary, drawSetBeast } from './osiris.js'
 import { drawCobra, drawOilJar, drawSandStair, drawSarcophagus } from './unas.js'
 import { drawLiaFail, drawPlate, drawSpear, drawSword, drawWraith } from './tara.js'
+import { drawGoldNut, drawHazel, drawSalmon, drawSteamHead, drawWell } from './segais.js'
+import { drawLeapBridge, drawPhantom, drawScathGate, drawStave } from './leaps.js'
 import { drawBellows, drawCrucible, drawGreatAnvil, drawHound, drawIronIngot, drawSwingAnvil } from './culann.js'
 import { drawFeather, drawFloe, drawIcicle, drawSeal, drawSwan } from './moyle.js'
 import { drawCauldron, drawHarpOnWall, drawLightFall, drawSentinel, drawStrainStone } from './dagda.js'
@@ -104,6 +106,35 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'salmon':
+      drawSalmon(ctx, footX, footY - 4, 0, frame)
+      break
+    case 'well':
+      drawWell(ctx, { x: e.c * TILE + 2 * TILE, y: footY - 4, half: 2 * TILE, fallX: null }, frame)
+      break
+    case 'goldnut':
+      drawGoldNut(ctx, footX, footY, frame)
+      break
+    case 'hazel':
+      drawHazel(ctx, e.c * TILE + TILE, footY, (e.dir ?? 1) < 0 ? -1 : 1, frame)
+      break
+    case 'steamhead':
+      drawSteamHead(ctx, footX, e.r * TILE + 4, 0, 0, 0, frame)
+      break
+    case 'scathgate':
+      drawScathGate(ctx, e.c * TILE + 24, footY, 0, 0, frame)
+      break
+    case 'stave':
+      drawStave(ctx, footX, footY, frame)
+      break
+    case 'leapbridge': {
+      const L = (((e.variant ?? 3) % 6) + 3) * TILE
+      drawLeapBridge(ctx, { pvx: (e.c + 1) * TILE, pvy: e.r * TILE, L, theta: 0 }, frame)
+      break
+    }
+    case 'phantom':
+      drawPhantom(ctx, footX, footY, (e.dir ?? 1) < 0 ? -1 : 1, 1, 0.5, 30, frame)
       break
     case 'greatanvil':
       drawGreatAnvil(ctx, e.c * TILE + TILE, footY, 0, frame)

@@ -35,6 +35,14 @@ export const SETTINGS = [
     name: 'The Hill of Tara at twilight: the moon rising over the plain of Meath, ring-forts and hawthorns',
   },
   {
+    id: 'segais',
+    name: 'The Well of Segais: a cave under the hill, a dark pool, the hazels of wisdom',
+  },
+  {
+    id: 'leaps',
+    name: 'The Bridge of the Leaps: Sc\u00e1thach\u2019s island, grey crags and a chasm full of mist',
+  },
+  {
     id: 'culann',
     name: 'The Forge of Culann: a smith\u2019s hall of sooty stone, iron catwalks, the hearth\u2019s red glow',
   },
@@ -67,6 +75,8 @@ export const CUTSCENES = [
   { id: 'lament', name: 'The lament of Isis and Nephthys; Osiris wakes as king of the dead' },
   { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
   { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
+  { id: 'knowledge', name: 'Finnegas, the boy Fionn, and the burnt thumb' },
+  { id: 'leap', name: 'C\u00fa Chulainn\u2019s salmon leap, and Sc\u00e1thach at her gate' },
   { id: 'naming', name: 'S\u00e9tanta kills the hound and becomes C\u00fa Chulainn' },
   { id: 'wings', name: 'Fionnuala shelters her brothers under her wings' },
   { id: 'plenty', name: 'The Cauldron fills; the Dagda; the Four Treasures together' },
@@ -159,6 +169,84 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [1, 3],
     hint: 'The Stone of Destiny. Bring the Spear and the Sword here to end the level (with \u201cThe Lia F\u00e1il roars\u201d)',
+  },
+  {
+    type: 'salmon',
+    group: 'Set pieces',
+    name: 'Salmon of Knowledge',
+    unique: true,
+    size: [1, 1],
+    hint: 'Place on the top row of the pool. Once every golden nut is taken it leaps on a fixed arc to the well and back; catch it in mid-leap to end the level (with \u201cThe burnt thumb\u201d)',
+  },
+  {
+    type: 'well',
+    group: 'Set pieces',
+    name: 'Well of Segais',
+    unique: true,
+    size: [4, 1],
+    hint: 'Place on the well\u2019s water. The salmon leaps here; the falls pour from its left edge down to the pool',
+  },
+  {
+    type: 'goldnut',
+    group: 'Set pieces',
+    name: 'Golden hazelnut',
+    unique: false,
+    size: [1, 1],
+    hint: 'Take them all and the salmon begins to leap',
+  },
+  {
+    type: 'hazel',
+    group: 'Set pieces',
+    name: 'Hazel of wisdom',
+    toggle: 'dir',
+    unique: false,
+    size: [2, 2],
+    hint: 'Drops a nut every three seconds from the side it leans; in water the nut floats on its leaf as a raft that drifts on the current and sinks under Sally',
+  },
+  {
+    type: 'steamhead',
+    group: 'Guardians',
+    name: 'Stone head',
+    toggle: 'variant',
+    variants: 4,
+    unique: false,
+    size: [1, 1],
+    hint: 'Breathes scalding steam straight down on a fixed beat (click to shift the beat)',
+  },
+  {
+    type: 'scathgate',
+    group: 'Set pieces',
+    name: 'Gate of D\u00fan Sc\u00e1ith',
+    unique: true,
+    size: [3, 3],
+    hint: 'Sc\u00e1thach\u2019s gate. Carry every ogham stave to it, one at a time, to end the level (with \u201cThe salmon leap\u201d)',
+  },
+  {
+    type: 'stave',
+    group: 'Set pieces',
+    name: 'Ogham stave',
+    unique: false,
+    size: [1, 1],
+    hint: 'Carried one at a time to the gate of D\u00fan Sc\u00e1ith',
+  },
+  {
+    type: 'leapbridge',
+    group: 'Set pieces',
+    name: 'Bridge of the Leaps',
+    toggle: 'variant',
+    variants: 6,
+    unique: false,
+    size: [2, 1],
+    hint: 'Its pivot is at the right edge of this cell, on the top of its row. 3\u20138 tiles each side (click to change). Tips toward the end Sally is on, slides her downhill, and throws her back the way she came if she lingers on a steep end',
+  },
+  {
+    type: 'phantom',
+    group: 'Guardians',
+    name: 'Phantom warrior',
+    toggle: 'dir',
+    unique: false,
+    size: [1, 2],
+    hint: 'Gathers out of the mist, drives its spear the way it faces, then fades',
   },
   {
     type: 'greatanvil',
@@ -888,7 +976,9 @@ export function validateLevel(level) {
     !count('liafail') &&
     !count('cauldron') &&
     !count('carraig') &&
-    !count('greatanvil')
+    !count('greatanvil') &&
+    !count('scathgate') &&
+    !count('salmon')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -897,6 +987,10 @@ export function validateLevel(level) {
     problems.push('The Lia F\u00e1il but no treasures to set before it')
   if ((count('spear') || count('sword')) && !count('liafail'))
     problems.push('A treasure but no Lia F\u00e1il to bring it to')
+  if (count('salmon') && !count('well')) problems.push('The salmon but no well for it to leap to')
+  if (count('well') && !count('salmon')) problems.push('A well but no salmon')
+  if (count('scathgate') && !count('stave')) problems.push('Sc\u00e1thach\u2019s gate but no staves to bring her')
+  if (count('stave') && !count('scathgate')) problems.push('Ogham staves but no gate to bring them to')
   if (count('greatanvil') && !count('ironingot')) problems.push('Culann\u2019s anvil but no iron ingots to bring him')
   if (count('ironingot') && !count('greatanvil')) problems.push('Iron ingots but no anvil to bring them to')
   if (count('carraig') && !count('feather'))
@@ -950,6 +1044,9 @@ export function validateLevel(level) {
       'strainstone',
       'feather',
       'ironingot',
+      'stave',
+      'goldnut',
+      'salmon',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

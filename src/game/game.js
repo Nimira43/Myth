@@ -29,6 +29,8 @@ import {
   PLENTY,
   WINGS,
   NAMING,
+  LEAPS,
+  KNOWLEDGE,
   RA,
   ROAR,
   SCENE,
@@ -57,6 +59,8 @@ import { taraMethods } from './tara.js'
 import { dagdaMethods } from './dagda.js'
 import { moyleMethods } from './moyle.js'
 import { culannMethods } from './culann.js'
+import { leapsMethods } from './leaps.js'
+import { segaisMethods } from './segais.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -87,6 +91,8 @@ export class Game {
         'dagda',
         'moyle',
         'culann',
+        'leaps',
+        'segais',
       ].includes(this.setting)
         ? this.setting
         : 'storm',
@@ -192,6 +198,8 @@ export class Game {
     this.initDagda(ents, of, lvl)
     this.initMoyle(ents, of, lvl)
     this.initCulann(ents, of, lvl)
+    this.initLeaps(ents, of, lvl)
+    this.initSegais(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -277,7 +285,11 @@ export class Game {
                             ? WINGS.text + 60
                             : this.scene.kind === 'naming'
                               ? NAMING.text + 60
-                              : SCENE.text
+                              : this.scene.kind === 'leap'
+                                ? LEAPS.text + 60
+                                : this.scene.kind === 'knowledge'
+                                  ? KNOWLEDGE.text + 60
+                                  : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -344,6 +356,8 @@ export class Game {
     this.updateDagda()
     this.updateMoyle()
     this.updateCulann()
+    this.updateLeaps()
+    this.updateSegais()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -427,6 +441,8 @@ export class Game {
     if (this.pickupsDagda(h, box)) return
     if (this.pickupsMoyle(h, box)) return
     if (this.pickupsCulann(h, box)) return
+    if (this.pickupsLeaps(h, box)) return
+    if (this.pickupsSegais(h, box)) return
     if (this.pickupsTemple(h, box)) return
     if (this.pickupsGarden(h, box)) return
     if (this.pickupsHall(h, box)) return
@@ -503,6 +519,8 @@ export class Game {
     if (this.dangerDagda(h, inner)) return
     if (this.dangerMoyle(h, inner)) return
     if (this.dangerCulann(h, inner)) return
+    if (this.dangerLeaps(h, inner)) return
+    if (this.dangerSegais(h, inner)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -579,6 +597,8 @@ for (const methods of [
   dagdaMethods,
   moyleMethods,
   culannMethods,
+  leapsMethods,
+  segaisMethods,
   scenesMethods,
   drawMethods,
 ])

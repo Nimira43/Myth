@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-16th December 2026
+18 December 2026
 
 ## Premise
 
@@ -151,7 +151,7 @@ A few beats worth adding:
 
 ## All levels at a glance
 
-Every level in play order, with where each stands as of 2 December 2026. The Greek zone is complete, with all ten of its levels built and playable, and the Egyptian zone has begun with the Hall of Two Truths. The other 31 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
+Every level in play order, with where each stands as of 18 December 2026. The Greek zone is complete, with all ten of its levels built and playable, and the Egyptian zone has begun with the Hall of Two Truths. The other 31 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -173,8 +173,8 @@ Every level in play order, with where each stands as of 2 December 2026. The Gre
 | 16 | Irish | The Great Hall of the Dagda | The Cauldron and the three strains | Built |
 | 17 | Irish | The Sea of Moyle | The Children of Lir | Built |
 | 18 | Irish | The Forge of Culann | Sétanta and the hound | Built |
-| 19 | Irish | The Bridge of the Leaps | Cú Chulainn and Scáthach | Planned |
-| 20 | Irish | The Well of Segais | The Salmon of Knowledge | Planned |
+| 19 | Irish | The Bridge of the Leaps | Cú Chulainn and Scáthach | Built |
+| 20 | Irish | The Well of Segais | The Salmon of Knowledge | Built |
 | 21 | Welsh | Cantre'r Gwaelod | The drowned kingdom | Planned |
 | 22 | Welsh | The Battle of the Trees | Cad Goddeu | Planned |
 | 23 | Welsh | The Trial of Annwn | The Spoils of Annwn | Planned |
@@ -432,6 +432,7 @@ The draft outline for the zone (it calls it the Celtic Zone), kept here so the l
 - **Core Mechanic:** Pulling the forge bellows heats sections of the room, so wrought-iron gates expand and slide open for a limited time.
 - **Hazards and Enemies:** Sparks and molten slag drip at fixed intervals from overhead crucibles; the huge, shadowy Hound of Culann patrols the lower floor in fast, predictable lunges.
 - **Level Goal:** Collect three consecrated iron ingots from the upper cooling racks and place them on the central anvil to forge the protective collar.
+- **Corrected:** The collar isn’t in the tale. Culann forges it for the whelp of the hound’s breed, which Sétanta promises to rear, guarding Culann’s house himself until it is grown. Iron is heavy: carrying an ingot makes Sally’s jumps lower and shorter. The ending tells the tale straight: the hound killed, Culann’s grief, the pledge, and Cathbad naming him Cú Chulainn, with the geis against eating dog’s flesh that helped to kill him.
 
 **The Bridge of the Leaps (Scáthach's Fortress).** Cú Chulainn's training under the warrior-woman Scáthach, where he must cross the treacherous bridge to her fortress.
 
@@ -439,6 +440,7 @@ The draft outline for the zone (it calls it the Celtic Zone), kept here so the l
 - **Core Mechanic:** The bridge tilts like a seesaw with Sally's weight and position, throwing her back if she lingers too long on one side. It really does throw people off in the tale.
 - **Hazards and Enemies:** Shadowy phantom warriors appear on fixed timers along the cliff ledges, thrusting spears across narrow walkways.
 - **Level Goal:** Cross the bridge three times to fetch the three ancient runes of mastery from the far cliff face and unlock the fortress gate.
+- **Corrected:** Ogham staves, not runes: runes are Norse. The three staves carry the names of Scáthach’s feats (the apple feat, the thunder feat, the hero’s salmon leap) and lie on the near cliff; carried one at a time, each must cross the one bridge to the gate of Dún Scáith on the far crag. The ending follows Tochmarc Emire: the bridge throws Cú Chulainn back three times, then he makes the salmon leap. She later teaches him the Gáe Bulg, with which he kills Ferdia.
 
 **The Well of Segais (The Salmon of Knowledge).** The Fenian tale in which the boy Fionn mac Cumhaill, tending the salmon for the poet Finnegas, burns his thumb on it and gains all the wisdom of the world.
 
@@ -446,6 +448,7 @@ The draft outline for the zone (it calls it the Celtic Zone), kept here so the l
 - **Core Mechanic:** Falling hazelnuts make floating lily-pad platforms on the water that sink slowly once stepped on.
 - **Hazards and Enemies:** Rippling currents push Sally towards deadly underwater brambles; stone guardians release rhythmic bursts of scalding steam from vents above the pool.
 - **Level Goal:** Time jumps across the sinking hazel platforms to catch the Salmon of Knowledge as it leaps between the upper and lower pools. This ends the zone: all memory in one fish.
+- **Corrected:** In the tale Finnegas catches the salmon, so Sally catches it in mid-leap and the ending hands it to him. Three golden hazelnuts start it leaping. The ending tells the tale straight: the boy Fionn cooks it, burns his thumb on a blister, and gains its wisdom. The last words close the zone: when Diarmuid lay dying, Fionn twice let the healing water run through his fingers.
 
 ### Welsh
 

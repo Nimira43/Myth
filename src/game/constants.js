@@ -304,3 +304,47 @@ export const NAMING = {
   end: 1360,
   text: 1380,
 }
+
+// The Bridge of the Leaps: Scáthach's bridge that tilts under you and throws you back, the phantom warriors, the staves
+export const TILT = { max: 0.24, rate: 0.006, slide: 1.1, linger: 50, throwV: -5, reach: 0.5 }
+export const PHANTOM = { period: 220, fade: 40, thrust: 14, hold: 34, back: 14, reach: 30, h: 8 }
+export const LEAPS = {
+  gone: 50,
+  dark: 80,
+  light: 160,
+  lit: 190,
+  try1: 220, // three times the bridge throws him back
+  try2: 330,
+  try3: 440,
+  gather: 550,
+  leap: 620, // the salmon leap
+  land: 700,
+  across: 740,
+  scathach: 790,
+  write: 900,
+  done: 1140,
+  end: 1200,
+  text: 1220,
+}
+
+// The Well of Segais: hazelnuts that float as rafts and sink, the current, the steam, the salmon's leap
+export const RAFT = { drift: 0.4, sink: 150, depth: 6, life: 900, w: 26 }
+export const NUTFALL = { period: 170, gravity: 0.2 }
+export const STEAM = { period: 200, warn: 34, jet: 60, w: 12 }
+export const SALMON = { period: 330, up: 64, stay: 120, down: 64, w: 14, h: 8, arc: 70 }
+export const KNOWLEDGE = {
+  gone: 50,
+  dark: 80,
+  light: 160,
+  lit: 190,
+  catch: 200, // Finnegas holds up the salmon
+  cook: 340, // the boy Fionn cooks it
+  blister: 470,
+  thumb: 520,
+  glow: 540,
+  poet: 660,
+  write: 800,
+  done: 1060,
+  end: 1120,
+  text: 1140,
+}

@@ -25,6 +25,14 @@ export const scenesMethods = {
       this.updateNamingScene(sc)
       return
     }
+    if (sc.kind === 'leap') {
+      this.updateLeapScene(sc)
+      return
+    }
+    if (sc.kind === 'knowledge') {
+      this.updateKnowledgeScene(sc)
+      return
+    }
     if (sc.kind === 'ascent') {
       this.updateAscentScene(sc)
       return
@@ -120,6 +128,14 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'naming') {
       this.drawNamingScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'leap') {
+      this.drawLeapScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'knowledge') {
+      this.drawKnowledgeScene(ctx)
       return
     }
     const t = this.scene.t,
