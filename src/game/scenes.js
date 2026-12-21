@@ -29,6 +29,10 @@ export const scenesMethods = {
       this.updateLeapScene(sc)
       return
     }
+    if (sc.kind === 'drowning') {
+      this.updateDrowningScene(sc)
+      return
+    }
     if (sc.kind === 'knowledge') {
       this.updateKnowledgeScene(sc)
       return
@@ -132,6 +136,10 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'leap') {
       this.drawLeapScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'drowning') {
+      this.drawDrowningScene(ctx)
       return
     }
     if (this.scene.kind === 'knowledge') {

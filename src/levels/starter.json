@@ -2159,9 +2159,82 @@
           }
         ]
       }
+    ],
+    "welsh": [
+      {
+        "name": "Cantre'r Gwaelod",
+        "setting": "gwaelod",
+        "cutscene": "drowning",
+        "rev": 1,
+        "intro": "Cantre’r Gwaelod, the Lowland Hundred, lies below the sea behind King Gwyddno’s great wall, and tonight the storm has come and the sluices stand open. The tide is rising up the wall and it will not stop. Shut the three sluices (hold Up at each iron wheel) so Gwyddno’s people have time to flee. The bronze levers let the sea out again for a while; the old masonry will not hold her for long; and watch for the waves.",
+        "tiles": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "............^.^...........^....^",
+          "............^^^^^^^^^^^H++^^^^^^",
+          ".......................H........",
+          ".......................H........",
+          ".......................H........",
+          "^^^^^^+++^^^^H^^^^^^^^^^^.......",
+          ".............H..................",
+          ".............H..................",
+          ".............H..................",
+          "............^^^^^^+++^^^^^^^^^H^",
+          "..............................H.",
+          "..............................H.",
+          ".....^^.......................H.",
+          "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 2,
+            "r": 17
+          },
+          {
+            "type": "sluicewheel",
+            "c": 26,
+            "r": 17
+          },
+          {
+            "type": "bronzelever",
+            "c": 22,
+            "r": 17
+          },
+          {
+            "type": "bronzelever",
+            "c": 25,
+            "r": 13
+          },
+          {
+            "type": "sluicewheel",
+            "c": 2,
+            "r": 9
+          },
+          {
+            "type": "bronzelever",
+            "c": 10,
+            "r": 9
+          },
+          {
+            "type": "sluicewheel",
+            "c": 28,
+            "r": 5
+          },
+          {
+            "type": "belltower",
+            "c": 16,
+            "r": 5
+          }
+        ]
+      }
     ]
   },
-  "starterVersion": 22,
+  "starterVersion": 23,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

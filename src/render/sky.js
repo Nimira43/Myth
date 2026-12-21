@@ -9,6 +9,7 @@ import { drawDagdaBackdrop } from './dagda.js'
 import { drawMoyleBackdrop } from './moyle.js'
 import { drawCulannBackdrop } from './culann.js'
 import { drawLeapsBackdrop } from './leaps.js'
+import { drawGwaelodBackdrop } from './gwaelod.js'
 import { drawSegaisBackdrop } from './segais.js'
 import { drawForgeBackdrop } from './forge.js'
 import { drawGardenBackdrop } from './garden.js'
@@ -47,6 +48,10 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
   }
   if (setting === 'temple') {
     drawTempleBackdrop(ctx, zone)
+    return
+  }
+  if (setting === 'gwaelod') {
+    drawGwaelodBackdrop(ctx, zone)
     return
   }
   if (setting === 'segais') {

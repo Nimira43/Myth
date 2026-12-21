@@ -137,6 +137,8 @@ export const TILES = [
   { code: '%', name: 'Abyss Mist', category: 'Ground', behaviour: 'hazard', draw: drawAbyssMist, animated: true },
   { code: '@', name: 'Cave Rock', category: 'Structure', behaviour: 'solid', draw: drawCaveRock },
   { code: '$', name: 'Brambles', category: 'Ground', behaviour: 'hazard', draw: drawBrambles, animated: true },
+  { code: '^', name: 'Sea-wall Stone', category: 'Structure', behaviour: 'solid', draw: drawSeaWall },
+  { code: '+', name: 'Crumbling Masonry', category: 'Ground', behaviour: 'crumble', draw: drawCrumbling },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
   { code: 'o', name: 'Obsidian', category: 'Structure', behaviour: 'solid', draw: drawObsidian },
@@ -163,7 +165,7 @@ export const TILE_HINTS = {
 // Ground-type tiles that visually "join" with each other when stacked
 const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r', 'D'])
 
-// tile cache
+// ------------------------------------------------------------- tile cache
 // Tiles are drawn once into small offscreen canvases and reused. A tile's
 // look can depend on its neighbours (e.g. grass only has a green top when
 // nothing is above it), so the cache key includes that variant.
@@ -278,7 +280,7 @@ function variantKey(code, n) {
   }
 }
 
-// artwork
+// ------------------------------------------------------------- artwork
 const px = (g, x, y, w, h, col) => {
   g.fillStyle = col
   g.fillRect(x, y, w, h)
@@ -855,6 +857,37 @@ function drawBrambles(g, n, rand, anim) {
     px(g, 0, 0, TILE, 2, '#1c3a3a')
     px(g, (anim * 3) % 16, 0, 5, 1, '#3a6a6a')
   }
+}
+
+function drawSeaWall(g, n, rand) {
+  // the dressed stone of Gwyddno's sea-wall, weed and barnacles low down, wet everywhere
+  px(g, 0, 0, TILE, TILE, '#5a5a52')
+  const off = rand() < 0.5 ? 0 : 8
+  for (let y = 0; y < TILE; y += 8) {
+    px(g, 0, y + 7, TILE, 1, '#34342e')
+    const o = (y / 8) % 2 ? off : 8 - off
+    px(g, o, y, 1, 7, '#34342e')
+  }
+  speckle(g, rand, 0, 0, TILE, TILE, ['#4e4e46', '#66665c', '#52524a'], 22)
+  if (rand() < 0.3) px(g, (rand() * 12) | 0, (rand() * 12) | 0, 2, 2, '#3a5a3a') // weed
+  if (rand() < 0.2) px(g, (rand() * 13) | 0, (rand() * 13) | 0, 1, 1, '#c8c4b0') // a barnacle
+  if (n.up !== '^') {
+    px(g, 0, 0, TILE, 2, '#8a8a7e')
+    px(g, 0, 0, TILE, 1, '#a8a89a')
+  }
+}
+
+function drawCrumbling(g, n, rand) {
+  // loose masonry, cracked through, ready to go
+  px(g, 0, 0, TILE, 7, '#6a685c')
+  px(g, 0, 0, TILE, 1, '#9a988a')
+  px(g, 0, 6, TILE, 1, '#3a382e')
+  px(g, 4, 1, 1, 3, '#2a2820')
+  px(g, 5, 3, 2, 1, '#2a2820')
+  px(g, 10, 2, 1, 4, '#2a2820')
+  px(g, 11, 4, 2, 1, '#2a2820')
+  px(g, 2, 7, 2, 2, '#5a584c')
+  px(g, 12, 7, 1, 3, '#5a584c')
 }
 
 function drawAkhLight(g, n) {

@@ -348,3 +348,21 @@ export const KNOWLEDGE = {
   end: 1120,
   text: 1140,
 }
+
+// Cantre'r Gwaelod: the rising tide, the waves, the crumbling masonry, the sluice wheels and the bronze levers
+export const TIDE = { start: 366, rate: 0.24, build: 1000, slow: 0.15, chest: 8 } // px/frame, quickening as the storm builds; each shut sluice slows it
+export const WAVE = { first: 200, period: 260, warn: 70, speed: 4.2, h: 22, w: 36 }
+export const WHEEL = { turn: 80 } // frames of hauling to shut a sluice
+export const LEVER = { drain: 32, time: 140 } // px the tide drops when a bronze lever opens a drain, over this many frames
+export const DROWNING = {
+  flee: 150, // the sea holds back, and Gwyddno's people flee to the hills; Sally watches from the battlements
+  storm: 520, // then the storm comes over the wall
+  gone: 600, // Sally is gone from the wall
+  under: 780, // the whole citadel is under the sea
+  bells: 830, // the bells ring on under the water
+  write: 960, // the name of the land, cut on a stone of the wall
+  done: 1260,
+  end: 1320,
+  text: 1340,
+  read: 600, // frames to read the last words before the banner
+}

@@ -39,6 +39,10 @@ export const SETTINGS = [
     name: 'The Well of Segais: a cave under the hill, a dark pool, the hazels of wisdom',
   },
   {
+    id: 'gwaelod',
+    name: 'Cantre\u2019r Gwaelod: Gwyddno\u2019s sea-wall on a storm night, the drowned lowland behind it',
+  },
+  {
     id: 'leaps',
     name: 'The Bridge of the Leaps: Sc\u00e1thach\u2019s island, grey crags and a chasm full of mist',
   },
@@ -75,6 +79,7 @@ export const CUTSCENES = [
   { id: 'lament', name: 'The lament of Isis and Nephthys; Osiris wakes as king of the dead' },
   { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
   { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
+  { id: 'drowning', name: 'The bells of Cantre\u2019r Gwaelod' },
   { id: 'knowledge', name: 'Finnegas, the boy Fionn, and the burnt thumb' },
   { id: 'leap', name: 'C\u00fa Chulainn\u2019s salmon leap, and Sc\u00e1thach at her gate' },
   { id: 'naming', name: 'S\u00e9tanta kills the hound and becomes C\u00fa Chulainn' },
@@ -212,6 +217,30 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 1],
     hint: 'Breathes scalding steam straight down on a fixed beat (click to shift the beat)',
+  },
+  {
+    type: 'sluicewheel',
+    group: 'Set pieces',
+    name: 'Sluice wheel',
+    unique: false,
+    size: [2, 2],
+    hint: 'An iron wheel on the sea-wall; Sally hauls on it (hold Up) to shut its sluice. Shut them all to end the level (with \u201cThe bells of Cantre\u2019r Gwaelod\u201d). Any setting \u201cgwaelod\u201d level has the rising tide',
+  },
+  {
+    type: 'bronzelever',
+    group: 'Set pieces',
+    name: 'Bronze lever',
+    unique: false,
+    size: [1, 1],
+    hint: 'Sally pulls it (Up) to open a drain under the wall: the tide falls back a few feet. Once only',
+  },
+  {
+    type: 'belltower',
+    group: 'Set pieces',
+    name: 'Bell tower',
+    unique: true,
+    size: [2, 4],
+    hint: 'The bells of Cantre\u2019r Gwaelod, which ring on under the sea',
   },
   {
     type: 'scathgate',
@@ -978,7 +1007,8 @@ export function validateLevel(level) {
     !count('carraig') &&
     !count('greatanvil') &&
     !count('scathgate') &&
-    !count('salmon')
+    !count('salmon') &&
+    !count('sluicewheel')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -1047,6 +1077,7 @@ export function validateLevel(level) {
       'stave',
       'goldnut',
       'salmon',
+      'sluicewheel',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

@@ -18,9 +18,8 @@ export function wrap(ctx, text, x, y, maxW, lineH) {
   if (line) ctx.fillText(line, x, y)
 }
 
-export function banner(ctx, text, colour, sub) {
+export function banner(ctx, text, colour, sub, top = VIEW_H / 2 - 24) {
   const h = sub ? 52 : 38
-  const top = VIEW_H / 2 - 24
   ctx.fillStyle = 'rgba(4,3,6,0.85)'
   ctx.fillRect(0, top, VIEW_W, h)
   ctx.fillStyle = colour

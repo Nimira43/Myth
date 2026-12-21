@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-18 December 2026
+21 December 2026
 
 ## Premise
 
@@ -151,7 +151,7 @@ A few beats worth adding:
 
 ## All levels at a glance
 
-Every level in play order, with where each stands as of 18 December 2026. The Greek zone is complete, with all ten of its levels built and playable, and the Egyptian zone has begun with the Hall of Two Truths. The other 31 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
+Every level in play order, with where each stands as of 21 December 2026. The Greek, Egyptian and Irish zones are complete, with all ten of its levels built and playable, and the Welsh zone has begun with Cantre'r Gwaelod. The other 21 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -175,7 +175,7 @@ Every level in play order, with where each stands as of 18 December 2026. The Gr
 | 18 | Irish | The Forge of Culann | Sétanta and the hound | Built |
 | 19 | Irish | The Bridge of the Leaps | Cú Chulainn and Scáthach | Built |
 | 20 | Irish | The Well of Segais | The Salmon of Knowledge | Built |
-| 21 | Welsh | Cantre'r Gwaelod | The drowned kingdom | Planned |
+| 21 | Welsh | Cantre'r Gwaelod | The drowned kingdom | Built |
 | 22 | Welsh | The Battle of the Trees | Cad Goddeu | Planned |
 | 23 | Welsh | The Trial of Annwn | The Spoils of Annwn | Planned |
 | 24 | Anglo-Saxon | The Haunted Mere | Beowulf and Grendel's mother | Planned |

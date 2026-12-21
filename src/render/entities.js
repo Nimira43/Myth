@@ -7,6 +7,7 @@ import { drawExit } from './exits.js'
 import { drawBier, drawObelisk, drawReliquary, drawSetBeast } from './osiris.js'
 import { drawCobra, drawOilJar, drawSandStair, drawSarcophagus } from './unas.js'
 import { drawLiaFail, drawPlate, drawSpear, drawSword, drawWraith } from './tara.js'
+import { drawBellTower, drawBronzeLever, drawSluiceWheel } from './gwaelod.js'
 import { drawGoldNut, drawHazel, drawSalmon, drawSteamHead, drawWell } from './segais.js'
 import { drawLeapBridge, drawPhantom, drawScathGate, drawStave } from './leaps.js'
 import { drawBellows, drawCrucible, drawGreatAnvil, drawHound, drawIronIngot, drawSwingAnvil } from './culann.js'
@@ -106,6 +107,15 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'sluicewheel':
+      drawSluiceWheel(ctx, e.c * TILE + TILE, e.r * TILE, 0, false, frame)
+      break
+    case 'bronzelever':
+      drawBronzeLever(ctx, footX, footY, 0, frame)
+      break
+    case 'belltower':
+      drawBellTower(ctx, e.c * TILE + TILE, footY, 0.15, frame)
       break
     case 'salmon':
       drawSalmon(ctx, footX, footY - 4, 0, frame)

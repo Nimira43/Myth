@@ -3,7 +3,7 @@
 import { HERO_BOX, PHYSICS, TILE, VIEW_H } from '../config.js'
 import { drawHarp, drawIngotBar, drawIronIngot, drawStave } from '../render.js'
 import { drawSprite, frameAt } from '../sprites.js'
-import { GALE, GUST, IRON_JUMP, PULL, SANDALS_JUMP, SCENE } from './constants.js'
+import { DROWNING, GALE, GUST, IRON_JUMP, PULL, SANDALS_JUMP, SCENE } from './constants.js'
 
 export const heroMethods = {
   updateHero() {
@@ -217,10 +217,12 @@ export const heroMethods = {
   drawHero(ctx) {
     const h = this.hero
     const sheet = this.sprites.sally
-    if (this.status === 'cutscene' && this.scene.t >= SCENE.gone - 30) {
-      ctx.globalAlpha = Math.max(0, 1 - (this.scene.t - (SCENE.gone - 30)) / 30)
+    // in the drowning Sally stays on the wall to watch the people go, and leaves as the storm comes
+    const gone = this.scene?.kind === 'drowning' ? DROWNING.gone : SCENE.gone
+    if (this.status === 'cutscene' && this.scene.t >= gone - 30) {
+      ctx.globalAlpha = Math.max(0, 1 - (this.scene.t - (gone - 30)) / 30)
     }
-    if (this.status === 'cutscene' && this.scene.t >= SCENE.gone) {
+    if (this.status === 'cutscene' && this.scene.t >= gone) {
       ctx.globalAlpha = 1
       return
     }

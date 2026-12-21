@@ -40,7 +40,7 @@ export function thunder(volume = 0.6) {
   src.start()
 }
 
-// lyre
+// ------------------------------------------------------------------ lyre
 // A plucked string (Karplus–Strong): a burst of noise fed round a short,
 // slowly damped delay line. Notes come from the Dorian mode on D.
 const DORIAN = [146.83, 164.81, 174.61, 196.0, 220.0, 246.94, 261.63, 293.66, 329.63, 349.23]
@@ -89,7 +89,7 @@ export function lyreLament(volume = 0.2) {
   ;[7, 5, 4, 2, 0].forEach((n, i) => setTimeout(() => pluck(DORIAN[n], volume), i * 300))
 }
 
-// the isle
+// ------------------------------------------------------------------ the isle
 function noiseBurst({ dur, type = 'lowpass', freq = 800, q = 1, volume = 0.3, attack = 0.01, shape = 3 }) {
   if (!ctx || ctx.state !== 'running') return
   const len = Math.floor(ctx.sampleRate * dur)
@@ -133,7 +133,7 @@ export function waves(seconds = 3) {
   }
 }
 
-// the forge
+// ------------------------------------------------------------------ the forge
 function tone(freqs, { dur = 2, volume = 0.2, type = 'sine' } = {}) {
   if (!ctx || ctx.state !== 'running') return
   const now = ctx.currentTime
@@ -184,7 +184,7 @@ export function whoosh() {
   noiseBurst({ dur: 0.8, type: 'lowpass', freq: 400, volume: 0.25, attack: 0.04, shape: 2 })
 }
 
-// the strait
+// ------------------------------------------------------------------ the strait
 /** Two voices, close together and impossibly sweet, in a slow descending phrase. */
 export function sirenPhrase(volume = 0.15) {
   if (!ctx || ctx.state !== 'running') return
@@ -248,7 +248,7 @@ export function gurgle() {
   noiseBurst({ dur: 2.5, type: 'bandpass', freq: 180, volume: 0.25, attack: 0.6, shape: 1 })
 }
 
-// the Tapestry Hall
+// ------------------------------------------------------------------ the Tapestry Hall
 /** A woven band thrumming as Sally springs off it; looser (lower) the more it has stretched. */
 export function twang(hits = 1) {
   if (!ctx || ctx.state !== 'running') return
@@ -285,7 +285,7 @@ export function strike() {
   pluck(110, 0.12)
 }
 
-// the garden
+// ------------------------------------------------------------------ the garden
 /** The moon dial turning: a soft bright chime (silver higher, gold lower). */
 export function chime(group = 0) {
   const base = group ? 659.25 : 880
@@ -302,7 +302,7 @@ export function rumble() {
   noiseBurst({ dur: 1.8, type: 'lowpass', freq: 90, volume: 0.4, attack: 0.3, shape: 1.3 })
 }
 
-// the Hall of Two Truths
+// ------------------------------------------------------------------ the Hall of Two Truths
 /** The great beam creaking on its pivot. */
 export function creak() {
   noiseBurst({ dur: 0.35, type: 'bandpass', freq: 420, volume: 0.06, attack: 0.05, shape: 2 })
@@ -320,7 +320,7 @@ export function inkZap() {
   noiseBurst({ dur: 0.5, type: 'bandpass', freq: 2600, volume: 0.06, attack: 0.02, shape: 1.5 })
 }
 
-// the Night Barque of Ra
+// ------------------------------------------------------------------ the Night Barque of Ra
 /** Apophis drinking the light: a long, low, sucking breath. */
 export function drinkLight() {
   noiseBurst({ dur: 2.8, type: 'bandpass', freq: 240, q: 1.2, volume: 0.3, attack: 1.4, shape: 1.1 })
@@ -345,7 +345,7 @@ export function stab() {
   setTimeout(() => noiseBurst({ dur: 0.8, type: 'highpass', freq: 3000, volume: 0.1, attack: 0.05, shape: 1.6 }), 90)
 }
 
-// the Tomb of Osiris
+// ------------------------------------------------------------------ the Tomb of Osiris
 /** Set's wind rising off the desert and blowing through. */
 export function sandGust() {
   noiseBurst({ dur: 4.2, type: 'bandpass', freq: 700, q: 0.8, volume: 0.22, attack: 1.3, shape: 1.0 })
@@ -372,7 +372,7 @@ export function lament() {
   b.forEach((f, i) => setTimeout(() => pluck(f, 0.06), i * 420 + 200))
 }
 
-// the Pyramid of Unas
+// ------------------------------------------------------------------ the Pyramid of Unas
 /** Sand beginning to pour from a slot in the ceiling: a soft, dry hiss. */
 export function sandPour() {
   noiseBurst({ dur: 1.4, type: 'highpass', freq: 3800, volume: 0.05, attack: 0.3, shape: 1.3 })
@@ -384,7 +384,7 @@ export function oilTake() {
   setTimeout(() => pluck(987.77, 0.05), 110)
 }
 
-// the Hill of Tara
+// ------------------------------------------------------------------ the Hill of Tara
 /** A plate trodden: stone grinding on stone, then a high clear note as the moonlight lies down across the ditch. */
 export function beamLight(group = 1) {
   noiseBurst({ dur: 0.3, type: 'lowpass', freq: 300, volume: 0.25, attack: 0.01, shape: 2 })
@@ -404,7 +404,7 @@ export function treasureTake(kind) {
   n.forEach((f, i) => setTimeout(() => pluck(f, 0.06), i * 110))
 }
 
-// the Great Hall of the Dagda
+// ------------------------------------------------------------------ the Great Hall of the Dagda
 /**
  * One of the Dagda's three strains on the harp: Goltraí, falling and minor (sorrow); Geantraí, quick and rising (joy);
  * Suantraí, slow and low (sleep).
@@ -455,7 +455,7 @@ export function brothBoil() {
   noiseBurst({ dur: 0.5, type: 'bandpass', freq: 500, volume: 0.07, attack: 0.03, shape: 1.8 })
 }
 
-// the Sea of Moyle
+// ------------------------------------------------------------------ the Sea of Moyle
 /** The gale coming down the strait: a long low howl with a whistle over it. */
 export function galeHowl() {
   noiseBurst({ dur: 4.6, type: 'bandpass', freq: 380, q: 1.2, volume: 0.24, attack: 1.2, shape: 1.0 })
@@ -541,7 +541,7 @@ export function swanSong(volume = 0.07) {
   }
 }
 
-// the Forge of Culann
+// ------------------------------------------------------------------ the Forge of Culann
 /** The bellows pumped: a great breath of air and the fire roaring up. */
 export function bellowsPump() {
   noiseBurst({ dur: 0.7, type: 'lowpass', freq: 500, volume: 0.22, attack: 0.05, shape: 1.6 })

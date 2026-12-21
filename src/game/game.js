@@ -31,6 +31,7 @@ import {
   NAMING,
   LEAPS,
   KNOWLEDGE,
+  DROWNING,
   RA,
   ROAR,
   SCENE,
@@ -61,6 +62,7 @@ import { moyleMethods } from './moyle.js'
 import { culannMethods } from './culann.js'
 import { leapsMethods } from './leaps.js'
 import { segaisMethods } from './segais.js'
+import { gwaelodMethods } from './gwaelod.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -200,6 +202,7 @@ export class Game {
     this.initCulann(ents, of, lvl)
     this.initLeaps(ents, of, lvl)
     this.initSegais(ents, of, lvl)
+    this.initGwaelod(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -289,7 +292,9 @@ export class Game {
                                 ? LEAPS.text + 60
                                 : this.scene.kind === 'knowledge'
                                   ? KNOWLEDGE.text + 60
-                                  : SCENE.text
+                                  : this.scene.kind === 'drowning'
+                                    ? DROWNING.text + 60
+                                    : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -358,6 +363,7 @@ export class Game {
     this.updateCulann()
     this.updateLeaps()
     this.updateSegais()
+    this.updateGwaelod()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -521,6 +527,7 @@ export class Game {
     if (this.dangerCulann(h, inner)) return
     if (this.dangerLeaps(h, inner)) return
     if (this.dangerSegais(h, inner)) return
+    if (this.dangerGwaelod(h, inner)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -599,6 +606,7 @@ for (const methods of [
   culannMethods,
   leapsMethods,
   segaisMethods,
+  gwaelodMethods,
   scenesMethods,
   drawMethods,
 ])

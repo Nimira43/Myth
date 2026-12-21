@@ -13,6 +13,9 @@ import {
   drawPoolLight,
   drawSteamHead,
   drawWell,
+  drawSluiceWheel,
+  drawBronzeLever,
+  drawGwaelodRain,
   drawLeapBridge,
   drawLeapsMist,
   drawPhantom,
@@ -254,6 +257,12 @@ export const drawMethods = {
       ctx.globalAlpha *= wraithFade
       for (const w of this.wraiths) drawWraith(ctx, w.x, w.y - (1 - wraithFade) * 20, f)
       ctx.restore()
+    }
+    // Cantre'r Gwaelod
+    if (this.flood) {
+      this.drawGwaelodBack(ctx)
+      for (const w of this.sluices) drawSluiceWheel(ctx, w.x, w.y, w.turn, w.shut, f)
+      for (const lv of this.levers) drawBronzeLever(ctx, lv.x, lv.base, lv.pulled, f)
     }
     // the Well of Segais
     if (this.segais) {
@@ -577,6 +586,10 @@ export const drawMethods = {
     if (this.gusty && this.gustK > 0.02) drawGust(ctx, this.gustDir, this.gustK, f, this.skyLine())
     if (this.gale) drawMoyleSnow(ctx, f, this.galeK, this.galeDir)
     if (this.leapsOn) drawLeapsMist(ctx, f)
+    if (this.flood) {
+      this.drawGwaelodFront(ctx)
+      drawGwaelodRain(ctx, f)
+    }
     drawWeatherFront(ctx, this.weather)
     if (shaking) ctx.restore()
     this.drawHud(ctx)
@@ -594,9 +607,18 @@ export const drawMethods = {
     if (this.status === 'lost' && this.timer > 30) banner(ctx, 'Eurydice is lost', '#a8b4c4')
     if (this.status === 'stone' && this.timer > 30) banner(ctx, 'Turned to stone', '#a8a49c')
     if (this.status === 'won') {
-      ctx.fillStyle = 'rgba(0,0,0,0.45)'
-      ctx.fillRect(0, 0, VIEW_W, VIEW_H)
-      banner(ctx, 'The tale is remembered', this.zone.accent, 'ENTER TO PLAY AGAIN  ·  ESC FOR THE EDITOR')
+      // after an ending the last words stay readable: the banner sits low and nothing is darkened
+      if (!this.scene) {
+        ctx.fillStyle = 'rgba(0,0,0,0.45)'
+        ctx.fillRect(0, 0, VIEW_W, VIEW_H)
+      }
+      banner(
+        ctx,
+        'The tale is remembered',
+        this.zone.accent,
+        'ENTER TO PLAY AGAIN  ·  ESC FOR THE EDITOR',
+        this.scene ? VIEW_H - 60 : undefined,
+      )
     }
   },
 
@@ -719,6 +741,11 @@ export const drawMethods = {
     if (this.segais && this.goldNuts.length) {
       counters.push(`NUTS ${this.goldNuts.filter((n) => n.got).length}/${this.goldNuts.length}`)
       if (this.salmon?.since !== null && this.salmon && this.status === 'playing') counters.push('THE SALMON LEAPS')
+    }
+    if (this.flood && this.sluices.length) {
+      counters.push(`SLUICES ${this.sluices.filter((w) => w.shut).length}/${this.sluices.length}`)
+      const lev = this.levers.filter((l) => !l.used).length
+      if (lev) counters.push(`LEVERS ${lev}`)
     }
     if (this.leapsOn && this.staves.length)
       counters.push(`STAVES ${this.stavesIn}/${this.staves.length}${this.staveCarry ? ' +1' : ''}`)
