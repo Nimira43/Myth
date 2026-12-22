@@ -39,6 +39,10 @@ export const SETTINGS = [
     name: 'The Well of Segais: a cave under the hill, a dark pool, the hazels of wisdom',
   },
   {
+    id: 'goddeu',
+    name: 'The Battle of the Trees: the old wood of Gwydion at dusk',
+  },
+  {
     id: 'gwaelod',
     name: 'Cantre\u2019r Gwaelod: Gwyddno\u2019s sea-wall on a storm night, the drowned lowland behind it',
   },
@@ -79,6 +83,7 @@ export const CUTSCENES = [
   { id: 'lament', name: 'The lament of Isis and Nephthys; Osiris wakes as king of the dead' },
   { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
   { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
+  { id: 'goddeu', name: 'The trees march for Gwydion' },
   { id: 'drowning', name: 'The bells of Cantre\u2019r Gwaelod' },
   { id: 'knowledge', name: 'Finnegas, the boy Fionn, and the burnt thumb' },
   { id: 'leap', name: 'C\u00fa Chulainn\u2019s salmon leap, and Sc\u00e1thach at her gate' },
@@ -217,6 +222,61 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 1],
     hint: 'Breathes scalding steam straight down on a fixed beat (click to shift the beat)',
+  },
+  {
+    type: 'greatalder',
+    group: 'Set pieces',
+    name: 'Great Alder',
+    unique: true,
+    size: [3, 6],
+    hint: 'First in the line of battle. Bring it every sprig of alder to end the level (with \u201cThe trees march for Gwydion\u201d)',
+  },
+  {
+    type: 'aldersprig',
+    group: 'Collectables',
+    name: 'Sprig of alder',
+    unique: false,
+    size: [1, 1],
+    hint: 'Collect them all for the Great Alder',
+  },
+  {
+    type: 'treemark',
+    group: 'Set pieces',
+    name: 'Gwydion\u2019s mark',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 3,
+    hint: 'A spiral cut in the bark. Sally touches it and it glows for five seconds, and every living branch of its colour (green, gold, silver) reaches out. Click again to change colour',
+  },
+  {
+    type: 'livingbranch',
+    group: 'Set pieces',
+    name: 'Living branch',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 15,
+    hint: 'Place it beside a trunk: it grows out away from the trunk, 2 to 6 tiles, while a mark of its colour is lit, then draws back. Click again to cycle colour (green, gold, silver) and length',
+  },
+  {
+    type: 'annwnhound',
+    group: 'Hazards',
+    name: 'Hound of Annwn',
+    unique: false,
+    size: [2, 1],
+    toggle: 'dir',
+    hint: 'White with red ears. Runs along its bough, turns at walls and drops, and leaps gaps up to four tiles wide. Click again to start it the other way',
+  },
+  {
+    type: 'thorncreeper',
+    group: 'Hazards',
+    name: 'Thorn-creeper',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 5,
+    hint: 'A knot of Arawn\u2019s briars rolling back and forth, 2 to 6 tiles either side of where it starts, turning sooner at walls and edges. Click again to change how far it rolls',
   },
   {
     type: 'sluicewheel',
@@ -1008,7 +1068,8 @@ export function validateLevel(level) {
     !count('greatanvil') &&
     !count('scathgate') &&
     !count('salmon') &&
-    !count('sluicewheel')
+    !count('sluicewheel') &&
+    !count('greatalder')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -1078,6 +1139,7 @@ export function validateLevel(level) {
       'goldnut',
       'salmon',
       'sluicewheel',
+      'aldersprig',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

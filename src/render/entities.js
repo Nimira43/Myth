@@ -7,6 +7,14 @@ import { drawExit } from './exits.js'
 import { drawBier, drawObelisk, drawReliquary, drawSetBeast } from './osiris.js'
 import { drawCobra, drawOilJar, drawSandStair, drawSarcophagus } from './unas.js'
 import { drawLiaFail, drawPlate, drawSpear, drawSword, drawWraith } from './tara.js'
+import {
+  drawAlderSprig,
+  drawAnnwnHound,
+  drawGreatAlder,
+  drawLivingBranch,
+  drawMark,
+  drawThornCreeper,
+} from './goddeu.js'
 import { drawBellTower, drawBronzeLever, drawSluiceWheel } from './gwaelod.js'
 import { drawGoldNut, drawHazel, drawSalmon, drawSteamHead, drawWell } from './segais.js'
 import { drawLeapBridge, drawPhantom, drawScathGate, drawStave } from './leaps.js'
@@ -107,6 +115,28 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'greatalder':
+      drawGreatAlder(ctx, e.c * TILE + 24, footY, frame)
+      break
+    case 'aldersprig':
+      drawAlderSprig(ctx, e.c * TILE + 8, e.r * TILE + 8, frame)
+      break
+    case 'treemark':
+      drawMark(ctx, e.c * TILE + 8, e.r * TILE + 8, (e.variant ?? 0) % 3, 0.6, frame)
+      break
+    case 'livingbranch': {
+      const full = (2 + Math.floor((e.variant ?? 0) / 3)) * TILE
+      ctx.globalAlpha = 0.6
+      drawLivingBranch(ctx, e.c * TILE, e.r * TILE, 1, full, full, (e.variant ?? 0) % 3, frame, 1)
+      ctx.globalAlpha = 1
+      break
+    }
+    case 'annwnhound':
+      drawAnnwnHound(ctx, e.c * TILE + 16, footY, e.dir === -1 ? -1 : 1, frame, false)
+      break
+    case 'thorncreeper':
+      drawThornCreeper(ctx, e.c * TILE + 8, footY - 7, 7, frame / 20, frame)
       break
     case 'sluicewheel':
       drawSluiceWheel(ctx, e.c * TILE + TILE, e.r * TILE, 0, false, frame)

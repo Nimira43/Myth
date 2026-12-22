@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-21 December 2026
+22 December 2026
 
 ## Premise
 
@@ -151,7 +151,7 @@ A few beats worth adding:
 
 ## All levels at a glance
 
-Every level in play order, with where each stands as of 21 December 2026. The Greek, Egyptian and Irish zones are complete, with all ten of its levels built and playable, and the Welsh zone has begun with Cantre'r Gwaelod. The other 21 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
+Every level in play order, with where each stands as of 22 December 2026. The Greek zone is complete, with all ten of its levels built and playable, and the Egyptian zone has begun with the Hall of Two Truths. The other 20 are planned. The game also keeps a test level, The Field of Ares, at the end of the Greek list in the editor; it isn't part of the story.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -176,7 +176,7 @@ Every level in play order, with where each stands as of 21 December 2026. The Gr
 | 19 | Irish | The Bridge of the Leaps | Cú Chulainn and Scáthach | Built |
 | 20 | Irish | The Well of Segais | The Salmon of Knowledge | Built |
 | 21 | Welsh | Cantre'r Gwaelod | The drowned kingdom | Built |
-| 22 | Welsh | The Battle of the Trees | Cad Goddeu | Planned |
+| 22 | Welsh | The Battle of the Trees | Cad Goddeu | Built |
 | 23 | Welsh | The Trial of Annwn | The Spoils of Annwn | Planned |
 | 24 | Anglo-Saxon | The Haunted Mere | Beowulf and Grendel's mother | Planned |
 | 25 | Anglo-Saxon | The Dragon's Barrow | Beowulf's last fight | Planned |
@@ -451,6 +451,10 @@ The draft outline for the zone (it calls it the Celtic Zone), kept here so the l
 - **Corrected:** In the tale Finnegas catches the salmon, so Sally catches it in mid-leap and the ending hands it to him. Three golden hazelnuts start it leaping. The ending tells the tale straight: the boy Fionn cooks it, burns his thumb on a blister, and gains its wisdom. The last words close the zone: when Diarmuid lay dying, Fionn twice let the healing water run through his fingers.
 
 ### Welsh
+
+**2. The Battle of the Trees (Cad Goddeu)**
+
+- **Corrected:** Sprigs of alder, not mistletoe: mistletoe belongs to Pliny’s druids, not to the Welsh tale. In the poem the alders are first in the line of battle, and in the later note on it Arawn’s side cannot be beaten while Bran’s name is hidden, until Gwydion knows him by the sprigs of alder in his hand. Three sprigs wake the great Alder, which leads the trees to war. The marks on the bark are triple spirals, not runes (runes are Norse). The hounds of Annwn are white with red ears, as in Pwyll. The ending names the battle as the Triads do: one of the Three Futile Battles of Britain, fought over a bitch, a roebuck and a lapwing.
 
 **3. The Trial of Annwn (The Spoils of the Otherworld)**
 

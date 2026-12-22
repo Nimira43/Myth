@@ -32,6 +32,7 @@ import {
   LEAPS,
   KNOWLEDGE,
   DROWNING,
+  GODDEU,
   RA,
   ROAR,
   SCENE,
@@ -63,6 +64,7 @@ import { culannMethods } from './culann.js'
 import { leapsMethods } from './leaps.js'
 import { segaisMethods } from './segais.js'
 import { gwaelodMethods } from './gwaelod.js'
+import { goddeuMethods } from './goddeu.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -203,6 +205,7 @@ export class Game {
     this.initLeaps(ents, of, lvl)
     this.initSegais(ents, of, lvl)
     this.initGwaelod(ents, of, lvl)
+    this.initGoddeu(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -294,7 +297,9 @@ export class Game {
                                   ? KNOWLEDGE.text + 60
                                   : this.scene.kind === 'drowning'
                                     ? DROWNING.text + 60
-                                    : SCENE.text
+                                    : this.scene.kind === 'goddeu'
+                                      ? GODDEU.text + 60
+                                      : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -364,6 +369,7 @@ export class Game {
     this.updateLeaps()
     this.updateSegais()
     this.updateGwaelod()
+    this.updateGoddeu()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -449,6 +455,7 @@ export class Game {
     if (this.pickupsCulann(h, box)) return
     if (this.pickupsLeaps(h, box)) return
     if (this.pickupsSegais(h, box)) return
+    if (this.pickupsGoddeu(h, box)) return
     if (this.pickupsTemple(h, box)) return
     if (this.pickupsGarden(h, box)) return
     if (this.pickupsHall(h, box)) return
@@ -528,6 +535,7 @@ export class Game {
     if (this.dangerLeaps(h, inner)) return
     if (this.dangerSegais(h, inner)) return
     if (this.dangerGwaelod(h, inner)) return
+    if (this.dangerGoddeu(h)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -607,6 +615,7 @@ for (const methods of [
   leapsMethods,
   segaisMethods,
   gwaelodMethods,
+  goddeuMethods,
   scenesMethods,
   drawMethods,
 ])

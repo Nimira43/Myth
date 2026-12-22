@@ -137,6 +137,9 @@ export const TILES = [
   { code: '%', name: 'Abyss Mist', category: 'Ground', behaviour: 'hazard', draw: drawAbyssMist, animated: true },
   { code: '@', name: 'Cave Rock', category: 'Structure', behaviour: 'solid', draw: drawCaveRock },
   { code: '$', name: 'Brambles', category: 'Ground', behaviour: 'hazard', draw: drawBrambles, animated: true },
+  { code: '!', name: 'Oak Bark', category: 'Structure', behaviour: 'solid', draw: drawOakBark },
+  { code: '?', name: 'Oak Bough', category: 'Ground', behaviour: 'platform', draw: drawLeafyBough },
+  { code: '*', name: 'Forest Floor', category: 'Ground', behaviour: 'solid', draw: drawForestFloor },
   { code: '^', name: 'Sea-wall Stone', category: 'Structure', behaviour: 'solid', draw: drawSeaWall },
   { code: '+', name: 'Crumbling Masonry', category: 'Ground', behaviour: 'crumble', draw: drawCrumbling },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
@@ -165,7 +168,7 @@ export const TILE_HINTS = {
 // Ground-type tiles that visually "join" with each other when stacked
 const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r', 'D'])
 
-// ------------------------------------------------------------- tile cache
+// tile cache
 // Tiles are drawn once into small offscreen canvases and reused. A tile's
 // look can depend on its neighbours (e.g. grass only has a green top when
 // nothing is above it), so the cache key includes that variant.
@@ -280,7 +283,7 @@ function variantKey(code, n) {
   }
 }
 
-// ------------------------------------------------------------- artwork
+// artwork
 const px = (g, x, y, w, h, col) => {
   g.fillStyle = col
   g.fillRect(x, y, w, h)
@@ -859,6 +862,53 @@ function drawBrambles(g, n, rand, anim) {
   }
 }
 
+function drawOakBark(g, n, rand) {
+  // the trunk of one of the old trees: deep-furrowed bark, lichen, the grain running up
+  px(g, 0, 0, TILE, TILE, '#3a2e22')
+  for (let x = 1; x < TILE; x += 3 + ((rand() * 2) | 0)) px(g, x, 0, 1, TILE, '#241c14')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#4a3a2a', '#2e241a', '#52422e'], 20)
+  if (rand() < 0.3) px(g, (rand() * 12) | 0, (rand() * 12) | 0, 3, 2, '#5a6a48') // lichen
+  if (n.left !== '!') px(g, 0, 0, 2, TILE, '#1a140e')
+  if (n.right !== '!') px(g, TILE - 2, 0, 2, TILE, '#4e3e2c')
+  if (n.up !== '!') {
+    // the broken crown of the trunk
+    px(g, 0, 0, TILE, 2, '#6a5638')
+    px(g, 3, 0, 2, 3, '#7a6444')
+  }
+}
+
+function drawBough(g, n, rand) {
+  // a thick bough, its upper side trodden smooth, with leaves hanging from it
+  px(g, 0, 1, TILE, 6, '#5a4630')
+  px(g, 0, 1, TILE, 1, '#8a7250')
+  px(g, 0, 2, TILE, 1, '#6e5a3c')
+  px(g, 0, 6, TILE, 1, '#2a2016')
+  for (let x = 0; x < TILE; x += 5) px(g, x + ((rand() * 3) | 0), 3, 2, 1, '#3a2c1e')
+  const leaf = ['#2e4a26', '#3a5a2e', '#24401e', '#4a6a34']
+  for (let i = 0; i < 9; i++) {
+    const x = (rand() * 15) | 0,
+      y = 6 + ((rand() * 6) | 0)
+    px(g, x, y, 2, 2, leaf[(rand() * leaf.length) | 0])
+  }
+  for (let i = 0; i < 4; i++) px(g, (rand() * 15) | 0, 0, 2, 1, leaf[(rand() * leaf.length) | 0])
+}
+
+function drawForestFloor(g, n, rand) {
+  // the forest floor: dark loam, roots, moss and fallen leaves
+  px(g, 0, 0, TILE, TILE, '#22180e')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#2e2214', '#1a120a', '#36281a'], 26)
+  if (rand() < 0.5) {
+    const y = 5 + ((rand() * 8) | 0)
+    px(g, 0, y, TILE, 2, '#4a3624')
+    px(g, 0, y, TILE, 1, '#5a4430')
+  }
+  if (n.up !== '*') {
+    px(g, 0, 0, TILE, 3, '#2a4020')
+    px(g, 0, 0, TILE, 1, '#3e5a2c')
+    speckle(g, rand, 0, 0, TILE, 4, ['#6a4a20', '#8a5a24', '#4a5a28'], 6)
+  }
+}
+
 function drawSeaWall(g, n, rand) {
   // the dressed stone of Gwyddno's sea-wall, weed and barnacles low down, wet everywhere
   px(g, 0, 0, TILE, TILE, '#5a5a52')
@@ -954,7 +1004,7 @@ function drawBark(g, n, rand) {
   }
 }
 
-function drawBough(g, n, rand) {
+function drawLeafyBough(g, n, rand) {
   // a thick branch with dark leaves along it
   px(g, 0, 1, TILE, 5, '#3a2818')
   px(g, 0, 1, TILE, 1, '#5a4228')

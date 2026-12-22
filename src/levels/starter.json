@@ -2231,10 +2231,136 @@
             "r": 5
           }
         ]
+      },
+      {
+        "name": "The Battle of the Trees",
+        "setting": "goddeu",
+        "cutscene": "goddeu",
+        "rev": 1,
+        "intro": "Cad Goddeu, the Battle of the Trees. Gwydion the enchanter would raise the old wood to fight against Arawn, king of Annwn, and the alders must lead the line. Gather the three sprigs of alder and lay them at the great Alder’s roots at the top of the wood. Touch Gwydion’s marks in the bark and the living branches reach out, but only for a while. Beware Arawn’s thorns on the forest floor, and his white, red-eared hounds.",
+        "tiles": [
+          "................................",
+          "................................",
+          "......................!!........",
+          ".........?????????????!!........",
+          ".......!!.............!!........",
+          ".......!!.............!!........",
+          "?????..!!.............!!?????...",
+          ".......!!.............!!........",
+          ".......!!.............!!........",
+          "??????.!!......???????!!???..???",
+          ".......!!.............!!........",
+          ".......!!.............!!........",
+          "???....!!???????......!!...?????",
+          ".......!!.............!!........",
+          ".......!!.............!!........",
+          ".??????!!.............!!.???????",
+          "................................",
+          "................................",
+          "********************************",
+          "********************************"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 1,
+            "r": 17
+          },
+          {
+            "type": "thorncreeper",
+            "c": 15,
+            "r": 17,
+            "variant": 2
+          },
+          {
+            "type": "thorncreeper",
+            "c": 27,
+            "r": 17,
+            "variant": 1
+          },
+          {
+            "type": "annwnhound",
+            "c": 2,
+            "r": 8
+          },
+          {
+            "type": "annwnhound",
+            "c": 24,
+            "r": 8,
+            "dir": 1
+          },
+          {
+            "type": "annwnhound",
+            "c": 19,
+            "r": 8
+          },
+          {
+            "type": "annwnhound",
+            "c": 17,
+            "r": 2,
+            "dir": -1
+          },
+          {
+            "type": "aldersprig",
+            "c": 1,
+            "r": 5
+          },
+          {
+            "type": "aldersprig",
+            "c": 30,
+            "r": 8
+          },
+          {
+            "type": "aldersprig",
+            "c": 29,
+            "r": 2
+          },
+          {
+            "type": "treemark",
+            "c": 13,
+            "r": 17,
+            "variant": 0
+          },
+          {
+            "type": "livingbranch",
+            "c": 9,
+            "r": 15,
+            "variant": 6
+          },
+          {
+            "type": "treemark",
+            "c": 14,
+            "r": 11,
+            "variant": 1
+          },
+          {
+            "type": "livingbranch",
+            "c": 21,
+            "r": 6,
+            "variant": 10
+          },
+          {
+            "type": "treemark",
+            "c": 20,
+            "r": 2,
+            "variant": 2
+          },
+          {
+            "type": "livingbranch",
+            "c": 24,
+            "r": 3,
+            "variant": 14
+          },
+          {
+            "type": "greatalder",
+            "c": 13,
+            "r": 2
+          }
+        ]
       }
     ]
   },
-  "starterVersion": 23,
+  "starterVersion": 24,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

@@ -366,3 +366,24 @@ export const DROWNING = {
   text: 1340,
   read: 600, // frames to read the last words before the banner
 }
+
+// The Battle of the Trees: Gwydion's marks on the bark, the living branches they wake, Arawn's hounds and the thorns
+export const MARK = { lit: 300, warn: 90 } // frames a mark stays lit once Sally touches it; it flickers at the end
+export const BRANCH = { grow: 28 } // frames for a living branch to reach out or draw back
+export const ANNWN = { speed: 1.25, leap: 26, w: 20, h: 12, pause: 50 } // the white, red-eared hounds of Annwn; they stop to bay at each turn
+export const THORN = { speed: 0.55, r: 7 } // Arawn's thorn-creepers, rolling along the forest floor
+export const GODDEU = {
+  lay: 40, // Sally lays the three sprigs at the Alder's foot
+  wake: 100, // the Alder wakes
+  gwydion: 200, // Gwydion comes with his staff
+  gone: 300, // Sally is gone from the summit
+  march: 360, // the trees march
+  alder: 380,
+  birch: 620,
+  oak: 840,
+  name: 1000, // Gwydion names Bran by the sprigs of alder in his hand
+  done: 1440,
+  end: 1500,
+  text: 1520,
+  read: 600,
+}

@@ -14,6 +14,12 @@ import {
   drawSteamHead,
   drawWell,
   drawSluiceWheel,
+  drawMark,
+  drawLivingBranch,
+  drawAnnwnHound,
+  drawThornCreeper,
+  drawAlderSprig,
+  drawGoddeuMotes,
   drawBronzeLever,
   drawGwaelodRain,
   drawLeapBridge,
@@ -150,6 +156,9 @@ import {
   ODY,
   RA,
   WGH,
+  MARK,
+  THORN,
+  GODDEU,
 } from './constants.js'
 import { wrap, banner } from './ui.js'
 
@@ -257,6 +266,25 @@ export const drawMethods = {
       ctx.globalAlpha *= wraithFade
       for (const w of this.wraiths) drawWraith(ctx, w.x, w.y - (1 - wraithFade) * 20, f)
       ctx.restore()
+    }
+    // the Battle of the Trees
+    if (this.goddeu) {
+      this.drawGoddeuBack(ctx)
+      for (const m of this.marks) {
+        const k = m.lit <= 0 ? 0 : m.lit < MARK.warn && Math.floor(f / 6) % 2 ? 0.3 : 1
+        drawMark(ctx, m.x, m.y, m.colour, k, f)
+      }
+      for (const b of this.branches) {
+        const lit = this.marks.some((m) => m.colour === b.colour && m.lit > 0) ? 1 : 0
+        drawLivingBranch(ctx, b.x0, b.y, b.dir, b.len, b.full, b.colour, f, lit)
+      }
+      for (const s of this.sprigs) if (!s.got) drawAlderSprig(ctx, s.x, s.y, f)
+      // as the trees rise, Arawn's creatures fade from the wood
+      const st = this.scene?.kind === 'goddeu' ? this.scene.t - GODDEU.wake : -1
+      ctx.globalAlpha = st < 0 ? 1 : Math.max(0, 1 - st / 60)
+      for (const t of this.thorns) drawThornCreeper(ctx, t.x, (t.row + 1) * TILE - THORN.r, THORN.r, t.angle, f)
+      for (const d of this.annwn) drawAnnwnHound(ctx, d.x, d.y, d.dir, f, !!d.leap, d.wait > 0)
+      ctx.globalAlpha = 1
     }
     // Cantre'r Gwaelod
     if (this.flood) {
@@ -586,6 +614,7 @@ export const drawMethods = {
     if (this.gusty && this.gustK > 0.02) drawGust(ctx, this.gustDir, this.gustK, f, this.skyLine())
     if (this.gale) drawMoyleSnow(ctx, f, this.galeK, this.galeDir)
     if (this.leapsOn) drawLeapsMist(ctx, f)
+    if (this.goddeu) drawGoddeuMotes(ctx, f)
     if (this.flood) {
       this.drawGwaelodFront(ctx)
       drawGwaelodRain(ctx, f)
@@ -742,6 +771,8 @@ export const drawMethods = {
       counters.push(`NUTS ${this.goldNuts.filter((n) => n.got).length}/${this.goldNuts.length}`)
       if (this.salmon?.since !== null && this.salmon && this.status === 'playing') counters.push('THE SALMON LEAPS')
     }
+    if (this.goddeu && this.sprigs.length)
+      counters.push(`ALDER ${this.sprigs.filter((s) => s.got).length}/${this.sprigs.length}`)
     if (this.flood && this.sluices.length) {
       counters.push(`SLUICES ${this.sluices.filter((w) => w.shut).length}/${this.sluices.length}`)
       const lev = this.levers.filter((l) => !l.used).length

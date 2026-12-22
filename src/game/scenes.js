@@ -29,6 +29,10 @@ export const scenesMethods = {
       this.updateLeapScene(sc)
       return
     }
+    if (sc.kind === 'goddeu') {
+      this.updateGoddeuScene(sc)
+      return
+    }
     if (sc.kind === 'drowning') {
       this.updateDrowningScene(sc)
       return
@@ -136,6 +140,10 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'leap') {
       this.drawLeapScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'goddeu') {
+      this.drawGoddeuScene(ctx)
       return
     }
     if (this.scene.kind === 'drowning') {
