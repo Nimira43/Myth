@@ -20,6 +20,7 @@ import { drawGoldNut, drawHazel, drawSalmon, drawSteamHead, drawWell } from './s
 import { drawLeapBridge, drawPhantom, drawScathGate, drawStave } from './leaps.js'
 import { drawBellows, drawCrucible, drawGreatAnvil, drawHound, drawIronIngot, drawSwingAnvil } from './culann.js'
 import { drawFeather, drawFloe, drawIcicle, drawSeal, drawSwan } from './moyle.js'
+import { drawAnnwnCauldron, drawBlueBrazier, drawGweir, drawNineMaidens, drawPrydwen, drawWarden } from './annwn.js'
 import { drawCauldron, drawHarpOnWall, drawLightFall, drawSentinel, drawStrainStone } from './dagda.js'
 import { GEYSER, drawForge, drawGear, drawGeyser, drawGong, drawIngot, drawLift } from './forge.js'
 import {
@@ -115,6 +116,22 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'annwncauldron':
+      drawNineMaidens(ctx, e.c * TILE + 16, footY, frame)
+      drawAnnwnCauldron(ctx, e.c * TILE + 16, footY, frame)
+      break
+    case 'prydwen':
+      drawPrydwen(ctx, e.c * TILE + 32, footY, frame)
+      break
+    case 'bluebrazier':
+      drawBlueBrazier(ctx, e.c * TILE + 8, footY, (e.variant ?? 0) % 2 === 1, frame)
+      break
+    case 'glasswarden':
+      drawWarden(ctx, e.c * TILE + 8, footY, e.dir === -1 ? -1 : 1, 0, frame)
+      break
+    case 'gweir':
+      drawGweir(ctx, e.c * TILE + 8, footY, frame)
       break
     case 'greatalder':
       drawGreatAlder(ctx, e.c * TILE + 24, footY, frame)

@@ -33,6 +33,7 @@ import {
   KNOWLEDGE,
   DROWNING,
   GODDEU,
+  SPOILS,
   RA,
   ROAR,
   SCENE,
@@ -65,6 +66,7 @@ import { leapsMethods } from './leaps.js'
 import { segaisMethods } from './segais.js'
 import { gwaelodMethods } from './gwaelod.js'
 import { goddeuMethods } from './goddeu.js'
+import { annwnMethods } from './annwn.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -97,6 +99,7 @@ export class Game {
         'culann',
         'leaps',
         'segais',
+        'annwn',
       ].includes(this.setting)
         ? this.setting
         : 'storm',
@@ -206,6 +209,7 @@ export class Game {
     this.initSegais(ents, of, lvl)
     this.initGwaelod(ents, of, lvl)
     this.initGoddeu(ents, of, lvl)
+    this.initAnnwn(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -299,7 +303,9 @@ export class Game {
                                     ? DROWNING.text + 60
                                     : this.scene.kind === 'goddeu'
                                       ? GODDEU.text + 60
-                                      : SCENE.text
+                                      : this.scene.kind === 'spoils'
+                                        ? SPOILS.text + 60
+                                        : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -370,6 +376,7 @@ export class Game {
     this.updateSegais()
     this.updateGwaelod()
     this.updateGoddeu()
+    this.updateAnnwn()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -536,6 +543,7 @@ export class Game {
     if (this.dangerSegais(h, inner)) return
     if (this.dangerGwaelod(h, inner)) return
     if (this.dangerGoddeu(h)) return
+    if (this.dangerAnnwn(h)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -616,6 +624,7 @@ for (const methods of [
   segaisMethods,
   gwaelodMethods,
   goddeuMethods,
+  annwnMethods,
   scenesMethods,
   drawMethods,
 ])

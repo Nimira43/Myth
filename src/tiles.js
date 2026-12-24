@@ -137,6 +137,9 @@ export const TILES = [
   { code: '%', name: 'Abyss Mist', category: 'Ground', behaviour: 'hazard', draw: drawAbyssMist, animated: true },
   { code: '@', name: 'Cave Rock', category: 'Structure', behaviour: 'solid', draw: drawCaveRock },
   { code: '$', name: 'Brambles', category: 'Ground', behaviour: 'hazard', draw: drawBrambles, animated: true },
+  { code: ':', name: 'Caer Stone', category: 'Structure', behaviour: 'solid', draw: drawCaerStone },
+  { code: ';', name: 'Glass Wall', category: 'Structure', behaviour: 'solid', draw: drawGlassWall },
+  { code: '-', name: 'Spirit Bridge', category: 'Ground', behaviour: 'platform', draw: drawSpiritBridge },
   { code: '!', name: 'Oak Bark', category: 'Structure', behaviour: 'solid', draw: drawOakBark },
   { code: '?', name: 'Oak Bough', category: 'Ground', behaviour: 'platform', draw: drawLeafyBough },
   { code: '*', name: 'Forest Floor', category: 'Ground', behaviour: 'solid', draw: drawForestFloor },
@@ -860,6 +863,38 @@ function drawBrambles(g, n, rand, anim) {
     px(g, 0, 0, TILE, 2, '#1c3a3a')
     px(g, (anim * 3) % 16, 0, 5, 1, '#3a6a6a')
   }
+}
+
+function drawCaerStone(g, n, rand) {
+  // the stone of Caer Siddi: blue-black, cold, finely jointed
+  px(g, 0, 0, TILE, TILE, '#1c2230')
+  const off = rand() < 0.5 ? 0 : 8
+  for (let y = 0; y < TILE; y += 8) {
+    px(g, 0, y + 7, TILE, 1, '#10141e')
+    px(g, (y / 8) % 2 ? off : 8 - off, y, 1, 7, '#10141e')
+  }
+  speckle(g, rand, 0, 0, TILE, TILE, ['#232a3a', '#181d2a', '#2a3244'], 16)
+  if (n.up !== ':') {
+    px(g, 0, 0, TILE, 2, '#3a4660')
+    px(g, 0, 0, TILE, 1, '#5a6a8a')
+  }
+}
+
+function drawGlassWall(g, n, rand) {
+  // a wall of the Fortress of Glass: pale, cold, with lights moving in it
+  px(g, 0, 0, TILE, TILE, '#5a7a90')
+  px(g, 1, 0, TILE - 2, TILE, '#7a9ab0')
+  px(g, 3, 0, 2, TILE, '#c8e0f0')
+  px(g, 10, 0, 1, TILE, '#a8c8dc')
+  if (rand() < 0.4) px(g, (rand() * 12) | 0, (rand() * 12) | 0, 2, 2, '#e8f4ff')
+  if (n.up !== ';') px(g, 0, 0, TILE, 1, '#e8f4ff')
+}
+
+function drawSpiritBridge(g) {
+  // only the editor sees it like this; in play it shows only near a light
+  px(g, 0, 2, TILE, 4, 'rgba(120,170,230,0.55)')
+  px(g, 0, 2, TILE, 1, 'rgba(200,230,255,0.9)')
+  for (let x = 1; x < TILE; x += 4) px(g, x, 6, 2, 2, 'rgba(120,170,230,0.35)')
 }
 
 function drawOakBark(g, n, rand) {

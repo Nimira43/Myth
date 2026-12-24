@@ -387,3 +387,18 @@ export const GODDEU = {
   text: 1520,
   read: 600,
 }
+
+// The Spoils of Annwn: torches, the braziers of Caer Siddi, the spirit bridges they show, the sentinels and the cauldron
+export const TORCH = { life: 420, warn: 120, reach: 72 } // frames a torch burns; how near a spirit bridge must be to show
+export const BRAZIER = { reach: 56 } // a lit brazier holds the spirit bridges near it for good
+export const WARDEN = { period: 210, warn: 50, fire: 46, eye: 22 } // the glass fort's sentinels and their beams
+export const ANNWN_CAULDRON = { jump: 0.9, reach: 68 } // it is heavy; its blue fire shows the bridges close by
+export const SPOILS = {
+  board: 40, // Sally carries the cauldron aboard Prydwen
+  sail: 160, // Prydwen sails out over the dark water
+  seven: 420, // seven figures on the deck
+  done: 760,
+  end: 820,
+  text: 840,
+  read: 640,
+}

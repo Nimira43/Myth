@@ -39,6 +39,10 @@ export const SETTINGS = [
     name: 'The Well of Segais: a cave under the hill, a dark pool, the hazels of wisdom',
   },
   {
+    id: 'annwn',
+    name: 'The Spoils of Annwn: Caer Siddi in the dark Otherworld, over the abyss',
+  },
+  {
     id: 'goddeu',
     name: 'The Battle of the Trees: the old wood of Gwydion at dusk',
   },
@@ -83,6 +87,7 @@ export const CUTSCENES = [
   { id: 'lament', name: 'The lament of Isis and Nephthys; Osiris wakes as king of the dead' },
   { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
   { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
+  { id: 'spoils', name: 'Prydwen sails from Annwn' },
   { id: 'goddeu', name: 'The trees march for Gwydion' },
   { id: 'drowning', name: 'The bells of Cantre\u2019r Gwaelod' },
   { id: 'knowledge', name: 'Finnegas, the boy Fionn, and the burnt thumb' },
@@ -222,6 +227,49 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 1],
     hint: 'Breathes scalding steam straight down on a fixed beat (click to shift the beat)',
+  },
+  {
+    type: 'annwncauldron',
+    group: 'Set pieces',
+    name: 'Cauldron of Annwn',
+    unique: true,
+    size: [2, 1],
+    hint: 'The cauldron of the Chief of Annwn, with the nine maidens round it. When Sally lifts it every brazier and her torch go out; its own fire shows the bridges close to her. Carry it to Prydwen to end the level (with \u201cPrydwen sails from Annwn\u201d)',
+  },
+  {
+    type: 'prydwen',
+    group: 'Set pieces',
+    name: 'Prydwen',
+    unique: true,
+    size: [4, 3],
+    hint: 'Arthur\u2019s ship, moored. Bring the cauldron aboard to end the level',
+  },
+  {
+    type: 'bluebrazier',
+    group: 'Set pieces',
+    name: 'Blue brazier',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 2,
+    hint: 'A lit brazier lights Sally\u2019s torch (seven seconds) and holds the spirit bridges near it. Touch an unlit one with a burning torch to light it. Click again to start it lit or unlit',
+  },
+  {
+    type: 'glasswarden',
+    group: 'Hazards',
+    name: 'Glass-fort sentinel',
+    unique: false,
+    size: [1, 2],
+    toggle: 'dir',
+    hint: 'An armoured statue of the glass fort. Its eyes gather light, then it fires a slow beam across until stone or glass stops it. Click again to face it the other way; its timing is set by its place in the level',
+  },
+  {
+    type: 'gweir',
+    group: 'Set pieces',
+    name: 'Gweir',
+    unique: true,
+    size: [1, 1],
+    hint: 'The prisoner in his heavy chain in Caer Siddi, singing (scenery)',
   },
   {
     type: 'greatalder',
@@ -1069,7 +1117,8 @@ export function validateLevel(level) {
     !count('scathgate') &&
     !count('salmon') &&
     !count('sluicewheel') &&
-    !count('greatalder')
+    !count('greatalder') &&
+    !count('annwncauldron')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -1140,6 +1189,7 @@ export function validateLevel(level) {
       'salmon',
       'sluicewheel',
       'aldersprig',
+      'annwncauldron',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

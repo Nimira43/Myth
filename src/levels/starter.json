@@ -2357,10 +2357,119 @@
             "r": 2
           }
         ]
+      },
+      {
+        "name": "The Trial of Annwn",
+        "setting": "annwn",
+        "cutscene": "spoils",
+        "rev": 1,
+        "intro": "Preiddeu Annwfn: Arthur sailed in Prydwen into the Otherworld for the cauldron of the Chief of Annwn, its dark-blue rim set with pearls, kindled by the breath of nine maidens. In Caer Siddi the bridges show only near a light: light a torch at the blue brazier, and light the dark braziers with it to hold the bridges near them. Beware the sentinels of the glass fort. Bring the cauldron back to Prydwen.",
+        "tiles": [
+          "................................",
+          "::::::..........................",
+          ".....;..........................",
+          ".....;..........................",
+          ".....;..........................",
+          ".....;..........................",
+          "::::::.-----::::::----..........",
+          "..............::................",
+          "..............::................",
+          "..............::......------::::",
+          "-------.....................::::",
+          "............................::::",
+          ".............------:::------::::",
+          "::::...............:::......::::",
+          "::::...............:::......::::",
+          "::::------:::......:::......::::",
+          "::::......:::......:::......::::",
+          "::::......:::......:::......::::",
+          "::::......:::......:::......::::",
+          "::::%%%%%%:::%%%%%%:::%%%%%%::::"
+        ],
+        "entities": [
+          {
+            "type": "prydwen",
+            "c": 0,
+            "r": 12
+          },
+          {
+            "type": "spawn",
+            "c": 2,
+            "r": 12
+          },
+          {
+            "type": "bluebrazier",
+            "c": 3,
+            "r": 12,
+            "variant": 1
+          },
+          {
+            "type": "bluebrazier",
+            "c": 11,
+            "r": 14,
+            "variant": 0
+          },
+          {
+            "type": "bluebrazier",
+            "c": 19,
+            "r": 11,
+            "variant": 0
+          },
+          {
+            "type": "bluebrazier",
+            "c": 30,
+            "r": 8,
+            "variant": 0
+          },
+          {
+            "type": "glasswarden",
+            "c": 12,
+            "r": 14,
+            "dir": -1,
+            "variant": 0
+          },
+          {
+            "type": "glasswarden",
+            "c": 21,
+            "r": 11,
+            "dir": -1,
+            "variant": 2
+          },
+          {
+            "type": "glasswarden",
+            "c": 28,
+            "r": 8,
+            "dir": -1,
+            "variant": 1
+          },
+          {
+            "type": "glasswarden",
+            "c": 20,
+            "r": 11,
+            "variant": 0
+          },
+          {
+            "type": "glasswarden",
+            "c": 12,
+            "r": 5,
+            "dir": -1,
+            "variant": 3
+          },
+          {
+            "type": "annwncauldron",
+            "c": 14,
+            "r": 5
+          },
+          {
+            "type": "gweir",
+            "c": 2,
+            "r": 5
+          }
+        ]
       }
     ]
   },
-  "starterVersion": 24,
+  "starterVersion": 25,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

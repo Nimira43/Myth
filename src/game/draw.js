@@ -20,6 +20,12 @@ import {
   drawThornCreeper,
   drawAlderSprig,
   drawGoddeuMotes,
+  drawBlueBrazier,
+  drawWarden,
+  drawWardenBeam,
+  drawWardenAim,
+  drawSpiritBridgeTile,
+  drawSpiritBridgeHint,
   drawBronzeLever,
   drawGwaelodRain,
   drawLeapBridge,
@@ -159,6 +165,7 @@ import {
   MARK,
   THORN,
   GODDEU,
+  WARDEN,
 } from './constants.js'
 import { wrap, banner } from './ui.js'
 
@@ -266,6 +273,21 @@ export const drawMethods = {
       ctx.globalAlpha *= wraithFade
       for (const w of this.wraiths) drawWraith(ctx, w.x, w.y - (1 - wraithFade) * 20, f)
       ctx.restore()
+    }
+    // the Spoils of Annwn
+    if (this.annwnOn) {
+      for (const s of this.spiritCells) {
+        if (s.k > 0.02) drawSpiritBridgeTile(ctx, s.c, s.r, s.k, f)
+        else drawSpiritBridgeHint(ctx, s.c, s.r, f)
+      }
+      this.drawAnnwnBack(ctx)
+      for (const b of this.blueBraziers) drawBlueBrazier(ctx, b.x, b.base, b.lit, f)
+      for (const s of this.wardens) {
+        drawWarden(ctx, s.x, s.base, s.dir, s.charge ? s.k : s.firing ? 1 : 0, f)
+        if (s.firing && this.status !== 'won') drawWardenBeam(ctx, s.x + s.dir * 6, s.x1, s.base - WARDEN.eye, f)
+        else if (s.charge && this.status === 'playing')
+          drawWardenAim(ctx, s.x + s.dir * 6, s.x1, s.base - WARDEN.eye, s.k, f)
+      }
     }
     // the Battle of the Trees
     if (this.goddeu) {
@@ -615,6 +637,28 @@ export const drawMethods = {
     if (this.gale) drawMoyleSnow(ctx, f, this.galeK, this.galeDir)
     if (this.leapsOn) drawLeapsMist(ctx, f)
     if (this.goddeu) drawGoddeuMotes(ctx, f)
+    if (this.annwnOn) {
+      // Caer Siddi is dark but for its lights; once the cauldron is taken, darker still
+      const h = this.hero
+      const lights = [{ x: h.x, y: h.y - 14, r: 40 }]
+      for (const b of this.blueBraziers) if (b.lit) lights.push({ x: b.x, y: b.base - 14, r: 86 })
+      if (this.blueTorch > 0) lights.push({ x: h.x, y: h.y - 16, r: 96 })
+      if (this.cauldronCarry) lights.push({ x: h.x, y: h.y - 12, r: 92 })
+      const C = this.annwnCauldron
+      if (C && !C.taken) lights.push({ x: C.x, y: C.base - 10, r: 70 })
+      if (this.gweir) lights.push({ x: this.gweir.x, y: this.gweir.base - 10, r: 30 })
+      if (this.prydwen && this.cauldronCarry) lights.push({ x: this.prydwen.x, y: this.prydwen.base - 20, r: 44 })
+      for (const s of this.wardens) if (s.charge || s.firing) lights.push({ x: s.x, y: s.base - WARDEN.eye, r: 30 })
+      drawDarkness(ctx, lights, this.cauldronCarry || this.scene?.kind === 'spoils' ? 0.86 : 0.7)
+      for (const s of this.wardens)
+        if (s.firing && this.status !== 'won') drawWardenBeam(ctx, s.x + s.dir * 6, s.x1, s.base - WARDEN.eye, f)
+        else if (s.charge && this.status === 'playing')
+          drawWardenAim(ctx, s.x + s.dir * 6, s.x1, s.base - WARDEN.eye, s.k, f)
+      for (const c of this.spiritCells) {
+        if (c.k > 0.02) drawSpiritBridgeTile(ctx, c.c, c.r, c.k * 0.6, f)
+        else drawSpiritBridgeHint(ctx, c.c, c.r, f) // a faint shimmer, even in the dark, so the way can be found
+      }
+    }
     if (this.flood) {
       this.drawGwaelodFront(ctx)
       drawGwaelodRain(ctx, f)
@@ -770,6 +814,10 @@ export const drawMethods = {
     if (this.segais && this.goldNuts.length) {
       counters.push(`NUTS ${this.goldNuts.filter((n) => n.got).length}/${this.goldNuts.length}`)
       if (this.salmon?.since !== null && this.salmon && this.status === 'playing') counters.push('THE SALMON LEAPS')
+    }
+    if (this.annwnOn) {
+      if (this.cauldronCarry) counters.push('CAULDRON')
+      else if (this.blueTorch > 0) counters.push(`TORCH ${Math.ceil(this.blueTorch / 60)}`)
     }
     if (this.goddeu && this.sprigs.length)
       counters.push(`ALDER ${this.sprigs.filter((s) => s.got).length}/${this.sprigs.length}`)

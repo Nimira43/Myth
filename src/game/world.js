@@ -5,7 +5,7 @@ import { EMPTY, TILE_BY_CODE } from '../tiles.js'
 import { FERRY_W, GEAR, LIFT } from './constants.js'
 
 export const worldMethods = {
-  // tile queries
+  // ------------------------------------------------------------ tile queries
   code(c, r) {
     r = Math.floor(r)
     if (r < 0 || r >= ROWS) return EMPTY
@@ -23,6 +23,7 @@ export const worldMethods = {
       return EMPTY // a strain-stone, while another strain (or none) is sounding
     if ((ch === 'h' && this.gateHot?.(0, c, r)) || (ch === 't' && this.gateHot?.(1, c, r))) return EMPTY // hot gates slide open
     if (ch === 'c' && this.iceGone?.(c, r)) return EMPTY // cracked ice, shattered and not yet frozen again
+    if (ch === '-' && !this.bridgeLit?.(c, r)) return EMPTY // a spirit bridge, with no light near it
     if (ch === 'n' && this.sanctumOpen) return EMPTY // the sanctum's doors, once the three stones have answered
     return ch
   },
