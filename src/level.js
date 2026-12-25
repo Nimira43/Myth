@@ -39,6 +39,10 @@ export const SETTINGS = [
     name: 'The Well of Segais: a cave under the hill, a dark pool, the hazels of wisdom',
   },
   {
+    id: 'mere',
+    name: 'The Haunted Mere: the moor at night, the mere, and the hall beneath it',
+  },
+  {
     id: 'annwn',
     name: 'The Spoils of Annwn: Caer Siddi in the dark Otherworld, over the abyss',
   },
@@ -87,6 +91,7 @@ export const CUTSCENES = [
   { id: 'lament', name: 'The lament of Isis and Nephthys; Osiris wakes as king of the dead' },
   { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
   { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
+  { id: 'mere', name: 'Beowulf and the giant sword' },
   { id: 'spoils', name: 'Prydwen sails from Annwn' },
   { id: 'goddeu', name: 'The trees march for Gwydion' },
   { id: 'drowning', name: 'The bells of Cantre\u2019r Gwaelod' },
@@ -227,6 +232,74 @@ export const ENTITY_TYPES = [
     unique: false,
     size: [1, 1],
     hint: 'Breathes scalding steam straight down on a fixed beat (click to shift the beat)',
+  },
+  {
+    type: 'giantsword',
+    group: 'Set pieces',
+    name: 'Giant sword',
+    unique: true,
+    size: [1, 3],
+    hint: 'The giant-made sword among the war-gear on the wall of the hall. Taking it ends the level (with \u201cBeowulf and the giant sword\u201d). A level with the mere setting has swimming and breath in its Mere Water',
+  },
+  {
+    type: 'divepoint',
+    group: 'Set pieces',
+    name: 'Beowulf\u2019s dive point',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 8,
+    hint: 'Where Beowulf passes on his way down in the ending, in order (click to number it 0\u20137). The last is where he fights; he comes back up the same way. Not seen in play',
+  },
+  {
+    type: 'merewife',
+    group: 'Hazards',
+    name: 'Grendel\u2019s mother',
+    unique: true,
+    size: [2, 3],
+    hint: 'Walks her hall floor, then stops, turns toward Sally, draws back her arm and rakes it forward',
+  },
+  {
+    type: 'nicor',
+    group: 'Hazards',
+    name: 'Nicor',
+    unique: false,
+    size: [2, 1],
+    toggle: 'dir',
+    hint: 'A water-monster swimming back and forth through the mere, turning where the water ends',
+  },
+  {
+    type: 'merefire',
+    group: 'Hazards',
+    name: 'Fire on the flood',
+    unique: false,
+    size: [1, 1],
+    hint: 'Place it on the top row of the water: it drifts back and forth along the surface',
+  },
+  {
+    type: 'grendel',
+    group: 'Set pieces',
+    name: 'Grendel (dead)',
+    unique: true,
+    size: [4, 1],
+    hint: 'Grendel lying dead in his mother\u2019s hall (scenery)',
+  },
+  {
+    type: 'hallfire',
+    group: 'Set pieces',
+    name: 'Hall fire',
+    unique: false,
+    size: [1, 1],
+    hint: 'The fire burning in the hall under the mere (scenery)',
+  },
+  {
+    type: 'frosttree',
+    group: 'Set pieces',
+    name: 'Frost-hung tree',
+    unique: false,
+    size: [2, 3],
+    toggle: 'dir',
+    hint: 'A tree leaning out over the water, hung with frost (scenery). Click again to lean it the other way',
   },
   {
     type: 'annwncauldron',
@@ -1118,7 +1191,8 @@ export function validateLevel(level) {
     !count('salmon') &&
     !count('sluicewheel') &&
     !count('greatalder') &&
-    !count('annwncauldron')
+    !count('annwncauldron') &&
+    !count('giantsword')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -1190,6 +1264,7 @@ export function validateLevel(level) {
       'sluicewheel',
       'aldersprig',
       'annwncauldron',
+      'giantsword',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

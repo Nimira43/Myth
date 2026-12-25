@@ -6,6 +6,7 @@ import { drawSprite, frameAt } from '../sprites.js'
 import {
   ANNWN_CAULDRON,
   DROWNING,
+  MERE,
   GALE,
   GODDEU,
   GUST,
@@ -28,6 +29,9 @@ export const heroMethods = {
     h.input = input
     // with Athena's shield raised, Sally keeps her back turned and watches the reflection
     h.raised = this.has('shield') && this.pressed('shield')
+
+    // ---- swimming in the mere
+    if (this.mereOn && this.swimHero(h, input)) return
 
     // ---- ladders
     const ladderInBody = () => {
@@ -234,7 +238,8 @@ export const heroMethods = {
     const sheet = this.sprites.sally
     // in the drowning Sally stays on the wall to watch the people go, and leaves as the storm comes
     const kind = this.scene?.kind
-    const gone = kind === 'drowning' ? DROWNING.gone : kind === 'goddeu' ? GODDEU.gone : SCENE.gone
+    const gone =
+      kind === 'drowning' ? DROWNING.gone : kind === 'goddeu' ? GODDEU.gone : kind === 'mere' ? MERE.gone : SCENE.gone
     if (this.status === 'cutscene' && this.scene.t >= gone - 30) {
       ctx.globalAlpha = Math.max(0, 1 - (this.scene.t - (gone - 30)) / 30)
     }

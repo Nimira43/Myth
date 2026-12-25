@@ -402,3 +402,24 @@ export const SPOILS = {
   text: 840,
   read: 640,
 }
+
+// The Haunted Mere: swimming, breath, the nicors, the fire on the water, Grendel's mother, and the giant sword
+export const SWIM = { speed: 0.9, up: 1.15, sink: 0.4, ease: 0.15 } // px/frame; she drifts slowly down when idle
+export const BREATH = { max: 480, warn: 150, refill: 8 } // frames of air; refills fast with her head out of the water
+export const NICOR = { speed: 0.85, w: 32, h: 10 }
+export const MEREFIRE = { speed: 0.45, w: 12 }
+export const MEREWIFE = { speed: 0.75, period: 170, wind: 34, swing: 26, reach: 30, w: 18, h: 40 }
+export const MERE = {
+  gone: 90, // Sally is gone from the hall
+  dive: 120, // Beowulf comes down through the mere
+  seize: 320, // she seizes him
+  hrunting: 360, // Hrunting will not bite
+  sword: 470, // he sees the giant sword and takes it
+  light: 520, // light fills the hall
+  melt: 640, // the blade melts in her blood
+  rise: 760, // he rises through the mere with the hilt
+  done: 1000,
+  end: 1060,
+  text: 1080,
+  read: 640,
+}

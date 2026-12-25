@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-24 December 2026
+25 December 2026
 
 This tab holds the story’s vision and the technical notes. Every level’s design, in play order and with the draft’s errors corrected, is in Story Revised. What has been built so far, level by level, is in Story Build.
 
@@ -26,7 +26,7 @@ Sally is the reason the house lets her in: she writes stories for a living. Her 
 | Home | Warwick |
 | Job | Music journalist |
 | Car | Red Mini Cooper, white roof, registration K732 LNT (K plates ran from August 1992) |
-| Look | Brunette, hair half up, red-and-black flannel shirt over a Nirvana+ T-shirt, ripped jeans, black Doc Martens, a patched rucksack |
+| Look | Brunette, hair half up, red-and-black flannel shirt over a Nirvana T-shirt, ripped jeans, black Doc Martens, a patched rucksack |
 | Personality | Strong-minded, says what she thinks |
 | Loves | Grunge: Nirvana, Pearl Jam, Soundgarden, Alice in Chains, Stone Temple Pilots |
 
@@ -688,7 +688,7 @@ What is actually in the game: where every level stands, and an account of each f
 
 ## Where things stand
 
-As of 24 December 2026, 23 of the 42 levels are built: the Greek, Egyptian, Irish and Welsh zones are complete. The other 19 are planned.
+As of 25 December 2026, 24 of the 42 levels are built: the Greek, Egyptian, Irish and Welsh zones are complete, and the Anglo-Saxon zone has begun. The other 18 are planned.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -715,7 +715,7 @@ As of 24 December 2026, 23 of the 42 levels are built: the Greek, Egyptian, Iris
 | 21 | Welsh | Cantre’r Gwaelod | The drowned kingdom | Built |
 | 22 | Welsh | The Battle of the Trees | Cad Goddeu | Built |
 | 23 | Welsh | The Trial of Annwn | The Spoils of Annwn | Built |
-| 24 | Anglo-Saxon | The Haunted Mere | Beowulf and Grendel’s mother | Planned |
+| 24 | Anglo-Saxon | The Haunted Mere | Beowulf and Grendel’s mother | Built |
 | 25 | Anglo-Saxon | The Dragon’s Barrow | Beowulf’s last fight | Planned |
 | 26 | Anglo-Saxon | The Smithy of Wayland | Wayland’s escape | Planned |
 | 27 | Germanic | The Linden Leaf | Siegfried and the dragon’s blood | Planned |
@@ -796,6 +796,12 @@ As of 24 December 2026, 23 of the 42 levels are built: the Greek, Egyptian, Iris
 **2. The Battle of the Trees (Cad Goddeu).** Two great oaks in Gwydion’s old wood at dusk, with boughs climbing between and around them. Gwydion’s marks, triple spirals cut in the bark, glow for five seconds when Sally touches one, and every living branch of the same colour (green, gold or silver) grows out of its trunk, then draws back and drops her when the mark goes dark. Arawn’s thorn-creepers roll back and forth along the forest floor, and the white, red-eared hounds of Annwn run the boughs, stop to bay at each turn and leap the gaps. Gather the three sprigs of alder (one at the top of the left-hand boughs, one on the hounds’ run at the right, one at the tip of the silver branch, over the second oak) and bring them to the great Alder at the top of the wood. The ending follows the Book of Taliesin poem and the later note on it: the Alder wakes and leads the trees to war, the alders first in the line, the birch late (not from cowardice but greatness), the oak shaking heaven and earth, while Gwydion strikes them with his staff; Arawn’s host cannot be beaten while Bran’s name is hidden, and Gwydion knows him by the sprigs of alder in his hand. The Triads count it one of the Three Futile Battles of Britain.
 
 **3. The Trial of Annwn (Preiddeu Annwfn).** Caer Siddi in the dark Otherworld: stone pillars and a high altar over a bottomless abyss, Gweir chained in a prison of glass, Prydwen moored at the quay. The spirit bridges show only near a light. Sally lights a blue torch at the brazier on the quay (it burns for seven seconds); touching a dark brazier with it lights it, and a lit brazier holds the bridges near it for good and lights her torch again. Five sentinels of the glass fort gather light in their visors and then fire slow beams of pale light across the shafts. On the altar the nine maidens kindle the cauldron of the Chief of Annwn, dark-blue rim set with pearls; when Sally lifts it every brazier and her torch go out, its own blue fire shows the bridges only close about her, and it is heavy (lower jumps). She carries it back by the dark way down the left to Prydwen. The ending is the poem’s refrain: three shipfuls of Prydwen went into Annwn, and except seven none came back; Taliesin, who tells it, was one of the seven, the poem never says the cauldron came home, and Gweir still sings in his chain.
+
+### Anglo-Saxon
+
+**1. The Haunted Mere (*Beowulf*, lines 1251–1650).** The moor at night: a cliff with frost-hung trees leaning over the mere, fire burning on the surface of the water, and far below, the dry hall of Grendel’s mother. In the water Sally swims: the arrows move her in any direction, she drifts slowly down when she lets go, and Space at the surface leaps her out. She holds her breath while her head is under (eight seconds, shown in the HUD) and gets it back fast in air, at the surface or in an air pocket under the rocks; when it runs out, the mere closes over her. Fire drifts along the surface, and two nicors patrol the water, one guarding the way into the hall. In the hall Grendel lies dead, a fire burns, and Grendel’s mother walks the floor, stops, turns toward Sally, draws back her arm and rakes it forward; stone stops the rake, but the open doorway doesn’t. Two stone ledges lead up to the giant-made sword on the wall. Finding it plays the ending: Beowulf comes down through the mere with Hrunting, she seizes him, Hrunting will not bite, he takes the giant sword, light fills the hall as from heaven’s candle, the blade melts in her blood like ice, and he swims up with the golden hilt. The last words: on the hilt was carved how strife began and how the Flood swept away the race of giants, and Hrothgar warned that strength and glory pass in a moment.
+
+- **As built:** Sally finds the sword and leaves it ready for Beowulf rather than fighting herself, as with Perseus’s gifts; the killing happens inside the light. Grendel’s head, which Beowulf also brought up, is left out.
 
 ## Systems built so far
 

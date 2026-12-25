@@ -20,6 +20,15 @@ import { drawGoldNut, drawHazel, drawSalmon, drawSteamHead, drawWell } from './s
 import { drawLeapBridge, drawPhantom, drawScathGate, drawStave } from './leaps.js'
 import { drawBellows, drawCrucible, drawGreatAnvil, drawHound, drawIronIngot, drawSwingAnvil } from './culann.js'
 import { drawFeather, drawFloe, drawIcicle, drawSeal, drawSwan } from './moyle.js'
+import {
+  drawFrostTree,
+  drawGiantSword,
+  drawGrendelDead,
+  drawHallFire,
+  drawMereFire,
+  drawMereWife,
+  drawNicor,
+} from './mere.js'
 import { drawAnnwnCauldron, drawBlueBrazier, drawGweir, drawNineMaidens, drawPrydwen, drawWarden } from './annwn.js'
 import { drawCauldron, drawHarpOnWall, drawLightFall, drawSentinel, drawStrainStone } from './dagda.js'
 import { GEYSER, drawForge, drawGear, drawGeyser, drawGong, drawIngot, drawLift } from './forge.js'
@@ -116,6 +125,33 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'giantsword':
+      drawGiantSword(ctx, e.c * TILE + 8, e.r * TILE + 6, frame)
+      break
+    case 'divepoint':
+      ctx.fillStyle = 'rgba(200,200,255,0.6)'
+      ctx.fillRect(e.c * TILE + 2, e.r * TILE + 2, 12, 12)
+      ctx.fillStyle = '#000'
+      ctx.fillText(String((e.variant ?? 0) % 8), e.c * TILE + 5, e.r * TILE + 12)
+      break
+    case 'merewife':
+      drawMereWife(ctx, e.c * TILE + 8, footY, -1, frame)
+      break
+    case 'nicor':
+      drawNicor(ctx, e.c * TILE + 8, e.r * TILE + 8, e.dir === -1 ? -1 : 1, frame)
+      break
+    case 'merefire':
+      drawMereFire(ctx, e.c * TILE + 8, e.r * TILE + 2, frame)
+      break
+    case 'grendel':
+      drawGrendelDead(ctx, e.c * TILE + 32, footY)
+      break
+    case 'hallfire':
+      drawHallFire(ctx, e.c * TILE + 8, footY, frame)
+      break
+    case 'frosttree':
+      drawFrostTree(ctx, e.c * TILE + 16, footY, e.dir === -1 ? -1 : 1, frame)
       break
     case 'annwncauldron':
       drawNineMaidens(ctx, e.c * TILE + 16, footY, frame)

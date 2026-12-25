@@ -64,7 +64,7 @@ export class Editor {
     this.refreshSidebar()
   }
 
-  // accessors
+  // ------------------------------------------------------------ accessors
   get zone() {
     return zoneById(this.zoneId)
   }
@@ -75,7 +75,7 @@ export class Editor {
     return this.levels[this.levelIndex]
   }
 
-  // palette
+  // ------------------------------------------------------------ palette
   buildPalette() {
     const host = $('palette')
     host.innerHTML = ''
@@ -204,7 +204,7 @@ export class Editor {
       .forEach((b) => b.classList.toggle('active', b.dataset.tool === this.tool))
   }
 
-  // UI wiring
+  // ------------------------------------------------------------ UI wiring
   bindUI() {
     $('zoneSelect').addEventListener('change', (e) => {
       this.zoneId = e.target.value
@@ -397,7 +397,7 @@ export class Editor {
     ].join('')
   }
 
-  // saving / undo
+  // ------------------------------------------------------------ saving / undo
   changed() {
     this.refreshSidebar()
     $('saveState').textContent = 'Saving…'
@@ -432,7 +432,7 @@ export class Editor {
     this.changed()
   }
 
-  // mouse
+  // ------------------------------------------------------------ mouse
   cellFromEvent(e) {
     const rect = this.canvas.getBoundingClientRect()
     const x = ((e.clientX - rect.left) / rect.width) * VIEW_W
@@ -491,7 +491,7 @@ export class Editor {
     this.updateStatus()
   }
 
-  // editing ops
+  // ------------------------------------------------------------ editing ops
   paint(c, r, erase) {
     if (erase) {
       const idx = this.entityIndexAt(c, r)
@@ -573,7 +573,7 @@ export class Editor {
     return type === 'cerberus' || type === 'sisyphus' || type === 'medusa' ? -1 : 1
   }
 
-  // keyboard
+  // ------------------------------------------------------------ keyboard
   keyDown(e) {
     if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return
     const ctrl = e.ctrlKey || e.metaKey
@@ -630,7 +630,7 @@ export class Editor {
     this.onPlay(this.level, this.zone)
   }
 
-  // status + draw
+  // ------------------------------------------------------------ status + draw
   updateStatus() {
     const bar = $('statusbar')
     if (!this.hover) {

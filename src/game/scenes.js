@@ -29,6 +29,10 @@ export const scenesMethods = {
       this.updateLeapScene(sc)
       return
     }
+    if (sc.kind === 'mere') {
+      this.updateMereScene(sc)
+      return
+    }
     if (sc.kind === 'spoils') {
       this.updateSpoilsScene(sc)
       return
@@ -144,6 +148,10 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'leap') {
       this.drawLeapScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'mere') {
+      this.drawMereScene(ctx)
       return
     }
     if (this.scene.kind === 'spoils') {

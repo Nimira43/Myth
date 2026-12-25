@@ -20,6 +20,16 @@ import {
   drawThornCreeper,
   drawAlderSprig,
   drawGoddeuMotes,
+  drawFrostTree,
+  drawGiantSword,
+  drawGrendelDead,
+  drawHallFire,
+  drawMereFire,
+  drawMereWife,
+  drawNicor,
+  drawMereWaterOver,
+  drawAirPocket,
+  drawBubbles,
   drawBlueBrazier,
   drawWarden,
   drawWardenBeam,
@@ -166,11 +176,12 @@ import {
   THORN,
   GODDEU,
   WARDEN,
+  BREATH,
 } from './constants.js'
 import { wrap, banner } from './ui.js'
 
 export const drawMethods = {
-  // draw
+  // ------------------------------------------------------------ draw
   draw(ctx) {
     const f = this.frame
     const at = this.tick % ATLAS.every
@@ -273,6 +284,17 @@ export const drawMethods = {
       ctx.globalAlpha *= wraithFade
       for (const w of this.wraiths) drawWraith(ctx, w.x, w.y - (1 - wraithFade) * 20, f)
       ctx.restore()
+    }
+    // the Haunted Mere
+    if (this.mereOn) {
+      for (const t of this.frostTrees) drawFrostTree(ctx, t.x, t.base, t.dir, f)
+      for (const hf of this.hallFires) drawHallFire(ctx, hf.x, hf.base, f)
+      if (this.grendel) drawGrendelDead(ctx, this.grendel.x, this.grendel.feet)
+      const sc = this.scene?.kind === 'mere'
+      if (this.giantSword && !this.giantSword.taken) drawGiantSword(ctx, this.giantSword.x, this.giantSword.y, f)
+      for (const n of this.nicors) drawNicor(ctx, n.x, n.r * TILE + 8, n.dir, f)
+      const m = this.mereWife
+      if (m && !sc) drawMereWife(ctx, m.x, m.feet, m.dir, f, m.wind, m.swing, !m.wind && !m.swing)
     }
     // the Spoils of Annwn
     if (this.annwnOn) {
@@ -637,6 +659,13 @@ export const drawMethods = {
     if (this.gale) drawMoyleSnow(ctx, f, this.galeK, this.galeDir)
     if (this.leapsOn) drawLeapsMist(ctx, f)
     if (this.goddeu) drawGoddeuMotes(ctx, f)
+    if (this.mereOn) {
+      for (const fl of this.mereFires) drawMereFire(ctx, fl.x, fl.r * TILE + 2, f)
+      drawMereWaterOver(ctx, this.waterCells, f)
+      drawAirPocket(ctx, this.airPockets, f)
+      const h = this.hero
+      if (this.status === 'playing' && this.isWater(h.x, h.y - 26)) drawBubbles(ctx, h.x + h.dir * 3, h.y - 26, f, 1)
+    }
     if (this.annwnOn) {
       // Caer Siddi is dark but for its lights; once the cauldron is taken, darker still
       const h = this.hero
@@ -815,6 +844,10 @@ export const drawMethods = {
       counters.push(`NUTS ${this.goldNuts.filter((n) => n.got).length}/${this.goldNuts.length}`)
       if (this.salmon?.since !== null && this.salmon && this.status === 'playing') counters.push('THE SALMON LEAPS')
     }
+    if (this.mereOn && this.breath < BREATH.max) {
+      const k = this.breath / BREATH.max
+      counters.push(`BREATH ${'|'.repeat(Math.ceil(k * 10))}`)
+    }
     if (this.annwnOn) {
       if (this.cauldronCarry) counters.push('CAULDRON')
       else if (this.blueTorch > 0) counters.push(`TORCH ${Math.ceil(this.blueTorch / 60)}`)
@@ -889,16 +922,28 @@ export const drawMethods = {
     if (this.msg) {
       const fade = Math.min(1, this.msg.t / 30, (this.msg.max - this.msg.t + 1) / 10)
       ctx.font = 'italic 14px Almendra, serif'
-      const w = ctx.measureText(this.msg.text).width + 24
+      // a long message wraps onto a second line rather than running off the screen
+      const lines = []
+      let line = ''
+      for (const word of this.msg.text.split(' ')) {
+        const next = line ? line + ' ' + word : word
+        if (line && ctx.measureText(next).width > VIEW_W - 40) {
+          lines.push(line)
+          line = word
+        } else line = next
+      }
+      lines.push(line)
+      const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 24
+      const h = 20 + (lines.length - 1) * 16
       ctx.globalAlpha = fade
       ctx.fillStyle = 'rgba(4,3,6,0.78)'
-      ctx.fillRect(VIEW_W / 2 - w / 2, 22, w, 20)
+      ctx.fillRect(VIEW_W / 2 - w / 2, 22, w, h)
       ctx.fillStyle = this.zone.accent
       ctx.fillRect(VIEW_W / 2 - w / 2, 22, w, 1)
-      ctx.fillRect(VIEW_W / 2 - w / 2, 41, w, 1)
+      ctx.fillRect(VIEW_W / 2 - w / 2, 21 + h, w, 1)
       ctx.textAlign = 'center'
       ctx.fillStyle = '#e0d4b8'
-      ctx.fillText(this.msg.text, VIEW_W / 2, 25)
+      lines.forEach((l, i) => ctx.fillText(l, VIEW_W / 2, 25 + i * 16))
       ctx.globalAlpha = 1
     }
   },

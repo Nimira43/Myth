@@ -34,6 +34,7 @@ import {
   DROWNING,
   GODDEU,
   SPOILS,
+  MERE,
   RA,
   ROAR,
   SCENE,
@@ -67,6 +68,7 @@ import { segaisMethods } from './segais.js'
 import { gwaelodMethods } from './gwaelod.js'
 import { goddeuMethods } from './goddeu.js'
 import { annwnMethods } from './annwn.js'
+import { mereMethods } from './mere.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -100,6 +102,7 @@ export class Game {
         'leaps',
         'segais',
         'annwn',
+        'mere',
       ].includes(this.setting)
         ? this.setting
         : 'storm',
@@ -110,7 +113,7 @@ export class Game {
     this.reset()
   }
 
-  // setup
+  // ------------------------------------------------------------ setup
   reset() {
     const lvl = cloneLevel(this.source)
     const ents = lvl.entities
@@ -210,6 +213,7 @@ export class Game {
     this.initGwaelod(ents, of, lvl)
     this.initGoddeu(ents, of, lvl)
     this.initAnnwn(ents, of, lvl)
+    this.initMere(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -255,7 +259,7 @@ export class Game {
     this.msg = { text, t: frames, max: frames }
   }
 
-  // input
+  // ------------------------------------------------------------ input
   keyDown(e) {
     unlockAudio()
     if (e.code === 'Escape') {
@@ -305,7 +309,9 @@ export class Game {
                                       ? GODDEU.text + 60
                                       : this.scene.kind === 'spoils'
                                         ? SPOILS.text + 60
-                                        : SCENE.text
+                                        : this.scene.kind === 'mere'
+                                          ? MERE.text + 60
+                                          : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -325,7 +331,7 @@ export class Game {
     return KEYS[action].some((k) => this.held.has(k))
   }
 
-  // update
+  // ------------------------------------------------------------ update
   update() {
     this.frame++
     updateWeather(this.weather, () => thunder())
@@ -377,6 +383,7 @@ export class Game {
     this.updateGwaelod()
     this.updateGoddeu()
     this.updateAnnwn()
+    this.updateMere()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -544,6 +551,7 @@ export class Game {
     if (this.dangerGwaelod(h, inner)) return
     if (this.dangerGoddeu(h)) return
     if (this.dangerAnnwn(h)) return
+    if (this.dangerMere(h)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -625,6 +633,7 @@ for (const methods of [
   gwaelodMethods,
   goddeuMethods,
   annwnMethods,
+  mereMethods,
   scenesMethods,
   drawMethods,
 ])

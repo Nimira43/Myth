@@ -2467,9 +2467,128 @@
           }
         ]
       }
+    ],
+    "anglo-saxon": [
+      {
+        "name": "The Haunted Mere",
+        "setting": "mere",
+        "cutscene": "mere",
+        "rev": 1,
+        "intro": "Beowulf: Grendel’s mother has taken her revenge for her son, and her trail leads to the mere, where fire burns on the water at night and frost-hung trees lean over it. Beneath it lies her dry hall. Beowulf will dive with Unferth’s sword Hrunting, but it will fail him. Swim down ahead of him (the arrows move you through the water), mind your breath, and find the giant-made sword among the war-gear on her wall.",
+        "tiles": [
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "................................",
+          "&&&&&&&&........................",
+          "&&&&&&&&<<<<<<<<<<<<<<<<<<<<<<<<",
+          "&&&&&&&&<<<<<<<<<<<<<<<<<<<<<<<<",
+          "&&&&&&&&<<<<<<<<<<<<<<<<<<<<<<<<",
+          "&&&&&&&&<<<<<<<<<>>>>>>>>>>>>>>>",
+          "&&&&&&&&<<<<<<<<<>..............",
+          "&&&&&&&&<<<<@@@@@>..............",
+          "&&&&&&&&<<<<@@@@@>..............",
+          "&&&&&&&&<<<<<<...>..............",
+          "&&&&&&&&<<<<<<<<<>.......eeeeee.",
+          "&&&&&&&&@@@@<<<<<>..eeee........",
+          "&&&&&&&&@@@@<<<<<...............",
+          "&&&&&&&&<<<<<<<<<...............",
+          "&&&&&&&&@@@@@@@@@>>>>>>>>>>>>>>>",
+          "&&&&&&&&@@@@@@@@@>>>>>>>>>>>>>>>"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 2,
+            "r": 4
+          },
+          {
+            "type": "frosttree",
+            "c": 4,
+            "r": 4
+          },
+          {
+            "type": "frosttree",
+            "c": 0,
+            "r": 4
+          },
+          {
+            "type": "merefire",
+            "c": 13,
+            "r": 6
+          },
+          {
+            "type": "merefire",
+            "c": 25,
+            "r": 6
+          },
+          {
+            "type": "nicor",
+            "c": 20,
+            "r": 7
+          },
+          {
+            "type": "nicor",
+            "c": 12,
+            "r": 17,
+            "dir": -1
+          },
+          {
+            "type": "merewife",
+            "c": 27,
+            "r": 17
+          },
+          {
+            "type": "grendel",
+            "c": 18,
+            "r": 17
+          },
+          {
+            "type": "hallfire",
+            "c": 24,
+            "r": 17
+          },
+          {
+            "type": "giantsword",
+            "c": 30,
+            "r": 13
+          },
+          {
+            "type": "divepoint",
+            "c": 10,
+            "r": 5,
+            "variant": 0
+          },
+          {
+            "type": "divepoint",
+            "c": 10,
+            "r": 13,
+            "variant": 1
+          },
+          {
+            "type": "divepoint",
+            "c": 12,
+            "r": 15,
+            "variant": 2
+          },
+          {
+            "type": "divepoint",
+            "c": 14,
+            "r": 17,
+            "variant": 3
+          },
+          {
+            "type": "divepoint",
+            "c": 22,
+            "r": 17,
+            "variant": 4
+          }
+        ]
+      }
     ]
   },
-  "starterVersion": 25,
+  "starterVersion": 26,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

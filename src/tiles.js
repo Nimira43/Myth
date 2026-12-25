@@ -137,6 +137,8 @@ export const TILES = [
   { code: '%', name: 'Abyss Mist', category: 'Ground', behaviour: 'hazard', draw: drawAbyssMist, animated: true },
   { code: '@', name: 'Cave Rock', category: 'Structure', behaviour: 'solid', draw: drawCaveRock },
   { code: '$', name: 'Brambles', category: 'Ground', behaviour: 'hazard', draw: drawBrambles, animated: true },
+  { code: '<', name: 'Mere Water', category: 'Ground', behaviour: 'water', draw: drawMereWater },
+  { code: '>', name: 'Giants\u2019 Hall Stone', category: 'Structure', behaviour: 'solid', draw: drawGiantStone },
   { code: ':', name: 'Caer Stone', category: 'Structure', behaviour: 'solid', draw: drawCaerStone },
   { code: ';', name: 'Glass Wall', category: 'Structure', behaviour: 'solid', draw: drawGlassWall },
   { code: '-', name: 'Spirit Bridge', category: 'Ground', behaviour: 'platform', draw: drawSpiritBridge },
@@ -171,7 +173,7 @@ export const TILE_HINTS = {
 // Ground-type tiles that visually "join" with each other when stacked
 const GROUNDISH = new Set(['g', 'm', 's', 'w', 'd', '#', 'o', 'M', 'K', 'r', 'D'])
 
-// tile cache
+// ------------------------------------------------------------- tile cache
 // Tiles are drawn once into small offscreen canvases and reused. A tile's
 // look can depend on its neighbours (e.g. grass only has a green top when
 // nothing is above it), so the cache key includes that variant.
@@ -286,7 +288,7 @@ function variantKey(code, n) {
   }
 }
 
-// artwork
+// ------------------------------------------------------------- artwork
 const px = (g, x, y, w, h, col) => {
   g.fillStyle = col
   g.fillRect(x, y, w, h)
@@ -863,6 +865,29 @@ function drawBrambles(g, n, rand, anim) {
     px(g, 0, 0, TILE, 2, '#1c3a3a')
     px(g, (anim * 3) % 16, 0, 5, 1, '#3a6a6a')
   }
+}
+
+function drawMereWater(g, n, rand) {
+  // the dark water of the mere, red-brown with blood near the top
+  px(g, 0, 0, TILE, TILE, 'rgba(14,30,28,0.55)')
+  if (rand() < 0.25) px(g, (rand() * 14) | 0, (rand() * 14) | 0, 2, 1, 'rgba(90,40,30,0.35)')
+  if (n.up === '.' || n.up === undefined || n.up === ' ') {
+    px(g, 0, 0, TILE, 3, 'rgba(60,30,24,0.55)')
+    px(g, 0, 0, TILE, 1, 'rgba(160,140,120,0.6)')
+  }
+}
+
+function drawGiantStone(g, n, rand) {
+  // the hall of the giants' race under the mere: huge dressed blocks, old carving worn away
+  px(g, 0, 0, TILE, TILE, '#3a3430')
+  px(g, 0, 15, TILE, 1, '#221e1a')
+  px(g, rand() < 0.5 ? 0 : 8, 0, 1, TILE, '#221e1a')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#443c36', '#2e2824', '#4a423a'], 18)
+  if (rand() < 0.2) {
+    px(g, 4, 5, 6, 1, '#544a40')
+    px(g, 4, 9, 6, 1, '#544a40')
+  }
+  if (n.up !== '>') px(g, 0, 0, TILE, 2, '#5a5048')
 }
 
 function drawCaerStone(g, n, rand) {
