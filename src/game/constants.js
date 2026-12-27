@@ -423,3 +423,32 @@ export const MERE = {
   text: 1080,
   read: 640,
 }
+
+// The Dragon's Barrow: the dragon's fire across the tiers, the tremors that bring the stones down, and Beowulf's death
+export const WYRM = {
+  glide: 26, // its head swings to the next tier
+  warn: 48, // smoke and a glow in its jaws
+  blast: 52, // the fire pours across the tier
+  cool: 4,
+  grow: 9, // px/frame the flame runs out from its jaws
+  band: 30, // how high the flame reaches above the floor of a tier
+  head: 400, // the head's left edge (x, px) when it breathes
+  body: 418, // its coils fill everything to the right of this
+}
+export const QUAKE = { warn: 70, g: 0.25, max: 6 } // the tremor before the stones fall, and how they fall
+export const BARROW = {
+  gone: 90, // Sally steps back into the shadow
+  out: 120, // the dragon comes out at the king
+  break: 300, // Nægling shatters
+  bite: 430, // it takes him by the neck
+  wiglaf: 560, // Wiglaf strikes it lower down
+  seax: 700, // the king cuts it through the middle
+  sit: 840, // he sits by the wall
+  gold: 990, // Wiglaf lays the gold before him
+  collar: 1160, // he gives Wiglaf his collar
+  die: 1330, // he dies
+  done: 1480,
+  end: 1540,
+  text: 1560,
+  read: 760,
+}

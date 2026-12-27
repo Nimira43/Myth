@@ -11,6 +11,7 @@ import { drawCulannBackdrop } from './culann.js'
 import { drawLeapsBackdrop } from './leaps.js'
 import { drawAnnwnBackdrop } from './annwn.js'
 import { drawMereBackdrop } from './mere.js'
+import { drawBarrowBackdrop } from './barrow.js'
 import { drawGoddeuBackdrop } from './goddeu.js'
 import { drawGwaelodBackdrop } from './gwaelod.js'
 import { drawSegaisBackdrop } from './segais.js'
@@ -51,6 +52,10 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
   }
   if (setting === 'temple') {
     drawTempleBackdrop(ctx, zone)
+    return
+  }
+  if (setting === 'barrow') {
+    drawBarrowBackdrop(ctx, zone)
     return
   }
   if (setting === 'mere') {

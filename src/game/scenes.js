@@ -33,6 +33,10 @@ export const scenesMethods = {
       this.updateMereScene(sc)
       return
     }
+    if (sc.kind === 'barrow') {
+      this.updateBarrowScene(sc)
+      return
+    }
     if (sc.kind === 'spoils') {
       this.updateSpoilsScene(sc)
       return
@@ -152,6 +156,10 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'mere') {
       this.drawMereScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'barrow') {
+      this.drawBarrowScene(ctx)
       return
     }
     if (this.scene.kind === 'spoils') {

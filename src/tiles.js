@@ -147,6 +147,10 @@ export const TILES = [
   { code: '*', name: 'Forest Floor', category: 'Ground', behaviour: 'solid', draw: drawForestFloor },
   { code: '^', name: 'Sea-wall Stone', category: 'Structure', behaviour: 'solid', draw: drawSeaWall },
   { code: '+', name: 'Crumbling Masonry', category: 'Ground', behaviour: 'crumble', draw: drawCrumbling },
+  { code: '1', name: 'Barrow Stone', category: 'Structure', behaviour: 'solid', draw: drawBarrowStone },
+  { code: '2', name: 'Loose Stone', category: 'Structure', behaviour: 'solid', draw: drawLooseStone },
+  { code: '3', name: 'Barrow Beam', category: 'Ground', behaviour: 'platform', draw: drawBarrowBeam },
+  { code: '4', name: 'Heaped Gold', category: 'Structure', behaviour: 'solid', draw: drawHeapedGold },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
   { code: 'o', name: 'Obsidian', category: 'Structure', behaviour: 'solid', draw: drawObsidian },
@@ -257,6 +261,13 @@ function variantKey(code, n) {
     case 'V':
     case 'E':
       return `${n.left === code}${n.right === code}`
+    case '1':
+      return `${n.up === '1' || n.up === '2'}${n.left === '1' || n.left === '2'}${n.right === '1' || n.right === '2'}${n.down === '1'}`
+    case '2':
+    case '3':
+      return `${n.left === code}${n.right === code}`
+    case '4':
+      return `${n.up === '4'}`
     case 'R':
       return `${n.up === 'R'}${n.down === 'R'}${n.left === 'R'}${n.right === 'R'}`
     case 'a':
@@ -1340,5 +1351,76 @@ function disc(g, cx, cy, r, col) {
   for (let y = -r; y <= r; y++) {
     const w = Math.floor(Math.sqrt(r * r - y * y))
     g.fillRect(cx - w, cy + y, w * 2 + 1, 1)
+  }
+}
+
+// ------------------------------------------------------------- the Dragon's Barrow
+
+function drawBarrowStone(g, n, rand) {
+  const st = (c) => c === '1' || c === '2'
+  if (!st(n.left) && !st(n.right) && !(st(n.up) && st(n.down))) {
+    // a pillar of the barrow: one of the stone arches on their pillars, the work of giants
+    px(g, 3, 0, 10, TILE, '#4a4238')
+    px(g, 3, 0, 2, TILE, '#5e5446')
+    px(g, 11, 0, 2, TILE, '#2e2822')
+    speckle(g, rand, 5, 0, 6, TILE, ['#564c40', '#3c352c'], 6)
+    if (!st(n.up)) {
+      px(g, 1, 0, 14, 3, '#5e5446') // its capital
+      px(g, 1, 3, 14, 1, '#2a241e')
+    }
+    if (!st(n.down)) px(g, 2, 13, 12, 3, '#3c352c')
+    return
+  }
+  // dry-laid masonry, old and dark
+  px(g, 0, 0, TILE, TILE, '#3a342c')
+  const off = rand() < 0.5 ? 0 : 5
+  px(g, 0, 7, TILE, 1, '#24201a')
+  px(g, 0, 15, TILE, 1, '#24201a')
+  px(g, 3 + off, 0, 1, 7, '#24201a')
+  px(g, 9 - off, 8, 1, 7, '#24201a')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#443d33', '#2e2922', '#4c4438'], 16)
+  if (rand() < 0.25) px(g, 2 + Math.floor(rand() * 10), 2 + Math.floor(rand() * 10), 3, 1, '#5a4a24') // a fleck of old gilt
+  if (!st(n.up)) px(g, 0, 0, TILE, 2, '#5a5244')
+}
+
+function drawLooseStone(g, n, rand) {
+  // a block worked loose by the dragon's shaking: cracked round its edges, ready to fall
+  px(g, 0, 0, TILE, TILE, '#463e32')
+  px(g, 0, 0, TILE, 1, '#151210')
+  px(g, 0, 15, TILE, 1, '#151210')
+  if (n.left !== '2') px(g, 0, 0, 1, TILE, '#151210')
+  if (n.right !== '2') px(g, 15, 0, 1, TILE, '#151210')
+  speckle(g, rand, 1, 1, 14, 14, ['#544a3c', '#3a3228', '#5c5040'], 18)
+  const x = 3 + Math.floor(rand() * 8)
+  px(g, x, 2, 1, 4, '#1a1612')
+  px(g, x + 1, 6, 1, 3, '#1a1612')
+  px(g, x + 2, 9, 3, 1, '#1a1612')
+  px(g, 1, 1, 14, 1, '#6a5e4a')
+}
+
+function drawBarrowBeam(g, n, rand) {
+  // an old oak beam, black with age, rotting in places
+  px(g, 0, 1, TILE, 6, '#3a2a1a')
+  px(g, 0, 1, TILE, 1, '#5a4430')
+  px(g, 0, 6, TILE, 1, '#1a120a')
+  for (let k = 0; k < 3; k++) px(g, Math.floor(rand() * 14), 2 + Math.floor(rand() * 4), 2, 1, '#2a1c10')
+  if (rand() < 0.4) px(g, Math.floor(rand() * 12), 3, 4, 2, '#241a10') // rot
+  if (n.left !== '3') px(g, 0, 1, 2, 7, '#2a1c10')
+  if (n.right !== '3') px(g, 14, 1, 2, 7, '#2a1c10')
+}
+
+function drawHeapedGold(g, n, rand) {
+  // the hoard: cups, rings and coin heaped up, tarnished with three hundred winters
+  px(g, 0, 0, TILE, TILE, '#3e3212')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#5a4a1c', '#2e2610', '#6a5a24', '#4a4a2a', '#7a6828'], 34)
+  for (let k = 0; k < 2; k++) {
+    const x = Math.floor(rand() * 12),
+      y = Math.floor(rand() * 12)
+    px(g, x, y, 3, 2, '#a88c3c')
+    px(g, x, y, 1, 1, '#d8c070')
+  }
+  if (n.up !== '4') {
+    px(g, 0, 0, TILE, 2, '#8a7430')
+    px(g, 4 + Math.floor(rand() * 6), 0, 2, 1, '#e0c878')
   }
 }

@@ -189,11 +189,14 @@ export const drawMethods = {
     // the Lia Fáil's roar shakes the whole hill
     const rt = this.scene?.kind === 'roar' ? this.scene.t - ROAR.roar : -1
     const roarShake = rt >= 0 && rt < 120
-    const shaking = atlasShake || roarShake
+    const barrowShake = this.barrowOn ? this.barrowShake() : 0
+    const shaking = atlasShake || roarShake || barrowShake > 0
     if (shaking) {
       const k = atlasShake
         ? Math.sin(((at - (ATLAS.every - ATLAS.shake)) / ATLAS.shake) * Math.PI)
-        : 2.2 * (1 - rt / 120)
+        : barrowShake > 0
+          ? barrowShake
+          : 2.2 * (1 - rt / 120)
       ctx.save()
       ctx.translate(Math.round((Math.random() - 0.5) * 3 * k), Math.round((Math.random() - 0.5) * 3 * k))
     }
@@ -285,6 +288,7 @@ export const drawMethods = {
       for (const w of this.wraiths) drawWraith(ctx, w.x, w.y - (1 - wraithFade) * 20, f)
       ctx.restore()
     }
+    this.drawBarrowBack(ctx, f)
     // the Haunted Mere
     if (this.mereOn) {
       for (const t of this.frostTrees) drawFrostTree(ctx, t.x, t.base, t.dir, f)
@@ -666,6 +670,7 @@ export const drawMethods = {
       const h = this.hero
       if (this.status === 'playing' && this.isWater(h.x, h.y - 26)) drawBubbles(ctx, h.x + h.dir * 3, h.y - 26, f, 1)
     }
+    this.drawBarrowFront(ctx, f)
     if (this.annwnOn) {
       // Caer Siddi is dark but for its lights; once the cauldron is taken, darker still
       const h = this.hero
@@ -911,6 +916,7 @@ export const drawMethods = {
       counters.push(this.forged ? 'THE SHIELD IS FORGED' : `METALS ${this.delivered.length}/${this.ingots.length}`)
       if (this.carrying !== null) counters.push(`CARRYING ${METALS[this.carrying].name.toUpperCase()}`)
     }
+    this.hudBarrow(counters)
     if (this.ferries.length || this.items.some((i) => i.type === 'obol')) counters.push(`OBOLS ${this.obols}`)
     ctx.textAlign = 'right'
     ctx.fillStyle = '#cfc6b2'

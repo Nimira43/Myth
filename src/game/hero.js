@@ -7,6 +7,7 @@ import {
   ANNWN_CAULDRON,
   DROWNING,
   MERE,
+  BARROW,
   GALE,
   GODDEU,
   GUST,
@@ -239,7 +240,15 @@ export const heroMethods = {
     // in the drowning Sally stays on the wall to watch the people go, and leaves as the storm comes
     const kind = this.scene?.kind
     const gone =
-      kind === 'drowning' ? DROWNING.gone : kind === 'goddeu' ? GODDEU.gone : kind === 'mere' ? MERE.gone : SCENE.gone
+      kind === 'drowning'
+        ? DROWNING.gone
+        : kind === 'goddeu'
+          ? GODDEU.gone
+          : kind === 'mere'
+            ? MERE.gone
+            : kind === 'barrow'
+              ? BARROW.gone
+              : SCENE.gone
     if (this.status === 'cutscene' && this.scene.t >= gone - 30) {
       ctx.globalAlpha = Math.max(0, 1 - (this.scene.t - (gone - 30)) / 30)
     }
@@ -297,6 +306,7 @@ export const heroMethods = {
       drawAnnwnCauldron(ctx, h.x + h.dir * 6, h.y - 6, this.frame, 1, 0.55)
     if (this.blueTorch > 0 && this.status === 'playing')
       drawBlueTorch(ctx, h.x - h.dir * 6, h.y - 22, Math.min(1, this.blueTorch / TORCH.warn), this.frame)
+    this.drawBarrowCarry(ctx)
     if (this.carrying !== null && this.status === 'playing') drawIngotBar(ctx, this.carrying, h.x + h.dir * 5, h.y - 14)
   },
 

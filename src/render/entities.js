@@ -29,6 +29,15 @@ import {
   drawMereWife,
   drawNicor,
 } from './mere.js'
+import {
+  drawGoldStandard,
+  drawHoardCup,
+  drawHoardDish,
+  drawKingsGold,
+  drawOldKing,
+  drawWiglaf,
+  drawWyrm,
+} from './barrow.js'
 import { drawAnnwnCauldron, drawBlueBrazier, drawGweir, drawNineMaidens, drawPrydwen, drawWarden } from './annwn.js'
 import { drawCauldron, drawHarpOnWall, drawLightFall, drawSentinel, drawStrainStone } from './dagda.js'
 import { GEYSER, drawForge, drawGear, drawGeyser, drawGong, drawIngot, drawLift } from './forge.js'
@@ -125,6 +134,40 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'kingsgold':
+      drawKingsGold(ctx, e.c * TILE + 8, footY, [], frame)
+      ctx.fillStyle = 'rgba(230,190,90,0.35)'
+      ctx.fillRect(e.c * TILE + 1, e.r * TILE + 1, 14, 14)
+      break
+    case 'hoardcup':
+      drawHoardCup(ctx, e.c * TILE + 8, footY, frame, e.variant ?? 0)
+      break
+    case 'hoarddish':
+      drawHoardDish(ctx, e.c * TILE + 8, footY, frame)
+      break
+    case 'goldstandard':
+      drawGoldStandard(ctx, e.c * TILE + 8, footY + TILE, frame)
+      break
+    case 'oldking':
+      drawOldKing(ctx, e.c * TILE + 8, footY, 1, frame, 'shield')
+      break
+    case 'wiglaf':
+      drawWiglaf(ctx, e.c * TILE + 8, footY, 1, frame, 'stand')
+      break
+    case 'wyrm':
+      drawWyrm(ctx, e.c * TILE - 8, e.c * TILE - 18, (e.r + 4) * TILE, 0.15, 0, frame)
+      break
+    case 'firelane':
+    case 'loosestone':
+      ctx.fillStyle = e.type === 'firelane' ? 'rgba(255,140,40,0.6)' : 'rgba(200,180,140,0.6)'
+      ctx.fillRect(e.c * TILE + 2, e.r * TILE + 2, 12, 12)
+      ctx.fillStyle = '#000'
+      ctx.fillText(
+        String(e.type === 'firelane' ? (e.variant ?? 0) % 6 : (e.variant ?? 0) % 4),
+        e.c * TILE + 5,
+        e.r * TILE + 12,
+      )
       break
     case 'giantsword':
       drawGiantSword(ctx, e.c * TILE + 8, e.r * TILE + 6, frame)

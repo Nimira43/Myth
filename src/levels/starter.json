@@ -2585,10 +2585,147 @@
             "variant": 4
           }
         ]
+      },
+      {
+        "name": "The Dragon’s Barrow",
+        "setting": "barrow",
+        "cutscene": "barrow",
+        "rev": 1,
+        "intro": "Beowulf, fifty years on: a runaway stole a jewelled cup from a dragon’s hoard, and the dragon has burned the land of the Geats, the old king’s own hall among it. Beowulf has come to the barrow with an iron shield, and his men have fled into the wood. Only Wiglaf stands by him. While the dragon pours its fire out at them, carry the gold of the hoard to the barrow’s mouth, one piece at a time, and shelter behind the stone pillars.",
+        "tiles": [
+          "111111111111111111122.....111111",
+          "11..............................",
+          "11...................3333.......",
+          "11..............................",
+          "11..........1...................",
+          "11..........1...................",
+          "113333H3333333333333333333......",
+          "11....H.........................",
+          "11....H..1........1.............",
+          "11....H..1........1.............",
+          "1133333333333222333333H333..4444",
+          "11....................H.....4444",
+          "11........1......1....H...444444",
+          "11........1......1....H...444444",
+          "11333H3333333333333333333H444444",
+          ".....H......1111112111111H444444",
+          ".....H...1...............H444444",
+          ".....H...1...............H444444",
+          "11111111111111111111111111444444",
+          "11111111111111111111111111444444"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 4,
+            "r": 17
+          },
+          {
+            "type": "oldking",
+            "c": 1,
+            "r": 17
+          },
+          {
+            "type": "wiglaf",
+            "c": 0,
+            "r": 17
+          },
+          {
+            "type": "kingsgold",
+            "c": 3,
+            "r": 17
+          },
+          {
+            "type": "wyrm",
+            "c": 27,
+            "r": 6
+          },
+          {
+            "type": "firelane",
+            "c": 26,
+            "r": 17,
+            "variant": 0
+          },
+          {
+            "type": "firelane",
+            "c": 26,
+            "r": 9,
+            "variant": 1
+          },
+          {
+            "type": "firelane",
+            "c": 26,
+            "r": 13,
+            "variant": 2
+          },
+          {
+            "type": "firelane",
+            "c": 26,
+            "r": 5,
+            "variant": 3
+          },
+          {
+            "type": "hoardcup",
+            "c": 24,
+            "r": 17
+          },
+          {
+            "type": "hoarddish",
+            "c": 11,
+            "r": 9
+          },
+          {
+            "type": "hoardcup",
+            "c": 24,
+            "r": 5,
+            "variant": 1
+          },
+          {
+            "type": "goldstandard",
+            "c": 23,
+            "r": 1
+          },
+          {
+            "type": "loosestone",
+            "c": 18,
+            "r": 15,
+            "variant": 1
+          },
+          {
+            "type": "loosestone",
+            "c": 13,
+            "r": 10,
+            "variant": 2
+          },
+          {
+            "type": "loosestone",
+            "c": 14,
+            "r": 10,
+            "variant": 2
+          },
+          {
+            "type": "loosestone",
+            "c": 15,
+            "r": 10,
+            "variant": 2
+          },
+          {
+            "type": "loosestone",
+            "c": 19,
+            "r": 0,
+            "variant": 3
+          },
+          {
+            "type": "loosestone",
+            "c": 20,
+            "r": 0,
+            "variant": 3
+          }
+        ]
       }
     ]
   },
-  "starterVersion": 26,
+  "starterVersion": 27,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

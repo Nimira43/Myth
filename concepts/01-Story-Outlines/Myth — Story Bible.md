@@ -1,8 +1,8 @@
 # Myth — Story Bible
 
-## by Nick Rabone
+# by Nick Rabone
 
-25 December 2026
+27 December 2026
 
 This tab holds the story’s vision and the technical notes. Every level’s design, in play order and with the draft’s errors corrected, is in Story Revised. What has been built so far, level by level, is in Story Build.
 
@@ -688,7 +688,7 @@ What is actually in the game: where every level stands, and an account of each f
 
 ## Where things stand
 
-As of 25 December 2026, 24 of the 42 levels are built: the Greek, Egyptian, Irish and Welsh zones are complete, and the Anglo-Saxon zone has begun. The other 18 are planned.
+As of 27 December 2026, 25 of the 42 levels are built: the Greek, Egyptian, Irish and Welsh zones are complete, and the Anglo-Saxon zone has begun. The other 17 are planned.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -716,7 +716,7 @@ As of 25 December 2026, 24 of the 42 levels are built: the Greek, Egyptian, Iris
 | 22 | Welsh | The Battle of the Trees | Cad Goddeu | Built |
 | 23 | Welsh | The Trial of Annwn | The Spoils of Annwn | Built |
 | 24 | Anglo-Saxon | The Haunted Mere | Beowulf and Grendel’s mother | Built |
-| 25 | Anglo-Saxon | The Dragon’s Barrow | Beowulf’s last fight | Planned |
+| 25 | Anglo-Saxon | The Dragon’s Barrow | Beowulf’s last fight | Built |
 | 26 | Anglo-Saxon | The Smithy of Wayland | Wayland’s escape | Planned |
 | 27 | Germanic | The Linden Leaf | Siegfried and the dragon’s blood | Planned |
 | 28 | Germanic | The Hoard Beneath the Rhine | Hagen sinks the Nibelung hoard | Planned |
@@ -802,6 +802,10 @@ As of 25 December 2026, 24 of the 42 levels are built: the Greek, Egyptian, Iris
 **1. The Haunted Mere (*Beowulf*, lines 1251–1650).** The moor at night: a cliff with frost-hung trees leaning over the mere, fire burning on the surface of the water, and far below, the dry hall of Grendel’s mother. In the water Sally swims: the arrows move her in any direction, she drifts slowly down when she lets go, and Space at the surface leaps her out. She holds her breath while her head is under (eight seconds, shown in the HUD) and gets it back fast in air, at the surface or in an air pocket under the rocks; when it runs out, the mere closes over her. Fire drifts along the surface, and two nicors patrol the water, one guarding the way into the hall. In the hall Grendel lies dead, a fire burns, and Grendel’s mother walks the floor, stops, turns toward Sally, draws back her arm and rakes it forward; stone stops the rake, but the open doorway doesn’t. Two stone ledges lead up to the giant-made sword on the wall. Finding it plays the ending: Beowulf comes down through the mere with Hrunting, she seizes him, Hrunting will not bite, he takes the giant sword, light fills the hall as from heaven’s candle, the blade melts in her blood like ice, and he swims up with the golden hilt. The last words: on the hilt was carved how strife began and how the Flood swept away the race of giants, and Hrothgar warned that strength and glory pass in a moment.
 
 - **As built:** Sally finds the sword and leaves it ready for Beowulf rather than fighting herself, as with Perseus’s gifts; the killing happens inside the light. Grendel’s head, which Beowulf also brought up, is left out.
+
+**2. The Dragon’s Barrow (*Beowulf*, lines 2200–3182).** Inside the barrow on the headland: tiers of rotting beams on stone arches and pillars, the dragon coiled on its hoard to the east, and at the barrow’s mouth in the west the old king with his iron shield, and Wiglaf beside him. Sally carries the gold of the hoard out to the mouth one piece at a time: two cups, a dish, and the standard all of gold on a ledge high over the hoard. The dragon swings its head from tier to tier in a fixed order; its jaws glow and smoke, then fire pours west across that tier until stone stops it, so she shelters behind the pillars. Each piece laid at the mouth sets it thrashing, and the tremor brings stones down: the first shuts the low passage to the hoard, the second breaks the floor of the middle tier (the fallen stones make a step up through the hole), and the third drops two stones from the roof onto the upper tier, the only way up to the standard. Falling stones, the fire, its jaws and its coils all kill. Laying the last piece plays the ending: the dragon comes out at the king, Nægling shatters, it bites him in the neck, Wiglaf strikes it lower down, the king cuts it in two with his knife, sits by the wall looking at the stone arches, Wiglaf lays the gold before him, he gives Wiglaf his golden collar, and dies. The last words: they burned him on Hronesness and built his barrow on the headland for seafarers to see, laid the dragon’s gold in it, as useless to men as it was before, and twelve riders called him the mildest of men, the kindest to his people, and the most eager for fame.
+
+- **As built:** in the poem Wiglaf goes into the barrow after the dragon is dead. Here Sally gathers the gold while the dragon is still pouring its fire out at the king, which is how the level can keep its fire and tremors; Wiglaf carries the gold to the dying king in the ending, as in the poem. The thief, the burning of the Geats’ hall and the flight of the companions are told in the Keeper’s note rather than shown.
 
 ## Systems built so far
 

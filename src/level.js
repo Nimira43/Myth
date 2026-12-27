@@ -43,6 +43,10 @@ export const SETTINGS = [
     name: 'The Haunted Mere: the moor at night, the mere, and the hall beneath it',
   },
   {
+    id: 'barrow',
+    name: 'The Dragon\u2019s Barrow: the hoard under the headland, the dragon on its gold, the king at the mouth',
+  },
+  {
     id: 'annwn',
     name: 'The Spoils of Annwn: Caer Siddi in the dark Otherworld, over the abyss',
   },
@@ -92,6 +96,7 @@ export const CUTSCENES = [
   { id: 'ascent', name: 'A staircase to the sky; Unas climbs to the imperishable stars' },
   { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
   { id: 'mere', name: 'Beowulf and the giant sword' },
+  { id: 'barrow', name: 'The death of Beowulf' },
   { id: 'spoils', name: 'Prydwen sails from Annwn' },
   { id: 'goddeu', name: 'The trees march for Gwydion' },
   { id: 'drowning', name: 'The bells of Cantre\u2019r Gwaelod' },
@@ -240,6 +245,84 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [1, 3],
     hint: 'The giant-made sword among the war-gear on the wall of the hall. Taking it ends the level (with \u201cBeowulf and the giant sword\u201d). A level with the mere setting has swimming and breath in its Mere Water',
+  },
+  {
+    type: 'kingsgold',
+    group: 'Set pieces',
+    name: 'The barrow\u2019s mouth (where the gold is laid)',
+    unique: true,
+    size: [1, 1],
+    hint: 'Where Sally lays the gold of the hoard, one piece at a time. Each piece laid brings a tremor (the loose stones numbered for it fall); the last ends the level (with \u201cThe death of Beowulf\u201d)',
+  },
+  {
+    type: 'hoardcup',
+    group: 'Set pieces',
+    name: 'Cup of the hoard',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 2,
+    hint: 'A cup of the men of old, carried to the barrow\u2019s mouth (click for the other cup)',
+  },
+  {
+    type: 'hoarddish',
+    group: 'Set pieces',
+    name: 'Dish of the hoard',
+    unique: false,
+    size: [1, 1],
+    hint: 'A gold dish, carried to the barrow\u2019s mouth',
+  },
+  {
+    type: 'goldstandard',
+    group: 'Set pieces',
+    name: 'The standard all of gold',
+    unique: true,
+    size: [1, 2],
+    hint: 'The golden standard high over the hoard, shedding light; carried to the barrow\u2019s mouth',
+  },
+  {
+    type: 'loosestone',
+    group: 'Set pieces',
+    name: 'Loose stone (tremor)',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 4,
+    hint: 'Put it on a Loose Stone tile: the tremor after that many pieces of gold are laid brings it down (click to number it 1\u20133); it lands as rubble. Unnumbered Loose Stone tiles never fall',
+  },
+  {
+    type: 'oldking',
+    group: 'Set pieces',
+    name: 'Beowulf, old, with his iron shield',
+    unique: true,
+    size: [1, 3],
+    hint: 'The old king at the barrow\u2019s mouth (scenery; he fights in the ending)',
+  },
+  {
+    type: 'wiglaf',
+    group: 'Set pieces',
+    name: 'Wiglaf',
+    unique: true,
+    size: [1, 3],
+    hint: 'Wiglaf, the one man who stood by the king (scenery; he strikes the dragon in the ending)',
+  },
+  {
+    type: 'wyrm',
+    group: 'Hazards',
+    name: 'The dragon on its hoard',
+    unique: true,
+    size: [4, 4],
+    hint: 'Coiled on the hoard at the east of the screen; everything east of its jaws is its coils. Needs fire lanes',
+  },
+  {
+    type: 'firelane',
+    group: 'Hazards',
+    name: 'Dragon fire lane',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 6,
+    hint: 'A tier the dragon breathes across, in order (click to number it): place it on the row Sally stands in. The fire runs west until stone stops it',
   },
   {
     type: 'divepoint',
@@ -1192,7 +1275,8 @@ export function validateLevel(level) {
     !count('sluicewheel') &&
     !count('greatalder') &&
     !count('annwncauldron') &&
-    !count('giantsword')
+    !count('giantsword') &&
+    !count('kingsgold')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -1201,6 +1285,11 @@ export function validateLevel(level) {
     problems.push('The Lia F\u00e1il but no treasures to set before it')
   if ((count('spear') || count('sword')) && !count('liafail'))
     problems.push('A treasure but no Lia F\u00e1il to bring it to')
+  if (count('kingsgold') && !count('hoardcup') && !count('hoarddish') && !count('goldstandard'))
+    problems.push('The barrow\u2019s mouth but no gold to bring to it')
+  if ((count('hoardcup') || count('hoarddish') || count('goldstandard')) && !count('kingsgold'))
+    problems.push('Gold of the hoard but no barrow\u2019s mouth to bring it to')
+  if (count('wyrm') && !count('firelane')) problems.push('The dragon but no fire lanes: it will never breathe')
   if (count('salmon') && !count('well')) problems.push('The salmon but no well for it to leap to')
   if (count('well') && !count('salmon')) problems.push('A well but no salmon')
   if (count('scathgate') && !count('stave')) problems.push('Sc\u00e1thach\u2019s gate but no staves to bring her')
@@ -1265,6 +1354,7 @@ export function validateLevel(level) {
       'aldersprig',
       'annwncauldron',
       'giantsword',
+      'kingsgold',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

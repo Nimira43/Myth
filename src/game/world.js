@@ -24,6 +24,8 @@ export const worldMethods = {
     if ((ch === 'h' && this.gateHot?.(0, c, r)) || (ch === 't' && this.gateHot?.(1, c, r))) return EMPTY // hot gates slide open
     if (ch === 'c' && this.iceGone?.(c, r)) return EMPTY // cracked ice, shattered and not yet frozen again
     if (ch === '-' && !this.bridgeLit?.(c, r)) return EMPTY // a spirit bridge, with no light near it
+    if (ch === '2' && this.looseGone?.has(r * 64 + c)) return EMPTY // a loose stone, fallen in a tremor
+    if (ch === EMPTY && this.rubbleCells?.has(r * 64 + c)) return '2' // where it came down
     if (ch === 'n' && this.sanctumOpen) return EMPTY // the sanctum's doors, once the three stones have answered
     return ch
   },

@@ -35,6 +35,7 @@ import {
   GODDEU,
   SPOILS,
   MERE,
+  BARROW,
   RA,
   ROAR,
   SCENE,
@@ -69,6 +70,7 @@ import { gwaelodMethods } from './gwaelod.js'
 import { goddeuMethods } from './goddeu.js'
 import { annwnMethods } from './annwn.js'
 import { mereMethods } from './mere.js'
+import { barrowMethods } from './barrow.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -103,6 +105,7 @@ export class Game {
         'segais',
         'annwn',
         'mere',
+        'barrow',
       ].includes(this.setting)
         ? this.setting
         : 'storm',
@@ -214,6 +217,7 @@ export class Game {
     this.initGoddeu(ents, of, lvl)
     this.initAnnwn(ents, of, lvl)
     this.initMere(ents, of, lvl)
+    this.initBarrow(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -311,7 +315,9 @@ export class Game {
                                         ? SPOILS.text + 60
                                         : this.scene.kind === 'mere'
                                           ? MERE.text + 60
-                                          : SCENE.text
+                                          : this.scene.kind === 'barrow'
+                                            ? BARROW.text + 60
+                                            : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -384,6 +390,7 @@ export class Game {
     this.updateGoddeu()
     this.updateAnnwn()
     this.updateMere()
+    this.updateBarrow()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -552,6 +559,7 @@ export class Game {
     if (this.dangerGoddeu(h)) return
     if (this.dangerAnnwn(h)) return
     if (this.dangerMere(h)) return
+    if (this.dangerBarrow(h)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -634,6 +642,7 @@ for (const methods of [
   goddeuMethods,
   annwnMethods,
   mereMethods,
+  barrowMethods,
   scenesMethods,
   drawMethods,
 ])
