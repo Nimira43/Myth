@@ -152,6 +152,7 @@ export const TILES = [
   { code: '3', name: 'Barrow Beam', category: 'Ground', behaviour: 'platform', draw: drawBarrowBeam },
   { code: '4', name: 'Heaped Gold', category: 'Structure', behaviour: 'solid', draw: drawHeapedGold },
   { code: '5', name: 'Smithy Boards', category: 'Ground', behaviour: 'platform', draw: drawSmithyBoards },
+  { code: '7', name: 'Forge Coals', category: 'Ground', behaviour: 'hazard', draw: drawForgeCoals, animated: true },
   { code: '6', name: 'Island Stone', category: 'Structure', behaviour: 'solid', draw: drawIslandStone },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
@@ -1453,4 +1454,20 @@ function drawIslandStone(g, n, rand) {
   px(g, rand() < 0.5 ? 2 : 12, 8, 1, 8, '#1c1f22')
   speckle(g, rand, 0, 0, TILE, TILE, ['#3a3f44', '#24282c', '#41474c'], 16)
   if (!n.up || n.up === '.') px(g, 0, 0, TILE, 2, '#4a5056')
+}
+
+function drawForgeCoals(g, n, rand, anim) {
+  // the forge pit: a bed of coals, glowing and flaring
+  px(g, 0, 0, TILE, TILE, '#3a120a')
+  for (let i = 0; i < 9; i++) {
+    const x = Math.floor(rand() * 13),
+      y = 2 + Math.floor(rand() * 12)
+    const hot = (i + anim) % 3 === 0
+    px(g, x, y, 3, 2, hot ? '#ff9a30' : '#b83a10')
+    if (hot) px(g, x + 1, y, 1, 1, '#ffe090')
+  }
+  if (n.up !== '7') {
+    px(g, 0, 0, TILE, 2, '#e8601a')
+    for (let x = 0; x < TILE; x += 4) px(g, x + (anim % 2) * 2, -2 + ((x + anim) % 3), 1, 2, '#ffc060') // flames licking up
+  }
 }

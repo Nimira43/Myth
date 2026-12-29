@@ -9,6 +9,8 @@ import {
   drawEgil,
   drawEgilBird,
   drawEgilFeather,
+  drawSeaSurge,
+  drawTripHammer,
   drawHoist,
   drawKingsGuard,
   drawNithhad,
@@ -16,7 +18,7 @@ import {
   drawWeland,
   drawWinch,
 } from '../render.js'
-import { EGIL, HOIST, LANTERN, TONGS, WAYLAND, overlap } from './constants.js'
+import { EGIL, HAMMER, HOIST, LANTERN, SURGE, TONGS, WAYLAND, overlap } from './constants.js'
 
 export const waylandMethods = {
   initWayland(ents, of, lvl) {
@@ -54,9 +56,27 @@ export const waylandMethods = {
     this.wasUp = false
     this.wasDown = false
     // the king's guards, walking their floors with lanterns
-    this.kingsGuards = of('kingsguard').map((e) => {
-      const [minX, maxX] = this.walkRange(e.c, e.r + 1)
-      return { x: e.c * TILE + 8, feet: (e.r + 1) * TILE, dir: (e.dir ?? 1) < 0 ? -1 : 1, minX, maxX, wait: 0 }
+    this.kingsGuards = of('kingsguard').map((e, i) => ({
+      x: e.c * TILE + 8,
+      feet: (e.r + 1) * TILE,
+      dir: (e.dir ?? 1) < 0 ? -1 : 1,
+      wait: 0,
+      walked: (i * 70) % LANTERN.glance, // he glances back over his shoulder now and then
+      look: 0,
+      on: null, // the anvil he stands on, if any
+    }))
+    // the trip-hammers the waterwheel drives, pounding the floor below their beam
+    this.hammers = of('triphammer').map((e) => {
+      let r = e.r + 1
+      while (r < 20 && !this.isStandable(e.c, r)) r++
+      return { x: e.c * TILE, top: (e.r + 1) * TILE, floor: r * TILE, phase: (e.variant ?? 0) % 2, y: 0 }
+    })
+    // the sea surging into the cave
+    this.surges = of('seasurge').map((e) => {
+      let c1 = e.c
+      while (c1 + 1 < 32 && !this.isStandable(c1 + 1, e.r) && !this.isSolid(c1 + 1, e.r)) c1++
+      const floor = (e.r + 1) * TILE
+      return { x0: e.c * TILE, x1: (c1 + 1) * TILE, floor, top: floor + 20, phase: (e.variant ?? 0) * 60 }
     })
     // the tongs, swinging red-hot from the beams
     this.tongs = of('tongs').map((e) => ({
@@ -72,7 +92,14 @@ export const waylandMethods = {
     this.egilFeathers = of('egilfeather')
       .map((e, i) => ({ order: e.variant ?? i, tx: e.c * TILE + 8, ty: (e.r + 1) * TILE - 4, i }))
       .sort((a, b) => a.order - b.order || a.i - b.i)
-      .map((f, k) => ({ ...f, shotAt: EGIL.first + k * EGIL.every, state: 'aloft', x: f.tx, y: -12 }))
+      .map((f, k) => ({
+        ...f,
+        shotAt: EGIL.first + k * EGIL.every,
+        state: 'aloft',
+        x: f.tx,
+        y: -12,
+        sea: this.code(Math.floor(f.tx / TILE), Math.floor(f.ty / TILE)) === '~', // it falls into the sea unless caught
+      }))
     this.featherCount = 0
     const wl = ents.find((e) => e.type === 'weland')
     this.weland = wl ? { x: wl.c * TILE + 8, feet: (wl.r + 1) * TILE } : null
@@ -90,9 +117,27 @@ export const waylandMethods = {
     return { x: t.px + Math.sin(t.a) * t.len, y: t.py + Math.cos(t.a) * t.len }
   },
 
+  /** Can a guard step to x? Floor (or a lowered anvil) under him, no wall, no hammer, no fire. */
+  guardCanStep(g, x) {
+    const c = Math.floor(x / TILE),
+      r = g.feet / TILE
+    if (c < 0 || c >= 32) return false
+    if (this.isSolid(c, r - 1) || this.isSolid(c, r - 2)) return false
+    if (this.hammers.some((hm) => x > hm.x - 6 && x < hm.x + HAMMER.w + 6 && hm.floor === g.feet)) return false
+    if (this.isStandable(c, r) && this.behaviour(c, r) !== 'hazard') return true
+    return this.hoists.some(
+      (o) => o.kind === 'anvil' && o.y === g.feet && o.y === o.goal && x >= o.x - 1 && x <= o.x + o.w + 1,
+    )
+  },
+
+  /** Which way a guard's lantern is pointing: back over his shoulder while he glances round. */
+  guardFacing(g) {
+    return g.look > 0 ? -g.dir : g.dir
+  },
+
   /** Can a guard at g see a point (x, y)? His lantern shows the way ahead; stone and crates stop it. */
   guardSees(g, x, y) {
-    const ahead = (x - g.x) * g.dir
+    const ahead = (x - g.x) * this.guardFacing(g)
     if (ahead < -2 || ahead > LANTERN.reach) return false
     if (y < g.feet - 32 || y > g.feet) return false
     const r = Math.floor(y / TILE)
@@ -127,7 +172,14 @@ export const waylandMethods = {
       if (near && upTap && h.state === 'ground') {
         w.turn = 40
         clang()
-        for (const o of this.hoists) if (o.link === w.link) o.goal = o.goal === o.top ? o.base : o.top
+        for (const o of this.hoists) {
+          if (o.link !== w.link) continue
+          if (this.kingsGuards.some((g) => g.on === o)) {
+            this.say('The chain will not move while a guard stands on the anvil.', 140)
+            continue
+          }
+          o.goal = o.goal === o.top ? o.base : o.top
+        }
       }
     }
     // riding a cage: UP hauls it up, DOWN lets it down
@@ -155,14 +207,56 @@ export const waylandMethods = {
 
     // the guards
     for (const g of this.kingsGuards) {
+      g.on = this.hoists.find((o) => o.kind === 'anvil' && o.y === g.feet && g.x > o.x && g.x < o.x + o.w) ?? null
+      if (g.look > 0) {
+        g.look--
+        continue
+      }
       if (g.wait > 0) {
         if (--g.wait === 0) g.dir = -g.dir
         continue
       }
-      g.x += g.dir * LANTERN.speed
-      if ((g.dir > 0 && g.x >= g.maxX) || (g.dir < 0 && g.x <= g.minX)) {
-        g.x = Math.max(g.minX, Math.min(g.maxX, g.x))
+      if (!this.guardCanStep(g, g.x + g.dir * (LANTERN.speed + 6))) {
         g.wait = LANTERN.pause
+        continue
+      }
+      g.x += g.dir * LANTERN.speed
+      if (++g.walked >= LANTERN.glance) {
+        g.walked = 0
+        g.look = LANTERN.look
+      }
+    }
+    // the trip-hammers: lifted slowly by the wheel's cams, held, then dropped
+    const cyc = HAMMER.lift + HAMMER.hold + HAMMER.drop + HAMMER.rest
+    for (const hm of this.hammers) {
+      const t = (this.tick + hm.phase * Math.floor(cyc / 2)) % cyc
+      const low = hm.floor - HAMMER.h,
+        high = hm.top
+      let y
+      if (t < HAMMER.lift) y = low + (high - low) * (t / HAMMER.lift)
+      else if (t < HAMMER.lift + HAMMER.hold) y = high
+      else if (t < HAMMER.lift + HAMMER.hold + HAMMER.drop)
+        y = high + (low - high) * ((t - HAMMER.lift - HAMMER.hold) / HAMMER.drop)
+      else y = low
+      if (t === HAMMER.lift + HAMMER.hold + HAMMER.drop) anvilRing(0.06)
+      hm.y = y
+    }
+    // the sea in the cave: calm, then surging in, then draining away
+    const scyc = SURGE.calm + SURGE.rise + SURGE.high + SURGE.fall
+    for (const sg of this.surges) {
+      const t = (this.tick + sg.phase) % scyc
+      const low = sg.floor + 20,
+        high = sg.floor - SURGE.over
+      let k = 0
+      if (t < SURGE.calm) k = 0
+      else if (t < SURGE.calm + SURGE.rise) k = (t - SURGE.calm) / SURGE.rise
+      else if (t < SURGE.calm + SURGE.rise + SURGE.high) k = 1
+      else k = 1 - (t - SURGE.calm - SURGE.rise - SURGE.high) / SURGE.fall
+      sg.top = low + (high - low) * k
+      if (t === SURGE.calm) {
+        whoosh()
+        if (Math.abs(h.x - (sg.x0 + sg.x1) / 2) < 120 && h.y > sg.floor - 120)
+          this.wlHint('surge', 'The sea comes surging into the cave. Get up onto the ledges until it drains away.', 180)
       }
     }
     // the tongs
@@ -183,10 +277,18 @@ export const waylandMethods = {
             240,
           )
       }
+      if (f.state === 'falling' && f.sea && f.y >= EGIL.sea - 4) {
+        // the sea takes it, and Egil must shoot another
+        f.state = 'aloft'
+        f.y = -12
+        f.shotAt = Math.max(this.tick, ...this.egilFeathers.map((o) => o.shotAt)) + EGIL.every
+        this.say('The sea takes the feather. Egil will have to shoot another.', 160)
+        continue
+      }
       if (f.state === 'falling') {
         f.y += EGIL.fall
         f.x = f.tx + Math.sin(f.y / 14) * 10 * Math.min(1, (f.ty - f.y) / 60)
-        if (f.y >= f.ty) {
+        if (!f.sea && f.y >= f.ty) {
           f.y = f.ty
           f.x = f.tx
           f.state = 'rest'
@@ -244,6 +346,11 @@ export const waylandMethods = {
         return die('The lantern finds her, and the king\u2019s guards seize her.')
       }
     }
+    for (const hm of this.hammers)
+      if (h.y <= hm.floor && overlap(box, { l: hm.x + 2, r: hm.x + HAMMER.w - 2, t: hm.y, b: hm.y + HAMMER.h }))
+        return die('The great hammer comes down on her.')
+    for (const sg of this.surges)
+      if (h.x > sg.x0 && h.x < sg.x1 && h.y > sg.top + 6) return die('The sea comes into the cave and takes her.')
     for (const t of this.tongs) {
       const tip = this.tongTip(t)
       // the hot jaws: the last part of the tongs
@@ -269,8 +376,13 @@ export const waylandMethods = {
   drawWaylandBack(ctx, f) {
     if (!this.waylandOn) return
     const sc = this.scene?.kind === 'wayland'
+    // the sea-cave inside the cliff, dark
+    ctx.fillStyle = '#100c0a'
+    for (let r = 7; r < 18; r++)
+      for (let c = 0; c < 5; c++) if (this.code(c, r) === '.') ctx.fillRect(c * TILE, r * TILE, TILE, TILE)
     for (const w of this.winches) drawWinch(ctx, w.c * TILE + 8, (w.r + 1) * TILE, w.turn, f)
     for (const o of this.hoists) drawHoist(ctx, o.kind, o.x, o.y, o.w, f)
+    for (const hm of this.hammers) drawTripHammer(ctx, hm.x, hm.top, hm.y, HAMMER.w, HAMMER.h, f)
     if (this.egil) drawEgil(ctx, this.egil.x, this.egil.feet, f, this.egilDraw(sc))
     if (this.weland && !sc) drawWeland(ctx, this.weland.x, this.weland.feet, f, 'forge')
     if (this.nithhad && sc && this.scene.t >= WAYLAND.king)
@@ -295,7 +407,9 @@ export const waylandMethods = {
 
   drawWaylandFront(ctx, f) {
     if (!this.waylandOn) return
-    for (const g of this.kingsGuards) drawKingsGuard(ctx, g.x, g.feet, g.dir, f, g.wait > 0, LANTERN.reach)
+    for (const g of this.kingsGuards)
+      drawKingsGuard(ctx, g.x, g.feet, this.guardFacing(g), f, g.wait > 0 || g.look > 0, LANTERN.reach)
+    for (const sg of this.surges) drawSeaSurge(ctx, sg.x0, sg.x1, sg.top, sg.floor + 24, f)
     for (const t of this.tongs) drawTongs(ctx, t.px, t.py, t.a, t.len, f)
     for (const fe of this.egilFeathers)
       if (fe.state === 'falling' || fe.state === 'rest') drawEgilFeather(ctx, fe.x, fe.y, f, fe.state === 'falling')

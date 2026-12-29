@@ -455,9 +455,11 @@ export const BARROW = {
 
 // The Smithy of Wayland: winches and hoists, the king's guards with their lanterns, the red-hot tongs, Egil's birds
 export const HOIST = { speed: 0.8, w: 48 } // cages and anvils, three tiles wide
-export const LANTERN = { speed: 0.5, pause: 60, reach: 58, w: 10, h: 30 } // a guard's walk, and how far his lantern shows
-export const TONGS = { period: 180, swing: 1.0, len: 60 } // swinging from a beam, red-hot at the jaws
-export const EGIL = { first: 50, every: 120, fall: 0.8 } // when his arrows bring the birds down, and how the feathers drift
+export const LANTERN = { speed: 0.6, pause: 50, reach: 64, w: 10, h: 30, glance: 200, look: 45 } // a guard's walk, how far his lantern shows, and how often he glances back
+export const TONGS = { period: 170, swing: 1.0, len: 60 } // swinging from a beam, red-hot at the jaws
+export const EGIL = { first: 50, every: 120, fall: 0.8, sea: 288 } // when his arrows bring the birds down, and how the feathers drift
+export const HAMMER = { lift: 40, hold: 50, drop: 7, rest: 25, w: 32, h: 14 } // the trip-hammers the waterwheel drives
+export const SURGE = { calm: 170, rise: 50, high: 80, fall: 50, over: 34 } // the sea flooding into the cave
 export const WAYLAND = {
   gone: 90,
   wings: 120, // he works the feathers into wings

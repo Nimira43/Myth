@@ -35,6 +35,8 @@ import {
   drawHoist,
   drawKingsGuard,
   drawNithhad,
+  drawSeaSurge,
+  drawTripHammer,
   drawTongs,
   drawWeland,
   drawWinch,
@@ -178,6 +180,12 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'kingsguard':
       drawKingsGuard(ctx, e.c * TILE + 8, footY, (e.dir ?? 1) < 0 ? -1 : 1, frame, true, 58)
+      break
+    case 'triphammer':
+      drawTripHammer(ctx, e.c * TILE, (e.r + 1) * TILE, (e.r + 1) * TILE + 6, 32, 14, frame)
+      break
+    case 'seasurge':
+      drawSeaSurge(ctx, e.c * TILE, e.c * TILE + 16, e.r * TILE + 6, (e.r + 1) * TILE, frame)
       break
     case 'tongs':
       drawTongs(ctx, e.c * TILE + 8, e.r * TILE, 0.5, 60 + 8 * ((e.variant ?? 0) % 3), frame)

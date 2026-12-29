@@ -338,3 +338,42 @@ export function drawNithhad(ctx, x, feet, f, k = 1) {
   rect(ctx, 3, -36, 1, 2, '#d8b040')
   ctx.restore()
 }
+
+/**
+ * A trip-hammer: a great iron head on a helve, lifted by the cams on the waterwheel's shaft and dropped. `top` is the
+ * beam it hangs from, `y` the top of its head now.
+ */
+export function drawTripHammer(ctx, x, top, y, w, h, f) {
+  // the beam and the turning shaft of cams along it
+  rect(ctx, x - 6, top - 6, w + 12, 6, '#3a2818')
+  rect(ctx, x - 6, top - 6, w + 12, 1, '#5a4430')
+  const cam = Math.round(Math.sin(f / 10) * 2)
+  rect(ctx, x + w / 2 - 3, top - 9 + cam, 6, 3, '#55575c')
+  // the helve, from the beam down to the head
+  rect(ctx, x + w / 2 - 2, top, 4, Math.max(0, y - top), '#4a3424')
+  rect(ctx, x + w / 2 - 2, top, 1, Math.max(0, y - top), '#6a4c34')
+  // the iron head
+  rect(ctx, x, y, w, h, '#3a3c40')
+  rect(ctx, x, y, w, 2, '#6a6c72')
+  rect(ctx, x + 2, y + h - 2, w - 4, 2, '#26282c')
+  rect(ctx, x + 4, y + 4, 3, 3, '#55575c')
+  rect(ctx, x + w - 7, y + 4, 3, 3, '#55575c')
+}
+
+/** The sea surging into the cave between x0 and x1, its surface at `top`. */
+export function drawSeaSurge(ctx, x0, x1, top, bottom, f) {
+  if (top >= bottom) return
+  const g = ctx.createLinearGradient(0, top, 0, bottom)
+  g.addColorStop(0, 'rgba(60,90,110,0.85)')
+  g.addColorStop(1, 'rgba(20,34,46,0.95)')
+  ctx.fillStyle = g
+  ctx.fillRect(x0, Math.round(top), x1 - x0, Math.round(bottom - top))
+  // the foam along its edge
+  ctx.fillStyle = 'rgba(210,225,230,0.8)'
+  for (let x = x0; x < x1; x += 3) {
+    const dy = Math.sin(x / 5 + f / 6) * 1.5
+    ctx.fillRect(x, Math.round(top + dy), 2, 1)
+  }
+  ctx.fillStyle = 'rgba(210,225,230,0.35)'
+  for (let i = 0; i < 6; i++) ctx.fillRect(x0 + ((i * 13 + f) % (x1 - x0)), Math.round(top + 4 + ((i * 7) % 10)), 2, 1)
+}

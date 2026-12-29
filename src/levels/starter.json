@@ -2473,7 +2473,7 @@
         "name": "The Haunted Mere",
         "setting": "mere",
         "cutscene": "mere",
-        "rev": 1,
+        "rev": 2,
         "intro": "Beowulf: Grendel’s mother has taken her revenge for her son, and her trail leads to the mere, where fire burns on the water at night and frost-hung trees lean over it. Beneath it lies her dry hall. Beowulf will dive with Unferth’s sword Hrunting, but it will fail him. Swim down ahead of him (the arrows move you through the water), mind your breath, and find the giant-made sword among the war-gear on her wall.",
         "tiles": [
           "................................",
@@ -2727,8 +2727,8 @@
         "name": "The Smithy of Wayland",
         "setting": "wayland",
         "cutscene": "wayland",
-        "rev": 1,
-        "intro": "Weland the smith, lamed at King Nithhad’s order, is kept on an island to work for the king alone. His brother Egil shoots birds from the cliff so that Weland can make himself wings. Gather the feathers as they fall and bring them all to his forge. Keep out of the light of the guards’ lanterns, and mind the red-hot tongs.",
+        "rev": 2,
+        "intro": "Weland the smith, lamed at King Nithhad’s order, is kept on an island to work for the king alone. His brother Egil shoots birds from the cliff so that Weland can make himself wings. Gather the feathers as they fall, and catch any that fall towards the sea, then bring them all to his forge. Keep out of the light of the guards’ lanterns.",
         "tiles": [
           "................................",
           ".............................666",
@@ -2736,17 +2736,17 @@
           "..............555....555.....666",
           ".............................666",
           ".........6...................666",
-          "&&&&&5555555555555555555H5...666",
-          "&&&&&...................H....666",
-          "&&&&&...................H....666",
-          "&&&&&...................H....666",
-          "&&&&&555555555...555555555...666",
-          "&&&&&...........................",
-          "&&&&&...........................",
-          "&&&&&..555......................",
-          "&&&&&...........................",
-          "&&&&&...........................",
-          "&&&&&5555555...55555555555...555",
+          "&&..&5555555555555555555H5...666",
+          "&...&...................H....666",
+          "&.EE....................H....666",
+          "&.......................H....666",
+          "&...&555555555...555555555...666",
+          "&.EE&...........................",
+          "&...&...........................",
+          "&...&..555......................",
+          "&EE.............................",
+          "&..........6....................",
+          "&....5555555...77755555555...555",
           "&&&&&........................&&&",
           "&&&&&~~~~~~~~~~~~~~~~~~~~~~~~&&&",
           "&&&&&~~~~~~~~~~~~~~~~~~~~~~~~&&&"
@@ -2754,12 +2754,12 @@
         "entities": [
           {
             "type": "spawn",
-            "c": 3,
+            "c": 1,
             "r": 5
           },
           {
             "type": "egil",
-            "c": 1,
+            "c": 0,
             "r": 5
           },
           {
@@ -2792,19 +2792,13 @@
           },
           {
             "type": "winch",
-            "c": 12,
-            "r": 9,
-            "variant": 1
-          },
-          {
-            "type": "winch",
-            "c": 15,
+            "c": 18,
             "r": 15,
             "variant": 1
           },
           {
             "type": "winch",
-            "c": 10,
+            "c": 9,
             "r": 15,
             "variant": 1
           },
@@ -2852,14 +2846,37 @@
           },
           {
             "type": "kingsguard",
+            "c": 21,
+            "r": 9,
+            "dir": -1
+          },
+          {
+            "type": "kingsguard",
             "c": 8,
             "r": 15,
             "dir": -1
           },
           {
             "type": "tongs",
-            "c": 20,
+            "c": 22,
             "r": 11
+          },
+          {
+            "type": "triphammer",
+            "c": 8,
+            "r": 6,
+            "variant": 0
+          },
+          {
+            "type": "triphammer",
+            "c": 11,
+            "r": 6,
+            "variant": 1
+          },
+          {
+            "type": "seasurge",
+            "c": 1,
+            "r": 16
           },
           {
             "type": "egilfeather",
@@ -2875,45 +2892,51 @@
           },
           {
             "type": "egilfeather",
-            "c": 20,
-            "r": 9,
+            "c": 22,
+            "r": 2,
             "variant": 2
           },
           {
             "type": "egilfeather",
-            "c": 22,
-            "r": 2,
+            "c": 20,
+            "r": 9,
             "variant": 3
           },
           {
             "type": "egilfeather",
-            "c": 20,
-            "r": 15,
+            "c": 10,
+            "r": 9,
             "variant": 4
           },
           {
             "type": "egilfeather",
-            "c": 7,
-            "r": 9,
+            "c": 27,
+            "r": 18,
             "variant": 5
           },
           {
             "type": "egilfeather",
-            "c": 6,
+            "c": 22,
             "r": 15,
             "variant": 6
           },
           {
             "type": "egilfeather",
-            "c": 25,
-            "r": 5,
+            "c": 13,
+            "r": 18,
             "variant": 7
+          },
+          {
+            "type": "egilfeather",
+            "c": 2,
+            "r": 16,
+            "variant": 8
           }
         ]
       }
     ]
   },
-  "starterVersion": 28,
+  "starterVersion": 30,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }
