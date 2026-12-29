@@ -22,7 +22,8 @@ export function createWeather(seed = 1, mode = 'storm') {
     mode === 'goddeu' ||
     mode === 'annwn' ||
     mode === 'mere' ||
-    mode === 'barrow'
+    mode === 'barrow' ||
+    mode === 'wayland'
   )
     mode = 'labyrinth' // dust drifting in the lamplight
   const rand = seeded(seed * 7919 + 13)

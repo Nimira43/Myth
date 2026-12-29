@@ -151,6 +151,8 @@ export const TILES = [
   { code: '2', name: 'Loose Stone', category: 'Structure', behaviour: 'solid', draw: drawLooseStone },
   { code: '3', name: 'Barrow Beam', category: 'Ground', behaviour: 'platform', draw: drawBarrowBeam },
   { code: '4', name: 'Heaped Gold', category: 'Structure', behaviour: 'solid', draw: drawHeapedGold },
+  { code: '5', name: 'Smithy Boards', category: 'Ground', behaviour: 'platform', draw: drawSmithyBoards },
+  { code: '6', name: 'Island Stone', category: 'Structure', behaviour: 'solid', draw: drawIslandStone },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
   { code: '#', name: 'Stone', category: 'Structure', behaviour: 'solid', draw: drawStone },
   { code: 'o', name: 'Obsidian', category: 'Structure', behaviour: 'solid', draw: drawObsidian },
@@ -268,6 +270,10 @@ function variantKey(code, n) {
       return `${n.left === code}${n.right === code}`
     case '4':
       return `${n.up === '4'}`
+    case '5':
+      return `${n.left === '5'}${n.right === '5'}`
+    case '6':
+      return `${n.up === '6'}`
     case 'R':
       return `${n.up === 'R'}${n.down === 'R'}${n.left === 'R'}${n.right === 'R'}`
     case 'a':
@@ -1423,4 +1429,28 @@ function drawHeapedGold(g, n, rand) {
     px(g, 0, 0, TILE, 2, '#8a7430')
     px(g, 4 + Math.floor(rand() * 6), 0, 2, 1, '#e0c878')
   }
+}
+
+// ------------------------------------------------------------- the Smithy of Wayland
+
+function drawSmithyBoards(g, n, rand) {
+  // sooty planks on a beam, scorched in places by sparks from the forge
+  px(g, 0, 0, TILE, 5, '#4a3424')
+  px(g, 0, 0, TILE, 1, '#6a4c34')
+  px(g, 0, 5, TILE, 2, '#22160e')
+  for (let x = 4 + Math.floor(rand() * 4); x < TILE; x += 8) px(g, x, 0, 1, 5, '#2a1c12')
+  if (rand() < 0.35) px(g, Math.floor(rand() * 12), 2, 3, 2, '#1a120c') // a scorch
+  if (rand() < 0.2) px(g, Math.floor(rand() * 14), 1, 1, 1, '#c86a30') // a live spark
+  if (n.left !== '5') px(g, 0, 0, 2, 9, '#2a1c12')
+  if (n.right !== '5') px(g, 14, 0, 2, 9, '#2a1c12')
+}
+
+function drawIslandStone(g, n, rand) {
+  // dark, sea-wet stone of the island, blackened with forge-smoke
+  px(g, 0, 0, TILE, TILE, '#2e3236')
+  px(g, 0, 7, TILE, 1, '#1c1f22')
+  px(g, rand() < 0.5 ? 4 : 10, 0, 1, 7, '#1c1f22')
+  px(g, rand() < 0.5 ? 2 : 12, 8, 1, 8, '#1c1f22')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#3a3f44', '#24282c', '#41474c'], 16)
+  if (!n.up || n.up === '.') px(g, 0, 0, TILE, 2, '#4a5056')
 }

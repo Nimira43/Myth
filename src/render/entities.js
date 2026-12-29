@@ -30,6 +30,16 @@ import {
   drawNicor,
 } from './mere.js'
 import {
+  drawEgil,
+  drawEgilFeather,
+  drawHoist,
+  drawKingsGuard,
+  drawNithhad,
+  drawTongs,
+  drawWeland,
+  drawWinch,
+} from './wayland.js'
+import {
   drawGoldStandard,
   drawHoardCup,
   drawHoardDish,
@@ -135,6 +145,43 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
       break
+    case 'weland':
+      drawWeland(ctx, e.c * TILE + 8, footY, frame, 'forge')
+      break
+    case 'egilfeather':
+      drawEgilFeather(ctx, e.c * TILE + 8, footY - 4, frame, false)
+      ctx.fillStyle = '#fff'
+      ctx.fillText(String((e.variant ?? 0) % 12), e.c * TILE + 1, e.r * TILE + 7)
+      break
+    case 'egil':
+      drawEgil(ctx, e.c * TILE + 8, footY, frame, 0)
+      break
+    case 'nithhad':
+      drawNithhad(ctx, e.c * TILE + 8, footY, frame, 0.6)
+      break
+    case 'winch':
+      drawWinch(ctx, e.c * TILE + 8, footY, 0, frame)
+      ctx.fillStyle = '#fc6'
+      ctx.fillText(String((e.variant ?? 0) % 4), e.c * TILE + 1, e.r * TILE + 7)
+      break
+    case 'hoistcage':
+    case 'hoistanvil':
+      drawHoist(ctx, e.type === 'hoistcage' ? 'cage' : 'anvil', e.c * TILE, e.r * TILE, 48, frame)
+      ctx.fillStyle = '#fc6'
+      ctx.fillText(`${(e.variant ?? 0) % 4}${(e.variant ?? 0) >= 4 ? '\u2191' : ''}`, e.c * TILE + 2, e.r * TILE + 12)
+      break
+    case 'hoisttop':
+      ctx.strokeStyle = 'rgba(255,200,100,0.7)'
+      ctx.strokeRect(e.c * TILE + 1.5, e.r * TILE + 1.5, 13, 13)
+      ctx.fillStyle = '#fc6'
+      ctx.fillText(String((e.variant ?? 0) % 4), e.c * TILE + 5, e.r * TILE + 12)
+      break
+    case 'kingsguard':
+      drawKingsGuard(ctx, e.c * TILE + 8, footY, (e.dir ?? 1) < 0 ? -1 : 1, frame, true, 58)
+      break
+    case 'tongs':
+      drawTongs(ctx, e.c * TILE + 8, e.r * TILE, 0.5, 60 + 8 * ((e.variant ?? 0) % 3), frame)
+      break
     case 'kingsgold':
       drawKingsGold(ctx, e.c * TILE + 8, footY, [], frame)
       ctx.fillStyle = 'rgba(230,190,90,0.35)'
@@ -147,7 +194,7 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       drawHoardDish(ctx, e.c * TILE + 8, footY, frame)
       break
     case 'goldstandard':
-      drawGoldStandard(ctx, e.c * TILE + 8, footY + TILE, frame)
+      drawGoldStandard(ctx, e.c * TILE + 8, footY, frame)
       break
     case 'oldking':
       drawOldKing(ctx, e.c * TILE + 8, footY, 1, frame, 'shield')

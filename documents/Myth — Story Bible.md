@@ -1,8 +1,8 @@
 # Myth — Story Bible
 
-# by Nick Rabone
+## by Nick Rabone
 
-27 December 2026
+29 December 2026
 
 This tab holds the story’s vision and the technical notes. Every level’s design, in play order and with the draft’s errors corrected, is in Story Revised. What has been built so far, level by level, is in Story Build.
 
@@ -688,7 +688,7 @@ What is actually in the game: where every level stands, and an account of each f
 
 ## Where things stand
 
-As of 27 December 2026, 25 of the 42 levels are built: the Greek, Egyptian, Irish and Welsh zones are complete, and the Anglo-Saxon zone has begun. The other 17 are planned.
+As of 29 December 2026, 26 of the 42 levels are built: the Greek, Egyptian, Irish, Welsh and Anglo-Saxon zones are complete. The other 16 are planned.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -717,7 +717,7 @@ As of 27 December 2026, 25 of the 42 levels are built: the Greek, Egyptian, Iris
 | 23 | Welsh | The Trial of Annwn | The Spoils of Annwn | Built |
 | 24 | Anglo-Saxon | The Haunted Mere | Beowulf and Grendel’s mother | Built |
 | 25 | Anglo-Saxon | The Dragon’s Barrow | Beowulf’s last fight | Built |
-| 26 | Anglo-Saxon | The Smithy of Wayland | Wayland’s escape | Planned |
+| 26 | Anglo-Saxon | The Smithy of Wayland | Wayland’s escape | Built |
 | 27 | Germanic | The Linden Leaf | Siegfried and the dragon’s blood | Planned |
 | 28 | Germanic | The Hoard Beneath the Rhine | Hagen sinks the Nibelung hoard | Planned |
 | 29 | Germanic | The Burning Hall of Etzel | The fall of the Burgundians | Planned |
@@ -806,6 +806,10 @@ As of 27 December 2026, 25 of the 42 levels are built: the Greek, Egyptian, Iris
 **2. The Dragon’s Barrow (*Beowulf*, lines 2200–3182).** Inside the barrow on the headland: tiers of rotting beams on stone arches and pillars, the dragon coiled on its hoard to the east, and at the barrow’s mouth in the west the old king with his iron shield, and Wiglaf beside him. Sally carries the gold of the hoard out to the mouth one piece at a time: two cups, a dish, and the standard all of gold on a ledge high over the hoard. The dragon swings its head from tier to tier in a fixed order; its jaws glow and smoke, then fire pours west across that tier until stone stops it, so she shelters behind the pillars. Each piece laid at the mouth sets it thrashing, and the tremor brings stones down: the first shuts the low passage to the hoard, the second breaks the floor of the middle tier (the fallen stones make a step up through the hole), and the third drops two stones from the roof onto the upper tier, the only way up to the standard. Falling stones, the fire, its jaws and its coils all kill. Laying the last piece plays the ending: the dragon comes out at the king, Nægling shatters, it bites him in the neck, Wiglaf strikes it lower down, the king cuts it in two with his knife, sits by the wall looking at the stone arches, Wiglaf lays the gold before him, he gives Wiglaf his golden collar, and dies. The last words: they burned him on Hronesness and built his barrow on the headland for seafarers to see, laid the dragon’s gold in it, as useless to men as it was before, and twelve riders called him the mildest of men, the kindest to his people, and the most eager for fame.
 
 - **As built:** in the poem Wiglaf goes into the barrow after the dragon is dead. Here Sally gathers the gold while the dragon is still pouring its fire out at the king, which is how the level can keep its fire and tremors; Wiglaf carries the gold to the dying king in the ending, as in the poem. The thief, the burning of the Geats’ hall and the flight of the companions are told in the Keeper’s note rather than shown.
+
+**3. The Smithy of Wayland (*Völundarkviða*, *Deor*, the Franks Casket, *Þiðreks saga*).** King Nithhad’s island smithy at night over the sea: a timber frame of floors and rafters, chains, a waterwheel in the race, and a tower over the forge where Weland, lamed at the king’s order, sits at his anvil. Egil stands on the cliff shooting birds for his brother, and each bird he brings down sheds a feather that drifts down to rest somewhere in the smithy, eight in all, one after another. Sally gathers them and brings them to Weland. Two of the king’s guards walk their floors with lanterns, waiting at each end before they turn. If the light finds her ahead of a guard she is taken, but stone hides her: a crate on the loft, and rafters overhead she can climb onto and let a guard pass beneath. Winches raise and lower what hangs on their chains. Two anvils bridge the gap in the middle floor and the gap over the sea in the lower floor; the same winches work both, so lowering one raises the other. A cage runs between the middle and lower floors, and she rides it (UP hauls it up, DOWN lets it down). A cage or anvil coming down on her kills her, and so do the red-hot tongs swinging from a beam, and the sea. Bringing Weland every feather plays the ending: he works them into wings, rises laughing, and from the air tells Nithhad that he killed the king’s two sons and made cups of their skulls, and that Beadohild, the king’s daughter, is with child by him, though she never willed it. The king commands Egil to shoot him, and Egil hits, as Weland told him, the bladder of blood beneath his arm; the king believes him dead, and Weland flies away over the sea. The last words are *Deor*’s first two verses, for Weland and for Beadohild, each ending: That passed away; so may this.
+
+- **As built:** the island and the hamstringing come from *Völundarkviða*; Egil’s feathers and the bladder of blood from *Þiðreks saga* (as the Franks Casket shows Egil with his birds). Weland himself stays at his forge until the ending. The tongs swing over the lower floor only, one set of them, so that they never reach into the cage.
 
 ## Systems built so far
 

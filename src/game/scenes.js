@@ -37,6 +37,10 @@ export const scenesMethods = {
       this.updateBarrowScene(sc)
       return
     }
+    if (sc.kind === 'wayland') {
+      this.updateWaylandScene(sc)
+      return
+    }
     if (sc.kind === 'spoils') {
       this.updateSpoilsScene(sc)
       return
@@ -160,6 +164,10 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'barrow') {
       this.drawBarrowScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'wayland') {
+      this.drawWaylandScene(ctx)
       return
     }
     if (this.scene.kind === 'spoils') {

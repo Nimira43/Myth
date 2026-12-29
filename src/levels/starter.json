@@ -2722,10 +2722,198 @@
             "variant": 3
           }
         ]
+      },
+      {
+        "name": "The Smithy of Wayland",
+        "setting": "wayland",
+        "cutscene": "wayland",
+        "rev": 1,
+        "intro": "Weland the smith, lamed at King Nithhad’s order, is kept on an island to work for the king alone. His brother Egil shoots birds from the cliff so that Weland can make himself wings. Gather the feathers as they fall and bring them all to his forge. Keep out of the light of the guards’ lanterns, and mind the red-hot tongs.",
+        "tiles": [
+          "................................",
+          ".............................666",
+          ".............................666",
+          "..............555....555.....666",
+          ".............................666",
+          ".........6...................666",
+          "&&&&&5555555555555555555H5...666",
+          "&&&&&...................H....666",
+          "&&&&&...................H....666",
+          "&&&&&...................H....666",
+          "&&&&&555555555...555555555...666",
+          "&&&&&...........................",
+          "&&&&&...........................",
+          "&&&&&..555......................",
+          "&&&&&...........................",
+          "&&&&&...........................",
+          "&&&&&5555555...55555555555...555",
+          "&&&&&........................&&&",
+          "&&&&&~~~~~~~~~~~~~~~~~~~~~~~~&&&",
+          "&&&&&~~~~~~~~~~~~~~~~~~~~~~~~&&&"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 3,
+            "r": 5
+          },
+          {
+            "type": "egil",
+            "c": 1,
+            "r": 5
+          },
+          {
+            "type": "weland",
+            "c": 30,
+            "r": 15
+          },
+          {
+            "type": "nithhad",
+            "c": 13,
+            "r": 5
+          },
+          {
+            "type": "winch",
+            "c": 23,
+            "r": 9,
+            "variant": 0
+          },
+          {
+            "type": "winch",
+            "c": 29,
+            "r": 15,
+            "variant": 0
+          },
+          {
+            "type": "winch",
+            "c": 18,
+            "r": 9,
+            "variant": 1
+          },
+          {
+            "type": "winch",
+            "c": 12,
+            "r": 9,
+            "variant": 1
+          },
+          {
+            "type": "winch",
+            "c": 15,
+            "r": 15,
+            "variant": 1
+          },
+          {
+            "type": "winch",
+            "c": 10,
+            "r": 15,
+            "variant": 1
+          },
+          {
+            "type": "hoistcage",
+            "c": 26,
+            "r": 16,
+            "variant": 4
+          },
+          {
+            "type": "hoisttop",
+            "c": 26,
+            "r": 10,
+            "variant": 0
+          },
+          {
+            "type": "hoistanvil",
+            "c": 12,
+            "r": 16,
+            "variant": 5
+          },
+          {
+            "type": "hoisttop",
+            "c": 12,
+            "r": 13,
+            "variant": 1
+          },
+          {
+            "type": "hoistanvil",
+            "c": 14,
+            "r": 10,
+            "variant": 1
+          },
+          {
+            "type": "hoisttop",
+            "c": 14,
+            "r": 7,
+            "variant": 1
+          },
+          {
+            "type": "kingsguard",
+            "c": 18,
+            "r": 5,
+            "dir": 1
+          },
+          {
+            "type": "kingsguard",
+            "c": 8,
+            "r": 15,
+            "dir": -1
+          },
+          {
+            "type": "tongs",
+            "c": 20,
+            "r": 11
+          },
+          {
+            "type": "egilfeather",
+            "c": 6,
+            "r": 5,
+            "variant": 0
+          },
+          {
+            "type": "egilfeather",
+            "c": 15,
+            "r": 5,
+            "variant": 1
+          },
+          {
+            "type": "egilfeather",
+            "c": 20,
+            "r": 9,
+            "variant": 2
+          },
+          {
+            "type": "egilfeather",
+            "c": 22,
+            "r": 2,
+            "variant": 3
+          },
+          {
+            "type": "egilfeather",
+            "c": 20,
+            "r": 15,
+            "variant": 4
+          },
+          {
+            "type": "egilfeather",
+            "c": 7,
+            "r": 9,
+            "variant": 5
+          },
+          {
+            "type": "egilfeather",
+            "c": 6,
+            "r": 15,
+            "variant": 6
+          },
+          {
+            "type": "egilfeather",
+            "c": 25,
+            "r": 5,
+            "variant": 7
+          }
+        ]
       }
     ]
   },
-  "starterVersion": 27,
+  "starterVersion": 28,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }

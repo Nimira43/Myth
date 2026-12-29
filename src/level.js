@@ -43,6 +43,10 @@ export const SETTINGS = [
     name: 'The Haunted Mere: the moor at night, the mere, and the hall beneath it',
   },
   {
+    id: 'wayland',
+    name: 'The Smithy of Wayland: Nithhad\u2019s island smithy at night, over the sea cliffs',
+  },
+  {
     id: 'barrow',
     name: 'The Dragon\u2019s Barrow: the hoard under the headland, the dragon on its gold, the king at the mouth',
   },
@@ -97,6 +101,7 @@ export const CUTSCENES = [
   { id: 'roar', name: 'The Lia F\u00e1il roars; the hollow hills open' },
   { id: 'mere', name: 'Beowulf and the giant sword' },
   { id: 'barrow', name: 'The death of Beowulf' },
+  { id: 'wayland', name: 'Weland\u2019s flight' },
   { id: 'spoils', name: 'Prydwen sails from Annwn' },
   { id: 'goddeu', name: 'The trees march for Gwydion' },
   { id: 'drowning', name: 'The bells of Cantre\u2019r Gwaelod' },
@@ -245,6 +250,99 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [1, 3],
     hint: 'The giant-made sword among the war-gear on the wall of the hall. Taking it ends the level (with \u201cBeowulf and the giant sword\u201d). A level with the mere setting has swimming and breath in its Mere Water',
+  },
+  {
+    type: 'weland',
+    group: 'Set pieces',
+    name: 'Weland at his forge',
+    unique: true,
+    size: [2, 2],
+    hint: 'The lamed smith at his anvil. Bring him every one of Egil\u2019s feathers to end the level (with \u201cWeland\u2019s flight\u201d)',
+  },
+  {
+    type: 'egilfeather',
+    group: 'Set pieces',
+    name: 'Feather (Egil\u2019s bird)',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 12,
+    hint: 'Where a feather comes to rest. It drifts down when Egil\u2019s arrow brings its bird down, in the order numbered here (click to change it)',
+  },
+  {
+    type: 'egil',
+    group: 'Set pieces',
+    name: 'Egil the archer',
+    unique: true,
+    size: [1, 2],
+    hint: 'Weland\u2019s brother, shooting birds (scenery; he looses the arrow in the ending)',
+  },
+  {
+    type: 'nithhad',
+    group: 'Set pieces',
+    name: 'King Nithhad',
+    unique: true,
+    size: [1, 2],
+    hint: 'Seen only in the ending, looking up at Weland',
+  },
+  {
+    type: 'winch',
+    group: 'Set pieces',
+    name: 'Winch',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 4,
+    hint: 'Press UP beside it: every hoist with its number goes the other way, up or down (click to number it 0\u20133)',
+  },
+  {
+    type: 'hoistcage',
+    group: 'Set pieces',
+    name: 'Cage on a chain',
+    unique: false,
+    size: [3, 1],
+    toggle: 'variant',
+    variants: 8,
+    hint: 'A three-tile cage, placed at its lowest point. Its winch number is 0\u20133; 4\u20137 start it raised. Riding it, UP hauls it up and DOWN lets it down. Put a Hoist top over it for how high it goes (else 4 tiles)',
+  },
+  {
+    type: 'hoistanvil',
+    group: 'Set pieces',
+    name: 'Anvil on a chain',
+    unique: false,
+    size: [3, 1],
+    toggle: 'variant',
+    variants: 8,
+    hint: 'A three-tile anvil to stand on, placed at its lowest point (a bridge across a gap). Its winch number is 0\u20133; 4\u20137 start it raised. Put a Hoist top over it for how high it goes',
+  },
+  {
+    type: 'hoisttop',
+    group: 'Set pieces',
+    name: 'Hoist top',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 4,
+    hint: 'How high the cage or anvil below it with the same number rises (its surface comes to this row). Not seen in play',
+  },
+  {
+    type: 'kingsguard',
+    group: 'Hazards',
+    name: 'King\u2019s guard with a lantern',
+    unique: false,
+    size: [1, 2],
+    toggle: 'dir',
+    hint: 'Walks his floor, waits at each end, turns. If his lantern finds Sally ahead of him, she is taken; stone and crates hide her',
+  },
+  {
+    type: 'tongs',
+    group: 'Hazards',
+    name: 'Red-hot tongs',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 3,
+    hint: 'Swinging from a beam: place it at the pivot, under a floor (click for a longer chain)',
   },
   {
     type: 'kingsgold',
@@ -1276,7 +1374,8 @@ export function validateLevel(level) {
     !count('greatalder') &&
     !count('annwncauldron') &&
     !count('giantsword') &&
-    !count('kingsgold')
+    !count('kingsgold') &&
+    !count('weland')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -1289,6 +1388,10 @@ export function validateLevel(level) {
     problems.push('The barrow\u2019s mouth but no gold to bring to it')
   if ((count('hoardcup') || count('hoarddish') || count('goldstandard')) && !count('kingsgold'))
     problems.push('Gold of the hoard but no barrow\u2019s mouth to bring it to')
+  if (count('weland') && !count('egilfeather')) problems.push('Weland but no feathers to bring him')
+  if (count('egilfeather') && !count('weland')) problems.push('Feathers but no Weland to bring them to')
+  if ((count('hoistcage') || count('hoistanvil')) && !count('winch') && !count('hoistcage'))
+    problems.push('Anvils on chains but no winch to work them')
   if (count('wyrm') && !count('firelane')) problems.push('The dragon but no fire lanes: it will never breathe')
   if (count('salmon') && !count('well')) problems.push('The salmon but no well for it to leap to')
   if (count('well') && !count('salmon')) problems.push('A well but no salmon')
@@ -1355,6 +1458,7 @@ export function validateLevel(level) {
       'annwncauldron',
       'giantsword',
       'kingsgold',
+      'weland',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

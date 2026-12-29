@@ -8,6 +8,7 @@ import {
   DROWNING,
   MERE,
   BARROW,
+  WAYLAND,
   GALE,
   GODDEU,
   GUST,
@@ -248,7 +249,9 @@ export const heroMethods = {
             ? MERE.gone
             : kind === 'barrow'
               ? BARROW.gone
-              : SCENE.gone
+              : kind === 'wayland'
+                ? WAYLAND.gone
+                : SCENE.gone
     if (this.status === 'cutscene' && this.scene.t >= gone - 30) {
       ctx.globalAlpha = Math.max(0, 1 - (this.scene.t - (gone - 30)) / 30)
     }

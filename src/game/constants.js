@@ -452,3 +452,22 @@ export const BARROW = {
   text: 1560,
   read: 760,
 }
+
+// The Smithy of Wayland: winches and hoists, the king's guards with their lanterns, the red-hot tongs, Egil's birds
+export const HOIST = { speed: 0.8, w: 48 } // cages and anvils, three tiles wide
+export const LANTERN = { speed: 0.5, pause: 60, reach: 58, w: 10, h: 30 } // a guard's walk, and how far his lantern shows
+export const TONGS = { period: 180, swing: 1.0, len: 60 } // swinging from a beam, red-hot at the jaws
+export const EGIL = { first: 50, every: 120, fall: 0.8 } // when his arrows bring the birds down, and how the feathers drift
+export const WAYLAND = {
+  gone: 90,
+  wings: 120, // he works the feathers into wings
+  rise: 330, // he rises, laughing
+  king: 540, // Nithhad comes out
+  tells: 720, // what he has done
+  shoot: 960, // Egil is commanded to shoot
+  away: 1140, // he flies away
+  done: 1330,
+  end: 1390,
+  text: 1410,
+  read: 820,
+}
