@@ -152,6 +152,7 @@ export const TILES = [
   { code: '3', name: 'Barrow Beam', category: 'Ground', behaviour: 'platform', draw: drawBarrowBeam },
   { code: '4', name: 'Heaped Gold', category: 'Structure', behaviour: 'solid', draw: drawHeapedGold },
   { code: '5', name: 'Smithy Boards', category: 'Ground', behaviour: 'platform', draw: drawSmithyBoards },
+  { code: '9', name: 'Mountain Rock', category: 'Structure', behaviour: 'solid', draw: drawMountainRock },
   { code: '7', name: 'Forge Coals', category: 'Ground', behaviour: 'hazard', draw: drawForgeCoals, animated: true },
   { code: '6', name: 'Island Stone', category: 'Structure', behaviour: 'solid', draw: drawIslandStone },
   { code: 'T', name: 'Tree', category: 'Structure', behaviour: 'tree', draw: drawTree },
@@ -275,6 +276,8 @@ function variantKey(code, n) {
       return `${n.left === '5'}${n.right === '5'}`
     case '6':
       return `${n.up === '6'}`
+    case '9':
+      return `${n.up === '9'}${n.down === '9'}`
     case 'R':
       return `${n.up === 'R'}${n.down === 'R'}${n.left === 'R'}${n.right === 'R'}`
     case 'a':
@@ -1469,5 +1472,25 @@ function drawForgeCoals(g, n, rand, anim) {
   if (n.up !== '7') {
     px(g, 0, 0, TILE, 2, '#e8601a')
     for (let x = 0; x < TILE; x += 4) px(g, x + (anim % 2) * 2, -2 + ((x + anim) % 3), 1, 2, '#ffc060') // flames licking up
+  }
+}
+
+// ------------------------------------------------------------- the Linden Leaf
+
+function drawMountainRock(g, n, rand) {
+  // the mountain's wet grey-blue rock, mossed where it meets the air, beaded with the cave's damp
+  px(g, 0, 0, TILE, TILE, '#2c3238')
+  speckle(g, rand, 0, 0, TILE, TILE, ['#363d44', '#232a30', '#3c444c', '#2a3a34'], 22)
+  px(g, rand() < 0.5 ? 3 : 9, 2 + Math.floor(rand() * 6), 4, 1, '#1a1f24')
+  if (rand() < 0.3) px(g, Math.floor(rand() * 14), Math.floor(rand() * 14), 1, 1, '#8aa0b0') // a bead of damp
+  if (n.up !== '9') {
+    px(g, 0, 0, TILE, 2, '#3e5a3a') // moss
+    px(g, 0, 2, TILE, 1, '#2a3e2a')
+    for (let x = 1; x < TILE; x += 4) px(g, x + (rand() < 0.5 ? 0 : 1), 0, 1, 1, '#5a7a4a')
+  }
+  if (n.down !== '9') {
+    // its underside drips
+    px(g, 0, 14, TILE, 2, '#1e2328')
+    px(g, 3 + Math.floor(rand() * 9), 15, 2, 1, '#2c3238')
   }
 }

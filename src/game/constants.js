@@ -473,3 +473,34 @@ export const WAYLAND = {
   text: 1410,
   read: 820,
 }
+
+// The Linden Leaf: the dragon's blood, the linden's drifting leaves, the vents, the falling dripstones, and Alberich
+export const LEAF = {
+  every: 26,
+  vx: 0.55,
+  vy: 0.3,
+  sway: 0.7,
+  bare: 480,
+  settle: 90,
+  gust: 420,
+  gustLen: 110,
+  gustEvery: 4,
+} // how often a leaf blows in, how it drifts, how long Sally stays bare
+export const VAPOUR = { on: 70, off: 90, h: 44, w: 14 } // a vent's breath of poison, and how tall it rises
+export const DRIPSTONE = { every: 300, groups: 3, warn: 45, g: 0.3, max: 7, regrow: 420 } // the mountain shudders; a group of dripstones falls
+export const ALBERICH = { speed: 0.55, pause: 40, lash: 140, lashT: 24, reach: 30 } // the invisible dwarf and his golden scourge
+export const LINDEN = {
+  gone: 90,
+  bathe: 120, // Siegfried bathes in the dragon's blood
+  leaf: 320, // the linden leaf falls between his shoulders
+  spot: 520,
+  won: 690, // the hoard, Balmung, the cloak
+  years: 880, // years later: Kriemhild's cross
+  spring: 1060, // the spring beneath the linden
+  spear: 1240, // Hagen's spear
+  flowers: 1360,
+  done: 1500,
+  end: 1560,
+  text: 1580,
+  read: 760,
+}

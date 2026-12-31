@@ -41,6 +41,10 @@ export const scenesMethods = {
       this.updateWaylandScene(sc)
       return
     }
+    if (sc.kind === 'linden') {
+      this.updateLindenScene(sc)
+      return
+    }
     if (sc.kind === 'spoils') {
       this.updateSpoilsScene(sc)
       return
@@ -168,6 +172,10 @@ export const scenesMethods = {
     }
     if (this.scene.kind === 'wayland') {
       this.drawWaylandScene(ctx)
+      return
+    }
+    if (this.scene.kind === 'linden') {
+      this.drawLindenScene(ctx)
       return
     }
     if (this.scene.kind === 'spoils') {

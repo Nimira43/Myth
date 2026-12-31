@@ -2,7 +2,7 @@
 
 ## by Nick Rabone
 
-29 December 2026
+31 December 2026
 
 This tab holds the story’s vision and the technical notes. Every level’s design, in play order and with the draft’s errors corrected, is in Story Revised. What has been built so far, level by level, is in Story Build.
 
@@ -688,7 +688,7 @@ What is actually in the game: where every level stands, and an account of each f
 
 ## Where things stand
 
-As of 29 December 2026, 26 of the 42 levels are built: the Greek, Egyptian, Irish, Welsh and Anglo-Saxon zones are complete. The other 16 are planned.
+As of 31 December 2026, 27 of the 42 levels are built: the Greek, Egyptian, Irish, Welsh and Anglo-Saxon zones are complete, and the Germanic zone has begun. The other 15 are planned.
 
 | # | Zone | Level | The myth | Status |
 | --- | --- | --- | --- | --- |
@@ -718,7 +718,7 @@ As of 29 December 2026, 26 of the 42 levels are built: the Greek, Egyptian, Iris
 | 24 | Anglo-Saxon | The Haunted Mere | Beowulf and Grendel’s mother | Built |
 | 25 | Anglo-Saxon | The Dragon’s Barrow | Beowulf’s last fight | Built |
 | 26 | Anglo-Saxon | The Smithy of Wayland | Wayland’s escape | Built |
-| 27 | Germanic | The Linden Leaf | Siegfried and the dragon’s blood | Planned |
+| 27 | Germanic | The Linden Leaf | Siegfried and the dragon’s blood | Built |
 | 28 | Germanic | The Hoard Beneath the Rhine | Hagen sinks the Nibelung hoard | Planned |
 | 29 | Germanic | The Burning Hall of Etzel | The fall of the Burgundians | Planned |
 | 30 | Finnish | The Singing Duel | Väinämöinen and Joukahainen | Planned |
@@ -810,6 +810,12 @@ As of 29 December 2026, 26 of the 42 levels are built: the Greek, Egyptian, Iris
 **3. The Smithy of Wayland (*Völundarkviða*, *Deor*, the Franks Casket, *Þiðreks saga*).** King Nithhad’s island smithy at night over the sea: a timber frame of floors and rafters, chains, a waterwheel, and a tower over the forge where Weland, lamed at the king’s order, sits at his anvil. Egil stands on the cliff shooting birds for his brother, and each bird he brings down sheds a feather, nine in all, one after another. Most drift down to rest somewhere in the smithy. Two fall toward the sea and must be caught on the way down, from the cage or standing on the lowered anvil, or the sea takes them and Egil has to shoot another. Sally brings them all to Weland. Three of the king’s guards walk their floors with lanterns, wait at each end and turn, and now and then glance back over their shoulders. If the light finds her she is taken; stone hides her (crates, and rafters she can climb onto and let a guard pass beneath). The guards walk wherever there is floor, so the middle floor’s guard crosses the anvil bridge when it is down and patrols the whole floor up to the hammers; when it is up he is kept to the east half. Two anvils hang over gaps, worked by the same winches, so lowering one raises the other: the middle floor’s bridge, with the forge pit’s coals below it, and the bridge over the sea on the lower floor. A guard standing on an anvil jams its chain. A cage runs between the middle and lower floors (UP hauls it up, DOWN lets it down). In the hall at the west of the middle floor two trip-hammers, driven by the waterwheel, are lifted and dropped in turn. Inside the cliff is a sea-cave, reached from the lower floor, from a hole in the cliff top, or from a window into the hammer hall; ledges climb it, and every so often the sea surges in over its floor. Hammers, the surge, the swinging red-hot tongs, the coals, a cage or anvil coming down on her, and the sea all kill. Bringing Weland every feather plays the ending: he works them into wings, rises laughing, and from the air tells Nithhad that he killed the king’s two sons and made cups of their skulls, and that Beadohild, the king’s daughter, is with child by him, though she never willed it. The king commands Egil to shoot him, and Egil hits, as Weland told him, the bladder of blood beneath his arm; the king believes him dead, and Weland flies away over the sea. The last words are *Deor*’s first two verses, for Weland and for Beadohild, each ending: That passed away; so may this.
 
 - **As built:** the island and the hamstringing come from *Völundarkviða*; Egil’s feathers and the bladder of blood from *Þiðreks saga* (as the Franks Casket shows Egil with his birds). Weland himself stays at his forge until the ending. The trip-hammers, driven by the waterwheel the draft asked for, and the sea-cave were added on the first playtest (revision 2), together with the guards’ backward glances and the feathers the sea can take, because the first version was too easy. The tongs swing over the lower floor only, one set of them, so that they never reach into the cage.
+
+### Germanic
+
+**1. The Linden Leaf (the *Nibelungenlied*).** A misted mountain cave: at its mouth in the west a great linden, and beside it a steaming pool of the dragon’s blood. Standing in the pool gives Sally skin of horn, as Siegfried’s skin grew hard when he bathed in it. With skin of horn the poison breathing from the vents cannot burn her and Alberich’s scourge cannot hurt her, but the linden’s leaves drift east and down across the cave, and one that touches her leaves her bare for eight seconds. Every so often the wind gusts through the mouth and a flurry of leaves pours across the whole cave. Dripstones tremble and fall in groups when the mountain shudders, and kill her whatever her skin; they grow back. She claims the three things Siegfried won: Balmung on the high shelf under the roof; the cloak of invisibility, by mastering the dwarf Alberich (unseen but for a shimmer and his golden scourge: bare, he kills her; with skin of horn she overpowers him, and he kneels and swears to keep the hoard); and then the Nibelung hoard on a ledge in the north-east corner, which cannot be taken while its keeper is unmastered. The ending: Siegfried bathing in the blood long ago, the linden leaf falling between his shoulders, the hoard, Balmung and the cloak won; years later Kriemhild telling Hagen of the place and sewing a little cross on Siegfried’s coat; the spring beneath a linden at the hunt in the Odenwald, Hagen’s spear through the cross, and the flowers wet with his blood. The last words echo the poem’s opening: in the old tales many marvels are told us, of heroes worthy of praise, of joy and feasting, of weeping and lament.
+
+- **As built:** in the poem the dragon’s blood and the Nibelung hoard are two separate deeds, both told by Hagen; the level brings them into one cave, as the Story Revised entry does. Alberich’s golden scourge comes from the Nibelungenlied’s own account of the fight, and the spring beneath a linden from the hunt in the Odenwald.
 
 ## Systems built so far
 

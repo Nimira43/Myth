@@ -290,6 +290,7 @@ export const drawMethods = {
     }
     this.drawBarrowBack(ctx, f)
     this.drawWaylandBack(ctx, f)
+    this.drawLindenBack(ctx, f)
     // the Haunted Mere
     if (this.mereOn) {
       for (const t of this.frostTrees) drawFrostTree(ctx, t.x, t.base, t.dir, f)
@@ -673,6 +674,7 @@ export const drawMethods = {
     }
     this.drawBarrowFront(ctx, f)
     this.drawWaylandFront(ctx, f)
+    this.drawLindenFront(ctx, f)
     if (this.annwnOn) {
       // Caer Siddi is dark but for its lights; once the cauldron is taken, darker still
       const h = this.hero
@@ -920,6 +922,7 @@ export const drawMethods = {
     }
     this.hudBarrow(counters)
     this.hudWayland(counters)
+    this.hudLinden(counters)
     if (this.ferries.length || this.items.some((i) => i.type === 'obol')) counters.push(`OBOLS ${this.obols}`)
     ctx.textAlign = 'right'
     ctx.fillStyle = '#cfc6b2'

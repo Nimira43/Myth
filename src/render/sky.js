@@ -13,6 +13,7 @@ import { drawAnnwnBackdrop } from './annwn.js'
 import { drawMereBackdrop } from './mere.js'
 import { drawBarrowBackdrop } from './barrow.js'
 import { drawWaylandBackdrop } from './wayland.js'
+import { drawLindenBackdrop } from './linden.js'
 import { drawGoddeuBackdrop } from './goddeu.js'
 import { drawGwaelodBackdrop } from './gwaelod.js'
 import { drawSegaisBackdrop } from './segais.js'
@@ -53,6 +54,10 @@ export function drawBackdrop(ctx, zone, setting = 'storm') {
   }
   if (setting === 'temple') {
     drawTempleBackdrop(ctx, zone)
+    return
+  }
+  if (setting === 'linden') {
+    drawLindenBackdrop(ctx, performance.now() / 16)
     return
   }
   if (setting === 'wayland') {

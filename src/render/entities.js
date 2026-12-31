@@ -30,6 +30,15 @@ import {
   drawNicor,
 } from './mere.js'
 import {
+  drawAlberich,
+  drawBalmung,
+  drawBloodPool,
+  drawDripstone,
+  drawLindenTree,
+  drawNibHoard,
+  drawVapour,
+} from './linden.js'
+import {
   drawEgil,
   drawEgilFeather,
   drawHoist,
@@ -146,6 +155,31 @@ export function drawEntity(ctx, e, zone, sprites, frame, level = null) {
       break
     case 'apple':
       drawApple(ctx, e.c, e.r, frame)
+      break
+    case 'balmung':
+      drawBalmung(ctx, e.c * TILE + 8, footY, frame)
+      break
+    case 'nibhoard':
+      drawNibHoard(ctx, e.c * TILE + 8, footY, frame)
+      break
+    case 'alberich':
+      drawAlberich(ctx, e.c * TILE + 8, footY, (e.dir ?? 1) < 0 ? -1 : 1, frame, false, 0.5, 30)
+      ctx.strokeStyle = 'rgba(200,220,230,0.5)'
+      ctx.strokeRect(e.c * TILE + 1.5, (e.r - 1) * TILE + 1.5, 13, 29)
+      break
+    case 'bloodpool':
+      drawBloodPool(ctx, e.c * TILE, (e.c + 3) * TILE, footY, frame)
+      break
+    case 'lindentree':
+      drawLindenTree(ctx, e.c * TILE + 8, footY, frame)
+      break
+    case 'lindenvent':
+      drawVapour(ctx, e.c * TILE + 8, footY, 0.7, 44, frame)
+      break
+    case 'dripstone':
+      drawDripstone(ctx, e.c * TILE + 8, e.r * TILE, frame, 1)
+      ctx.fillStyle = '#9cf'
+      ctx.fillText(String((e.variant ?? 0) % 3), e.c * TILE + 1, e.r * TILE + 7)
       break
     case 'weland':
       drawWeland(ctx, e.c * TILE + 8, footY, frame, 'forge')

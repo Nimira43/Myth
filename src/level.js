@@ -43,6 +43,10 @@ export const SETTINGS = [
     name: 'The Haunted Mere: the moor at night, the mere, and the hall beneath it',
   },
   {
+    id: 'linden',
+    name: 'The Linden Leaf: the misted mountain cave, the linden at its mouth, the dragon\u2019s blood',
+  },
+  {
     id: 'wayland',
     name: 'The Smithy of Wayland: Nithhad\u2019s island smithy at night, over the sea cliffs',
   },
@@ -102,6 +106,7 @@ export const CUTSCENES = [
   { id: 'mere', name: 'Beowulf and the giant sword' },
   { id: 'barrow', name: 'The death of Beowulf' },
   { id: 'wayland', name: 'Weland\u2019s flight' },
+  { id: 'linden', name: 'Siegfried and the linden leaf' },
   { id: 'spoils', name: 'Prydwen sails from Annwn' },
   { id: 'goddeu', name: 'The trees march for Gwydion' },
   { id: 'drowning', name: 'The bells of Cantre\u2019r Gwaelod' },
@@ -250,6 +255,67 @@ export const ENTITY_TYPES = [
     unique: true,
     size: [1, 3],
     hint: 'The giant-made sword among the war-gear on the wall of the hall. Taking it ends the level (with \u201cBeowulf and the giant sword\u201d). A level with the mere setting has swimming and breath in its Mere Water',
+  },
+  {
+    type: 'balmung',
+    group: 'Set pieces',
+    name: 'Balmung',
+    unique: true,
+    size: [2, 1],
+    hint: 'The sword the Nibelung kings gave Siegfried. One of the three things to claim; with the hoard (and the cloak, if Alberich is here) it ends the level (with \u201cSiegfried and the linden leaf\u201d)',
+  },
+  {
+    type: 'nibhoard',
+    group: 'Set pieces',
+    name: 'The Nibelung hoard',
+    unique: true,
+    size: [2, 1],
+    hint: 'The hoard. If Alberich is in the level, it cannot be taken until Sally has mastered him',
+  },
+  {
+    type: 'alberich',
+    group: 'Hazards',
+    name: 'Alberich (unseen)',
+    unique: true,
+    size: [1, 2],
+    toggle: 'dir',
+    hint: 'The dwarf in his cloak of invisibility: a shimmer and a golden scourge. He kills bare skin; skin of horn masters him and takes the cloak',
+  },
+  {
+    type: 'bloodpool',
+    group: 'Set pieces',
+    name: 'Pool of the dragon\u2019s blood',
+    unique: true,
+    size: [3, 1],
+    hint: 'Three tiles wide, on a floor. Standing in it gives Sally skin of horn: proof against the vents and Alberich, not against falling stone',
+  },
+  {
+    type: 'lindentree',
+    group: 'Set pieces',
+    name: 'The great linden',
+    unique: true,
+    size: [1, 1],
+    hint: 'Place it at the foot of the trunk. Its leaves blow east and down across the level; one that touches Sally leaves her bare for six seconds',
+  },
+  {
+    type: 'lindenvent',
+    group: 'Hazards',
+    name: 'Poison vent',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 4,
+    hint: 'On a floor: breathes poison on a cycle (click to shift its timing). Kills bare skin only',
+  },
+  {
+    type: 'dripstone',
+    group: 'Hazards',
+    name: 'Dripstone',
+    unique: false,
+    size: [1, 1],
+    toggle: 'variant',
+    variants: 3,
+    hint: 'Hangs from a roof. Each time the mountain shudders, one numbered group falls (click to change its group); they grow back. They kill even skin of horn',
   },
   {
     type: 'weland',
@@ -1395,7 +1461,8 @@ export function validateLevel(level) {
     !count('annwncauldron') &&
     !count('giantsword') &&
     !count('kingsgold') &&
-    !count('weland')
+    !count('weland') &&
+    !count('balmung')
   )
     problems.push('No exit placed')
   if (count('scale') && !count('scarab')) problems.push('A scale but no heart scarabs')
@@ -1408,6 +1475,9 @@ export function validateLevel(level) {
     problems.push('The barrow\u2019s mouth but no gold to bring to it')
   if ((count('hoardcup') || count('hoarddish') || count('goldstandard')) && !count('kingsgold'))
     problems.push('Gold of the hoard but no barrow\u2019s mouth to bring it to')
+  if (count('alberich') && !count('bloodpool'))
+    problems.push('Alberich but no pool of the dragon\u2019s blood: he can never be mastered')
+  if (count('balmung') && !count('nibhoard')) problems.push('Balmung but no hoard')
   if (count('weland') && !count('egilfeather')) problems.push('Weland but no feathers to bring him')
   if (count('egilfeather') && !count('weland')) problems.push('Feathers but no Weland to bring them to')
   if ((count('hoistcage') || count('hoistanvil')) && !count('winch') && !count('hoistcage'))
@@ -1479,6 +1549,8 @@ export function validateLevel(level) {
       'giantsword',
       'kingsgold',
       'weland',
+      'balmung',
+      'nibhoard',
     ].some((t) => count(t))
   )
     problems.push('Nothing to collect – the exit starts open')

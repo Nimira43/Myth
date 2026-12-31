@@ -37,6 +37,7 @@ import {
   MERE,
   BARROW,
   WAYLAND,
+  LINDEN,
   RA,
   ROAR,
   SCENE,
@@ -73,6 +74,7 @@ import { annwnMethods } from './annwn.js'
 import { mereMethods } from './mere.js'
 import { barrowMethods } from './barrow.js'
 import { waylandMethods } from './wayland.js'
+import { lindenMethods } from './linden.js'
 import { scenesMethods } from './scenes.js'
 import { drawMethods } from './draw.js'
 
@@ -109,6 +111,7 @@ export class Game {
         'mere',
         'barrow',
         'wayland',
+        'linden',
       ].includes(this.setting)
         ? this.setting
         : 'storm',
@@ -222,6 +225,7 @@ export class Game {
     this.initMere(ents, of, lvl)
     this.initBarrow(ents, of, lvl)
     this.initWayland(ents, of, lvl)
+    this.initLinden(ents, of, lvl)
 
     this.msg = null
     this.thronesWarned = false
@@ -323,7 +327,9 @@ export class Game {
                                             ? BARROW.text + 60
                                             : this.scene.kind === 'wayland'
                                               ? WAYLAND.text + 60
-                                              : SCENE.text
+                                              : this.scene.kind === 'linden'
+                                                ? LINDEN.text + 60
+                                                : SCENE.text
       return
     }
     if (e.code === 'Enter' && this.status === 'won') {
@@ -398,6 +404,7 @@ export class Game {
     this.updateMere()
     this.updateBarrow()
     this.updateWayland()
+    this.updateLinden()
     this.updateMovers()
     this.updateHero()
     this.updateSkeletons()
@@ -568,6 +575,7 @@ export class Game {
     if (this.dangerMere(h)) return
     if (this.dangerBarrow(h)) return
     if (this.dangerWayland(h)) return
+    if (this.dangerLinden(h)) return
     if (this.dangerTemple(h, inner)) return
     if (this.dangerGarden(h, inner)) return
     if (this.dangerHall(h, inner)) return
@@ -652,6 +660,7 @@ for (const methods of [
   mereMethods,
   barrowMethods,
   waylandMethods,
+  lindenMethods,
   scenesMethods,
   drawMethods,
 ])

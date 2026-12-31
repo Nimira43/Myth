@@ -2934,9 +2934,151 @@
           }
         ]
       }
+    ],
+    "germanic": [
+      {
+        "name": "The Linden Leaf",
+        "setting": "linden",
+        "cutscene": "linden",
+        "rev": 1,
+        "intro": "The Nibelungenlied: in a cave beneath a great linden, Siegfried slew a dragon and bathed in its blood, and his skin grew as hard as horn. Bathe in the steaming pool, then claim the three things he won: the sword Balmung, the cloak of invisibility from the dwarf Alberich, and the Nibelung hoard. Beware the linden’s leaves: where one touches her, her skin is bare.",
+        "tiles": [
+          ".......9999999999999999999999999",
+          ".......99......................9",
+          "...............................9",
+          "...............................9",
+          "...........................EEEE9",
+          "..............999999999999.....9",
+          "...............................9",
+          "...............................9",
+          "..........................EEEE.9",
+          "...............................9",
+          "99999999999....................9",
+          "99999999999...........EEEE.....9",
+          "99999999999.EE.................9",
+          "99999999999....................9",
+          "99999999999999999999...........9",
+          "99999999999...........EE.......9",
+          "99999999999....................9",
+          "99999999999....................9",
+          "99999999999.....9999999999999999",
+          "99999999999.....9999999999999999"
+        ],
+        "entities": [
+          {
+            "type": "spawn",
+            "c": 4,
+            "r": 9
+          },
+          {
+            "type": "lindentree",
+            "c": 2,
+            "r": 9
+          },
+          {
+            "type": "bloodpool",
+            "c": 6,
+            "r": 9
+          },
+          {
+            "type": "balmung",
+            "c": 15,
+            "r": 4
+          },
+          {
+            "type": "nibhoard",
+            "c": 29,
+            "r": 3
+          },
+          {
+            "type": "alberich",
+            "c": 22,
+            "r": 17,
+            "dir": -1
+          },
+          {
+            "type": "lindenvent",
+            "c": 19,
+            "r": 17,
+            "variant": 1
+          },
+          {
+            "type": "lindenvent",
+            "c": 26,
+            "r": 17,
+            "variant": 3
+          },
+          {
+            "type": "lindenvent",
+            "c": 15,
+            "r": 13,
+            "variant": 2
+          },
+          {
+            "type": "lindenvent",
+            "c": 24,
+            "r": 10,
+            "variant": 0
+          },
+          {
+            "type": "lindenvent",
+            "c": 17,
+            "r": 4,
+            "variant": 0
+          },
+          {
+            "type": "lindenvent",
+            "c": 21,
+            "r": 4,
+            "variant": 2
+          },
+          {
+            "type": "dripstone",
+            "c": 16,
+            "r": 1,
+            "variant": 0
+          },
+          {
+            "type": "dripstone",
+            "c": 19,
+            "r": 1,
+            "variant": 1
+          },
+          {
+            "type": "dripstone",
+            "c": 23,
+            "r": 1,
+            "variant": 2
+          },
+          {
+            "type": "dripstone",
+            "c": 13,
+            "r": 1,
+            "variant": 1
+          },
+          {
+            "type": "dripstone",
+            "c": 25,
+            "r": 1,
+            "variant": 1
+          },
+          {
+            "type": "dripstone",
+            "c": 27,
+            "r": 1,
+            "variant": 0
+          },
+          {
+            "type": "dripstone",
+            "c": 29,
+            "r": 1,
+            "variant": 2
+          }
+        ]
+      }
     ]
   },
-  "starterVersion": 30,
+  "starterVersion": 31,
   "retired": {
     "greek": ["The Strait of Anthemoessa"]
   }
